@@ -10,7 +10,7 @@ Choose your suit for the depth of the dive, then pack the tools you need. You ca
 
 **Minecraft Java 1.21.1** · **NeoForge 21.1.269** · **Create 6.0.10** · **Java 21**
 
-[Player guide](docs/guide.md) · [Build instructions](source/BUILD.md) · [Test report](docs/tests-1.5.5.txt)
+[Player guide](docs/guide.md) · [Source ZIP](https://github.com/Sgtwaffles22/bellwake/releases/download/v1.5.5/Bellwake-1.5.5-source.zip) · [Build instructions](source/BUILD.md) · [Test report](docs/tests-1.5.5.txt)
 
 ![The sunken salvage tug and ocean liner](previews/Bellwake-wrecks.png)
 
@@ -87,6 +87,6 @@ Press **E** in Creative mode and choose the **Bellwake** tab with the Sounder he
 - [Java sources](source/src/bellwake) and [resources](source/res) include the shader, sounds, particles, and recipes.
 - [Editable models](models) include Blockbench projects, GLBs, and texture atlases.
 - [Previews](previews) include suit renders, tool animations, and an audio demonstration.
-- [Build and test instructions](source/BUILD.md) explain how to use local game libraries and repack edited models.
+- [Build instructions](source/BUILD.md) explain how to use local game libraries and repack edited models.
 
 The [1.5.5 test report](docs/tests-1.5.5.txt) covers an isolated NeoForge server, headless client checks, and offscreen OpenGL rendering. Live graphical and multiplayer playtesting remains outstanding.

@@ -1,7 +1,6 @@
-# Build output, local game libraries and test worlds
+# Build output and local game libraries
 *.jar
 *.class
-*.so
 *.log
 __pycache__/
 *.pyc
@@ -9,14 +8,6 @@ __pycache__/
 /source/deps/
 /source/env
 /source/logs/
-/source/check/*
-!/source/check/*.java
-!/source/check/launch/
-!/source/check/probe/
-/source/check/launch/*
-!/source/check/launch/META-INF/
-/source/check/probe/*
-!/source/check/probe/META-INF/
 /source/*.png
 /source/*.bin
 /source/*.mp3
