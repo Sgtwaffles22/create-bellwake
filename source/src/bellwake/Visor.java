@@ -125,6 +125,7 @@ public final class Visor {
                 RenderSystem.enableBlend();
                 RenderSystem.defaultBlendFunc();
                 var surface=new Surface(g,mc.font);
+                Helmet.glass(surface,width,height,HelmetWorkshop.cracks(p.getItemBySlot(EquipmentSlot.HEAD)));
                 design.draw(surface,width,height,oxygen,state);
                 design.depth(surface,pressure,oxygen.sealed());
                 boolean lit=Headlamps.lit(p);

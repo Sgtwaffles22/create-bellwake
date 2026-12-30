@@ -55,6 +55,8 @@ public final class BellwakePonder implements PonderPlugin {
             "emergency_ascent", "incomplete_emergency_ascent", "twin_tank_frame");
         lesson(helper, "charging", DiveScenes::charge,
             "emergency_ascent", "sounder_chestplate", "lineman_chestplate", "breaker_chestplate");
+        lesson(helper, "deploying", WorkshopScenes::reglaze,
+            "pressure_glass", "sounder_helmet", "lineman_helmet", "breaker_helmet");
         lesson(helper, "deploying", WorkshopScenes::goggles,
             "sounder_helmet", "lineman_helmet", "breaker_helmet");
         for (String suit : List.of("sounder", "lineman", "breaker"))

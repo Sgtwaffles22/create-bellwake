@@ -42,9 +42,11 @@ public final class Bellwake {
     static final DeferredItem<InspectionModule> INSPECTION=ITEMS.register("inspection_module",InspectionModule::new);
     static final DeferredItem<Item> REINFORCED=ITEMS.registerSimpleItem("reinforced_plate",new Item.Properties());
     static final DeferredItem<Item> ABYSSAL=ITEMS.registerSimpleItem("abyssal_plate",new Item.Properties());
-    static final List<DeferredItem<Item>> COMPONENTS = List.of(
-        "pressure_glass", "reinforced_seal", "helmet_lamp", "twin_tank_frame"
-    ).stream().map(name -> ITEMS.registerSimpleItem(name, new Item.Properties())).toList();
+    static final DeferredItem<Item> GLASS=ITEMS.registerSimpleItem("pressure_glass",new Item.Properties());
+    static final List<DeferredItem<Item>> COMPONENTS = List.of(GLASS,
+        ITEMS.registerSimpleItem("reinforced_seal",new Item.Properties()),
+        ITEMS.registerSimpleItem("helmet_lamp",new Item.Properties()),
+        ITEMS.registerSimpleItem("twin_tank_frame",new Item.Properties()));
 
     // Only the assembly line should create work in progress with valid step data.
     static final DeferredItem<SequencedAssemblyItem> INCOMPLETE_HELMET = ITEMS.register(
@@ -112,7 +114,7 @@ public final class Bellwake {
         ITEMS.register(bus);
         TABS.register(bus);
         DiveAudio.EVENTS.register(bus);
-        NeoForge.EVENT_BUS.addListener(GoggleUpgrade::findRecipe);
+        NeoForge.EVENT_BUS.addListener(HelmetWorkshop::findRecipe);
         NeoForge.EVENT_BUS.addListener(DiveAudio::tick);
         bus.addListener(Bellwake::setup);
         bus.addListener(Signals::register);
@@ -122,7 +124,7 @@ public final class Bellwake {
     }
     private static void setup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
-            GoggleUpgrade.register();
+            HelmetWorkshop.register();
             BacktankUtil.addBacktankSupplier(Diving::suppliedTanks);
             // Read the pack's live Create setting, including any server overrides.
             BlockStressValues.IMPACTS.register(RESERVE.get(),
@@ -150,7 +152,14 @@ public final class Bellwake {
             if(getEquipmentSlot()==EquipmentSlot.HEAD){
                 lines.add(Component.translatable(Headlamps.enabled(stack)?"bellwake.lamp.on":"bellwake.lamp.off")
                     .withStyle(ChatFormatting.YELLOW));
-                boolean fitted=GoggleUpgrade.installed(stack);
+                int cracks=HelmetWorkshop.cracks(stack);
+                if(cracks>0){
+                    lines.add(Component.translatable("bellwake.glass.damage",cracks,HelmetWorkshop.STAGES)
+                        .withStyle(ChatFormatting.RED));
+                    lines.add(Component.translatable("bellwake.glass.repair",GLASS.get().getDescription())
+                        .withStyle(ChatFormatting.GOLD));
+                }
+                boolean fitted=HelmetWorkshop.hasGoggles(stack);
                 lines.add(Component.translatable(fitted?"bellwake.goggles.installed":"bellwake.goggles.hint")
                     .withStyle(fitted?ChatFormatting.GREEN:ChatFormatting.DARK_AQUA));
             }

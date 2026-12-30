@@ -10,6 +10,7 @@ final class Helmet {
     // thinner while preserving the aspect of the corner slices and dials.
     static final int MIN_WIDTH=640, VIEW_HEIGHT=432;
     static final int DEPTH_X=218, DEPTH_Y=8, LAMP_X=DEPTH_X, LAMP_Y=DEPTH_Y+45, SONAR_Y=85;
+    private static final ResourceLocation CRACKS=ResourceLocation.fromNamespaceAndPath("bellwake","textures/gui/helmet/cracks.png");
     static final ResourceLocation DEPTH=ResourceLocation.fromNamespaceAndPath("bellwake","textures/gui/helmet/depth.png");
     final ResourceLocation frame, gauge;
     final Suit suit;
@@ -27,6 +28,13 @@ final class Helmet {
     // Work in virtual pixels. Match the screen aspect without distorting instruments or corner bevels.
     static int width(int w,int h){return Math.max(MIN_WIDTH,Math.round((float)w*VIEW_HEIGHT/h));}
     static int height(int w,int h){return Math.max(VIEW_HEIGHT,Math.round((float)h*MIN_WIDTH/w));}
+    // Two edge strips per stage leave the center clear at every aspect ratio.
+    static void glass(Canvas g,int w,int h,int stage){
+        if(stage==0)return;
+        int u=(stage-1)%2*512, v=(stage-1)/2*VIEW_HEIGHT;
+        for(int side=0;side<2;side++)
+            g.sprite(CRACKS,side*(w-256),0,256,h,u+side*256,v,256,VIEW_HEIGHT,1024,3*VIEW_HEIGHT);
+    }
     void draw(Canvas g,int w,int h,Oxygen air,String tool){
         int a=136,b=100;
         for(int i=0;i<3;i++)for(int j=0;j<3;j++){

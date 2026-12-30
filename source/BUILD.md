@@ -7,13 +7,13 @@ From the `source` directory, set `L` to the absolute client libraries directory,
     source ./setup-env.sh
     bash build.sh
 
-The build writes `build/create-bellwake-1.21.1-1.7.0-alpha.10.jar`. It compiles the Java sources and packages the resources, including the helmet shaders. The optional artwork and model generators below are only needed when changing assets.
+The build writes `build/create-bellwake-1.21.1-1.7.0-alpha.11.jar`. It compiles the Java sources and packages the resources, including the helmet shaders. The optional artwork and model generators below are only needed when changing assets.
 
 To use your own NeoForge project, copy src/bellwake under src/main/java and res under src/main/resources, and include Create on both classpaths.
 
 To repackage edited Blockbench geometry, keep the original top-level limb names, pivots, 512 × 512 atlases and unrotated UVs. Save standalone textures alongside the six .bbmodel files. From the project root, use Python 3 and a new destination name for the edited JAR.
 
-    python3 source/repack.py models source/build/create-bellwake-1.21.1-1.7.0-alpha.10.jar my-bellwake.jar
+    python3 source/repack.py models source/build/create-bellwake-1.21.1-1.7.0-alpha.11.jar my-bellwake.jar
 
 The script updates the first-person meshes, wearable meshes and shared textures. Rebuild preview renders and icons separately if you change their appearance.
 
@@ -25,7 +25,7 @@ Mechanism.java defines pivots, easing and lengths. SuitRenderer handles first-pe
 
 ## Helmet artwork
 
-The frame, air, lamp and depth PNGs under res/assets/bellwake/textures/gui/helmet are ready for build.sh. The optional command java -Djava.awt.headless=true HelmetArt.java regenerates the frames, air gauges and depth atlas. Pressure.java supplies the shared gauge and damage thresholds. The frame is 640 × 360 with 136 × 100 corner slices and a clear center. Each air atlas contains 101 states in row order starting with empty. Each cell is 208 × 76, nine columns across. Helmet.java handles layout, Visor.java draws before the vanilla HUD and Oxygen.java reads synchronized Create data.
+The frame, air, lamp and depth PNGs under res/assets/bellwake/textures/gui/helmet are ready for build.sh. The optional command java -Djava.awt.headless=true HelmetArt.java regenerates the frames, air gauges and depth atlas. Run java -Djava.awt.headless=true CrackArt.java to regenerate the six visor stages in cracks.png. Each stage occupies two 256 × 432 edge strips. Pressure.java supplies the shared gauge and damage thresholds. The frame is 640 × 360 with 136 × 100 corner slices and a clear center. Each air atlas contains 101 states in row order starting with empty. Each cell is 208 × 76, nine columns across. Helmet.java handles layout, Visor.java draws before the vanilla HUD and Oxygen.java reads synchronized Create data.
 
 ## Audio
 
@@ -78,7 +78,7 @@ The emergency module supplies a live stress lookup in Create’s BlockStressValu
 
 ## Industrial Diving alpha
 
-GoggleUpgrade subscribes to the Create Deployer recipe search event at runtime. It creates a result from a copy of the input stack, so there is no hardcoded armor replacement. The search priority is lower than Create's normal recipe and sequenced assembly choices. GogglesItem.addIsWearingPredicate exposes the upgrade to Create without changing helmet IDs. The flag uses the vanilla custom data component. A tooltip identifies fitted helmets, including helmets synchronized to tracking clients.
+HelmetWorkshop subscribes to the Create Deployer recipe search event at runtime. It creates a result from a copy of the input stack, so there is no hardcoded armor replacement. The search priority is lower than Create's normal recipe and sequenced assembly choices. GogglesItem.addIsWearingPredicate exposes the upgrade to Create without changing helmet IDs. Both the goggles flag and the visor crack stage use the vanilla custom data component. Applying Pressure-Resistant Glass to a cracked helmet clears only the crack stage. A tooltip identifies fitted helmets, including helmets synchronized to tracking clients.
 
 ## Manufacturing
 

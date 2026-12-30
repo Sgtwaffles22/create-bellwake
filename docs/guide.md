@@ -1,4 +1,4 @@
-# Create: Bellwake 1.7.0-alpha.10 · Industrial Diving
+# Create: Bellwake 1.7.0-alpha.11 · Industrial Diving
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
@@ -21,6 +21,7 @@ In your inventory, hover over an item and hold the Ponder key, **W** by default.
 | Breaker helmet, Abyssal Plate, lamp or seal | Building the Breaker helmet |
 | Emergency Ascent Module or Twin-Tank Frame | Assembling the emergency module |
 | Any suit chestplate or Emergency Ascent Module | Charging two separate air supplies |
+| Any Bellwake diving helmet or Pressure-Resistant Glass | [Replacing cracked visor glass](#replacing-cracked-visor-glass) |
 | Any Bellwake diving helmet | Fitting Engineer’s Goggles |
 | Any Bellwake armor piece | Understanding depth and pressure |
 | Emergency Ascent Module | Making an emergency ascent |
@@ -55,7 +56,7 @@ The installation is permanent in this alpha. A second pair cannot be installed. 
 
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.0-alpha.10.jar**. Keep just one Bellwake JAR. Install 1.7.0-alpha.10 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.0-alpha.11.jar**. Keep just one Bellwake JAR. Install 1.7.0-alpha.11 and Create on both client and server. Existing Bellwake armor retains its item IDs.
 2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Create: Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
 3. In Creative, take a fully charged copper or netherite backtank from the **Create: Bellwake** tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. The smaller frame puts depth beside oxygen and the lamp switch beneath depth. The display shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
@@ -186,6 +187,18 @@ Depth is the number of whole blocks your eyes are below the dimension’s sea le
 Every 20 consecutive ticks beyond the rating, a diver takes **one heart** of damage, **two hearts** at 10% or more beyond the limit, or **three hearts** at 25% or more. Armor and shields do not block pressure. Returning to the rated depth resets that timer. Creative and spectator players take no pressure damage. An open suit shows **OPEN** and loses the seal needed for backtank breathing and tool use.
 
 If you load an old save underwater, check your depth immediately. Old armor keeps its item IDs. Obtain the three tools separately. No items are automatically added to your inventory.
+
+## Replacing cracked visor glass
+
+A sealed suit’s visor cracks on the first whole meter past its depth rating, even during the one-second grace period for health damage. New branches spread at 5%, 10%, 15%, 20% and 25% beyond the rating. For a Sounder in The Long Descent the six stages start at **601, 630, 660, 690, 720 and 750 m**.
+
+Each helmet remembers its worst stage through ascent, equipment changes and world reloads. Hover over the helmet to check its condition. You can test cracks in Creative. Spectators and incomplete suits never accumulate new cracks. The cracks affect your view only. They leave the seal, oxygen use, armor durability and depth rating unchanged.
+
+1. Use a Mechanical Press on one Create Framed Glass to make **Pressure-Resistant Glass**.
+2. Put the cracked helmet on a Depot under a powered, downward-facing Deployer. Leave one empty block between the machines.
+3. Set the Deployer to **Use** mode and give it one Pressure-Resistant Glass. One cycle replaces the whole lens. The helmet keeps any fitted goggles, lamp setting, custom name, enchantments and existing armor wear. Intact helmets consume no glass.
+
+Hold **W** over a helmet or Pressure-Resistant Glass and select **Replacing cracked visor glass** to watch the repair.
 
 ## Finding a wreck
 

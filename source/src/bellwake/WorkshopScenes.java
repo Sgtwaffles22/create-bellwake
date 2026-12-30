@@ -164,6 +164,20 @@ final class WorkshopScenes {
         w.finish(BASE,"abyssal_plate","One Abyssal Plate protects one Breaker piece. Your Lineman suit stays intact.");
     }
 
+    static void reglaze(SceneBuilder b, SceneBuildingUtil u) {
+        var w=new WorkshopScenes(b,u,5,"reglaze","Replacing cracked visor glass");
+        w.reveal(1,3);
+        w.drive();
+        var helmet=HelmetWorkshop.fitGoggles(stack("breaker_helmet"));
+        HelmetWorkshop.strain(helmet,new Pressure(1980,1800));
+        w.depot(BASE,helmet);
+        w.note(BASE,"Diving past the limit cracks your visor. Put the damaged helmet on a Depot.",100);
+        w.scene.idle(103);
+        w.apply(BASE,"pressure_glass",HelmetWorkshop.reglaze(helmet),
+            "Give the powered Deployer one Pressure-Resistant Glass. Select Use mode.");
+        w.finish(BASE,"breaker_helmet","The new lens clears every crack. Goggles, enchantments and armor wear stay the same.");
+    }
+
     static void goggles(SceneBuilder b, SceneBuildingUtil u) {
         var w=new WorkshopScenes(b,u,5,"goggles","Fitting Engineer’s Goggles");
         w.reveal(1,3);
@@ -172,7 +186,7 @@ final class WorkshopScenes {
         w.depot(BASE,helmet);
         w.note(BASE,"Place any finished Bellwake helmet on a Depot. Leave one block of space above it.",100);
         w.scene.idle(103);
-        var fitted=GoggleUpgrade.fit(helmet);
+        var fitted=HelmetWorkshop.fitGoggles(helmet);
         w.apply(BASE,"create:goggles",fitted,"Give the Deployer Engineer’s Goggles and select Use mode.");
         w.finish(BASE,"sounder_helmet","Wear the upgraded helmet to read machinery. Its lamp and enchantments still work.");
     }

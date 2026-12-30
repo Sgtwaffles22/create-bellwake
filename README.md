@@ -1,6 +1,6 @@
-# Create: Bellwake 1.7.0-alpha.10 · Industrial Diving
+# Create: Bellwake 1.7.0-alpha.11 · Industrial Diving
 
-**Alpha 10** · Metal plates start to creak at 75% of your suit’s depth rating. The sound grows louder and more frequent as you descend, especially past the limit. [See how suit pressure works](docs/guide.md#depth-and-pressure) · [Browse all 21 Ponder lessons](docs/guide.md#ponder-tutorials).
+**Alpha 11** · Diving past your suit’s rating cracks the visor in six stages. Each helmet keeps its damage until you [replace the lens with a Create Deployer](docs/guide.md#replacing-cracked-visor-glass). [Browse all 22 Ponder lessons](docs/guide.md#ponder-tutorials).
 
 ![Diving suits of Bellwake](docs/banner.png)
 
@@ -94,7 +94,7 @@ Press **E** in Creative mode and choose the **Create: Bellwake** tab with the So
 
 ## First dive
 
-1. Install Create and the file `create-bellwake-1.21.1-1.7.0-alpha.10.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
+1. Install Create and the file `create-bellwake-1.21.1-1.7.0-alpha.11.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
 2. Wear all four pieces of one suit. In Survival, charge a copper or netherite backtank with Create machinery, then carry it in your inventory, hotbar, or offhand.
 3. Press **N** to toggle the headlamp. Each helmet remembers its setting. The beam follows your view and uses no air.
 4. Hold a tool and press **V**. All three keys can be rebound under **Controls → Key Binds → Create: Bellwake**.
