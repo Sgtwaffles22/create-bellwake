@@ -4,4 +4,4 @@ set -eu
 mkdir -p build
 classes=$(mktemp -d build/classes.XXXXXX)
 javac -proc:none --release 21 -cp "$CP" -d "$classes" src/bellwake/*.java src/bellwake/mixin/*.java
-jar --create --file build/create-bellwake-1.21.1-1.7.1-beta.1.jar -C "$classes" . -C res .
+jar --create --file build/create-bellwake-1.21.1-1.7.1-beta.2.jar -C "$classes" . -C res .

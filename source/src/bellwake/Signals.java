@@ -12,6 +12,12 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.HandlerThread;
 
 final class Signals {
+    record RadarMode(int mask) implements CustomPacketPayload {
+        static final Type<RadarMode> ID=new Type<>(Bellwake.id("radar_mode"));
+        static final StreamCodec<FriendlyByteBuf,RadarMode> CODEC=StreamCodec.of(
+            (buf,v)->buf.writeByte(v.mask),buf->new RadarMode(buf.readUnsignedByte()));
+        public Type<RadarMode> type(){return ID;}
+    }
     record Rescue() implements CustomPacketPayload {
         static final Type<Rescue> ID=new Type<>(Bellwake.id("rescue"));
         static final Rescue PRESS=new Rescue();
@@ -81,7 +87,12 @@ final class Signals {
     static final Map<Player,Reading> READINGS=new WeakHashMap<>();
     record Reading(long until,Echo echo){}
     static void register(RegisterPayloadHandlersEvent event) {
-        var channel=event.registrar("6").executesOn(HandlerThread.MAIN);
+        var channel=event.registrar("7").executesOn(HandlerThread.MAIN);
+        channel.playToServer(RadarMode.ID,RadarMode.CODEC,(request,ctx)->{
+            if(ctx.player() instanceof ServerPlayer p)RadarModule.select(p,request.mask);
+        });
+        channel.playToClient(OreRadar.Pulse.ID,OreRadar.Pulse.CODEC,
+            (pulse,ctx)->OreRadar.receive(ctx.player(),pulse));
         channel.playToServer(Rescue.ID,StreamCodec.unit(Rescue.PRESS),(request,ctx)->{
             if(ctx.player() instanceof ServerPlayer p)Ascent.request(p);
         });

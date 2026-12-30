@@ -1,6 +1,32 @@
-# Create: Bellwake 1.7.1-beta.1 · Dredgeback and weighted diving
+# Create: Bellwake 1.7.1-beta.2 · Suit radar and wreck patrols
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
+
+## Suit radar
+
+Take an **Ore Radar Module** or a **Mob Radar Module** from the Create: Bellwake tab. Carry either or both in your inventory, hotbar or offhand. Wear a matching four-piece suit, submerge your head and switch to first person. Radar uses no extra air. Bring a charged backtank for breathing.
+
+Press **I** or right-click a module in the air. Choose **Ores**, **Mobs**, **Both channels** or **Off**. A grey choice marked **Missing** needs a module you aren't carrying. Each module keeps its switch setting between dives. You can change the key under Options → Controls → Key Binds → Create: Bellwake. The menu leaves the dive running.
+
+The lower-left dial turns with you. The top is straight ahead. The inner ring is 12 m and the outer ring is 24 m. Brackets identify the contacts named below the dial. The first number gives distance. Y−4 means four blocks below your feet and Y+2 means two above.
+
+| Contact | Marker | Detection |
+| --- | --- | --- |
+| Ore | Gold diamond | Within 12 blocks, including buried blocks and Create zinc. A sweep runs every two seconds. Nearby blocks of the same ore share a marker. |
+| Ordinary mob | Teal dot | Within 24 blocks. The list refreshes four times per second and markers follow movement. |
+| Monster or Dredgeback | Red triangle | Takes priority over ordinary mobs. A Dredgeback can still be neutral. |
+
+Each channel shows up to 12 contacts. Mob radar uses creatures tracked by your client, excluding players and mobs invisible to you. Ore radar uses the common `c:ores` block tag in loaded chunks. The handheld sonar still finds wrecks and caches independently.
+
+### Crafting a radar module
+
+Use the following crafting table layout. For the sensor in the top row, use a Create **Mechanical Drill** for ore or an **Electron Tube** for mobs. Picking up Pressure Glass unlocks both recipes.
+
+| Left | Middle | Right |
+| --- | --- | --- |
+| | Sensor | |
+| Brass Sheet | Pressure Glass | Brass Sheet |
+| | Precision Mechanism | |
 
 ## Dredgeback and Pneumatic Drill
 
@@ -97,7 +123,7 @@ The installation is permanent. A second pair cannot be installed. The Deployer b
 
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.1-beta.1.jar**. Keep just one Bellwake JAR. Install 1.7.1-beta.1 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.1-beta.2.jar**. Keep just one Bellwake JAR. Install 1.7.1-beta.2 and Create on both client and server. Existing Bellwake armor retains its item IDs.
 2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Create: Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
 3. In Creative, take a fully charged copper or netherite backtank from the **Create: Bellwake** tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. The smaller frame puts depth beside oxygen and the lamp switch beneath depth. The display shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.

@@ -19,7 +19,7 @@ import bellwake.Diving.Suit;
 
 @EventBusSubscriber(modid="bellwake",value=Dist.CLIENT)
 public final class Visor {
-    private static KeyMapping KEY,LAMP,RESCUE;
+    private static KeyMapping KEY,LAMP,RESCUE,RADAR;
     private static final ResourceLocation ON=ResourceLocation.fromNamespaceAndPath("bellwake","textures/gui/helmet/lamp_on.png");
     private static final ResourceLocation OFF=ResourceLocation.fromNamespaceAndPath("bellwake","textures/gui/helmet/lamp_off.png");
     @SubscribeEvent public static void keys(RegisterKeyMappingsEvent e){
@@ -29,11 +29,15 @@ public final class Visor {
         e.register(LAMP);
         RESCUE=new KeyMapping("key.bellwake.rescue",GLFW.GLFW_KEY_K,"key.categories.bellwake");
         e.register(RESCUE);
+        RADAR=new KeyMapping("key.bellwake.radar",GLFW.GLFW_KEY_I,"key.categories.bellwake");
+        e.register(RADAR);
     }
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
         Minecraft mc=Minecraft.getInstance();
         LocalPlayer p=mc.player;
         if(KEY==null || LAMP==null || RESCUE==null)return;
+        RadarDisplay.tick(p);
+        while(RADAR.consumeClick())RadarScreen.open();
         boolean press=false,light=false,rescue=false;
         while(RESCUE.consumeClick())rescue=true;
         while(LAMP.consumeClick())light=true;
@@ -140,6 +144,7 @@ public final class Visor {
                 design.draw(surface,width,height,oxygen,state);
                 design.depth(surface,pressure,oxygen.sealed());
                 if(leaking)VisorLeak.warning(surface);
+                if(oxygen.sealed())RadarDisplay.draw(g.pose(),surface,p,height,event.getPartialTick().getGameTimeDeltaPartialTick(false));
                 boolean lit=Headlamps.lit(p);
                 surface.sprite(lit?ON:OFF,Helmet.LAMP_X,Helmet.LAMP_Y,62,26,0,0,62,26,62,26);
                 String key=LAMP.getTranslatedKeyMessage().getString();

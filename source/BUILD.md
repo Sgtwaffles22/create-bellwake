@@ -7,7 +7,7 @@ From the `source` directory, set `L` to the absolute client libraries directory,
     source ./setup-env.sh
     bash build.sh
 
-The build writes `build/create-bellwake-1.21.1-1.7.1-beta.1.jar`. It compiles the Java sources and packages the resources. The optional artwork and model generators below are only needed when changing assets.
+The build writes `build/create-bellwake-1.21.1-1.7.1-beta.2.jar`. It compiles the Java sources and packages the resources. The optional artwork and model generators below are only needed when changing assets.
 
 To use your own NeoForge project, copy src/bellwake under src/main/java and res under src/main/resources, and include Create on both classpaths.
 
@@ -19,7 +19,7 @@ Run `python3 dredgeback.py` from the source directory with NumPy and Pillow to r
 
 To repackage edited suit geometry, keep the original top-level limb names, pivots, 512 × 512 atlases and unrotated UVs. Save standalone textures alongside the six .bbmodel files. From the project root, use Python 3 and a new destination name for the edited JAR.
 
-    python3 source/repack.py models source/build/create-bellwake-1.21.1-1.7.1-beta.1.jar my-bellwake.jar
+    python3 source/repack.py models source/build/create-bellwake-1.21.1-1.7.1-beta.2.jar my-bellwake.jar
 
 The script updates the first-person meshes, wearable meshes and shared textures. Rebuild preview renders and icons separately if you change their appearance.
 
@@ -57,11 +57,11 @@ DiveAudio.java registers the events and sends nearby tool and step sounds. Helme
 
 The build uses the packaged PNGs and particle manifests under res/assets/bellwake. Run java BubbleArt.java and java SiltArt.java from source/ only if you want to replace those sprites with regenerated originals.
 
-Respiration.java synchronizes bubble bursts with the regulator. Signals.java sends tracking clients the start of each exhale and any early cancellation on protocol version 6. Exhaust.java places the vents in the head frame. ExhaleParticle.java handles buoyancy, current and lifetime. DiveAudio.java shares the footstep timing with Sediment.java, which checks boot contact and sends a color particle packet. SiltParticle.java handles expansion, settling and fade.
+Respiration.java synchronizes bubble bursts with the regulator. Signals.java sends tracking clients the start of each exhale and any early cancellation on protocol version 7. Exhaust.java places the vents in the head frame. ExhaleParticle.java handles buoyancy, current and lifetime. DiveAudio.java shares the footstep timing with Sediment.java, which checks boot contact and sends a color particle packet. SiltParticle.java handles expansion, settling and fade.
 
 ## Helmet lights
 
-Headlamps.java stores the server-authorized switch on the helmet using vanilla item custom data. Clients receive changes through the normal equipment synchronization. Signals.java accepts the switch press on protocol version 6. The wearer must have a Bellwake helmet equipped. The helmet model uses the prefix `Lamp lens / ` on the emissive head cubes. Keep those names when repacking. LampArt.java can regenerate both switch icons.
+Headlamps.java stores the server-authorized switch on the helmet using vanilla item custom data. Clients receive changes through the normal equipment synchronization. Signals.java accepts the switch press on protocol version 7. The wearer must have a Bellwake helmet equipped. The helmet model uses the prefix `Lamp lens / ` on the emissive head cubes. Keep those names when repacking. LampArt.java can regenerate both switch icons.
 
 LampRenderer.java selects up to four nearby lit helmets on the client tick. Beam.java samples each suit’s original cone with a four-block working light, a longer center ray and eight softer peripheral rays. The old reach and angle settings shape the samples. Minecraft determines the final spread. LampLight keeps the brightest contribution to each cell in the viewed world’s block-light engine. LampEmissionMixin preserves brighter vanilla sources. LampSectionMixin handles replacement light data from the server, withdrawing and restoring the sources across section borders. Both hooks are client entries in bellwake.inspection.json. The integrated server uses a separate engine with no helmet sources. No lamp shader or temporary world blocks are needed.
 
@@ -84,7 +84,7 @@ NeoForge loads `bellwake.mixins.json` only when the `descent` mod is present. In
 
 Recipes and recipe-book unlocks live under res/data/bellwake/recipe and res/data/bellwake/advancement/recipes. Create compacts two iron sheets and a brass sheet in a basin, then a deployer can apply a sturdy sheet. Regenerate the two inventory icons with python3 plate_art.py. Run python3 rescue_model.py to rebuild the ascent module models, atlas and blockstate variants. Both scripts use Pillow. Run java ModuleArt.java to regenerate the inspection icon. The packaged resources are sufficient for a normal build.
 
-RescueTank extends Create’s BacktankBlock. Bellwake registers its block with the Create backtank block entity, and Ascent spends its independent reserve on the server. Signals uses protocol 6 for the key request and deployed state. HeldTools draws the active pack on the player. A successful ascent ends in a single vertical impulse of 1.45 blocks per tick when four blocks above the standing diver are clear. Gravity and drag take over immediately. Use matching mod versions on client and server.
+RescueTank extends Create’s BacktankBlock. Bellwake registers its block with the Create backtank block entity, and Ascent spends its independent reserve on the server. Signals uses protocol 7 for the key request and deployed state. HeldTools draws the active pack on the player. A successful ascent ends in a single vertical impulse of 1.45 blocks per tick when four blocks above the standing diver are clear. Gravity and drag take over immediately. Use matching mod versions on client and server.
 
 The bellwake.inspection.json configuration includes DeepPlantsMixin for natural kelp and seagrass generation and InspectionLightMixin for the Creative wearer. The optional InspectionFadeMixin in bellwake.mixins.json handles The Long Descent’s fade while inspecting. OceanAudio and AmbientClock use the four prebuilt mono Vorbis cues in res/assets/bellwake/sounds/ambient. These edited Sound effects ship separately from the procedural gear sounds and do not need regeneration.
 
@@ -107,3 +107,7 @@ The component icons ship in res/assets/bellwake/textures/item. Run python3 compo
 The client registers BellwakePonder through FMLClientSetupEvent. Create 6.0.10 bundles Ponder 1.0.82 and the existing setup script extracts the embedded libraries. Keep them on the compile classpath. WorkshopScenes, DiveScenes, SuitScenes, ToolScenes and RelayScene use the Create scene builder to animate the equipment. The original Bellwake resource namespace remains in use throughout.
 
 The eighteen schematic files are packaged under res/assets/bellwake/ponder. Run python3 ponder.py from source/ to regenerate them using the shared NBT encoder in ships/ship.py. The English lesson text lives in res/assets/bellwake/lang/en_us.json. When captions or their order change, regenerate the bellwake.ponder entries with Ponder’s language provider and check the matching item links in the index.
+
+## Suit radar
+
+Run `java -Djava.awt.headless=true RadarArt.java` from source to regenerate the two item sprites and the visor atlas. RadarModule stores switch settings on each stack. Protocol 7 adds a channel selector and a bounded ore packet. OreRadar surveys only loaded server chunks. RadarDisplay uses the client's tracked mobs and draws the scope in Helmet's virtual pixels. Both client and server must use the same beta.

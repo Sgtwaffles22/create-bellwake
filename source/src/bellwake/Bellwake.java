@@ -43,6 +43,8 @@ public final class Bellwake {
     static final DeferredItem<PneumaticDrill> DRILL=ITEMS.register("pneumatic_drill",PneumaticDrill::new);
     static final DeferredItem<SpawnEggItem> EGG=ITEMS.register("dredgeback_spawn_egg",()->
         new net.neoforged.neoforge.common.DeferredSpawnEggItem(Dredgeback.TYPE,0x145055,0xf1a23c,new Item.Properties()));
+    static final DeferredItem<RadarModule> ORE_RADAR=ITEMS.register("ore_radar",()->new RadarModule(RadarModule.ORE));
+    static final DeferredItem<RadarModule> MOB_RADAR=ITEMS.register("mob_radar",()->new RadarModule(RadarModule.MOB));
     static final DeferredItem<InspectionModule> INSPECTION=ITEMS.register("inspection_module",InspectionModule::new);
     static final DeferredItem<Item> REINFORCED=ITEMS.registerSimpleItem("reinforced_plate",new Item.Properties());
     static final DeferredItem<Item> ABYSSAL=ITEMS.registerSimpleItem("abyssal_plate",new Item.Properties());
@@ -109,6 +111,8 @@ public final class Bellwake {
                 output.accept(reserve);
                 output.accept(DRILL.get());
                 output.accept(EGG.get());
+                output.accept(ORE_RADAR.get());
+                output.accept(MOB_RADAR.get());
                 output.accept(INSPECTION.get());
             })
             .build());
@@ -128,6 +132,7 @@ public final class Bellwake {
         bus.addListener(Signals::register);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOW, Diving::breathe);
         NeoForge.EVENT_BUS.addListener(Diving::tick);
+        NeoForge.EVENT_BUS.addListener(OreRadar::tick);
         bus.addListener(Bellwake::addToCreative);
     }
     private static void setup(FMLCommonSetupEvent event) {

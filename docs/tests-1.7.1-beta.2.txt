@@ -1,0 +1,8 @@
+Create: Bellwake 1.7.1 Beta 2 — Suit Radar
+Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10
+
+970 server checks passed. The tests covered both crafting recipes, the Creative tab, inventory and offhand modules, all four channel settings on all three suits, missing modules, dry players and incomplete suits. The ore survey found Create zinc and buried vanilla ore across a negative chunk boundary. It grouped nearby deposits, enforced the 12-block radius and 12-contact limit, and preserved contacts through packet encoding and decoding.
+
+Headless client checks covered all four radar modes, four viewing directions and the two highlighted readings. The mob test detected cod, a drowned and a Dredgeback at the 24-block boundary. It excluded a salmon at 25 blocks, an invisible squid and removed mobs. All 22 Ponder scenes completed with Create ambient machinery audio disabled in the headless harness.
+
+The source ZIP rebuilt all 413 packaged files byte for byte. The radar preview uses sample contacts and substitute text rendering. These checks do not cover live gameplay, real display scaling or other modpacks' key bindings.

@@ -2,9 +2,15 @@
 
 # Create: Bellwake
 
-**[1.7.1 Beta 1 · Wreck Patrols](https://github.com/Sgtwaffles22/create-bellwake/releases/tag/v1.7.1-beta.1)**
+**[1.7.1 Beta 2 · Suit Radar](https://github.com/Sgtwaffles22/create-bellwake/releases/tag/v1.7.1-beta.2)**
 
-[Download the beta JAR](https://github.com/Sgtwaffles22/create-bellwake/releases/download/v1.7.1-beta.1/create-bellwake-1.21.1-1.7.1-beta.1.jar) · [Wreck patrols and Pneumatic Drill](docs/guide.md#wreck-patrols) · [Beta test report](docs/tests-1.7.1-beta.1.txt)
+[Download Beta 2](https://github.com/Sgtwaffles22/create-bellwake/releases/download/v1.7.1-beta.2/create-bellwake-1.21.1-1.7.1-beta.2.jar) · [Radar guide](docs/guide.md#suit-radar) · [Preview](previews/radar-preview.png) · [Test report](docs/tests-1.7.1-beta.2.txt)
+
+Carry an Ore Radar Module or Mob Radar Module in a sealed suit. Press **I** to choose a channel. Submerge in first person to see contacts on the lower-left dial.
+
+Previous release · **[1.7.1 Beta 1 · Wreck Patrols](https://github.com/Sgtwaffles22/create-bellwake/releases/tag/v1.7.1-beta.1)**
+
+[Download Beta 1](https://github.com/Sgtwaffles22/create-bellwake/releases/download/v1.7.1-beta.1/create-bellwake-1.21.1-1.7.1-beta.1.jar) · [Wreck patrols and Pneumatic Drill](docs/guide.md#wreck-patrols) · [Beta test report](docs/tests-1.7.1-beta.1.txt)
 
 Back up your world before trying the beta. Use the same build on the client and server.
 
@@ -110,7 +116,7 @@ Press **E** in Creative mode and choose the **Create: Bellwake** tab with the So
 
 ## First dive
 
-1. Install Create and the file `create-bellwake-1.21.1-1.7.1-beta.1.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
+1. Install Create and the file `create-bellwake-1.21.1-1.7.1-beta.2.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
 2. Wear all four pieces of one suit. In Survival, charge a copper or netherite backtank with Create machinery, then carry it in your inventory, hotbar, or offhand.
 3. Press **N** to toggle the headlamp. Each helmet remembers its setting. The lamp follows your view and uses no air.
 4. Hold a tool and press **V**. All three keys can be rebound under **Controls → Key Binds → Create: Bellwake**.
