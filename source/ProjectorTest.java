@@ -1,0 +1,132 @@
+package bellwake;
+import java.awt.image.BufferedImage;
+import java.io.*;
+import java.nio.*;
+import java.nio.file.*;
+import java.util.*;
+import java.lang.reflect.Proxy;
+import javax.imageio.ImageIO;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.*;
+import com.mojang.blaze3d.pipeline.*;
+import com.mojang.blaze3d.platform.GlStateManager;
+import net.minecraft.server.packs.PackResources;
+import net.minecraft.server.packs.resources.*;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.ShaderInstance;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
+import org.joml.Vector4f;
+import org.lwjgl.opengl.GL;
+import static org.lwjgl.opengl.GL30.*;
+import bellwake.Diving.Suit;
+public class ProjectorTest {
+ static native int openGL();
+ static ShaderInstance shader;
+ static TextureTarget main,copy;
+ static int W=960,H=540;
+ static void check(boolean ok,String label){if(!ok)throw new AssertionError(label);}
+ static void init()throws Exception{
+  System.load(Path.of("check/libpreview.so").toAbsolutePath().toString());
+  check(openGL()==0,"egl");
+  GL.createCapabilities();
+  RenderSystem.initRenderThread();Tesselator.init();
+  System.out.println("OpenGL "+glGetString(GL_VERSION)+" "+glGetString(GL_RENDERER));
+  var pack=(PackResources)Proxy.newProxyInstance(ProjectorTest.class.getClassLoader(),new Class[]{PackResources.class},(p,m,a)->"Bellwake");
+  ResourceProvider assets=id->{
+   var url=ProjectorTest.class.getResource("/assets/"+id.getNamespace()+"/"+id.getPath());
+   return url==null?Optional.empty():Optional.of(new Resource(pack,url::openStream));
+  };
+  shader=new ShaderInstance(assets,ResourceLocation.parse("bellwake:headlamp"),DefaultVertexFormat.POSITION);
+  check(glGetProgrami(shader.getId(),GL_LINK_STATUS)!=0,"link");
+  for(String u:new String[]{"InvViewProj","Count","Beam0","Beam1","Beam2","Beam3"})check(shader.getUniform(u)!=null,"uniform "+u);
+  System.out.println("PASS Minecraft ShaderInstance compiled and linked the packaged shader and uniforms");
+  main=new TextureTarget(W,H,true,false);
+  copy=new TextureTarget(W,H,false,false);
+  System.out.println("framebuffers "+main.frameBufferId+" "+copy.frameBufferId);
+ }
+ static ByteBuffer rgb=ByteBuffer.allocateDirect(4*W*H);
+ static FloatBuffer depth=ByteBuffer.allocateDirect(4*W*H).order(ByteOrder.nativeOrder()).asFloatBuffer();
+ static final float NEAR=.05f,FAR=256f;
+ static Matrix4f PROJ=new Matrix4f().perspective((float)Math.toRadians(70),W/(float)H,NEAR,FAR);
+ static void scene(Path folder)throws Exception{
+  BufferedImage img=ImageIO.read(folder.resolve("scene.png").toFile());
+  var z=ByteBuffer.wrap(Files.readAllBytes(folder.resolve("scene.bin"))).order(ByteOrder.LITTLE_ENDIAN).asFloatBuffer();
+  for(int y=H-1;y>=0;y--)for(int x=0;x<W;x++){
+   int c=img.getRGB(x,y);rgb.put((byte)(c>>16)).put((byte)(c>>8)).put((byte)c).put((byte)255);
+   float d=z.get(y*W+x);depth.put(FAR*(d-NEAR)/(d*(FAR-NEAR)));
+  }
+  rgb.flip();depth.flip();
+ }
+ static org.joml.Vector4f clear=new Vector4f(0,0,0,-1);
+ static final Vec3 look=new Vec3(0,0,-1);
+ static BufferedImage draw(int tex,Matrix4f... lights){
+  int err=glGetError();check(err==0,"GL before "+err);
+  RenderSystem.activeTexture(GL_TEXTURE0);
+  GlStateManager._bindTexture(main.getColorTextureId());
+  glTexSubImage2D(GL_TEXTURE_2D,0,0,0,W,H,GL_RGBA,GL_UNSIGNED_BYTE,rgb);
+  GlStateManager._bindTexture(main.getDepthTextureId());
+  glTexSubImage2D(GL_TEXTURE_2D,0,0,0,W,H,GL_DEPTH_COMPONENT,GL_FLOAT,depth);
+  GlStateManager._bindTexture(0);
+  shader.safeGetUniform("InvViewProj").set(new Matrix4f(PROJ).invert());
+  shader.safeGetUniform("Count").set(lights.length);
+  for(int i=0;i<lights.length;i++)shader.safeGetUniform("Beam"+i).set(lights[i]);
+  LampRenderer.project(main,copy,shader,tex==0?main.getColorTextureId():tex);
+  main.bindWrite(true);
+  ByteBuffer out=ByteBuffer.allocateDirect(W*H*4);
+  glReadPixels(0,0,W,H,GL_RGBA,GL_UNSIGNED_BYTE,out);
+  err=glGetError();check(err==0,"GL after "+err);
+  BufferedImage img=new BufferedImage(W,H,BufferedImage.TYPE_INT_RGB);
+  for(int y=H-1;y>=0;y--)for(int x=0;x<W;x++){
+   int c=out.getInt();img.setRGB(x,y,c>>>8);
+  }
+  return img;
+ }
+ static int center(BufferedImage img){return img.getRGB(W/2,H/2)&0xffffff;}
+ static int red(BufferedImage img){return center(img)>>16;}
+ static void test()throws Exception{
+  rgb.clear();depth.clear();
+  for(int j=0;j<W*H;j++){rgb.putInt(0x191919ff);depth.put(FAR*(5-NEAR)/(5*(FAR-NEAR)));}
+  rgb.flip();depth.flip();
+  var base=draw(0);check(center(base)==0x191919,"unlit color");
+  for(Suit s:Suit.values()){
+   Beam beam=Beam.of(s);
+   var front=beam.uniforms(Vec3.ZERO,look,clear);
+   var lit=draw(0,front);
+   int r=red(lit),b=center(lit)&255;
+   check(r>80 && (s==Suit.LINEMAN?b>r:r>b),"profile "+s+" red="+r+" blue="+b);
+   check((lit.getRGB(0,0)&0xffffff)==center(base),"unlit edges");
+   check(red(draw(0,beam.uniforms(Vec3.ZERO,new Vec3(1,0,0),clear)))==25,"turned away");
+   check(red(draw(0,beam.uniforms(new Vec3(0,0,16),look,clear)))==25,"out of range");
+   System.out.println("PASS "+s+" visible detail, tint, off-axis and distance cutoff (center red "+r+", blue "+b+")");
+  }
+  var original=PROJ;
+  PROJ=new Matrix4f(original).rotateY((float)Math.PI/2);
+  check(red(draw(0,Beam.of(Suit.SOUNDER).uniforms(Vec3.ZERO,new Vec3(1,0,0),clear)))>100,"rotated view");
+  check(red(draw(0,Beam.of(Suit.SOUNDER).uniforms(Vec3.ZERO,look,clear)))==25,"old direction");
+  PROJ=original;
+  System.out.println("PASS rotating the view rotates the beam");
+  var map=new net.minecraft.client.renderer.texture.DynamicTexture(1600,160,true);
+  var other=Beam.of(Suit.SOUNDER).uniforms(new Vec3(1,0,0),new Vec3(-1,0,-5),new Vector4f(20.5f,20.5f,20.5f,40));
+  map.upload();
+  check(red(draw(map.getId(),other))>100,"side lamp reaches center");
+  for(int x=0;x<40;x++)for(int y=0;y<40;y++)map.getPixels().setPixelRGBA(18*40+x,40+y,0xffffffff);
+  map.upload();
+  check(red(draw(map.getId(),other))==25,"solid wall shadows distant point");
+  var own=Beam.of(Suit.LINEMAN).uniforms(Vec3.ZERO,look,clear);
+  check(red(draw(map.getId(),own,other))==red(draw(0,own)),"blocked source does not stack");
+  check(red(draw(0,own,own,own,own))>red(draw(0,own)),"multiple sources");
+  map.close();
+  System.out.println("PASS multiple lights, intervening wall, unobstructed path, framebuffer and texture sampling");
+ }
+ public static void main(String[] args)throws Exception{
+  init();test();
+  if(args.length>0){
+   rgb.clear();depth.clear();scene(Path.of(args[0]));
+   ImageIO.write(draw(0),"png",new File("off.png"));
+   for(var s:Suit.values())
+    ImageIO.write(draw(0,Beam.of(s).uniforms(Vec3.ZERO,look,clear)),"png",new File(s.name()+".png"));
+  }
+  shader.close();main.destroyBuffers();copy.destroyBuffers();
+ }
+}

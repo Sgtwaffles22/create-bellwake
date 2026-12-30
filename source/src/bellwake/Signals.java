@@ -1,0 +1,87 @@
+package bellwake;
+
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.HandlerThread;
+
+final class Signals {
+    record SwitchLamp() implements CustomPacketPayload {
+        static final Type<SwitchLamp> ID=new Type<>(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("bellwake","lamp"));
+        static final SwitchLamp PRESS=new SwitchLamp();
+        public Type<SwitchLamp> type(){return ID;}
+    }
+    record Activate() implements CustomPacketPayload {
+        static final Type<Activate> ID=new Type<>(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("bellwake","activate"));
+        static final Activate PRESS=new Activate();
+        public Type<Activate> type(){return ID;}
+    }
+    record Stroke(int wearer, Diving.Suit suit) implements CustomPacketPayload {
+        static final Type<Stroke> ID=new Type<>(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("bellwake","stroke"));
+        static final StreamCodec<FriendlyByteBuf,Stroke> CODEC=StreamCodec.of((buf,stroke)->{
+            buf.writeVarInt(stroke.wearer);buf.writeEnum(stroke.suit);
+        },buf->new Stroke(buf.readVarInt(),buf.readEnum(Diving.Suit.class)));
+        public Type<Stroke> type(){return ID;}
+    }
+    record Vent(int wearer,Diving.Suit suit,boolean begin) implements CustomPacketPayload {
+        static final Type<Vent> ID=new Type<>(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("bellwake","vent"));
+        static final StreamCodec<FriendlyByteBuf,Vent> CODEC=StreamCodec.of((buf,v)->{
+            buf.writeVarInt(v.wearer);buf.writeEnum(v.suit);buf.writeBoolean(v.begin);
+        },buf->new Vent(buf.readVarInt(),buf.readEnum(Diving.Suit.class),buf.readBoolean()));
+        public Type<Vent> type(){return ID;}
+    }
+    static final Map<Player,Start> VENTS=new WeakHashMap<>();
+    record Start(Diving.Suit suit,int tick){}
+    private static final Map<Player,Start> CYCLES=new WeakHashMap<>();
+    static float elapsed(Player p,Diving.Suit suit,float partial) {
+        Start start=CYCLES.get(p);
+        if(start==null || start.suit!=suit)return -1;
+        return p.tickCount-start.tick+partial;
+    }
+    record Contact(BlockPos position,boolean wreck) {}
+    record Echo(List<Contact> marks) implements CustomPacketPayload {
+        static final Type<Echo> ID=new Type<>(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("bellwake","echo"));
+        static final StreamCodec<FriendlyByteBuf,Echo> CODEC=StreamCodec.of((buf,pulse)->{
+            buf.writeByte(pulse.marks.size());
+            for (var c:pulse.marks) {buf.writeBlockPos(c.position);buf.writeBoolean(c.wreck);}
+        },buf->{
+            int n=buf.readUnsignedByte();
+            if (n>4) throw new IllegalArgumentException("Invalid echo count");
+            var contacts=new ArrayList<Contact>();
+            for (int j=0;j<n;j++) contacts.add(new Contact(buf.readBlockPos(),buf.readBoolean()));
+            return new Echo(List.copyOf(contacts));
+        });
+        public Type<Echo> type(){return ID;}
+    }
+    // Client-only state on the local player. No renderer class is loaded by dedicated servers.
+    static final Map<Player,Reading> READINGS=new WeakHashMap<>();
+    record Reading(long until,Echo echo){}
+    static void register(RegisterPayloadHandlersEvent event) {
+        var channel=event.registrar("4").executesOn(HandlerThread.MAIN);
+        channel.playToServer(SwitchLamp.ID,StreamCodec.unit(SwitchLamp.PRESS),(request,ctx)->{
+            if(ctx.player() instanceof ServerPlayer p)Headlamps.toggle(p);
+        });
+        channel.playToServer(Activate.ID,StreamCodec.unit(Activate.PRESS),(request,ctx)->{
+            if(ctx.player() instanceof ServerPlayer p) Tools.activate(p);
+        });
+        channel.playToClient(Stroke.ID,Stroke.CODEC,(stroke,ctx)->{
+            if(ctx.player().level().getEntity(stroke.wearer) instanceof Player diver)
+                CYCLES.put(diver,new Start(stroke.suit,diver.tickCount));
+        });
+        channel.playToClient(Vent.ID,Vent.CODEC,(v,ctx)->{
+            if(ctx.player().level().getEntity(v.wearer) instanceof Player diver && diver!=ctx.player()){
+                if(v.begin)VENTS.put(diver,new Start(v.suit,diver.tickCount));
+                else VENTS.remove(diver);
+            }
+        });
+        channel.playToClient(Echo.ID,Echo.CODEC,(echo,ctx)->{
+            var p=ctx.player();
+            READINGS.put(p,new Reading(p.level().getGameTime()+180,echo));
+        });
+    }
+}

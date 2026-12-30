@@ -1,0 +1,80 @@
+package bellwake;
+import java.io.*;
+import java.nio.*;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import com.google.gson.*;
+import net.minecraft.client.sounds.JOrbisAudioStream;
+import bellwake.Diving.Suit;
+import bellwake.Regulator.Warning;
+class AudioTest {
+    static void test(boolean b,String reason){if(!b)throw new AssertionError(reason);}
+    static JsonObject load(String name)throws Exception{
+        try(var stream=asset(name)){return JsonParser.parseReader(new InputStreamReader(stream,StandardCharsets.UTF_8)).getAsJsonObject();}
+    }
+    static InputStream asset(String path){
+        return Objects.requireNonNull(AudioTest.class.getResourceAsStream("/assets/bellwake/"+path),path);
+    }
+    public static void main(String[] args)throws Exception{
+        JsonObject events=load("sounds.json"), lang=load("lang/en_us.json");
+        Set<Integer> seen=new HashSet<>();
+        test(events.size()==11,"sound count");
+        for(var entry:events.entrySet()){
+            String key=entry.getKey();
+            var event=entry.getValue().getAsJsonObject();
+            test(lang.has(event.get("subtitle").getAsString()),"caption "+key);
+            var sounds=event.getAsJsonArray("sounds");
+            test(sounds.size()==(key.endsWith("step")?3:key.endsWith("breath")?2:1),"variants");
+            for(var sound:sounds){
+                String name=sound.getAsString().replace("bellwake:","sounds/")+".ogg";
+                try(var stream=new JOrbisAudioStream(asset(name))){
+                    var fmt=stream.getFormat();
+                    test(fmt.getChannels()==1 && fmt.getSampleRate()==44100,"format "+name);
+                    var samples=stream.readAll().order(ByteOrder.nativeOrder()).asShortBuffer();
+                    int n=samples.remaining(),peak=0;
+                    double sum=0;
+                    test(seen.add(samples.hashCode()),"duplicate "+name);
+                    while(samples.hasRemaining()){
+                        int v=Math.abs((int)samples.get());
+                        peak=Math.max(peak,v);sum+=(double)v*v;
+                    }
+                    double seconds=n/44100.;
+                    test(peak<32767 && Math.sqrt(sum/n)>950 && seconds>.35,"audio levels "+name+" "+peak);
+                    if(key.endsWith(".tool")){
+                        Suit suit=Suit.of(key.split("[.]")[0]);
+                        test(Math.abs(seconds-Mechanism.duration(suit)/20.)<.04,"tool sync "+name);
+                    }
+                }
+            }
+        }
+        test(seen.size()==20,"file count");
+        System.out.println("PASS Minecraft JOrbis decoded 20 distinct mono effects, checked levels, tool lengths and 11 captions");
+        var r=new Regulator();
+        var normal=new Oxygen(201,2000,true,false);
+        test(r.tick(Suit.SOUNDER,normal).warning()==Warning.NONE,"normal");
+        for(int[] stage:new int[][]{{200,120},{100,50},{0,30}}){
+            var warning=stage[0]==0?Warning.EMPTY:stage[0]==100?Warning.CRITICAL:Warning.LOW;
+            for(int i=0;i<=stage[1]*2;i++){
+                var c=r.tick(Suit.SOUNDER,new Oxygen(stage[0],2000,true,false));
+                test(c.warning()==warning && c.ring()==(i%stage[1]==0),"cadence "+warning+" "+i);
+                if(stage[0]==0)test(!c.inhale() && (i!=0 || c.stopBreath()),"empty tank");
+            }
+        }
+        var restored=r.tick(Suit.SOUNDER,normal);
+        test(restored.stopAlarm() && !restored.ring() && restored.inhale(),"refill");
+        test(r.tick(Suit.SOUNDER,new Oxygen(0,0,true,false)).ring(),"no backtank");
+        test(!r.tick(Suit.SOUNDER,new Oxygen(0,0,true,true)).ring(),"creative");
+        System.out.println("PASS 10% and 5% transitions, empty and disconnected tanks, alarm intervals, refill and Creative");
+        for(Suit s:Suit.values()){
+            var cadence=new Regulator();
+            int duration=new int[]{82,100,90}[s.ordinal()];
+            for(int i=0;i<=duration*2;i++)test(cadence.tick(s,normal).inhale()==(i%duration==0),"breath "+s);
+            var feet=new DiveAudio.Stride();
+            for(int i=0;i<60;i++)test(!feet.step(s,0,0),"stationary");
+            test(!feet.step(s,20,20),"teleport");
+            test(feet.step(s,21,20),"walking");
+            test(!feet.step(s,22,20),"rapid repeat");
+        }
+        System.out.println("PASS breathing intervals, no stationary steps or teleport impacts and capped step rate");
+    }
+}

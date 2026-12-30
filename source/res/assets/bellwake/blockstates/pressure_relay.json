@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "bellwake:block/pressure_relay_on"
+    },
+    "lit=false": {
+      "model": "bellwake:block/pressure_relay"
+    }
+  }
+}

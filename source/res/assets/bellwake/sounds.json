@@ -1,0 +1,77 @@
+{
+  "sounder.breath": {
+    "subtitle": "subtitles.bellwake.sounder.breath",
+    "sounds": [
+      "bellwake:gear/sounder_breath_1",
+      "bellwake:gear/sounder_breath_2"
+    ]
+  },
+  "sounder.step": {
+    "subtitle": "subtitles.bellwake.sounder.step",
+    "sounds": [
+      "bellwake:gear/sounder_step_1",
+      "bellwake:gear/sounder_step_2",
+      "bellwake:gear/sounder_step_3"
+    ]
+  },
+  "sounder.tool": {
+    "subtitle": "subtitles.bellwake.sounder.tool",
+    "sounds": [
+      "bellwake:gear/sounder_tool"
+    ]
+  },
+  "breaker.breath": {
+    "subtitle": "subtitles.bellwake.breaker.breath",
+    "sounds": [
+      "bellwake:gear/breaker_breath_1",
+      "bellwake:gear/breaker_breath_2"
+    ]
+  },
+  "breaker.step": {
+    "subtitle": "subtitles.bellwake.breaker.step",
+    "sounds": [
+      "bellwake:gear/breaker_step_1",
+      "bellwake:gear/breaker_step_2",
+      "bellwake:gear/breaker_step_3"
+    ]
+  },
+  "breaker.tool": {
+    "subtitle": "subtitles.bellwake.breaker.tool",
+    "sounds": [
+      "bellwake:gear/breaker_tool"
+    ]
+  },
+  "lineman.breath": {
+    "subtitle": "subtitles.bellwake.lineman.breath",
+    "sounds": [
+      "bellwake:gear/lineman_breath_1",
+      "bellwake:gear/lineman_breath_2"
+    ]
+  },
+  "lineman.step": {
+    "subtitle": "subtitles.bellwake.lineman.step",
+    "sounds": [
+      "bellwake:gear/lineman_step_1",
+      "bellwake:gear/lineman_step_2",
+      "bellwake:gear/lineman_step_3"
+    ]
+  },
+  "lineman.tool": {
+    "subtitle": "subtitles.bellwake.lineman.tool",
+    "sounds": [
+      "bellwake:gear/lineman_tool"
+    ]
+  },
+  "oxygen.low": {
+    "subtitle": "subtitles.bellwake.oxygen.low",
+    "sounds": [
+      "bellwake:gear/oxygen_low"
+    ]
+  },
+  "oxygen.empty": {
+    "subtitle": "subtitles.bellwake.oxygen.empty",
+    "sounds": [
+      "bellwake:gear/oxygen_empty"
+    ]
+  }
+}

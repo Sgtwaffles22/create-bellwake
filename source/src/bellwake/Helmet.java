@@ -1,0 +1,52 @@
+package bellwake;
+
+import java.util.Locale;
+import net.minecraft.resources.ResourceLocation;
+import bellwake.Diving.Suit;
+
+final class Helmet {
+    static final int W=640,H=360,PW=208,PH=76,COLS=9;
+    final ResourceLocation frame, gauge;
+    final Suit suit;
+    Helmet(Suit suit){
+        this.suit=suit;
+        String path="textures/gui/helmet/"+suit.name().toLowerCase(Locale.ROOT);
+        frame=ResourceLocation.fromNamespaceAndPath("bellwake",path+".png");
+        gauge=ResourceLocation.fromNamespaceAndPath("bellwake",path+"_air.png");
+    }
+    static final Helmet[] DESIGNS={new Helmet(Suit.SOUNDER),new Helmet(Suit.BREAKER),new Helmet(Suit.LINEMAN)};
+    interface Canvas {
+        void sprite(ResourceLocation sheet,int x,int y,int w,int h,int u,int v,int sw,int sh,int tw,int th);
+        void text(String value,int x,int y,int width,int size,int color);
+    }
+    // Work in virtual pixels. Match the screen aspect without distorting instruments or corner bevels.
+    static int width(int w,int h){return Math.max(520,Math.round((float)w*H/h));}
+    static int height(int w,int h){return Math.max(H,Math.round((float)h*520/w));}
+    void draw(Canvas g,int w,int h,Oxygen air,String tool){
+        int a=136,b=100;
+        for(int i=0;i<3;i++)for(int j=0;j<3;j++){
+            if(i==1 && j==1)continue;
+            g.sprite(frame,i==0?0:i==1?a:w-a,j==0?0:j==1?b:h-b,i==1?w-2*a:a,j==1?h-2*b:b,
+                    i==0?0:i==1?a:W-a,j==0?0:j==1?b:H-b,i==1?W-2*a:a,j==1?H-2*b:b,W,H);
+        }
+        int level=air.level();
+        g.sprite(gauge,9,6,PW,PH,(level%COLS)*PW,(level/COLS)*PH,PW,PH,PW*COLS,PH*12);
+        int tone=level<=10?0xffff8166:switch(suit){
+            case SOUNDER->0xff99ffe0;case BREAKER->0xffffd583;case LINEMAN->0xff9aefff;
+        };
+        switch(suit){
+            case SOUNDER->{
+                g.text(air.display(),127,33,72,17,tone);
+                g.text(tool,94,59,106,13,0xfffff0ca);
+            }
+            case BREAKER->{
+                g.text(air.display(),147,17,55,14,tone);
+                g.text(tool,54,59,129,13,0xffffe3bb);
+            }
+            case LINEMAN->{
+                g.text(air.display(),119,32,78,17,tone);
+                g.text(tool,81,58,107,13,0xffe7f4ff);
+            }
+        }
+    }
+}

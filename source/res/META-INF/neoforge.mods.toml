@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="bellwake"
+version="1.4.1"
+displayName="Bellwake Diving Suits"
+description="Sounder, Breaker and Lineman. Create-powered diving equipment, sonar, hydraulic claws and electrical repairs."
+[[dependencies.bellwake]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.269,21.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.bellwake]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.bellwake]]
+modId="create"
+type="required"
+versionRange="[6.0.10,6.1)"
+ordering="AFTER"
+side="BOTH"

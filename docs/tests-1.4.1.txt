@@ -1,0 +1,147 @@
+Bellwake Diving Suits 1.4.1  /  Minecraft 1.21.1, NeoForge 21.1.269, Create 6.0.10
+SHA256 a4bc7f7c4b3141b2a400430510847f455d0daffb413ed16ac032ba0f342078e6
+
+Isolated game server
+PASS no switch without a diving helmet
+PASS vanilla helmet unaffected
+PASS sounder lamp defaults off and switches on underwater
+PASS sounder duplicate packet suppressed
+PASS sounder removed lamp ceases to illuminate
+PASS sounder lamp survives item network round trip
+PASS sounder dry compartment and switch off
+PASS sounder other item data and durability preserved
+PASS breaker lamp defaults off and switches on underwater
+PASS breaker duplicate packet suppressed
+PASS breaker removed lamp ceases to illuminate
+PASS breaker lamp survives item network round trip
+PASS breaker dry compartment and switch off
+PASS breaker other item data and durability preserved
+PASS lineman lamp defaults off and switches on underwater
+PASS lineman duplicate packet suppressed
+PASS lineman removed lamp ceases to illuminate
+PASS lineman lamp survives item network round trip
+PASS lineman dry compartment and switch off
+PASS lineman other item data and durability preserved
+PASS switching uses no Create air
+PASS helmet works independently without a tank
+PASS 11 registered sound events
+PASS 12 armor recipes and relay (13)
+PASS recipe discovery
+PASS Create supplier sees both backtanks
+PASS gauge recognizes absent tank
+PASS sounder gauge counts inventory and Capacity II offhand tank
+PASS breaker gauge counts inventory and Capacity II offhand tank
+PASS lineman gauge counts inventory and Capacity II offhand tank
+PASS unplugging tank updates current and maximum
+PASS 19 submerged ticks supply oxygen
+PASS first tank drained at 20 ticks
+PASS gauge follows breathing
+PASS automatic switch to netherite tank
+PASS gauge recognizes empty tanks
+PASS normal breath loss after tanks run out
+PASS dry air preserved
+PASS mixed gear disconnects tanks
+PASS mixed suit reports broken seal
+PASS sounder swim 1.72 and mining
+PASS breaker swim 1.08 and mining
+PASS ballast
+PASS lineman swim 1.35 and mining
+PASS land reset
+PASS Create kinetic tank recharge
+PASS charged backtank retains air on pickup
+PASS suit draws from mechanically recharged tank
+PASS wreck and chest detected
+PASS sounder one underwater step
+PASS sounder no steps off ground
+PASS breaker one underwater step
+PASS breaker no steps off ground
+PASS lineman one underwater step
+PASS lineman no steps off ground
+PASS exhale particle registered
+PASS silt particle registered
+PASS sounder sends two sand plumes of 6 via the vanilla packet codec
+PASS sounder sand tint and height
+PASS sounder alternating boot offsets
+PASS sounder no sediment while stopped, off ground or swimming
+PASS sounder sneaking halves sediment
+PASS sounder no sediment when unsealed
+PASS breaker sends two sand plumes of 12 via the vanilla packet codec
+PASS breaker sand tint and height
+PASS breaker alternating boot offsets
+PASS breaker no sediment while stopped, off ground or swimming
+PASS breaker sneaking halves sediment
+PASS breaker no sediment when unsealed
+PASS lineman sends two sand plumes of 8 via the vanilla packet codec
+PASS lineman sand tint and height
+PASS lineman alternating boot offsets
+PASS lineman no sediment while stopped, off ground or swimming
+PASS lineman sneaking halves sediment
+PASS lineman no sediment when unsealed
+PASS rock releases a lighter cloud than sand
+PASS red sand sends a different color
+PASS no sediment over a drop even with the ground flag set
+PASS no sediment on land
+PASS tool payment across tanks
+PASS gauge follows tool cost across two tanks
+PASS sonar cooldown enforced
+PASS sonar plays once on success and stays silent on cooldown
+PASS sonar pulse costs 2
+PASS claw pries iron hatch
+PASS claw plays its own sound
+PASS claw costs 4
+PASS both door halves open
+PASS relay powers neighboring lamp
+PASS relay switches off
+PASS repair fork lights bulb for 3
+PASS occupied tool hand rejected without charge
+PASS insufficient air rejected
+PASS build restriction respected
+PASS Create powered toggle latch
+PASS fork plays once per valid action
+PASS invalid target free
+PASS left-handed player uses main hand for fork
+PASS cancelled block interaction costs no air
+PASS invalid, occupied and cancelled tools silent
+SUIT TESTS PASSED
+
+Headless client logic and mesh checks
+PASS ascent, descent, ballast, depth hold and impulse handling
+PASS sonar packet round trip at depth
+PASS sounder left and right hand preferences, swing and equip
+PASS sounder cycle, stroke packet and reset (64 distinct first person, 56 worn poses)
+sounder attachments=true vertices=6888 OK
+sounder attachments=false vertices=5544 OK
+PASS breaker left and right hand preferences, swing and equip
+PASS breaker cycle, stroke packet and reset (48 distinct first person, 43 worn poses)
+breaker attachments=true vertices=7776 OK
+breaker attachments=false vertices=6792 OK
+PASS lineman left and right hand preferences, swing and equip
+PASS lineman cycle, stroke packet and reset (40 distinct first person, 25 worn poses)
+lineman attachments=true vertices=6576 OK
+lineman attachments=false vertices=6168 OK
+PASS SOUNDER gauge levels 0-100, warning colors, texture bounds, clear center and 6 aspect ratios
+PASS BREAKER gauge levels 0-100, warning colors, texture bounds, clear center and 6 aspect ratios
+PASS LINEMAN gauge levels 0-100, warning colors, texture bounds, clear center and 6 aspect ratios
+PASS oxygen display time, unsealed, Creative, near-empty and near-full rounding
+PASS Minecraft JOrbis decoded 20 distinct mono effects, checked levels, tool lengths and 11 captions
+PASS 10% and 5% transitions, empty and disconnected tanks, alarm intervals, refill and Creative
+PASS breathing intervals, no stationary steps or teleport impacts and capped step rate
+PASS SOUNDER 13 bubbles per exhale, audio sync, observer packet round trips, empty, resupply, removal and Creative
+PASS SOUNDER vent positions in first and third person, straight up/down, turning and swimming
+PASS BREAKER 36 bubbles per exhale, audio sync, observer packet round trips, empty, resupply, removal and Creative
+PASS BREAKER vent positions in first and third person, straight up/down, turning and swimming
+PASS LINEMAN 16 bubbles per exhale, audio sync, observer packet round trips, empty, resupply, removal and Creative
+PASS LINEMAN vent positions in first and third person, straight up/down, turning and swimming
+PASS two bubble rims and three silt sprites in particle manifests
+PASS sounder toggled 12 lamp faces with visor light unchanged
+PASS breaker toggled 12 lamp faces with visor light unchanged
+PASS lineman toggled 12 lamp faces with visor light unchanged
+
+Offscreen light projection
+OpenGL 4.6 (Core Profile) Mesa 26.3.2 llvmpipe (LLVM 23.1.6, 256 bits)
+PASS Minecraft ShaderInstance compiled and linked the packaged shader and uniforms
+PASS SOUNDER visible detail, tint, off-axis and distance cutoff (center red 130, blue 102)
+PASS BREAKER visible detail, tint, off-axis and distance cutoff (center red 123, blue 69)
+PASS LINEMAN visible detail, tint, off-axis and distance cutoff (center red 104, blue 137)
+PASS rotating the view rotates the beam
+PASS multiple lights, intervening wall, unobstructed path, framebuffer and texture sampling

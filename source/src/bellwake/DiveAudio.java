@@ -1,0 +1,71 @@
+package bellwake;
+
+import java.util.*;
+import java.util.function.Supplier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.*;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import bellwake.Diving.Suit;
+
+/** Common registration and positional sounds. No client classes on a dedicated server. */
+final class DiveAudio {
+    static final DeferredRegister<SoundEvent> EVENTS=DeferredRegister.create(Registries.SOUND_EVENT,"bellwake");
+    record Set(Supplier<SoundEvent> breath,Supplier<SoundEvent> step,Supplier<SoundEvent> tool){}
+    private static Supplier<SoundEvent> sound(String id){
+        return EVENTS.register(id,SoundEvent::createVariableRangeEvent);
+    }
+    static final Supplier<SoundEvent> LOW=sound("oxygen.low"),EMPTY=sound("oxygen.empty");
+    static final Map<Suit,Set> SETS=new EnumMap<>(Suit.class);
+    static {
+        for(Suit suit:Suit.values()){
+            String key=suit.name().toLowerCase(Locale.ROOT)+".";
+            SETS.put(suit,new Set(sound(key+"breath"),sound(key+"step"),sound(key+"tool")));
+        }
+    }
+    static void tool(ServerPlayer p,Suit suit){
+        if(!p.isSilent())p.serverLevel().playSound(null,p.getX(),p.getEyeY()-.45,p.getZ(),
+                SETS.get(suit).tool.get(),SoundSource.PLAYERS,.83f,1);
+    }
+    private static final Map<ServerPlayer,Stride> WALK=new WeakHashMap<>();
+    static void tick(PlayerTickEvent.Post event){
+        if(!(event.getEntity() instanceof ServerPlayer p))return;
+        Suit suit=p.isAlive() && !p.isSpectator() && p.isUnderWater()?Diving.suit(p):null;
+        Respiration.tick(p,suit);
+        if(suit==null || !p.onGround()
+                || p.isSwimming() || p.isPassenger() || p.getAbilities().flying || p.isFallFlying()){
+            WALK.remove(p);return;
+        }
+        var walk=WALK.computeIfAbsent(p,k->new Stride());
+        if(walk.step(suit,p.getX(),p.getZ())){
+            Sediment.kick(p,suit,walk.left);
+            if(p.isSilent())return;
+            float volume=suit==Suit.BREAKER?.62f:.49f;
+            p.serverLevel().playSound(null,p.getX(),p.getY()+.16,p.getZ(),SETS.get(suit).step.get(),
+                SoundSource.PLAYERS,p.isShiftKeyDown()?volume*.45f:volume,.955f+p.getRandom().nextFloat()*.09f);
+        }
+    }
+    static final class Stride {
+        private Suit worn;
+        private double x,z,distance;
+        private int cooldown;
+        private boolean left;
+        boolean step(Suit suit,double px,double pz){
+            double delta=Math.hypot(px-x,pz-z);
+            x=px;z=pz;
+            if(suit!=worn || delta>1.5){
+                distance=0;worn=suit;cooldown=0;return false;
+            }
+            if(cooldown>0)cooldown--;
+            if(delta<.002)return false;
+            double stride=switch(suit){case SOUNDER->.91;case BREAKER->.79;case LINEMAN->.86;};
+            distance=Math.min(distance+delta,1.25*stride);
+            if(distance<stride || cooldown>0)return false;
+            distance-=stride;
+            left=!left;
+            cooldown=suit==Suit.BREAKER?9:7;
+            return true;
+        }
+    }
+}

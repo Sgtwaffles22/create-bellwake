@@ -1,0 +1,74 @@
+package bellwake;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.resources.sounds.*;
+import net.minecraft.client.sounds.SoundManager;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import bellwake.Diving.Suit;
+
+@EventBusSubscriber(modid="bellwake",value=Dist.CLIENT)
+public final class HelmetAudio {
+    private static LocalPlayer owner;
+    private static Suit worn;
+    private static Regulator clock;
+    private static SoundInstance breath,alarm;
+    private static SoundInstance play(SoundManager manager,SoundEvent event,float volume,float pitch){
+        var sound=new SimpleSoundInstance(event.getLocation(),SoundSource.PLAYERS,volume,pitch,
+            SoundInstance.createUnseededRandom(),false,0,SoundInstance.Attenuation.NONE,0,0,0,true);
+        manager.play(sound);
+        return sound;
+    }
+    private static void reset(SoundManager manager){
+        if(breath!=null)manager.stop(breath);
+        if(alarm!=null)manager.stop(alarm);
+        breath=null;alarm=null;clock=null;owner=null;worn=null;
+    }
+    private static void otherDivers(LocalPlayer viewer){
+        if(Signals.VENTS.isEmpty())return;
+        Signals.VENTS.entrySet().removeIf(entry->{
+            var p=entry.getKey();
+            var start=entry.getValue();
+            int age=p.tickCount-start.tick();
+            if(p.level()!=viewer.level() || p.isRemoved() || !p.isAlive() || p.isSpectator()
+                    || age<0 || age>=Respiration.length(start.suit()) || !p.isUnderWater()
+                    || Diving.suit(p)!=start.suit())return true;
+            if(p.distanceToSqr(viewer)<32*32 && !p.isInvisibleTo(viewer))
+                Exhaust.emit(p,start.suit(),age,false);
+            return false;
+        });
+    }
+    @SubscribeEvent public static void tick(ClientTickEvent.Post event){
+        Minecraft mc=Minecraft.getInstance();
+        var player=mc.player;
+        var manager=mc.getSoundManager();
+        if(player!=owner && owner!=null)reset(manager);
+        if(player==null){Signals.VENTS.clear();return;}
+        if(mc.isPaused())return;
+        otherDivers(player);
+        Suit suit=player.isAlive() && !player.isSpectator() && player.isUnderWater()?Diving.suit(player):null;
+        if(suit!=worn)reset(manager);
+        if(suit==null)return;
+        if(clock==null){owner=player;worn=suit;clock=new Regulator();}
+        var cue=clock.tick(suit,Oxygen.read(player));
+        if(cue.ventAge()>=0)Exhaust.emit(player,suit,cue.ventAge(),
+                mc.getCameraEntity()==player && mc.options.getCameraType().isFirstPerson());
+        if(cue.stopBreath() && breath!=null){manager.stop(breath);breath=null;}
+        if(cue.stopAlarm() && alarm!=null){manager.stop(alarm);alarm=null;}
+        if(cue.inhale()){
+            if(breath!=null)manager.stop(breath);
+            breath=play(manager,DiveAudio.SETS.get(suit).breath().get(),.38f,.975f+player.getRandom().nextFloat()*.05f);
+        }
+        if(cue.ring()){
+            if(alarm!=null)manager.stop(alarm);
+            boolean empty=cue.warning()==Regulator.Warning.EMPTY;
+            float pitch=cue.warning()==Regulator.Warning.CRITICAL?1.13f:1;
+            alarm=play(manager,(empty?DiveAudio.EMPTY:DiveAudio.LOW).get(),.61f,pitch);
+        }
+    }
+}
