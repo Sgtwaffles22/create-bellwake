@@ -343,6 +343,8 @@ Below 32 m the first-person lamp gradually restores detail in nearly black surfa
 
 ## Bubbles and sediment
 
+Land underwater in a complete suit to kick up a cloud around both boots with the landing thud. Faster descents throw up more sediment, and the weighted Breaker makes the largest plume. Each boot picks up the color of the block it lands on. Nearby divers can see the burst too.
+
 Equip a matching suit, carry a charged Create backtank and dive. At the first exhale, look for bubbles near the sides of your visor. Switch to third person to see the streams leave the helmet. Bubbles rise, drift with currents and disappear at the surface or under solid ceilings. Nearby divers can see the effects. Set Minecraft's particle setting to All to see the most detail.
 
 | Suit | Exhale pattern | Footfall on sand |

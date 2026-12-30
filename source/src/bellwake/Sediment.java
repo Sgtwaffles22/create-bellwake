@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.neoforged.neoforge.common.Tags;
 
-/** One vanilla particle packet per grounded footfall, with a material tint shared by all observers. */
+/** One vanilla particle packet per supported boot, with a material tint shared by all observers. */
 final class Sediment {
     static ParticleType<ColorParticleOption> type(){
         return new ParticleType<ColorParticleOption>(false){
@@ -60,7 +60,7 @@ final class Sediment {
         return contact(p,boot(p,left));
     }
     private static BlockPos contact(ServerPlayer p,Foot foot){
-        if(!p.onGround() || !p.isUnderWater() || p.isSwimming() || p.isPassenger()
+        if(!p.onGround() || !p.isUnderWater() || p.isPassenger()
             || p.isSpectator() || !p.isAlive() || p.getAbilities().flying || p.isFallFlying())return null;
         var world=p.serverLevel();
         BlockPos pos=BlockPos.containing(foot.x,p.getY()-.001,foot.z);
@@ -71,7 +71,23 @@ final class Sediment {
         double top=shape.max(Direction.Axis.Y,foot.z-pos.getZ(),foot.x-pos.getX());
         return Math.abs(pos.getY()+top-p.getY())<.04?pos:null;
     }
+    static void land(ServerPlayer p,Suit suit,float impact){
+        // A descending swimmer may still be in the swim pose on the first grounded tick.
+        plume(p,boot(p,true),suit,impact);
+        plume(p,boot(p,false),suit,impact);
+    }
+    private static void plume(ServerPlayer p,Foot foot,Suit suit,float impact){
+        BlockPos pos=contact(p,foot);
+        if(pos==null)return;
+        var world=p.serverLevel();
+        Floor bed=floor(world.getBlockState(pos));
+        int grains=switch(suit){case SOUNDER->32;case LINEMAN->40;case BREAKER->52;};
+        int count=(int)Math.round(grains*impact*(.35+.65*bed.loose));
+        world.sendParticles(ColorParticleOption.create(Bellwake.LANDING_SILT.get(),bed.tint),
+            foot.x,p.getY()+.12,foot.z,count,.095,.025,.095,.12*impact);
+    }
     static void kick(ServerPlayer p,Suit suit,boolean left){
+        if(p.isSwimming())return;
         Foot foot=boot(p,left);
         BlockPos floor=contact(p,foot);
         if(floor==null)return;

@@ -36,6 +36,7 @@ public final class Bellwake {
     static final DeferredRegister<ParticleType<?>> PARTICLES=DeferredRegister.create(Registries.PARTICLE_TYPE,"bellwake");
     static final Supplier<SimpleParticleType> EXHALE=PARTICLES.register("exhale",()->new SimpleParticleType(false){});
     static final Supplier<ParticleType<ColorParticleOption>> SILT=PARTICLES.register("silt",Sediment::type);
+    static final Supplier<ParticleType<ColorParticleOption>> LANDING_SILT=PARTICLES.register("landing_silt",Sediment::type);
     private static final DeferredRegister<CreativeModeTab> TABS =
         DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "bellwake");
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("bellwake");

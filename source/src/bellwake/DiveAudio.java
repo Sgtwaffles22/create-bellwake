@@ -91,9 +91,11 @@ final class DiveAudio {
             LANDINGS.remove(p);WALK.remove(p);return;
         }
         float impact=LANDINGS.computeIfAbsent(p,k->new Landing()).update(suit,p.getX(),p.getY(),p.getZ(),p.onGround());
-        if(impact>0 && !p.isSilent())
-            p.serverLevel().playSound(null,p.getX(),p.getY()+.14,p.getZ(),SETS.get(suit).land.get(),
+        if(impact>0){
+            Sediment.land(p,suit,impact);
+            if(!p.isSilent())p.serverLevel().playSound(null,p.getX(),p.getY()+.14,p.getZ(),SETS.get(suit).land.get(),
                 SoundSource.PLAYERS,impact,.97f+p.getRandom().nextFloat()*.06f);
+        }
         if(!p.onGround() || p.isSwimming()){
             WALK.remove(p);return;
         }
