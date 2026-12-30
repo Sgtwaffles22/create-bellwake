@@ -16,6 +16,13 @@ final class DiveAudio {
     private static Supplier<SoundEvent> sound(String id){
         return EVENTS.register(id,SoundEvent::createVariableRangeEvent);
     }
+    // Match the client attenuation distances in sounds.json so far-off calls reach listeners.
+    private static Supplier<SoundEvent> dredgeback(String cue,float distance){
+        return EVENTS.register("dredgeback."+cue,id->SoundEvent.createFixedRangeEvent(id,distance));
+    }
+    static final Supplier<SoundEvent> DIVER_BREATH=dredgeback("breath",16),
+        DIVER_STEP=dredgeback("step",24), DIVER_GROAN=dredgeback("groan",56),
+        DIVER_DRILL=dredgeback("drill",24);
     static final Supplier<SoundEvent> LOW=sound("oxygen.low"),EMPTY=sound("oxygen.empty");
     static final Supplier<SoundEvent> LIMIT=sound("pressure.limit"), ASCEND=sound("pressure.ascend");
     static final Supplier<SoundEvent> CREAK=sound("pressure.creak");

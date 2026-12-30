@@ -219,5 +219,53 @@
       "bellwake:pressure/spray_2",
       "bellwake:pressure/spray_3"
     ]
+  },
+  "dredgeback.breath": {
+    "subtitle": "subtitles.bellwake.dredgeback.breath",
+    "sounds": [
+      {
+        "name": "bellwake:dredgeback/breath_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "bellwake:dredgeback/breath_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dredgeback.step": {
+    "subtitle": "subtitles.bellwake.dredgeback.step",
+    "sounds": [
+      {
+        "name": "bellwake:dredgeback/step_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "bellwake:dredgeback/step_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "bellwake:dredgeback/step_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "dredgeback.groan": {
+    "subtitle": "subtitles.bellwake.dredgeback.groan",
+    "sounds": [
+      {
+        "name": "bellwake:dredgeback/groan",
+        "attenuation_distance": 56
+      }
+    ]
+  },
+  "dredgeback.drill": {
+    "subtitle": "subtitles.bellwake.dredgeback.drill",
+    "sounds": [
+      {
+        "name": "bellwake:dredgeback/drill",
+        "attenuation_distance": 24
+      }
+    ]
   }
 }

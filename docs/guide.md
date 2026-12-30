@@ -17,6 +17,12 @@ Watch for the Dredgeback to plant its boots, draw the drill back and turn its am
 
 A direct hit deals 8 damage (four hearts before protection). The drill retracts over 0.6 seconds. Take that opening to put some distance between you and the suit. It cannot begin another windup for two seconds from the start of the last one.
 
+### Listening for a Dredgeback
+
+Listen for a low groan up to 56 blocks away. A submerged Dredgeback on patrol calls roughly every 29 seconds. Within 24 blocks you can hear its weighted boots strike the floor. At 16 blocks you can hear air pulling through its regulator and escaping through the valves. The drill spins up once at the start of the red visor warning. Move sideways as soon as you hear it.
+
+Adjust **Music & Sounds → Friendly Creatures** for these sounds. Turn on **Show Subtitles** to identify each cue. Your own suit sounds use the separate Players slider.
+
 ### Crafting the Pneumatic Drill
 
 | Left | Center | Right |

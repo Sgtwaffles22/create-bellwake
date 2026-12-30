@@ -39,6 +39,8 @@ The frame, air, lamp and depth PNGs under res/assets/bellwake/textures/gui/helme
 
 ## Audio
 
+Dredgeback uses seven positional mono Vorbis files in `res/assets/bellwake/sounds/dredgeback`. The four original Sound recordings were edited and layered with procedural metal, air and gear effects. Keep the packaged clips and the `dredgeback.` entries in sounds.json. The sound manifest and DiveAudio use matching distances. The drill clip is 0.8 seconds at pitch 1, matching the 16-tick windup. Two regulator breaths and three boot impacts vary between cycles.
+
 The JAR uses the ready-to-play mono Vorbis files in res/assets/bellwake/sounds/gear. No external audio program is required to build or run the mod. The optional python3 design.py command regenerates the original procedural sounds, event manifest, subtitle entries and audio preview. Use python3 landing.py to regenerate the three metal landing sounds. Run the scripts from source/ only if you want to overwrite the bundled sound assets. It needs NumPy and libsndfile with Ogg Vorbis and MP3 support.
 
 The four emergency pack effects in res/assets/bellwake/sounds/rescue are edited mono Vorbis clips from original Sound recordings. The blocked warning is a private Players notification. Keep these files when regenerating the procedural suit audio. The server sends the deployment and surface events. AscentSound.java follows the existing Lift messages on the client to play one moving loop per active diver.

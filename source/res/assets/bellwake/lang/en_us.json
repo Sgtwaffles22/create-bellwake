@@ -246,5 +246,9 @@
   "subtitles.bellwake.pressure.glass.splinter": "Visor glass splinters",
   "subtitles.bellwake.pressure.drip": "Water drips inside helmet",
   "subtitles.bellwake.pressure.trickle": "Water trickles through visor",
-  "subtitles.bellwake.pressure.spray": "Water sprays through visor"
+  "subtitles.bellwake.pressure.spray": "Water sprays through visor",
+  "subtitles.bellwake.dredgeback.breath": "Dredgeback breathes",
+  "subtitles.bellwake.dredgeback.step": "Dredgeback boots clang",
+  "subtitles.bellwake.dredgeback.groan": "Dredgeback groans",
+  "subtitles.bellwake.dredgeback.drill": "Dredgeback drill spins up"
 }

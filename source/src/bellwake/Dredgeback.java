@@ -12,6 +12,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
@@ -93,19 +94,38 @@ public final class Dredgeback extends PathfinderMob {
     @Override public boolean canDrownInFluidType(net.neoforged.neoforge.fluids.FluidType type){return false;}
     @Override protected SoundEvent getHurtSound(DamageSource damage){return SoundEvents.IRON_GOLEM_HURT;}
     @Override protected SoundEvent getDeathSound(){return SoundEvents.IRON_GOLEM_DEATH;}
+    @Override public SoundSource getSoundSource(){return SoundSource.NEUTRAL;}
     @Override protected void playStepSound(BlockPos pos,net.minecraft.world.level.block.state.BlockState state){
-        playSound(SoundEvents.IRON_GOLEM_STEP,.6f,.72f);
+        // Submerged steps are played on the animated footfall below.
+        if(!isInWater())playSound(DiveAudio.DIVER_STEP.get(),.85f,.98f);
     }
 
-    private int lastStep;
+    // Stagger divers using the shared world clock. One out of seven idle breaths becomes
+    // a long call. Keep the attack warning clear and never start two calls together.
+    private static final int BREATH_TICKS=84, EXHALE=30;
+    private void vocalize(long clock){
+        if(isSilent() || !isUnderWater() || entityData.get(DRILL_START)>=0)return;
+        boolean call=!isAggressive() && clock/BREATH_TICKS%7==0;
+        var sound=call?DiveAudio.DIVER_GROAN:DiveAudio.DIVER_BREATH;
+        level().playSound(null,this,sound.get(),getSoundSource(),call?.88f:.55f,
+            (call?.9f:.96f)+random.nextFloat()*.08f);
+    }
+
+    private int lastStep,nextClank;
     static final float GAIT=.82f;
     @Override public void aiStep(){
         super.aiStep();
-        if(!level().isClientSide || !isInWater())return;
+        if(!isAlive() || !isInWater())return;
+        long clock=level().getGameTime()+37L*getId();
+        int breath=(int)(clock%BREATH_TICKS);
+        if(!level().isClientSide){
+            if(breath==0)vocalize(clock);
+            return;
+        }
         double yaw=Math.toRadians(yBodyRot);
         double c=Math.cos(yaw),s=Math.sin(yaw);
-        if(tickCount%47<5 && isUnderWater()){
-            double valve=(tickCount/47%2==0?.385:-.385);
+        if(breath>=EXHALE && breath<EXHALE+6 && isUnderWater()){
+            double valve=(clock/BREATH_TICKS%2==0?.385:-.385);
             level().addParticle(ParticleTypes.BUBBLE,getX()+c*valve+.775*s,getY()+4.48,
                 getZ()+s*valve-.775*c,0,.04,0);
         }
@@ -117,6 +137,11 @@ public final class Dredgeback extends PathfinderMob {
         double x=getX()+c*side-s*.35,z=getZ()+s*side+c*.35;
         var bed=level().getBlockState(BlockPos.containing(x,getY()-.08,z));
         if(bed.isAir() || bed.liquid())return;
+        if(!isSilent() && tickCount>=nextClank && entityData.get(DRILL_START)<0){
+            level().playLocalSound(x,getY()+.1,z,DiveAudio.DIVER_STEP.get(),getSoundSource(),
+                .86f,.92f+random.nextFloat()*.1f,false);
+            nextClank=tickCount+8;
+        }
         var silt=ColorParticleOption.create(Bellwake.SILT.get(),Sediment.tint(bed));
         for(int i=0;i<12;i++)
             level().addParticle(silt,x,getY()+.09,z,random.triangle(0,.09),.025+random.nextDouble()*.05,
@@ -203,8 +228,8 @@ public final class Dredgeback extends PathfinderMob {
             nextAttack=now+WINDUP+RECOVERY+12;
             entityData.set(DRILL_START,now);
             plant();
-            playSound(SoundEvents.PISTON_CONTRACT,.9f,.58f);
-            playSound(SoundEvents.GRINDSTONE_USE,.8f,.58f);
+            // One 16-tick acceleration, played at its authored pitch through impact.
+            playSound(DiveAudio.DIVER_DRILL.get(),1,1);
         }
 
         private void plant(){
@@ -236,7 +261,6 @@ public final class Dredgeback extends PathfinderMob {
                 return;
             }
             plant();
-            if(age==WINDUP/2)playSound(SoundEvents.GRINDSTONE_USE,.95f,1.24f);
             if(age==WINDUP){
                 playSound(SoundEvents.PISTON_EXTEND,.95f,.65f);
                 var tip=position().add(forward.scale(2)).add(0,1.25,0);
