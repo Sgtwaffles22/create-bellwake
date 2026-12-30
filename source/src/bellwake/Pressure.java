@@ -13,7 +13,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
-/** The visor and the server use the same sea-level datum and integer meters. */
+/** The visor and the server use the same connected water surface and whole metres. */
 public record Pressure(int depth, int limit) {
     private static final ResourceKey<DamageType> CRUSH = ResourceKey.create(Registries.DAMAGE_TYPE,
         ResourceLocation.fromNamespaceAndPath("bellwake","pressure"));
@@ -30,14 +30,9 @@ public record Pressure(int depth, int limit) {
         };
     }
 
-    static Pressure measure(Suit suit, int bottom, int seaLevel, double eyeY, boolean submerged) {
-        int depth = submerged ? Math.max(0, (int)Math.floor(seaLevel - eyeY)) : 0;
-        return new Pressure(depth, limit(suit, bottom));
-    }
-
     static Pressure read(Player p, Suit suit) {
-        return measure(suit, p.level().getMinBuildHeight(), p.level().getSeaLevel(), p.getEyeY(),
-                       p.getEyeInFluidType() == NeoForgeMod.WATER_TYPE.value());
+        int depth = p.getEyeInFluidType() == NeoForgeMod.WATER_TYPE.value() ? WaterColumn.depth(p) : 0;
+        return new Pressure(depth, limit(suit, p.level().getMinBuildHeight()));
     }
 
     boolean over() { return depth > limit; }

@@ -72,6 +72,8 @@ Follow the lower row of portholes on the port side below the bridge. A short cha
 | Lineman | 115 m | 1,200 m | Agile swimmer with depth hold |
 | Breaker | 125 m | 1,800 m | Weighted for rapid descent and seabed salvage |
 
+The gauge measures the water above your eyes. A flooded wreck connected to the ocean keeps ocean pressure beneath its decks. Isolated pools use their own surface.
+
 **Without a complete matching suit, the limit is 100 m in every world.** Mixed armor, a missing piece and Water Breathing give no extra pressure protection. In Survival and Adventure an amber warning appears at 90 m. At 101 m it turns red. Stay beyond the limit for 20 consecutive ticks and you take damage. Creative and Spectator are exempt.
 
 Deep ratings apply where the minimum build height is Y −512 or lower, including The Long Descent’s deep oceans. The visor shows the active limit. In Survival and Adventure, **LIMIT** warns you at 90%. **ASCEND** means you have exceeded the rating. Get back to the rated depth or shallower within one second to avoid damage.

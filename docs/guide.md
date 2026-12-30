@@ -201,7 +201,11 @@ The creaks are private to the diver. They carry the subtitle **Diving suit creak
 
 For example, in a standard world Sounder chimes at 95 m, stays amber through 105 m and sounds the siren at 106 m. Leaving the water or breaking the suit seal stops the helmet alarm. The oxygen alarm runs independently. Adjust **Music & Sounds → Players** or enable **Show Subtitles**.
 
-Depth is the number of whole blocks your eyes are below the dimension’s sea level in water. At the surface or in dry rooms the meter returns to zero. The pressure estimate starts at 1.0 atm and rises by 0.1 atm per meter. It measures the surrounding water pressure independently of the air in your tank.
+Depth is the whole number of metres from your eyes to the surface of the connected water. A shallow underground pool can be safe even at the bottom of the world. An elevated reservoir can still be deep enough to damage your suit. The gauge reads zero in dry rooms.
+
+In a flooded wreck, the gauge follows water through openings, including submerged breaches on lower decks. A roof alone offers no pressure protection. A sealed chamber uses the highest water it can reach inside. Opening a passage to the ocean can change the reading immediately. Emergency ascent still needs a clear path straight up.
+
+The search uses loaded chunks only. Very long or deep tunnels can exceed the local search around an obstruction. In that case the gauge uses the highest connected water surface it found. The pressure estimate starts at 1.0 atm and rises by 0.1 atm per meter. It measures the surrounding water pressure independently of the air in your tank.
 
 Every 20 consecutive ticks beyond the rating, a diver takes **one heart** of damage, **two hearts** at 10% or more beyond the limit, or **three hearts** at 25% or more. Armor and shields do not block pressure. Returning to the rated depth resets that timer. Creative and spectator players take no pressure damage. An open suit shows **OPEN** and loses the seal needed for backtank breathing and tool use.
 

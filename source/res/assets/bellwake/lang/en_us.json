@@ -129,7 +129,7 @@
   "bellwake.ponder.claw.text_6": "In Survival, each successful pry costs 4 seconds of air. The claw resets in 1.5 seconds.",
   "bellwake.ponder.depth.header": "Understanding depth and pressure",
   "bellwake.ponder.depth.text_1": "Seal the suit with four matching pieces. Mixed armor leaves you with a 100 m limit.",
-  "bellwake.ponder.depth.text_2": "Depth measures how far your eyes are below sea level. Watch the limit on your visor.",
+  "bellwake.ponder.depth.text_2": "Depth follows the water surface above your eyes. A flooded wreck open to the ocean keeps ocean pressure.",
   "bellwake.ponder.depth.text_3": "LIMIT warns at 90% of your rating. Sounder, Lineman and Breaker have increasing depth limits.",
   "bellwake.ponder.depth.text_4": "ASCEND means you are too deep. Rise immediately to avoid pressure damage.",
   "bellwake.ponder.depth.text_5": "Standard limits are 105, 115 and 125 m. In deep worlds they rise to 600, 1,200 and 1,800 m.",
