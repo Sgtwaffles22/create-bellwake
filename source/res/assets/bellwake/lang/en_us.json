@@ -76,5 +76,7 @@
   "bellwake.rescue.blocked": "Ascent blocked! Move into open water. Reserve intact.",
   "bellwake.rescue.launch": "Emergency ascent • Reserve deployed",
   "item.bellwake.reinforced_plate": "Reinforced Plate",
-  "item.bellwake.abyssal_plate": "Abyssal Plate"
+  "item.bellwake.abyssal_plate": "Abyssal Plate",
+  "bellwake.goggles.installed": "Engineer's Goggles installed",
+  "bellwake.goggles.hint": "Fit Engineer's Goggles with a Deployer"
 }

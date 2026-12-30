@@ -1,6 +1,8 @@
 ![Bellwake](docs/banner.png)
 
-# Bellwake 1.6.1 · Pressure Plates and Emergency Ascent
+# Bellwake 1.7.0-alpha.1 · Industrial Diving
+
+**Development build** · Fit Engineer’s Goggles to a Sounder, Lineman or Breaker helmet with a Create Deployer. The upgraded helmet works with Create’s machinery readouts while keeping its lamp, wear and enchantments. See the [installation steps](docs/guide.md#fitting-engineers-goggles). The release branch remains at 1.6.1.
 
 Build Reinforced Plates with a Mechanical Press and fit Sturdy Sheets with a Deployer. Craft Lineman and Breaker from fresh iron armor and keep your earlier suits. Bring a charged emergency module and press **K** under open water to return to the surface. It also launches automatically when your connected air supply runs out in Survival.
 
@@ -10,7 +12,7 @@ Build Reinforced Plates with a Mechanical Press and fit Sturdy Sheets with a Dep
 
 **Minecraft Java 1.21.1** · **NeoForge 21.1.269** · **Create 6.0.10** · **Java 21**
 
-[Player guide](docs/guide.md) · [Build instructions](source/BUILD.md) · [Test report](docs/tests-1.6.1.txt)
+[Player guide](docs/guide.md) · [Build instructions](source/BUILD.md) · [1.6.1 test report](docs/tests-1.6.1.txt)
 
 ![Petrel, Spindle and Marigold from top to bottom](previews/Bellwake-fleet.png)
 
@@ -84,7 +86,7 @@ Press **E** in Creative mode and choose the **Bellwake** tab with the Sounder he
 
 ## First dive
 
-1. Install Create and the file `bellwake-1.21.1-1.6.1.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
+1. Install Create and the file `bellwake-1.21.1-1.7.0-alpha.1.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
 2. Wear all four pieces of one suit. In Survival, charge a copper or netherite backtank with Create machinery, then carry it in your inventory, hotbar, or offhand.
 3. Press **N** to toggle the headlamp. Each helmet remembers its setting. The beam follows your view and uses no air.
 4. Hold a tool and press **V**. All three keys can be rebound under **Controls → Key Binds → Bellwake**.

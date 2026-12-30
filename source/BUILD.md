@@ -7,13 +7,13 @@ From the `source` directory, set `L` to the absolute client libraries directory,
     source ./setup-env.sh
     bash build.sh
 
-The build writes `build/bellwake-1.21.1-1.6.1.jar`. It compiles the Java sources and packages the resources, including the helmet shaders. The optional artwork and model generators below are only needed when changing assets.
+The build writes `build/bellwake-1.21.1-1.7.0-alpha.1.jar`. It compiles the Java sources and packages the resources, including the helmet shaders. The optional artwork and model generators below are only needed when changing assets.
 
 To use your own NeoForge project, copy src/bellwake under src/main/java and res under src/main/resources, and include Create on both classpaths.
 
 To repackage edited Blockbench geometry, keep the original top-level limb names, pivots, 512 × 512 atlases and unrotated UVs. Save standalone textures alongside the six .bbmodel files. From the project root, use Python 3 and a new destination name for the edited JAR.
 
-    python3 source/repack.py models source/build/bellwake-1.21.1-1.6.1.jar my-bellwake.jar
+    python3 source/repack.py models source/build/bellwake-1.21.1-1.7.0-alpha.1.jar my-bellwake.jar
 
 The script updates the first-person meshes, wearable meshes and shared textures. Rebuild preview renders and icons separately if you change their appearance.
 
@@ -71,3 +71,7 @@ The bellwake.inspection.json configuration includes DeepPlantsMixin for natural 
 ### Create compatibility
 
 The emergency module supplies a live stress lookup in Create’s BlockStressValues.IMPACTS registry. It follows the server’s copper_backtank setting. The normal backtank block entity supplies comparator updates. Inventory backtanks and a compatible offhand source are returned as the original stacks so tools share breathing air. An add-on item must be in the Create pressurized_air_sources tag and have the BACKTANK_AIR component to connect this way. The emergency module is excluded.
+
+## Industrial Diving alpha
+
+GoggleUpgrade subscribes to the Create Deployer recipe search event at runtime. It creates a result from a copy of the input stack, so there is no hardcoded armor replacement. The search priority is lower than Create's normal recipe and sequenced assembly choices. GogglesItem.addIsWearingPredicate exposes the upgrade to Create without changing helmet IDs. The flag uses the vanilla custom data component. A tooltip identifies fitted helmets, including helmets synchronized to tracking clients.

@@ -1,10 +1,19 @@
-# Bellwake 1.6.1 · Pressure Plates and Emergency Ascent
+# Bellwake 1.7.0-alpha.1 · Industrial Diving
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
+## Fitting Engineer’s Goggles
+
+1. Point a powered Create Deployer down at a Depot or belt, with a one-block gap. Select Use mode.
+2. Give the Deployer one pair of Engineer’s Goggles. Put an unmodified Bellwake helmet on the Depot or belt. Any of the three suits works.
+3. Collect the helmet and check for the green installation line in its tooltip. The goggles are consumed. The helmet keeps its current damage, name, enchantments and lamp setting.
+4. Wear the helmet and look at a Create machine to see its normal goggle information. The lamp switch is independent. Removing the helmet removes this source of goggle information.
+
+The installation is permanent in this alpha. A second pair cannot be installed. The Deployer builds the result from your particular helmet, so the upgrade is described in its tooltip and has no dedicated JEI listing yet.
+
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **bellwake-1.21.1-1.6.1.jar**. Keep just one Bellwake JAR. Install 1.6.1 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+1. With the game closed, replace any previous Bellwake JAR with **bellwake-1.21.1-1.7.0-alpha.1.jar**. Keep just one Bellwake JAR. Install 1.7.0-alpha.1 and Create on both client and server. Existing Bellwake armor retains its item IDs.
 2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
 3. In Creative, take a fully charged copper or netherite backtank from the Bellwake tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. The smaller frame puts depth beside oxygen and the lamp switch beneath depth. The display shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
@@ -97,7 +106,7 @@ On seed **0** in a fresh Normal world with the versions above, try the submarine
 
 Handheld Sonar detects Bellwake wrecks within 48 blocks of the hull bounds when the center chunk is loaded. You can ping a ship from either end and follow the marker to its center, even when that marker is more than 48 blocks away. The other three contacts show nearby containers. Keep enough air for the return journey. The interiors are flooded, including the cabins and the purser’s vault.
 
-Each new ship has an iron cargo hatch. Use the Repair Fork on its adjacent relay or the Hydraulic Claw on the hatch. Leave it open until you swim back out. All three books hint at a future city. You can read them in any order. The city does not generate in 1.6.1.
+Each new ship has an iron cargo hatch. Use the Repair Fork on its adjacent relay or the Hydraulic Claw on the hatch. Leave it open until you swim back out. All three books hint at a future city. You can read them in any order. The city does not generate in this build.
 
 ### Petrel · Survey submarine
 

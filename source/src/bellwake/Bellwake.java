@@ -100,6 +100,7 @@ public final class Bellwake {
         ITEMS.register(bus);
         TABS.register(bus);
         DiveAudio.EVENTS.register(bus);
+        NeoForge.EVENT_BUS.addListener(GoggleUpgrade::findRecipe);
         NeoForge.EVENT_BUS.addListener(DiveAudio::tick);
         bus.addListener(Bellwake::setup);
         bus.addListener(Signals::register);
@@ -109,6 +110,7 @@ public final class Bellwake {
     }
     private static void setup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            GoggleUpgrade.register();
             BacktankUtil.addBacktankSupplier(Diving::suppliedTanks);
             // Read the pack's live Create setting, including any server overrides.
             BlockStressValues.IMPACTS.register(RESERVE.get(),
@@ -133,8 +135,13 @@ public final class Bellwake {
         }
         @Override public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
             super.appendHoverText(stack,ctx,lines,flag);
-            if(getEquipmentSlot()==EquipmentSlot.HEAD)lines.add(Component.translatable(
-                Headlamps.enabled(stack)?"bellwake.lamp.on":"bellwake.lamp.off").withStyle(ChatFormatting.YELLOW));
+            if(getEquipmentSlot()==EquipmentSlot.HEAD){
+                lines.add(Component.translatable(Headlamps.enabled(stack)?"bellwake.lamp.on":"bellwake.lamp.off")
+                    .withStyle(ChatFormatting.YELLOW));
+                boolean fitted=GoggleUpgrade.installed(stack);
+                lines.add(Component.translatable(fitted?"bellwake.goggles.installed":"bellwake.goggles.hint")
+                    .withStyle(fitted?ChatFormatting.GREEN:ChatFormatting.DARK_AQUA));
+            }
             var model=Diving.Suit.of(suit);
             lines.add(Component.translatable("bellwake.depth",Pressure.limit(model,-64),
                 Pressure.limit(model,-512)).withStyle(ChatFormatting.GRAY));
