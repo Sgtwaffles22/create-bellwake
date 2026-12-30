@@ -151,5 +151,13 @@
     "sounds": [
       "bellwake:pressure/ascend"
     ]
+  },
+  "pressure.creak": {
+    "subtitle": "subtitles.bellwake.pressure.creak",
+    "sounds": [
+      "bellwake:pressure/creak_1",
+      "bellwake:pressure/creak_2",
+      "bellwake:pressure/creak_3"
+    ]
   }
 }

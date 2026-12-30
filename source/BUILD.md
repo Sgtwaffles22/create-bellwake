@@ -7,13 +7,13 @@ From the `source` directory, set `L` to the absolute client libraries directory,
     source ./setup-env.sh
     bash build.sh
 
-The build writes `build/create-bellwake-1.21.1-1.7.0-alpha.9.jar`. It compiles the Java sources and packages the resources, including the helmet shaders. The optional artwork and model generators below are only needed when changing assets.
+The build writes `build/create-bellwake-1.21.1-1.7.0-alpha.10.jar`. It compiles the Java sources and packages the resources, including the helmet shaders. The optional artwork and model generators below are only needed when changing assets.
 
 To use your own NeoForge project, copy src/bellwake under src/main/java and res under src/main/resources, and include Create on both classpaths.
 
 To repackage edited Blockbench geometry, keep the original top-level limb names, pivots, 512 × 512 atlases and unrotated UVs. Save standalone textures alongside the six .bbmodel files. From the project root, use Python 3 and a new destination name for the edited JAR.
 
-    python3 source/repack.py models source/build/create-bellwake-1.21.1-1.7.0-alpha.9.jar my-bellwake.jar
+    python3 source/repack.py models source/build/create-bellwake-1.21.1-1.7.0-alpha.10.jar my-bellwake.jar
 
 The script updates the first-person meshes, wearable meshes and shared textures. Rebuild preview renders and icons separately if you change their appearance.
 
@@ -33,7 +33,7 @@ The JAR uses the ready-to-play mono Vorbis files in res/assets/bellwake/sounds/g
 
 The four emergency pack effects in res/assets/bellwake/sounds/rescue are edited mono Vorbis clips from original Sound recordings. The blocked warning is a private Players notification. Keep these files when regenerating the procedural suit audio. The server sends the deployment and surface events. AscentSound.java follows the existing Lift messages on the client to play one moving loop per active diver.
 
-The pressure cues in res/assets/bellwake/sounds/pressure are mono Vorbis assets edited from original Sound recordings. DepthAlarm.java uses the visor’s Pressure.near() and Pressure.over() rules. HelmetAudio.java plays these locally, with independent state for the oxygen alarm. The sound generator preserves both pressure events.
+The pressure cues in res/assets/bellwake/sounds/pressure are mono Vorbis assets edited from original Sound recordings. DepthAlarm.java uses the visor’s Pressure.near() and Pressure.over() rules. HelmetAudio.java plays these locally, with independent state for the oxygen alarm. SuitStrain.java uses the same Pressure reading to schedule three variants of pressure.creak with suit-specific pitch. The recordings combine flexing plates and metal fasteners. The sound generator preserves all pressure events.
 
 DiveAudio.java registers the events and sends nearby tool and step sounds. HelmetAudio.java plays private sound instances on the client. Regulator.java schedules them using Oxygen.read. Use the existing event names when making a resource pack.
 

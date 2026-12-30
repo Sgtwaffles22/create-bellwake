@@ -1,4 +1,4 @@
-# Create: Bellwake 1.7.0-alpha.9 · Industrial Diving
+# Create: Bellwake 1.7.0-alpha.10 · Industrial Diving
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
@@ -55,7 +55,7 @@ The installation is permanent in this alpha. A second pair cannot be installed. 
 
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.0-alpha.9.jar**. Keep just one Bellwake JAR. Install 1.7.0-alpha.9 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.0-alpha.10.jar**. Keep just one Bellwake JAR. Install 1.7.0-alpha.10 and Create on both client and server. Existing Bellwake armor retains its item IDs.
 2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Create: Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
 3. In Creative, take a fully charged copper or netherite backtank from the **Create: Bellwake** tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. The smaller frame puts depth beside oxygen and the lamp switch beneath depth. The display shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
@@ -167,6 +167,10 @@ In new terrain, vanilla kelp and seagrass stop generating deeper than 100 m. Roo
 **Without a complete matching suit, the limit is 100 m in every world.** Mixed armor, a missing piece and Water Breathing give no extra pressure protection. In Survival and Adventure an amber warning appears at 90 m. At 101 m it turns red. Stay beyond the limit for 20 consecutive ticks and you take damage. Creative and Spectator are exempt.
 
 Deep ratings apply where the minimum build height is Y −512 or lower, including The Long Descent’s deep oceans. The visor shows the active limit. In Survival and Adventure, **LIMIT** warns you at 90%. **ASCEND** means you have exceeded the rating. Get back to the rated depth or shallower within one second to avoid damage.
+
+**Suit creaks** start when you reach 75% of your active rating. At first you hear occasional soft clicks and plate movement. Near the limit, the metal groans about every four to five seconds. Beyond the rating, the creaks get louder and come roughly every two to three seconds. The effect levels off at 125% of the rating and falls silent as you rise below 75%. Sounder has the lightest tone, Lineman sits in the middle and Breaker sounds heavier.
+
+The creaks are private to the diver. They carry the subtitle **Diving suit creaks under pressure** and leave the start of each depth or oxygen warning clear. They do not affect suit durability or change when pressure damage starts.
 
 **Helmet alarms** work with all four matching pieces, even without a connected tank. Only the wearer hears them. You can test them in Creative without taking pressure damage. They work with the HUD hidden.
 

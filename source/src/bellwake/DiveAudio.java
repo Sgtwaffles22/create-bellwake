@@ -18,6 +18,7 @@ final class DiveAudio {
     }
     static final Supplier<SoundEvent> LOW=sound("oxygen.low"),EMPTY=sound("oxygen.empty");
     static final Supplier<SoundEvent> LIMIT=sound("pressure.limit"), ASCEND=sound("pressure.ascend");
+    static final Supplier<SoundEvent> CREAK=sound("pressure.creak");
     static final Supplier<SoundEvent> CURRENT=sound("ambient.current"),HULL=sound("ambient.hull"),
         CHAIN=sound("ambient.chain"),VENT=sound("ambient.vent");
     static final Supplier<SoundEvent> DEPLOY=sound("rescue.deploy"), RISE=sound("rescue.rise"),

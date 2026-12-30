@@ -19,7 +19,8 @@ public final class HelmetAudio {
     private static Suit worn;
     private static Regulator clock;
     private static DepthAlarm depthAlarm;
-    private static SoundInstance breath,alarm,depthTone;
+    private static SuitStrain strain;
+    private static SoundInstance breath,alarm,depthTone,creak;
     private static SoundInstance play(SoundManager manager,SoundEvent event,float volume,float pitch){
         var sound=new SimpleSoundInstance(event.getLocation(),SoundSource.PLAYERS,volume,pitch,
             SoundInstance.createUnseededRandom(),false,0,SoundInstance.Attenuation.NONE,0,0,0,true);
@@ -30,6 +31,8 @@ public final class HelmetAudio {
         if(breath!=null)manager.stop(breath);
         if(alarm!=null)manager.stop(alarm);
         if(depthTone!=null)manager.stop(depthTone);
+        if(creak!=null)manager.stop(creak);
+        creak=null;strain=null;
         depthTone=null;depthAlarm=null;
         breath=null;alarm=null;clock=null;owner=null;worn=null;
     }
@@ -59,7 +62,12 @@ public final class HelmetAudio {
         Suit suit=player.isAlive() && !player.isSpectator() && player.isUnderWater()?Diving.suit(player):null;
         if(suit!=worn)reset(manager);
         if(suit==null){ocean.tick(mc,false);return;}
-        if(clock==null){owner=player;worn=suit;clock=new Regulator();depthAlarm=new DepthAlarm();}
+        if(clock==null){
+            owner=player;worn=suit;
+            clock=new Regulator();
+            depthAlarm=new DepthAlarm();
+            strain=new SuitStrain(new java.util.Random());
+        }
         var cue=clock.tick(suit,Oxygen.read(player));
         var pressure=Pressure.read(player,suit);
         var depthCue=depthAlarm.tick(pressure);
@@ -71,6 +79,13 @@ public final class HelmetAudio {
                 case STOP, NONE -> null;
             };
         }
+        boolean alarmStarts=cue.ring() || depthCue==DepthAlarm.Cue.LIMIT || depthCue==DepthAlarm.Cue.ASCEND;
+        var flex=strain.tick(suit,pressure,alarmStarts);
+        if(creak!=null && (!SuitStrain.audible(pressure) || alarmStarts || flex!=null)){
+            manager.stop(creak);
+            creak=null;
+        }
+        if(flex!=null)creak=play(manager,DiveAudio.CREAK.get(),flex.volume(),flex.pitch());
         ocean.tick(mc,cue.warning()!=Regulator.Warning.NONE || pressure.over()
                 || (depthTone!=null && manager.isActive(depthTone)));
         if(cue.ventAge()>=0)Exhaust.emit(player,suit,cue.ventAge(),

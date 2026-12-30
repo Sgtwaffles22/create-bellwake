@@ -228,5 +228,6 @@
   "subtitles.bellwake.rescue.blocked": "Emergency ascent blocked",
   "bellwake.rescue.shallow": "Already at the waterline. Reserve intact.",
   "subtitles.bellwake.pressure.limit": "Suit nears depth limit",
-  "subtitles.bellwake.pressure.ascend": "Depth limit exceeded! Ascend!"
+  "subtitles.bellwake.pressure.ascend": "Depth limit exceeded! Ascend!",
+  "subtitles.bellwake.pressure.creak": "Diving suit creaks under pressure"
 }
