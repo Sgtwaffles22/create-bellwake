@@ -1,0 +1,2 @@
+# Generated standalone documentation previews are not mod source code.
+previews/*.html linguist-generated=true
