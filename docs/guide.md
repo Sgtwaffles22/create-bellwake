@@ -11,6 +11,8 @@ Use a separate test world or a backup. The Dredgeback stands 2.7 blocks tall, 1.
 3. Hold the usual mining button with the drill in your main hand and your head underwater. It mines diamond-tier pickaxe blocks, including obsidian. Each normal block mined costs one unit of backtank air plus ordinary breathing and tool wear. Watch the gauge.
 4. The Dredgeback patrols until attacked or a nearby diver mines a pickaxe block within 12 blocks. Any tool can provoke it. Creative and spectator players are safe. Move beyond 24 blocks, leave the water or avoid provoking it again for 20 seconds to end the pursuit.
 
+Dredgebacks spawn alone on the ocean floor. Their natural spawn weight is now 4, down from 12. Actual encounter rates depend on the other water creatures in each biome and the available seabed. Existing Dredgebacks and spawn eggs are unaffected.
+
 ### Dodging the Dredgeback
 
 Watch for the Dredgeback to plant its boots, draw the drill back and turn its amber visor red. The rising grind gives you 0.8 seconds to move. Swim sideways across its aim, back out of reach or put a solid block between you and the drill. The Dredgeback commits to its initial direction even if you change course.
