@@ -35,10 +35,15 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** A heavy, neutral seabed diver. Only the server makes combat decisions. */
 public final class Dredgeback extends PathfinderMob {
+    // The authored rig is 72 pixels high. Scale it around the soles, independently of the held tool.
+    static final float HEIGHT=2.7f, MODEL_SCALE=HEIGHT/4.5f;
+    private static final int WATER_BLOCKS=(int)Math.ceil(HEIGHT);
+    private static final double DRILL_HEIGHT=1.35*MODEL_SCALE, DRILL_REACH=2.0*MODEL_SCALE;
+    private static final double DRILL_RADIUS=.43*MODEL_SCALE;
     private static final DeferredRegister<EntityType<?>> TYPES=DeferredRegister.create(Registries.ENTITY_TYPE,"bellwake");
     static final Supplier<EntityType<Dredgeback>> TYPE=TYPES.register("dredgeback",() ->
-        EntityType.Builder.of(Dredgeback::new,MobCategory.WATER_CREATURE).sized(2.55f,4.5f)
-            .eyeHeight(3.6f).clientTrackingRange(10).build("bellwake:dredgeback"));
+        EntityType.Builder.of(Dredgeback::new,MobCategory.WATER_CREATURE).sized(2.55f*MODEL_SCALE,HEIGHT)
+            .eyeHeight(3.6f*MODEL_SCALE).clientTrackingRange(10).build("bellwake:dredgeback"));
     static final int WINDUP=16, RECOVERY=12;
     private static final EntityDataAccessor<Long> DRILL_START=
         SynchedEntityData.defineId(Dredgeback.class,EntityDataSerializers.LONG);
@@ -82,7 +87,7 @@ public final class Dredgeback extends PathfinderMob {
         return pos.getY()<=l.getSeaLevel()-6 && floor(l,pos) && submerged(l,pos);
     }
     private static boolean submerged(LevelReader level,BlockPos pos){
-        for(int i=1;i<5;i++)if(!level.getFluidState(pos.above(i)).is(FluidTags.WATER))return false;
+        for(int i=1;i<WATER_BLOCKS;i++)if(!level.getFluidState(pos.above(i)).is(FluidTags.WATER))return false;
         return true;
     }
     @Override public boolean checkSpawnObstruction(LevelReader l){
@@ -125,16 +130,18 @@ public final class Dredgeback extends PathfinderMob {
         double yaw=Math.toRadians(yBodyRot);
         double c=Math.cos(yaw),s=Math.sin(yaw);
         if(breath>=EXHALE && breath<EXHALE+6 && isUnderWater()){
-            double valve=(clock/BREATH_TICKS%2==0?.385:-.385);
-            level().addParticle(ParticleTypes.BUBBLE,getX()+c*valve+.775*s,getY()+4.48,
-                getZ()+s*valve-.775*c,0,.04,0);
+            double valve=(clock/BREATH_TICKS%2==0?.385:-.385)*MODEL_SCALE;
+            double back=.775*MODEL_SCALE;
+            level().addParticle(ParticleTypes.BUBBLE,getX()+c*valve+back*s,getY()+4.48*MODEL_SCALE,
+                getZ()+s*valve-back*c,0,.04,0);
         }
         int step=(int)Math.floor(walkAnimation.position()*GAIT/Math.PI);
         if(step==lastStep)return;
         lastStep=step;
         if(!onGround())return;
-        double side=(step%2==0?.56:-.56);
-        double x=getX()+c*side-s*.35,z=getZ()+s*side+c*.35;
+        double side=(step%2==0?.56:-.56)*MODEL_SCALE;
+        double toe=.35*MODEL_SCALE;
+        double x=getX()+c*side-s*toe,z=getZ()+s*side+c*toe;
         var bed=level().getBlockState(BlockPos.containing(x,getY()-.08,z));
         if(bed.isAir() || bed.liquid())return;
         if(!isSilent() && tickCount>=nextClank && entityData.get(DRILL_START)<0){
@@ -205,7 +212,10 @@ public final class Dredgeback extends PathfinderMob {
         }
         setAggressive(getTarget()!=null);
     }
-    @Override protected AABB getAttackBoundingBox(){return super.getAttackBoundingBox().inflate(.65,0,.65);}
+    @Override protected AABB getAttackBoundingBox(){
+        double extra=DRILL_REACH+DRILL_RADIUS-getBbWidth()/2;
+        return getBoundingBox().inflate(extra,0,extra);
+    }
 
     /** Approach normally, then plant the boots and commit to a single drilling line. */
     private final class DrillGoal extends MeleeAttackGoal {
@@ -242,11 +252,10 @@ public final class Dredgeback extends PathfinderMob {
         }
 
         private boolean inLine(LivingEntity target){
-            // Only the bit's path at chest height can hit. A low wall can block the
-            // drill even if the 3.6-block-high helmet can still see over it.
-            Vec3 from=position().add(0,1.2,0);
-            Vec3 tip=from.add(forward.scale(2.12));
-            var box=target.getBoundingBox().inflate(.43);
+            // A low wall can block the bit even if the helmet can see over it.
+            Vec3 from=position().add(0,DRILL_HEIGHT,0);
+            Vec3 tip=from.add(forward.scale(DRILL_REACH));
+            var box=target.getBoundingBox().inflate(DRILL_RADIUS);
             if(box.contains(from))return false;
             var contact=box.clip(from,tip);
             return contact.isPresent() && level().clip(new ClipContext(from,contact.get(),
@@ -263,7 +272,7 @@ public final class Dredgeback extends PathfinderMob {
             plant();
             if(age==WINDUP){
                 playSound(SoundEvents.PISTON_EXTEND,.95f,.65f);
-                var tip=position().add(forward.scale(2)).add(0,1.25,0);
+                var tip=position().add(forward.scale(DRILL_REACH)).add(0,DRILL_HEIGHT,0);
                 if(level() instanceof ServerLevel server)
                     server.sendParticles(ParticleTypes.BUBBLE,tip.x,tip.y,tip.z,16,.19,.2,.19,.065);
                 if(isWithinMeleeAttackRange(marked) && inLine(marked) && hasLineOfSight(marked)

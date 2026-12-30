@@ -28,7 +28,7 @@ public final class DredgeRenderer extends MobRenderer<Dredgeback,DredgeRenderer.
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers event){
         event.registerEntityRenderer(Dredgeback.TYPE.get(),DredgeRenderer::new);
     }
-    private DredgeRenderer(EntityRendererProvider.Context context){super(context,new Rig(),1.18f);}
+    private DredgeRenderer(EntityRendererProvider.Context context){super(context,new Rig(),1.18f*Dredgeback.MODEL_SCALE);}
     @Override public ResourceLocation getTextureLocation(Dredgeback mob){return TEXTURE;}
 
     private static void part(int i,PoseStack pose,VertexConsumer out,int light,int overlay,int tint){
@@ -79,6 +79,8 @@ public final class DredgeRenderer extends MobRenderer<Dredgeback,DredgeRenderer.
         @Override public void renderToBuffer(PoseStack pose,VertexConsumer out,int light,int overlay,int tint){
             pose.pushPose();
             pose.translate(0,1.501,0);
+            float scale=Dredgeback.MODEL_SCALE;
+            pose.scale(scale,scale,scale);
             float swing=Mth.cos(phase)*stride;
             // Alternate planted soles. The knee advances over the boot during recovery.
             for(int i=0;i<2;i++){

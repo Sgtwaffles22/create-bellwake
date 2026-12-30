@@ -4,9 +4,9 @@ Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
 ## Dredgeback and Pneumatic Drill
 
-Use a separate test world or a backup. This local build adds a 4.5-block-tall seabed diver. Look for the **Dredgeback Spawn Egg** and **Pneumatic Drill** near the end of the Create: Bellwake tab.
+Use a separate test world or a backup. The Dredgeback stands 2.7 blocks tall, 1.5 times the height of a standing player. Look for the **Dredgeback Spawn Egg** and **Pneumatic Drill** near the end of the Create: Bellwake tab.
 
-1. Use the egg on a flat, open ocean floor with five blocks of water above it. You can also stand on the bottom and run `/summon bellwake:dredgeback ~ ~ ~`, then move clear.
+1. Use the egg on a flat, open ocean floor with at least three blocks of water above it. You can also stand on the bottom and run `/summon bellwake:dredgeback ~ ~ ~`, then move clear.
 2. Equip a complete matching suit and keep a filled Create backtank in your inventory. Take the drill or run `/give @s bellwake:pneumatic_drill`. Switch to Survival on Easy or harder.
 3. Hold the usual mining button with the drill in your main hand and your head underwater. It mines diamond-tier pickaxe blocks, including obsidian. Each normal block mined costs one unit of backtank air plus ordinary breathing and tool wear. Watch the gauge.
 4. The Dredgeback patrols until attacked or a nearby diver mines a pickaxe block within 12 blocks. Any tool can provoke it. Creative and spectator players are safe. Move beyond 24 blocks, leave the water or avoid provoking it again for 20 seconds to end the pursuit.
