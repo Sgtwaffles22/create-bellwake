@@ -4,6 +4,8 @@
     "bellwake:rusted_plating",
     "bellwake:ivory_plating",
     "bellwake:ochre_plating",
-    "bellwake:verdigris_plating"
+    "bellwake:verdigris_plating",
+    "#bellwake:wreck_sections",
+    "#bellwake:fleet"
   ]
 }

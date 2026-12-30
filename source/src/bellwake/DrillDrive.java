@@ -21,6 +21,24 @@ public final class DrillDrive {
     private int pressure,grace;
     private float oldPower,power,phase,rate;
     private Motor motor;
+    private boolean starved;
+    private int retryDelay;
+
+    // One private pressure cough per failed trigger pull, even when attack is held.
+    boolean stall(boolean emptyTrigger){
+        if(retryDelay>0)retryDelay--;
+        boolean fire=emptyTrigger && !starved && retryDelay==0;
+        starved=emptyTrigger;
+        if(fire)retryDelay=30;
+        return fire;
+    }
+    private static boolean emptyTrigger(Minecraft mc,Player p){
+        return !p.isCreative() && mc.screen==null && mc.options.keyAttack.isDown()
+            && mc.hitResult instanceof BlockHitResult hit && hit.getType()==HitResult.Type.BLOCK
+            && PneumaticDrill.submerged(p) && Diving.suit(p)!=null
+            && p.level().getBlockState(hit.getBlockPos()).is(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE)
+            && Diving.air(Diving.suppliedTanks(p))==0;
+    }
 
     private static boolean held(Player p){
         return !p.isRemoved() && p.isAlive() && !p.isSpectator()
@@ -76,6 +94,8 @@ public final class DrillDrive {
                 if(k==mc.player)cue(k,DiveAudio.DRILL_LOCK.get(),.46f);
                 return new DrillDrive();
             });
+            if(p==mc.player && drive.stall(emptyTrigger(mc,p)) && !p.isSilent())
+                HelmetAudio.play(mc.getSoundManager(),DiveAudio.DRILL_STALL.get(),.28f,1);
             int before=drive.pressure;
             drive.advance(working(mc,p));
             if(before==0 && drive.pressure>0)cue(p,DiveAudio.DRILL_START.get(),.48f);

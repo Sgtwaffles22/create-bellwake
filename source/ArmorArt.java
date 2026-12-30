@@ -76,8 +76,6 @@ class ArmorArt {
             }
             for(int x:new int[]{6,12,18,24}){stud(x,9);stud(x,23);}
         }else{
-            plate(23,8,6,17,1,BRASS);
-            for(int j=0;j<4;j++)plate(24,11+3*j,6,3,0,COPPER);
             plate(3,4,23,23,2,BLUE);plate(6,3,17,3,0,BLUE);
             plate(2,11,3,8,0,BRASS);
             for(int x:new int[]{4,22})stud(x,6);

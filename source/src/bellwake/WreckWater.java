@@ -13,7 +13,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 /** Recognize flooded decks from loaded blocks, including wrecks saved before this patch. */
 public final class WreckWater {
     private static final TagKey<Block> PLATE = TagKey.create(Registries.BLOCK, Bellwake.id("hull_plating"));
-    private static final int HEIGHT = 25; // tallest liner, from keel to stack
+    private static final int HEIGHT = 26; // tallest liner, from keel to stack
     private static final int RADIUS = 5; // center of the liner saloon to the nearest plated bulkhead
     private WreckWater() {}
 

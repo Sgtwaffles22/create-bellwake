@@ -7,19 +7,19 @@ From the `source` directory, set `L` to the absolute client libraries directory,
     source ./setup-env.sh
     bash build.sh
 
-The build writes `build/create-bellwake-1.21.1-1.7.1-beta.2.jar`. It compiles the Java sources and packages the resources. The optional artwork and model generators below are only needed when changing assets.
+The build writes `build/create-bellwake-1.21.1-1.7.1-beta.5.jar`. It compiles the Java sources and packages the resources. The optional artwork and model generators below are only needed when changing assets.
 
 To use your own NeoForge project, copy src/bellwake under src/main/java and res under src/main/resources, and include Create on both classpaths.
 
 ### Dredgeback artwork
 
-Run `python3 dredgeback.py` from the source directory with NumPy and Pillow to regenerate the binary mesh, 1024 × 1024 texture, drill icon and editable Blockbench rest pose. Back up any hand edits first. The generator is the source for the runtime mesh. The Blockbench export embeds its texture and uses the same joints and UVs. DredgeRenderer animates the walk and drill in Java. The player drill shares the gearbox and spindle with the Dredgeback. Joint 10 is its wrist cuff. DrillDrive and DrillArmMixin coordinate the clutch, player arms, sleeves and motor. Six mono samples in sounds/auger cover five drill events. Keep them when regenerating suit sounds.
+Run `python3 dredgeback.py` from the source directory with NumPy and Pillow to regenerate the binary mesh, 1024 × 1024 texture, drill icon and editable Blockbench rest pose. Back up any hand edits first. The generator is the source for the runtime mesh. The Blockbench export embeds its texture and uses the same joints and UVs. DredgeRenderer animates the walk and drill in Java. The player drill shares the gearbox and spindle with the Dredgeback. Joint 10 is its wrist cuff. DrillDrive and DrillArmMixin coordinate the clutch, player arms, sleeves and motor. Eight mono samples in sounds/auger cover seven drill events. Keep them when regenerating suit sounds.
 
 ### Wearable suits and their tools
 
 To repackage edited suit geometry, keep the original top-level limb names, pivots, 512 × 512 atlases and unrotated UVs. Save standalone textures alongside the six .bbmodel files. From the project root, use Python 3 and a new destination name for the edited JAR.
 
-    python3 source/repack.py models source/build/create-bellwake-1.21.1-1.7.1-beta.2.jar my-bellwake.jar
+    python3 source/repack.py models source/build/create-bellwake-1.21.1-1.7.1-beta.5.jar my-bellwake.jar
 
 The script updates the first-person meshes, wearable meshes and shared textures. Rebuild preview renders and icons separately if you change their appearance.
 
@@ -67,10 +67,16 @@ LampRenderer.java selects up to four nearby lit helmets on the client tick. Beam
 
 ## Metal wrecks
 
-New wrecks use `salvage_tug.nbt`, `ocean_liner_waterline.nbt`, `survey_submarine.nbt`, `cable_layer.nbt` and `paddle_steamer.nbt` in `res/data/bellwake/structure/large`. The adjacent `ocean_liner.nbt` belongs to 1.5.2. Keep it and both templates one level above so saved starts can finish placing their original hulls. Wrecks generate after seagrass, letting explicit water keep relays and walkways clear. To edit the ships, edit `tug.py`, `liner.py`, `survey.py`, `cable.py` or `paddle.py` in `ships/`. The last three share fittings in `yard.py`. All five scripts use local X across the beam, Y above the keel and Z along the ship, starting at the bow. Explicit water clears sediment from flooded spaces. Missing positions preserve the original terrain. Rebuild the templates with Python 3 from this directory.
+New wrecks use `salvage_tug.nbt`, `ocean_liner_waterline.nbt`, `survey_submarine.nbt`, `cable_layer.nbt` and `paddle_steamer.nbt` in `res/data/bellwake/structure/large`. The adjacent `ocean_liner.nbt` belongs to 1.5.2. Keep it and both templates one level above so saved starts can finish placing their original hulls. Wrecks generate after seagrass, letting explicit water keep relays and walkways clear.
+
+The five GLBs in `../models/fleet/` are the source shells. Keep the prototype `tug.glb` intact. To regenerate the other four GLBs after editing their geometry, run `python3 ships/fleet.py`. The generators require Python 3 with NumPy and Pillow. For a regular build the generated resources are already present. To recompile the five models and rooms, run these commands from `source/`.
 
     python3 ships/ship.py
     bash build.sh
+
+`ships/shell.py` reads the indexed triangles, excluding the tug’s placeholder deck. It cuts access shafts and splits each surface at block boundaries, interpolating texture coordinates. The GLBs share one texture strip. The compiler rearranges it into a square atlas. In template coordinates X runs across the beam, Y rises from the keel and Z runs aft from the bow. `ships/rooms.py` places playable interiors, explicit water and loot. Shell cells take priority over the inboard fittings. The generator rejects overlap with a chest, trapdoor or relay.
+
+Keep the templates, blockstates, fleet tag, texture, collision bounds and mesh data together. `FleetHull` groups 64 pieces per registry entry, with four horizontal rotations and water in each cell. Each cell has one collision box rounded outward to eighths of a block. `FleetModel` builds double-sided textured faces for the chunk renderer. No ticking entities are needed. Keep existing mesh indices stable when updating a public build. The previous `WreckSection` and `WreckModel` files and their assets remain for earlier saves.
 
 Seabed.java uses The Long Descent’s ocean sampler when enabled. MetalWreck.java fits the bounding box to a sampled seabed and checks nearby vanilla placement grids before accepting a site. Structure IDs, biome filters and placement spacing are under `res/data/bellwake/worldgen`. Loot weights and book text live in `res/data/bellwake/loot_table/chests`. The `bellwake:wrecks` tag includes all five vessels and both vanilla shipwreck types. To regenerate the five hull textures from their original palettes, run `java PlatingArt.java`.
 
@@ -104,10 +110,15 @@ The component icons ship in res/assets/bellwake/textures/item. Run python3 compo
 
 ## Create Ponder
 
-The client registers BellwakePonder through FMLClientSetupEvent. Create 6.0.10 bundles Ponder 1.0.82 and the existing setup script extracts the embedded libraries. Keep them on the compile classpath. WorkshopScenes, DiveScenes, SuitScenes, ToolScenes and RelayScene use the Create scene builder to animate the equipment. The original Bellwake resource namespace remains in use throughout.
+The client registers BellwakePonder through FMLClientSetupEvent. Create 6.0.10 bundles Ponder 1.0.82 and the existing setup script extracts the embedded libraries. Keep them on the compile classpath. WorkshopScenes, DiveScenes, SuitScenes, ToolScenes, SurveyScenes and RelayScene use the Create scene builder to animate the equipment. The original Bellwake resource namespace remains in use throughout.
 
-The eighteen schematic files are packaged under res/assets/bellwake/ponder. Run python3 ponder.py from source/ to regenerate them using the shared NBT encoder in ships/ship.py. The English lesson text lives in res/assets/bellwake/lang/en_us.json. When captions or their order change, regenerate the bellwake.ponder entries with Ponder’s language provider and check the matching item links in the index.
+The 25 schematic files for 29 lessons are packaged under res/assets/bellwake/ponder. Run python3 ponder.py from source/ to regenerate them using the shared NBT encoder in ships/ship.py. The English lesson text lives in res/assets/bellwake/lang/en_us.json. When captions or their order change, regenerate the bellwake.ponder entries with Ponder’s language provider and check the matching item links in the index.
 
 ## Suit radar
 
 Run `java -Djava.awt.headless=true RadarArt.java` from source to regenerate the two item sprites and the visor atlas. RadarModule stores switch settings on each stack. Protocol 7 adds a channel selector and a bounded ore packet. OreRadar surveys only loaded server chunks. RadarDisplay uses the client's tracked mobs and draws the scope in Helmet's virtual pixels. Both client and server must use the same beta.
+
+
+RadarAudio prioritizes new threats, then ore and ordinary mobs. HelmetAudio suppresses contact tones while oxygen or pressure warnings are active. Five radar samples and the drill ore strike and stall were cut, pitched and mixed from an original Sound effects recording. The Ogg files and subtitles ship with the mod. SurveyScenes reuses the visor atlas and plays short samples only on the visible Ponder page.
+
+The four mechanical tool recipes use the mechanical_ prefix. Keep the patterns aligned with WorkshopScenes.ToolPlan. Run python3 ponder.py after changing a pattern so the crafter positions in each scene match the recipe.

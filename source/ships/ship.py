@@ -1,9 +1,9 @@
-"""Rebuild the Bellwake structure templates with stock Python 3."""
+"""Rebuild the Bellwake structure templates with Python 3, NumPy and Pillow."""
 from pathlib import Path
 from random import Random
 from struct import pack
 import gzip
-import importlib
+
 
 ROOT = Path(__file__).resolve().parents[1] / 'res/data/bellwake/structure/large'
 SHIPS = {'tug': ('salvage_tug', 74041, 3), 'liner': ('ocean_liner_waterline', 85281, 5),
@@ -89,7 +89,10 @@ def nbt(value):
 
 def make(kind):
     s = Ship(SHIPS[kind][1])
-    importlib.import_module(kind).build(s)
+    import shell, rooms
+    chunks=shell.compile_mesh(kind)
+    rooms.fit(s,kind,shell.LENGTH[kind],chunks)
+    shell.install(s,kind,chunks)
     return s
 
 
@@ -118,5 +121,7 @@ def export(kind):
 
 
 if __name__ == '__main__':
+    import shell
     for key in SHIPS:
         export(key)
+    shell.finish()

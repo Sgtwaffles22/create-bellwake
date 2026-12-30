@@ -15,7 +15,7 @@ import static bellwake.RadarModule.*;
 /** The top of the scope is always forward. Both channels share the same metres per pixel. */
 final class RadarDisplay {
     private static final ResourceLocation ART=Bellwake.id("textures/gui/helmet/radar.png");
-    private static final int GOLD=0xffffcf62, MINT=0xff71ffe7, RED=0xffff795f;
+    static final int GOLD=0xffffcf62, MINT=0xff71ffe7, RED=0xffff795f;
     private static final int RADIUS=42;
     private static List<Mob> mobs=List.of();
     private static int mode;
@@ -40,6 +40,20 @@ final class RadarDisplay {
         mode=next;
     }
 
+    static int contacts(Player p){
+        int mask=0;
+        if((mode&ORE)!=0){
+            var hits=ores(p);
+            if(hits!=null)for(var hit:hits)
+                if(hit.pos().distSqr(p.blockPosition())<=ORE_RANGE*ORE_RANGE){mask|=RadarAudio.MINERAL;break;}
+        }
+        if((mode&MOB)!=0)for(var m:mobs)
+            if(visible(p,m))mask|=danger(m)?RadarAudio.DANGER:RadarAudio.ANIMAL;
+        return mask;
+    }
+
+    static int channels(){return mode;}
+
     private static List<OreRadar.Deposit> ores(Player p){
         var reading=OreRadar.READINGS.get(p);
         if(reading==null || p.tickCount-reading.tick()>OreRadar.PERIOD+10
@@ -58,33 +72,37 @@ final class RadarDisplay {
         return Math.round(delta.length())+"m Y"+(rise>=0?"+":"")+rise;
     }
 
-    private static void mark(Helmet.Canvas g,int cx,int cy,double sin,double cos,Vec3 d,int shape){
+    static void mark(Helmet.Canvas g,int cx,int cy,double sin,double cos,Vec3 d,int shape){
         int x=cx+right(d.x,d.z,sin,cos),y=cy+down(d.x,d.z,sin,cos);
         g.sprite(ART,x-4,y-4,9,9,112+shape*10,112,9,9,224,144);
     }
 
-    private static void highlight(Helmet.Canvas g,int cx,int cy,double sin,double cos,Vec3 d){
+    static void highlight(Helmet.Canvas g,int cx,int cy,double sin,double cos,Vec3 d){
         if(d==null)return;
         int x=cx+right(d.x,d.z,sin,cos),y=cy+down(d.x,d.z,sin,cos);
         g.sprite(ART,x-7,y-7,15,15,144,112,15,15,224,144);
     }
 
-    private static void row(Helmet.Canvas g,int x,int y,int shape,String label,String info,int color){
+    static void row(Helmet.Canvas g,int x,int y,int shape,String label,String info,int color){
         g.sprite(ART,x,y,136,15,0,128,136,15,224,144);
         g.sprite(ART,x+3,y+3,9,9,112+shape*10,112,9,9,224,144);
         g.text(label,x+15,y+3,info.isEmpty()?113:67,9,color);
         if(!info.isEmpty())g.text(info,x+85,y+3,47,9,0xffe7ede1);
     }
 
-    static void draw(PoseStack pose,Helmet.Canvas g,Player p,int height,float partial){
-        if(mode==0)return;
-        int cx=77,cy=height-139;
+    static void dial(PoseStack pose,Helmet.Canvas g,int cx,int cy,float time){
         g.sprite(ART,cx-56,cy-56,112,112,0,0,112,112,224,144);
         pose.pushPose();
         pose.translate(cx,cy,0);
-        pose.mulPose(Axis.ZP.rotationDegrees((p.tickCount%60+partial)*6));
+        pose.mulPose(Axis.ZP.rotationDegrees(time*6));
         g.sprite(ART,-56,-56,112,112,112,0,112,112,224,144);
         pose.popPose();
+    }
+
+    static void draw(PoseStack pose,Helmet.Canvas g,Player p,int height,float partial){
+        if(mode==0)return;
+        int cx=77,cy=height-139;
+        dial(pose,g,cx,cy,p.tickCount%60+partial);
         double yaw=Math.toRadians(p.getViewYRot(partial)),sin=Math.sin(yaw),cos=Math.cos(yaw);
         Vec3 origin=p.getPosition(partial);
         int y=cy+56;

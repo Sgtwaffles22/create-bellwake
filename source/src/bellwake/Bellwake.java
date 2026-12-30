@@ -15,7 +15,6 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.api.stress.BlockStressValues;
-import com.simibubi.create.AllItems;
 import com.simibubi.create.content.equipment.armor.BacktankUtil;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
@@ -73,10 +72,15 @@ public final class Bellwake {
         ()->new RescueTank.Module(RESERVE.get()));
     static final DeferredBlock<Relay> RELAY = BLOCKS.register("pressure_relay", Relay::new);
     static final DeferredItem<BlockItem> RELAY_ITEM = ITEMS.registerSimpleBlockItem(RELAY);
+    private static final java.util.Map<String, Supplier<? extends Block>> METALS = new java.util.LinkedHashMap<>();
     private static final List<DeferredItem<BlockItem>> PLATING = List.of(
         "iron", "rusted", "ivory", "ochre", "verdigris"
-    ).stream().map(name -> ITEMS.registerSimpleBlockItem(BLOCKS.register(name + "_plating", () ->
-        new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5f, 6f))))).toList();
+    ).stream().map(name -> {
+        var block = BLOCKS.register(name + "_plating", () ->
+            new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5f, 6f)));
+        METALS.put(name, block);
+        return ITEMS.registerSimpleBlockItem(block);
+    }).toList();
 
     static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath("bellwake",path); }
 
@@ -94,13 +98,6 @@ public final class Bellwake {
                 // Registration order keeps the four pieces of each suit together.
                 for (var piece : PIECES) output.accept(piece.get());
                 output.accept(RELAY_ITEM.get());
-                // Build fresh, full tanks using Create's current capacity settings.
-                // Limit these extra variants to this tab so Create retains its own search entries.
-                for (var tank : List.of(AllItems.COPPER_BACKTANK, AllItems.NETHERITE_BACKTANK)) {
-                    var stack = new ItemStack(tank.get());
-                    stack.set(AllDataComponents.BACKTANK_AIR, BacktankUtil.maxAir(stack));
-                    output.accept(stack, CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-                }
                 for (var plating : PLATING) output.accept(plating.get());
                 for (var tool : TOOLS) output.accept(tool.get());
                 output.accept(REINFORCED.get());
@@ -121,6 +118,8 @@ public final class Bellwake {
         Dredgeback.register(bus);
         NeoForge.EVENT_BUS.addListener(PneumaticDrill::speed);
         MetalWreck.register(bus);
+        WreckSection.register(METALS);
+        FleetHull.register(METALS);
         BLOCKS.register(bus);
         PARTICLES.register(bus);
         ITEMS.register(bus);

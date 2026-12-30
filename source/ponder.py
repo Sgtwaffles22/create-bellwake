@@ -222,3 +222,46 @@ for x in (2,4):
     s.put(x,3,3,'shaft',axis='x',waterlogged='true')
 s.put(1,3,3,'cogwheel',axis='x',waterlogged='true')
 s.write('relay')
+
+# Cutaway shelf, open wreck lane and a separate face for the drill.
+for name in ('ore_radar','mob_radar','pneumatic_drill'):
+    s=Set(7)
+    for x in range(1,6):
+        for y in range(1,5):
+            s.put(x,y,6,'minecraft:'+('light_blue' if y>2 else 'blue')+'_stained_glass')
+    if name=='ore_radar':
+        for x in range(1,6):
+            for z in range(1,6):
+                s.put(x,1,z,'minecraft:copper_ore' if (x,z) in ((4,1),(5,1),(4,2)) else 'minecraft:stone')
+                s.put(x,2,z,'minecraft:andesite')
+                if z>=4:s.put(x,3,z,'minecraft:prismarine_bricks')
+    elif name=='mob_radar':
+        for x in range(1,6):
+            s.put(x,1,5,'bellwake:rusted_plating')
+        for x in (1,5):
+            for y in (2,3):s.put(x,y,5,'bellwake:verdigris_plating')
+        s.put(5,1,4,'minecraft:barrel',facing='up')
+    else:
+        for x in (1,2):
+            for z in (2,3,4):
+                for y in (1,2):
+                    s.put(x,y,z,'minecraft:deepslate_iron_ore' if (x,y,z)==(2,2,3) else 'minecraft:deepslate')
+    s.write(name)
+
+# Use the actual machine recipes to lay out the crafter faces in the tutorial.
+import json
+for tool in ('pneumatic_drill','sonar','hydraulic_claw','repair_fork'):
+    recipe=Path(__file__).parent / ('res/data/bellwake/recipe/mechanical_'+tool+'.json')
+    rows=json.loads(recipe.read_text())['pattern']
+    s=Set()
+    for j,row in enumerate(rows):
+        for i,symbol in enumerate(row):
+            if symbol!=' ':
+                s.put(3-i,3-j,2,'mechanical_crafter',facing='north',pointing=('right','down','left')[i])
+    s.put(2,1,2,'depot')
+    s.put(0,3,2,'cogwheel',axis='z')
+    s.put(0,3,3,'shaft',axis='z')
+    s.put(0,3,4,'creative_motor',facing='north')
+    s.put(0,2,4,'minecraft:cut_copper')
+    s.put(0,1,4,'minecraft:polished_deepslate')
+    s.write('mechanical_'+tool)

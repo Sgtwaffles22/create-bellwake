@@ -42,6 +42,7 @@ final class RadarScreen extends Screen {
     }
 
     private void choose(int mask){
+        HelmetAudio.play(minecraft.getSoundManager(),DiveAudio.SELECT.get(),.40f,mask==0?.84f:1);
         PacketDistributor.sendToServer(new Signals.RadarMode(mask));
         onClose();
     }

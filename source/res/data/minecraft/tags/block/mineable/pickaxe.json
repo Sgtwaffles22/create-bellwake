@@ -6,6 +6,8 @@
     "bellwake:ivory_plating",
     "bellwake:ochre_plating",
     "bellwake:verdigris_plating",
-    "bellwake:emergency_ascent"
+    "bellwake:emergency_ascent",
+    "#bellwake:wreck_sections",
+    "#bellwake:fleet"
   ]
 }

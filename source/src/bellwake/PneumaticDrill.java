@@ -42,7 +42,9 @@ final class PneumaticDrill extends PickaxeItem {
             && Diving.spend(p,1)){
             var center=pos.getCenter();
             server.sendParticles(ParticleTypes.BUBBLE,center.x,center.y,center.z,8,.28,.22,.28,.045);
-            if(!p.isSilent())server.playSound(null,pos,DiveAudio.DRILL_CHIP.get(),SoundSource.PLAYERS,.6f,.94f+p.getRandom().nextFloat()*.12f);
+            if(!p.isSilent())server.playSound(null,pos,
+                (state.is(net.neoforged.neoforge.common.Tags.Blocks.ORES)?DiveAudio.DRILL_ORE:DiveAudio.DRILL_CHIP).get(),
+                SoundSource.PLAYERS,.6f,.94f+p.getRandom().nextFloat()*.12f);
         }
         return super.mineBlock(stack,level,state,pos,user);
     }

@@ -72,7 +72,7 @@ public final class Visor {
         if(!swim && !grounded && s==Suit.LINEMAN && Math.abs(y)<.08)return 0;
         return y;
     }
-    private record Surface(GuiGraphics g,Font font) implements Helmet.Canvas {
+    record Surface(GuiGraphics g,Font font) implements Helmet.Canvas {
         public void sprite(ResourceLocation sheet,int x,int y,int w,int h,int u,int v,int sw,int sh,int tw,int th){
             g.blit(sheet,x,y,w,h,(float)u,(float)v,sw,sh,tw,th);
         }

@@ -298,5 +298,47 @@
     "sounds": [
       "bellwake:auger/brake"
     ]
+  },
+  "radar.switch": {
+    "subtitle": "subtitles.bellwake.radar.switch",
+    "sounds": [
+      "bellwake:radar/switch"
+    ]
+  },
+  "radar.sweep": {
+    "subtitle": "subtitles.bellwake.radar.sweep",
+    "sounds": [
+      "bellwake:radar/sweep"
+    ]
+  },
+  "radar.ore": {
+    "subtitle": "subtitles.bellwake.radar.ore",
+    "sounds": [
+      "bellwake:radar/ore"
+    ]
+  },
+  "radar.life": {
+    "subtitle": "subtitles.bellwake.radar.life",
+    "sounds": [
+      "bellwake:radar/life"
+    ]
+  },
+  "radar.threat": {
+    "subtitle": "subtitles.bellwake.radar.threat",
+    "sounds": [
+      "bellwake:radar/threat"
+    ]
+  },
+  "auger.ore": {
+    "subtitle": "subtitles.bellwake.auger.ore",
+    "sounds": [
+      "bellwake:auger/ore"
+    ]
+  },
+  "auger.stall": {
+    "subtitle": "subtitles.bellwake.auger.stall",
+    "sounds": [
+      "bellwake:auger/stall"
+    ]
   }
 }

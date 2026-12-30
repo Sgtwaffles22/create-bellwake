@@ -1,4 +1,4 @@
-# Create: Bellwake 1.7.1-beta.2 · Suit radar and wreck patrols
+# Create: Bellwake 1.7.1-beta.5 · Five new ship models
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
@@ -15,6 +15,8 @@ The lower-left dial turns with you. The top is straight ahead. The inner ring is
 | Ore | Gold diamond | Within 12 blocks, including buried blocks and Create zinc. A sweep runs every two seconds. Nearby blocks of the same ore share a marker. |
 | Ordinary mob | Teal dot | Within 24 blocks. The list refreshes four times per second and markers follow movement. |
 | Monster or Dredgeback | Red triangle | Takes priority over ordinary mobs. A Dredgeback can still be neutral. |
+
+The selector clicks when you choose a mode. A low sweep marks activation. Listen for a high ping for ore, one soft blip for ordinary mobs and two lower blips for threats. A contact type stays quiet while it remains present. Oxygen and depth warnings silence radar cues. Adjust the sound level under Players.
 
 Each channel shows up to 12 contacts. Mob radar uses creatures tracked by your client, excluding players and mobs invisible to you. Ore radar uses the common `c:ores` block tag in loaded chunks. The handheld sonar still finds wrecks and caches independently.
 
@@ -44,6 +46,8 @@ Natural Dredgebacks spawn alone on the seabed outside a generated Bellwake hull,
 Guards walk the perimeter about five blocks from the hull. They can reverse course if terrain blocks the route. A guard breaks off pursuit beyond 24 blocks from its ship and returns to the nearest part of the patrol. It remembers its ship across saves. Older free-roaming divers remain in the world. Eggs and commands still work away from wrecks. To test a patrol, use an egg on the seabed five blocks out from the side of a generated metal ship.
 
 ### Using the drill
+
+A metallic crack signals an ore break. A sputter when you try to drill means you need a charged backtank. The emergency pack cannot power the drill.
 
 Equip the Pneumatic Drill in your main hand. The brass cuff seats on your forearm and the auger hangs low like the Dredgeback’s. Hold the mining button against submerged stone to brace and spin up. The rotating shaft reaches full speed in about 0.4 seconds. Listen for the motor, rock impacts and the air release as you stop. Adjust these sounds under **Players**. Use F5 to watch your diver carry and raise the drill.
 
@@ -92,6 +96,13 @@ In your inventory, hover over an item and hold the Ponder key, **W** by default.
 | Any Bellwake diving helmet | Fitting Engineer’s Goggles |
 | Any Bellwake armor piece | Understanding depth and pressure |
 | Emergency Ascent Module | Making an emergency ascent |
+| Ore Radar Module | Finding a buried vein with Ore Radar |
+| Mob Radar Module | Reading contacts on Mob Radar |
+| Pneumatic Drill | Mining underwater with the Pneumatic Drill |
+| Pneumatic Drill | Building a Pneumatic Drill |
+| Handheld Sonar | Building a Handheld Sonar |
+| Hydraulic Claw | Building a Hydraulic Claw |
+| Repair Fork | Building a Repair Fork |
 | Handheld Sonar | Following a Handheld Sonar bearing |
 | Hydraulic Claw | Prying open doors and hatches |
 | Repair Fork | Switching circuits with the Repair Fork |
@@ -106,7 +117,7 @@ The first page on each armor piece shows its suit in action. Watch the diver’s
 | Lineman | 104 / 115 m | 1,080 / 1,200 m |
 | Breaker | 113 / 125 m | 1,620 / 1,800 m |
 
-Each diving tool opens its own lesson first. Advance one page to see the shared cargo hatch lesson. In the Sonar example, **Cache 6m  R45°  Y-2** means the barrel is about six blocks away. Turn right until the visor reads **AHEAD**, then look two blocks below eye level. The animation pauses between steps. In the world, each scan lasts nine seconds.
+Each diving tool opens its own lesson first. Advance one page for the Mechanical Crafter layout. The sonar, claw and fork also have a third page on the shared cargo hatch. In the Sonar example, **Cache 6m  R45°  Y-2** means the barrel is about six blocks away. Turn right until the visor reads **AHEAD**, then look two blocks below eye level. The animation pauses between steps. In the world, each scan lasts nine seconds.
 
 The two incomplete assemblies also open their respective manufacturing lessons. The depth cutaway illustrates relative depths. Read your visor for the actual limit in the current world.
 
@@ -123,9 +134,9 @@ The installation is permanent. A second pair cannot be installed. The Deployer b
 
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.1-beta.2.jar**. Keep just one Bellwake JAR. Install 1.7.1-beta.2 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.1-beta.5.jar**. Keep just one Bellwake JAR. Install 1.7.1-beta.5 and Create on both client and server. Existing Bellwake armor retains its item IDs.
 2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Create: Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
-3. In Creative, take a fully charged copper or netherite backtank from the **Create: Bellwake** tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
+3. In Creative, search for **Backtank** to find Create’s copper and netherite backtanks. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. The smaller frame puts depth beside oxygen and the lamp switch beneath depth. The display shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
 5. Craft a tool or take one from Creative. Right-click to use a tool or press **V**. The key chooses a tool in your main hand first, then checks your offhand. If you hold two tools, swap hands with **F** to select the other one. Each tool type has its own cooldown.
 6. Press **N** to switch the helmet light. Rebind the keys in Options → Controls → Key Binds → Create: Bellwake.
@@ -285,9 +296,21 @@ Hold **W** over a helmet or Pressure-Resistant Glass and select **Replacing crac
 
 ## Finding a wreck
 
+The salvage tug uses the original prototype model. The other four wrecks have new shells shaped around their own hull lines. Inside each ship, Minecraft blocks form decks, bulkheads and working compartments. Mine a section of the exterior with an iron pickaxe to open a hole and salvage plating. These sections stay out of the Creative tab. Allow some clearance around sloping surfaces and railings because collision follows stepped boxes.
+
+| Wreck | Length | Exterior details |
+| --- | ---: | --- |
+| Salvage tug | 63 | Ribbed hull, circular fenders and a lattice crane |
+| Ocean liner | 109 | Tapered bow, three funnels, lifeboats and broken davits |
+| Petrel | 71 | Rounded pressure hull, twin periscopes and diving planes |
+| Spindle | 89 | Two open cable drums with a broken aft flange and a stern roller |
+| Marigold | 75 | Red paddle wheels, a missing port section and gallery supports |
+
+Back up your world before upgrading. Older versions lack the new section blocks. Restore the backup if you need to go back to an earlier build.
+
 **All five wrecks are unlit.** Natural daylight can reach the deck, portholes and hull breaches. Bring a helmet and press **N** before entering the enclosed compartments. A wreck’s Pressure Relays still control hatches, but their indicators stay dark. A relay that you craft or place yourself still lights up when powered.
 
-New wrecks check the floor across the hull, including the carved ocean floor in The Long Descent 3.9.2. Earlier wrecks keep their original layout and height. To see the fix for floating hulls, explore an ocean where the ships have yet to generate.
+New wrecks check the floor across the hull, including the carved ocean floor in The Long Descent 3.9.5. Earlier wrecks keep their original layout and height. To see the fix for floating hulls, explore an ocean where the ships have yet to generate.
 
 With structure generation enabled, explore **new ocean chunks** in the Overworld. Previously explored seabeds stay as they were. Back up an existing world before changing mods. The tug needs enough water above its stack. The liner only appears in deep ocean biomes. All five need a fairly level patch of seabed. Long stretches of shallow water can be empty.
 
@@ -299,11 +322,11 @@ With cheats or operator permission, use any of these commands and head for the r
     /locate structure bellwake:salvage_tug
     /locate structure bellwake:ocean_liner
 
-On seed **0** in a fresh Normal world with the versions above, try the submarine at X −344, Z −1384, the cable layer at X 1816, Z −1256 or the steamer at X 1160, Z −1208. Terrain and structure mods can change these sites.
+On seed **0** in a fresh Normal world with the versions above, try the submarine at X −1384, Z −344, the cable layer at X 1816, Z −1256, the steamer at X 1160, Z −1208, the tug at X −616, Z −1383 or the liner at X −1928, Z 3544. Terrain and structure mods can change these sites.
 
 Handheld Sonar detects Bellwake wrecks within 48 blocks of the hull bounds when the center chunk is loaded. You can ping a ship from either end and follow the marker to its center, even when that marker is more than 48 blocks away. The other three contacts show nearby containers. Keep enough air for the return journey. The interiors are flooded, including the cabins and the purser’s vault.
 
-Each new ship has an iron cargo hatch. Use the Repair Fork on its adjacent relay or the Hydraulic Claw on the hatch. Leave it open until you swim back out. All three books hint at a future city. You can read them in any order. The city does not generate in this build.
+Each new ship has an iron hatch. Use the Repair Fork on its adjacent relay or the Hydraulic Claw on the hatch. Leave it open until you swim back out. All three books hint at a future city. You can read them in any order. The city does not generate in this build.
 
 ### Petrel · Survey submarine
 
@@ -319,11 +342,11 @@ Follow a red paddle wheel aft to the broken gallery. The checkerboard ballroom h
 
 ### Salvage tug
 
-Look for a 63-block hull with a yellow wheelhouse, striped stack and a crane over the stern hatch. The tear below the wheelhouse opens into the engine room. Two deck hatches give other routes inside. The three chests are in the forward hold, the engine room and the bridge. Use a Repair Fork on the Pressure Relay across from the twin boilers to move the inspection flap.
+Look for a 63-block hull with a yellow wheelhouse, striped stack and a crane over the stern hatch. Swim in through the torn side or a deck opening. A shaft near the forward bulkhead leads up to the bridge. The three chests are in the forward hold, the engine room and the bridge. Use a Repair Fork on the Pressure Relay across from the twin boilers to move the inspection flap.
 
 ### Ocean liner
 
-Look below the bridge on the port side of the 109-block liner. Follow the lower row of portholes to a short chain and a red coral fan. Between them is a gap three blocks wide and two blocks high, just under the dark trim at the ship’s original waterline. The whole ship is submerged. Swim straight in over the mosaic floor, then rise through the flooded atrium to the upper galleries.
+Look below the bridge on the port side of the 109-block liner. Follow the lower row of portholes to a hanging cable and a patch of coral. Between them is a gap three blocks wide and two blocks high, just under the dark trim at the ship’s original waterline. The whole ship is submerged. Swim straight in over the mosaic floor, then rise through the flooded atrium to the upper galleries.
 
 The ship has a forward cargo well, a raised bridge, a dining saloon, six passenger cabins and a boiler room. A second rupture opens directly into the machinery on the opposite side. The five chests include a provisions locker and a purser’s vault.
 
@@ -353,9 +376,9 @@ The chests roll their contents when opened. They do not refill. Mine the ship’
 
 Press **E** in Creative mode and look for the Sounder helmet tab labeled **Create: Bellwake**. If your modpack has several pages of tabs, use the arrows above the inventory to find it.
 
-The first twelve slots contain Sounder, Breaker and Lineman, each in helmet, chestplate, leggings and boots order. The Pressure Relay comes next, followed by two full Create backtanks. Carry a tank in your regular inventory and leave the Bellwake chestplate equipped. Next come five hull plating blocks and the three handheld tools, followed by the two plates, four manufacturing components, a charged Emergency Ascent Module, the Pneumatic Drill, the Dredgeback Spawn Egg and the Creative Inspection Module for a total of 33 slots. The two unfinished assemblies only appear during production. The tools also appear under Tools & Utilities.
+The tab contains 33 Bellwake items. The first twelve slots hold the Sounder, Breaker and Lineman suits, each arranged from helmet to boots. The Pressure Relay and five hull plating blocks come next, followed by the Sonar, Hydraulic Claw, Repair Fork, two plate tiers and four manufacturing components. The last six slots hold the charged Emergency Ascent Module, Pneumatic Drill, Dredgeback Spawn Egg, both radar modules and Creative Inspection Module. The two unfinished assemblies only appear during production.
 
-Creative mode supplies unlimited air. To test the gauge and alarm, take a tank and switch to Survival before diving.
+Creative mode supplies unlimited air. To test the oxygen gauge and alarm, search for **Backtank** in the Creative inventory. Carry a charged Create backtank in your inventory, keep the Bellwake chestplate equipped and switch to Survival before diving.
 
 ## Darkness inside a wreck
 
@@ -484,10 +507,26 @@ The Clutch and Gearshift are alternative setups. The relay controls the transmis
 
 ## Crafting
 
-Pick up a Create shaft to unlock the three shaped tool recipes. Use a crafting table and read each row from left to right. A dash marks a slot to leave empty.
+### Mechanical Crafters
+
+All four tools have dedicated Create recipes. Face the crafters and read each row from left to right. Leave out the crafter wherever you see a dash. Point each outside arrow toward the middle of its row. Both center arrows point down. Put a Depot under the bottom center crafter and drive the wall from the side with a cogwheel.
+
+| Tool | Top row | Bottom row |
+|---|---|---|
+| Pneumatic Drill | Brass Sheet / Mechanical Drill / Brass Sheet | – / Reinforced Plate / Shaft |
+| Handheld Sonar | Brass Ingot / Compass / Brass Ingot | – / Prismarine Crystals / Shaft |
+| Hydraulic Claw | Iron Ingot / Piston / Iron Ingot | Andesite Alloy / Shaft / Andesite Alloy |
+| Repair Fork | Copper Sheet / Electron Tube / Copper Sheet | – / Shaft / – |
+
+These recipes work even when **Allow Regular Crafting in Crafter** is disabled. Each tool's second Ponder page walks through its layout. The drill and sonar use five crafters each, the claw uses six and the fork uses four.
+
+### Crafting table
+
+Pick up a Create Shaft to unlock the sonar, claw and fork recipes. Pick up a Mechanical Drill to unlock the Pneumatic Drill. The table recipes use the same ingredients arranged in three rows.
 
 | Tool | Top row | Middle row | Bottom row |
 |---|---|---|---|
+| Pneumatic Drill | – / mechanical drill / – | brass sheet / reinforced plate / brass sheet | – / shaft / – |
 | Handheld Sonar | – / compass / – | brass ingot / prismarine crystals / brass ingot | – / shaft / – |
 | Hydraulic Claw | iron ingot / – / iron ingot | andesite alloy / piston / andesite alloy | – / shaft / – |
 | Repair Fork | copper sheet / – / copper sheet | – / electron tube / – | – / shaft / – |
@@ -504,6 +543,9 @@ Equip the following set, charge a Create backtank and enter Survival. Swap sound
     /give @s bellwake:sounder_boots
     /give @s create:copper_backtank
     /give @s bellwake:pressure_relay
+    /give @s bellwake:ore_radar
+    /give @s bellwake:mob_radar
+    /give @s bellwake:pneumatic_drill
     /give @s bellwake:sonar
     /give @s bellwake:hydraulic_claw
     /give @s bellwake:repair_fork
