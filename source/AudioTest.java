@@ -15,6 +15,19 @@ class AudioTest {
     static InputStream asset(String path){
         return Objects.requireNonNull(AudioTest.class.getResourceAsStream("/assets/bellwake/"+path),path);
     }
+    static double stepInterval(Suit suit,double speed,int minimum){
+        var feet=new DiveAudio.Stride();
+        int first=-1,last=-1,count=0;
+        for(int tick=0;tick<=500;tick++){
+            if(!feet.step(suit,tick*speed,0))continue;
+            if(first<0)first=tick;
+            else test(tick-last>=minimum,"early footfall "+suit);
+            last=tick;
+            count++;
+        }
+        test(count>=20,"missing footfalls "+suit);
+        return (double)(last-first)/(count-1);
+    }
     public static void main(String[] args)throws Exception{
         JsonObject events=load("sounds.json"), lang=load("lang/en_us.json");
         Set<Integer> seen=new HashSet<>();
@@ -72,8 +85,15 @@ class AudioTest {
             var feet=new DiveAudio.Stride();
             for(int i=0;i<60;i++)test(!feet.step(s,0,0),"stationary");
             test(!feet.step(s,20,20),"teleport");
-            test(feet.step(s,21,20),"walking");
+            test(feet.step(s,21.1,20),"walking");
             test(!feet.step(s,22,20),"rapid repeat");
+            double stride=switch(s){case SOUNDER->1.02;case BREAKER->.89;case LINEMAN->.96;};
+            int minimum=s==Suit.BREAKER?10:8;
+            double walking=stepInterval(s,.06,minimum);
+            test(Math.abs(walking-stride/.06)<.04,"walking cadence "+s);
+            test(stepInterval(s,.25,minimum)==minimum,"fast cadence "+s);
+            System.out.printf(Locale.ROOT,"PASS %s footsteps average %.2f ticks at 0.06 blocks/tick, minimum %d ticks%n",
+                s,walking,minimum);
         }
         System.out.println("PASS breathing intervals, no stationary steps or teleport impacts and capped step rate");
     }

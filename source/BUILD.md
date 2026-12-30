@@ -13,7 +13,7 @@ The game-server test runs in check/ with its own temporary world. Test classes a
 
 To repackage edited Blockbench geometry, keep the original top-level limb names, pivots, 512 × 512 atlases and unrotated UVs. Save standalone textures alongside the six .bbmodel files. From the root of the complete pack, use Python 3 and a new destination name
 
-    python3 source/repack.py models bellwake-1.21.1-1.4.2.jar my-bellwake.jar
+    python3 source/repack.py models bellwake-1.21.1-1.5.3.jar my-bellwake.jar
 
 The script updates the first-person meshes, wearable meshes and shared textures. Rebuild preview renders and icons separately if you change their appearance.
 
@@ -43,7 +43,7 @@ Respiration.java synchronizes bubble bursts with the regulator. Signals.java sen
 
 Headlamps.java stores the server-authorized switch on the helmet using vanilla item custom data. Clients receive changes through the normal equipment synchronization. Signals.java accepts the switch press on protocol version 4. The wearer must have a Bellwake helmet equipped. The helmet model uses the prefix `Lamp lens / ` on the emissive head cubes. Keep those names when repacking. LampArt.java can regenerate both switch icons.
 
-Beam.java defines distances, angular limits and RGB intensity. LampRenderer.java runs the world lighting pass at AFTER_LEVEL and before the hand render. HullShadows.java samples loaded chunks for secondary views. The depth pass reconstructs the currently visible surface, so the local first-person beam needs no extra block scans. The core shader is in res/assets/bellwake/shaders/core.
+Beam.java defines distances, angular limits and RGB intensity. LampRenderer.java runs the world lighting pass at AFTER_LEVEL and before the hand render. HullShadows.java samples loaded chunks for secondary views. The depth pass reconstructs the currently visible surface, so the local first-person beam needs no extra block scans. The core shader is in res/assets/bellwake/shaders/core. LampRenderer sets the Underwater uniform from the camera fluid. The underwater shader uses depth derivatives to shade very dark surfaces within the beam.
 
 After building, bash render-test.sh includes the switchable mesh tests. On Linux, bash gltest.sh runs the optional offscreen test. It requires a JDK with JNI headers, gcc, EGL headers and Mesa software OpenGL. The small native helper creates a surfaceless context for the test only. It is excluded from the game JAR. To generate the optional test scene and compare the world renders, use a working directory inside source with g++ and libpng available.
 
@@ -53,3 +53,21 @@ After building, bash render-test.sh includes the switchable mesh tests. On Linux
     bash gltest.sh check/demo
 
 The raw comparison frames are off.png, SOUNDER.png, BREAKER.png and LINEMAN.png.
+
+## Metal wrecks
+
+New wrecks use `salvage_tug.nbt` and `ocean_liner_waterline.nbt` in `res/data/bellwake/structure/large`. The adjacent `ocean_liner.nbt` belongs to 1.5.2. Keep it and both templates one level above so saved starts can finish placing their original hulls. Wrecks generate after seagrass, letting explicit water keep relays and walkways clear. To edit the ships, change `ships/tug.py` or `ships/liner.py`. Both scripts use local X across the beam, Y above the keel and Z along the ship, starting at the bow. Explicit water clears sediment from flooded spaces. Missing positions preserve the original terrain. Rebuild the templates with Python 3 from this directory.
+
+    python3 ships/ship.py
+    python3 ships/check.py
+    bash build.sh
+    bash ocean-test.sh
+    OCEAN_TEST_SEED=42 bash ocean-test.sh
+    OCEAN_TEST_SEED=271828 bash ocean-test.sh
+
+The geometry check follows the curve of the port hull around the atrium and checks both restored deck edges. The ocean test creates an isolated temporary server under `check/` with normal Overworld terrain and structures. It locates and inspects both ships, verifies the 3 × 2 entrance and the surrounding hull in the generated orientation, checks chunk references and saved starts, scans with Sounder, tests both vault controls, checks navigable water paths and unpacks each loot table. The test checks both ships for block light emission before, during and after relay activation. Look for `OCEAN TESTS PASSED`. Run the regular suit tests separately. Keep only the current mod JAR in build/ and check/mods/.
+
+MetalWreck.java fits the bounding box to a sampled seabed and checks nearby vanilla placement grids before accepting a site. Structure IDs, biome filters and placement spacing are under `res/data/bellwake/worldgen`. Loot weights and book text live in `res/data/bellwake/loot_table/chests`. The `bellwake:wrecks` tag includes the two vessels and both vanilla shipwreck types. To regenerate the five hull textures from their original palettes, run `java PlatingArt.java`.
+
+
+Ship relays use `bellwake:pressure_relay[indicator=false,lit=false]`. The existing `lit` flag is the redstone contact. The `indicator` flag controls the model and light emission independently, defaulting to true on player-placed relays. Wrecks use false so that operating a hatch cannot illuminate the room.

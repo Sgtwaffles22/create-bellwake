@@ -4,6 +4,7 @@ uniform sampler2D Depth;
 uniform sampler2D Hull;
 uniform mat4 InvViewProj;
 uniform int Count;
+uniform int Underwater;
 uniform mat4 Beam0;
 uniform mat4 Beam1;
 uniform mat4 Beam2;
@@ -48,9 +49,17 @@ void main(){
     vec4 source=texture(Scene,uv);
     fragColor=source;
     float z=texture(Depth,uv).r;
-    if(z>=1.0 || Count<=0)return;
+    if(Count<=0)return;
     vec4 h=InvViewProj*vec4(2.0*uv-1.0,2.0*z-1.0,1.0);
     vec3 p=h.xyz/h.w;
+    // Derivatives must be evaluated before pixels outside the cone exit.
+    // Reconstruct surface orientation so even a black floor and wall read differently.
+    float incidence=0.0;
+    if(Underwater!=0){
+        vec3 n=cross(dFdx(p),dFdy(p));
+        incidence=clamp(abs(dot(n,p))*inversesqrt(max(dot(n,n)*dot(p,p),1e-28)),0.0,1.0);
+    }
+    if(z>=1.0)return;
     vec3 gain=lamp(Beam0,p);
     if(Count>1)gain+=lamp(Beam1,p);
     if(Count>2)gain+=lamp(Beam2,p);
@@ -59,6 +68,13 @@ void main(){
     // Lift existing material detail. Limit the effect on daylight and emissive blocks.
     float brightness=dot(source.rgb,vec3(0.213,0.715,0.072));
     gain=min(gain,vec3(1.65))*(1.0-smoothstep(0.20,0.72,brightness));
-    vec3 response=(source.rgb*4.9+0.037)*gain;
+    vec3 material=source.rgb*4.9+0.037;
+    if(Underwater!=0){
+        // The scene already includes the loss of skylight at depth. Illuminate dark
+        // surfaces independently of that loss, retaining low-end texture contrast.
+        vec3 lowLight=vec3(0.11+0.20*incidence)+14.0*source.rgb/(1.0+18.0*source.rgb);
+        material=max(material,lowLight);
+    }
+    vec3 response=material*gain;
     fragColor.rgb=source.rgb+(1.0-source.rgb)*(1.0-exp(-response));
 }

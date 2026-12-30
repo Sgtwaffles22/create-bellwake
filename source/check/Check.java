@@ -132,13 +132,15 @@ public class Check {
     double phase1=(clouds.get(0).getX()-32)/.06;
     double phase2=(clouds.get(1).getX()-32)/.06;
     double interval=(clouds.get(1).getX()-clouds.get(0).getX());
-    ok(interval>.38 && interval<.75 && Math.abs(phase1-Math.round(phase1))>.3 && Math.abs(phase2-Math.round(phase2))>.3,
+    double stride=suit.equals("sounder")?1.02:suit.equals("breaker")?.89:.96;
+    // The two boots are offset by 0.145 blocks in opposite directions.
+    ok(Math.abs(interval+.29-stride)<.06001 && Math.abs(phase1-Math.round(phase1))>.3 && Math.abs(phase2-Math.round(phase2))>.3,
      suit+" alternating boot offsets");
     clouds.clear();walk(w,34.1,50,0);
     w.setOnGround(false);walk(w,34.1,30,-.06);
     w.setOnGround(true);w.setSwimming(true);walk(w,32.3,30,.06);
     ok(clouds.isEmpty(),suit+" no sediment while stopped, off ground or swimming");
-    w.setSwimming(false);w.setShiftKeyDown(true);walk(w,32.3,18,.06);
+    w.setSwimming(false);w.setShiftKeyDown(true);walk(w,32.3,19,.06);
     ok(clouds.size()==1 && clouds.getFirst().getCount()==expected/2,suit+" sneaking halves sediment");
     clouds.clear();w.setItemSlot(EquipmentSlot.HEAD,ItemStack.EMPTY);walk(w,33.4,18,.06);
     ok(clouds.isEmpty(),suit+" no sediment when unsealed");
@@ -209,8 +211,18 @@ public class Check {
   for(String suit:List.of("sounder","breaker","lineman"))
    for(String piece:List.of("helmet","chestplate","leggings","boots"))expected.add("bellwake:"+suit+"_"+piece);
   expected.addAll(List.of("bellwake:pressure_relay","create:copper_backtank","create:netherite_backtank"));
+  for(String finish:List.of("iron","rusted","ivory","ochre","verdigris"))
+   expected.add("bellwake:"+finish+"_plating");
   ok(gear.stream().map(s->BuiltInRegistries.ITEM.getKey(s.getItem()).toString()).toList().equals(expected)
-   && gear.stream().allMatch(s->s.getCount()==1),"Creative tab contains 15 single items in suit, relay and tank order");
+   && gear.stream().allMatch(s->s.getCount()==1),"Creative tab contains 20 single items in suit, relay, tank and plating order");
+  for(var stack:gear.subList(15,20)){
+   var state=((BlockItem)stack.getItem()).getBlock().defaultBlockState();
+   var pick=new ItemStack(Items.IRON_PICKAXE);
+   var drops=Block.getDrops(state,l,BlockPos.ZERO.above(70),null,null,pick);
+   ok(state.is(BlockTags.MINEABLE_WITH_PICKAXE) && pick.isCorrectToolForDrops(state) &&
+    drops.size()==1 && ItemStack.matches(stack,drops.getFirst()),
+    BuiltInRegistries.ITEM.getKey(stack.getItem())+" can be salvaged intact with an iron pickaxe");
+  }
   for(var stack:gear.subList(13,15))
    ok(BacktankUtil.getAir(stack)>0 && BacktankUtil.getAir(stack)==BacktankUtil.maxAir(stack),
     BuiltInRegistries.ITEM.getKey(stack.getItem())+" fully charged from Creative tab");
@@ -309,7 +321,7 @@ public class Check {
     var walker=ready(l,suit); walker.submerge(true);walker.submerge(true);
     walker.setOnGround(true);
     int beforeSteps=heard.size();
-    for(int i=0;i<16;i++){
+    for(int i=0;i<17;i++){
       walker.setPos(32.05+i*.065,90,32.5);
       NeoForge.EVENT_BUS.post(new PlayerTickEvent.Post(walker));
     }
@@ -343,7 +355,9 @@ public class Check {
   l.setBlockAndUpdate(pos,relay.defaultBlockState());
   l.setBlockAndUpdate(pos.east(),Blocks.REDSTONE_LAMP.defaultBlockState());
   ok(Tools.activate(ready(l,"lineman"))&&l.hasNeighborSignal(pos.east())&&l.getBlockState(pos.east()).getValue(RedstoneLampBlock.LIT),"relay powers neighboring lamp");
+  ok(l.getBlockState(pos).getLightEmission(l,pos)==13,"ordinary relay indicator still lights when powered");
   ok(Tools.activate(ready(l,"lineman"))&&!l.hasNeighborSignal(pos.east()),"relay switches off");
+  ok(l.getBlockState(pos).getLightEmission(l,pos)==0,"ordinary relay indicator dark when unpowered");
   l.setBlockAndUpdate(pos,Blocks.COPPER_BULB.defaultBlockState());
   var tech=ready(l,"lineman");
   ok(Tools.activate(tech)&&l.getBlockState(pos).getValue(CopperBulbBlock.LIT)&&BacktankUtil.getAir(tech.getInventory().getItem(8))==52,"repair fork lights bulb for 3");

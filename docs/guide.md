@@ -1,21 +1,67 @@
-# Bellwake Diving Suits 1.4.2
+# Bellwake 1.5.3 · Sunken Ships
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **bellwake-1.21.1-1.4.2.jar**. Keep just one Bellwake JAR. Install 1.4.2 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+1. With the game closed, replace any previous Bellwake JAR with **bellwake-1.21.1-1.5.3.jar**. Keep just one Bellwake JAR. Install 1.5.3 and Create on both client and server. Existing Bellwake armor retains its item IDs.
 2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
 3. In Creative, take a fully charged copper or netherite backtank from the Bellwake tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. It shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
 5. **V** activates the built-in tool. Rebind it in Options → Controls → Key Binds → Bellwake. Use the physical hand in the table. On a right-handed character the right hand is the main hand. Empty the required hand, including any shield or torch. On a left-handed character the hand assignments reverse in inventory.
 6. Press **N** to switch your helmet light on or off. Rebind Toggle helmet light under Options → Controls → Key Binds → Bellwake. The icon below the pressure gauge shows the current key and lights up when the switch is on.
 
+## Finding a wreck
+
+**Both wrecks are unlit in 1.5.3.** Natural daylight can reach the deck, portholes and hull breaches. Bring a helmet and press **N** before entering the enclosed compartments. A wreck’s Pressure Relays still control hatches, but their indicators stay dark. A relay that you craft or place yourself still lights up when powered.
+
+The small waterline entrance appears on newly generated liners. Ships that started generating in an earlier version keep their original layout.
+
+With structure generation enabled, explore **new ocean chunks** in the Overworld. Previously explored seabeds stay as they were. Back up an existing world before changing mods. The tug needs enough water above its stack. The liner only appears in deep ocean biomes. Both need a fairly level patch of seabed. Long stretches of shallow water can be empty.
+
+With cheats or operator permission, use either command and head for the reported X and Z coordinates. Dive from the surface. The command locates the starting chunk, which can be several blocks away from the nearest entrance.
+
+    /locate structure bellwake:salvage_tug
+    /locate structure bellwake:ocean_liner
+
+For a quick dive in a fresh test world, select the normal world type and use seed **271828** with the versions above. The tug is centered at X −696, Z −184, and the liner at X −568, Z −680. To see the new entrance, dive from the surface at X −581, Z −698. At Y 40, face east toward the ship. Other terrain or structure mods can change these sites.
+
+Sounder detects Bellwake wrecks within 48 blocks of the hull bounds when the center chunk is loaded. You can ping a ship from either end and follow the marker to its center, even when that marker is more than 48 blocks away. The other three contacts show nearby containers. Keep enough air for the return journey. The interiors are flooded, including the cabins and the purser’s vault.
+
+### Salvage tug
+
+Look for a 63-block hull with a yellow wheelhouse, striped stack and a crane over the stern hatch. The tear below the wheelhouse opens into the engine room. Two deck hatches give other routes inside. The three chests are in the forward hold, the engine room and the bridge. Use Lineman’s fork on the Pressure Relay across from the twin boilers to move the inspection flap.
+
+### Ocean liner
+
+Look below the bridge on the port side of the 109-block liner. Follow the lower row of portholes to a short chain and a red coral fan. Between them is a gap three blocks wide and two blocks high, just under the dark trim at the ship’s original waterline. The whole ship is submerged. Swim straight in over the mosaic floor, then rise through the flooded atrium to the upper galleries.
+
+The ship has a forward cargo well, a raised bridge, a dining saloon, six passenger cabins and a boiler room. A second rupture opens directly into the machinery on the opposite side. The five chests include a provisions locker and a purser’s vault.
+
+<details>
+<summary>How to enter the purser’s vault</summary>
+
+Swim along the central corridor between the aft cabins. Look down for an iron hatch beside a Pressure Relay, between two strips of ochre plating. Use **V** with Lineman’s left hand empty to energize the relay or Breaker’s right hand empty to pry open the hatch. Descend into the strongroom. Leave the hatch open for your exit. The other four chests are reachable without either tool.
+
+</details>
+
+### What you can recover
+
+| Location | Possible finds |
+|---|---|
+| Cargo hold | Ingots, coal, chains, prismarine crystals, gems |
+| Engine room | Create sheets, shafts, gears, brass, electron tubes, an occasional precision mechanism or Pressure Relay |
+| Bridge | A signed logbook, navigation equipment and chart supplies |
+| Provisions locker | Food, including the occasional golden apple |
+| Purser’s vault | A signed ledger, valuables and a chance of aquatic enchantments, a Coast armor trim or a Heart of the Sea |
+
+The chests roll their contents when opened. They do not refill. Mine the ship’s decorative iron, rusted, ivory, ochre and verdigris plating with a pickaxe to reuse the plates in your builds. Each plate drops itself.
+
 ## Creative inventory
 
 Press **E** in Creative mode and look for the Sounder helmet tab labeled **Bellwake**. If your modpack has several pages of tabs, use the arrows above the inventory to find it.
 
-The first twelve slots contain Sounder, Breaker and Lineman, each in helmet, chestplate, leggings and boots order. The Pressure Relay comes next, followed by two full Create backtanks. Carry a tank in your regular inventory and leave the Bellwake chestplate equipped. The tools are built into the suits. Press **V** with the appropriate hand empty to use one.
+The first twelve slots contain Sounder, Breaker and Lineman, each in helmet, chestplate, leggings and boots order. The Pressure Relay comes next, followed by two full Create backtanks. Carry a tank in your regular inventory and leave the Bellwake chestplate equipped. The last five slots contain hull plating. The tools are built into the suits. Press **V** with the appropriate hand empty to use one.
 
 Creative mode supplies unlimited air. To test the gauge and alarm, take a tank and switch to Survival before diving.
 
@@ -29,9 +75,9 @@ Look at the ocean floor or down a corridor. The beam follows your view. Each hel
 | Breaker | Wide amber floodlight above the grille | 12 blocks |
 | Lineman | Cool white work light above the brass faceplate | 15 blocks |
 
-This is visual lighting. It brightens the visible scene and leaves the world's blocks, light values and mob spawning rules unchanged. You can see other divers' lamps and their beams. Each client draws up to four nearby beams within 32 blocks, prioritizing the camera wearer. Full opaque blocks cast shadows for other viewpoints. Glass, partial blocks and special modded geometry can let light through. Existing fog and water visibility still limit your view. No additional lighting mod is required.
+Underwater, the beam brings out the shape of dark walls and floors at depth. On land it keeps its previous brightness. This is visual lighting. It brightens the visible scene and leaves the world's blocks, light values and mob spawning rules unchanged. You can see other divers' lamps and their beams. Each client draws up to four nearby beams within 32 blocks, prioritizing the camera wearer. Full opaque blocks cast shadows for other viewpoints. Glass, partial blocks and special modded geometry can let light through. Existing fog and water visibility still limit your view. No additional lighting mod is required.
 
-The lamp preview compares the three helmets in the same illustrated wreck. It uses the packaged shader with an offline depth buffer and overlays the Bellwake suits, tools and gauges. The wreck is a test scene and does not generate in the game.
+The offline deep-water comparison shows both lighting versions in the tug’s hold and lets you listen to the old and new footstep timing. The separate lamp GIF compares the three helmets in the same illustrated wreck. It uses the packaged shader with an offline depth buffer and overlays the Bellwake suits, tools and gauges. The wreck is a test scene and does not generate in the game.
 
 ## Bubbles and sediment
 
@@ -59,7 +105,7 @@ Equip four matching pieces and submerge your head. The regulator and reserve ala
 | Breaker | Low bellows and a double valve clunk | Weighted boots with a hydraulic release | Pistons extend, jaws hit and retract |
 | Lineman | Quick valves and a faint motor whine | Light metal heel and buckle rattle | Coils wind up, arc and disengage |
 
-Other players nearby hear footsteps and tools. Steps follow distance traveled on the seabed. Sneaking softens them. Floating, riding and sprint swimming disable them. The tool sound starts when the server accepts an action. Each breathing sound has two variations and each footstep has three. Use Music & Sounds → Players to adjust these effects and enable Show Subtitles for captions.
+Other players nearby hear footsteps and tools. Steps follow distance traveled on the seabed. Since 1.5.2, each step and its sediment puff occur about 12% farther apart at the same walking speed. Pitch, volume and movement speed are unchanged. Sneaking softens them. Floating, riding and sprint swimming disable them. The tool sound starts when the server accepts an action. Each breathing sound has two variations and each footstep has three. Use Music & Sounds → Players to adjust these effects and enable Show Subtitles for captions.
 
 ### Air reserve
 
@@ -114,7 +160,7 @@ Use the usual swim and sprint controls. Hold Jump to rise and Sneak to descend. 
 | Breaker | Right hand · hydraulic claw | 4 s | 1.5 s | +8% swim, +0.80 submerged mining speed, +0.80 knockback resistance |
 | Lineman | Left hand · repair fork | 3 s | 1.25 s | +35% swim, +0.55 submerged mining speed |
 
-**Sounder.** Ping to locate up to four contacts in loaded chunks within 48 blocks. The nearest registered wreck takes priority. Other returns are container blocks such as chests and barrels. Distances and bearings update for nine seconds. Turn left for L or right for R until the display says AHEAD. Y−6 means six blocks below eye level. The scan doesn't read inventory contents. By default it recognizes vanilla shipwrecks and beached wrecks. Additional structures can join the `bellwake:wrecks` structure tag. No new wrecks or cities generate in this release.
+**Sounder.** Ping to locate up to four contacts in loaded chunks within 48 blocks. The nearest registered wreck takes priority. Other returns are container blocks such as chests and barrels. Distances and bearings update for nine seconds. Turn left for L or right for R until the display says AHEAD. Y−6 means six blocks below eye level. The scan doesn't read inventory contents. By default it recognizes the salvage tug, ocean liner, vanilla shipwrecks and beached wrecks. Additional structures can join the `bellwake:wrecks` structure tag.
 
 **Breaker.** Stop sprint-swimming and release Jump to settle to the seabed. Aim directly at a closed iron or copper door or trapdoor within ordinary interaction reach and press V. The claw opens it without destroying the block. Both door halves move together. Normal redstone updates can close it again. The bellwake:hydraulic_hatches block tag can include additional doors with an open property.
 
@@ -145,7 +191,9 @@ Equip the following set, charge a Create backtank and enter Survival. Swap sound
 
 ## Test scope
 
-The 1.4.2 test server built the Creative tab with a non-operator inventory, checked the icon and all 15 entries, and equipped copies of all three suits. Both types of backtank started full. The original Combat and Redstone Blocks entries also passed. The tab has not been visually checked in a running graphical client.
+Normal Overworld tests confirmed a clear swim path through the waterline entrance and a solid hull around it. They located and generated both ships, checked their saved structure data, traced flooded paths to the chests, opened the vault with each tool and rolled the loot. The test also checked block light emission when each ship generated, while its relays were powered and after the hatches closed. Offline previews show the actual ship templates with illustrative seabed, water and ambient daylight. In-game visibility depends on biome, effects and shader settings.
+
+The 1.5.3 test server built the Creative tab with a non-operator inventory, checked the icon and all 20 entries, and equipped copies of all three suits. Both types of backtank started full. The original Combat and Redstone Blocks entries also passed. The tab has not been visually checked in a running graphical client.
 
 The build was tested with the specified Create version in an isolated NeoForge game server using a simulated player. Additional headless checks exercised armor rendering, vertical movement calculations and packet serialization. The visor layout, key binding and multiplayer experience have not been playtested in a graphical client or the full modpack. The equipment uses iron armor durability and protection. Headless tests also sampled every half tick of each tool cycle, including the return to idle and both hand preferences. The final camera and lighting may differ with shaders, FOV settings or other hand-rendering mods.
 

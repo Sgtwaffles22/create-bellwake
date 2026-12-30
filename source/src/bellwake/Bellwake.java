@@ -19,6 +19,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -38,6 +41,11 @@ public final class Bellwake {
     static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("bellwake");
     static final DeferredBlock<Relay> RELAY = BLOCKS.register("pressure_relay", Relay::new);
     static final DeferredItem<BlockItem> RELAY_ITEM = ITEMS.registerSimpleBlockItem(RELAY);
+    private static final List<DeferredItem<BlockItem>> PLATING = List.of(
+        "iron", "rusted", "ivory", "ochre", "verdigris"
+    ).stream().map(name -> ITEMS.registerSimpleBlockItem(BLOCKS.register(name + "_plating", () ->
+        new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5f, 6f))))).toList();
+
     static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath("bellwake",path); }
 
     public Bellwake(IEventBus bus) {
@@ -61,8 +69,10 @@ public final class Bellwake {
                     stack.set(AllDataComponents.BACKTANK_AIR, BacktankUtil.maxAir(stack));
                     output.accept(stack, CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
                 }
+                for (var plating : PLATING) output.accept(plating.get());
             })
             .build());
+        MetalWreck.register(bus);
         BLOCKS.register(bus);
         PARTICLES.register(bus);
         ITEMS.register(bus);

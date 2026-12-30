@@ -1,0 +1,7 @@
+{
+  "type": "bellwake:metal_wreck",
+  "template": "bellwake:large/ocean_liner_waterline",
+  "biomes": "#minecraft:is_deep_ocean",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

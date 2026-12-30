@@ -1,5 +1,10 @@
 {
   "values": [
-    "bellwake:pressure_relay"
+    "bellwake:pressure_relay",
+    "bellwake:iron_plating",
+    "bellwake:rusted_plating",
+    "bellwake:ivory_plating",
+    "bellwake:ochre_plating",
+    "bellwake:verdigris_plating"
   ]
 }

@@ -39,5 +39,10 @@
   "subtitles.bellwake.oxygen.empty": "No suit oxygen",
   "key.bellwake.lamp": "Toggle helmet light",
   "bellwake.lamp.on": "Helmet light on",
-  "bellwake.lamp.off": "Helmet light off"
+  "bellwake.lamp.off": "Helmet light off",
+  "block.bellwake.iron_plating": "Iron Hull Plating",
+  "block.bellwake.rusted_plating": "Rusted Hull Plating",
+  "block.bellwake.ivory_plating": "Ivory Hull Plating",
+  "block.bellwake.ochre_plating": "Ochre Hull Plating",
+  "block.bellwake.verdigris_plating": "Verdigris Hull Plating"
 }

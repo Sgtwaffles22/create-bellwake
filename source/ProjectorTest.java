@@ -25,6 +25,7 @@ public class ProjectorTest {
  static ShaderInstance shader;
  static TextureTarget main,copy;
  static int W=960,H=540;
+ static boolean underwater;
  static void check(boolean ok,String label){if(!ok)throw new AssertionError(label);}
  static void init()throws Exception{
   System.load(Path.of("check/libpreview.so").toAbsolutePath().toString());
@@ -39,7 +40,7 @@ public class ProjectorTest {
   };
   shader=new ShaderInstance(assets,ResourceLocation.parse("bellwake:headlamp"),DefaultVertexFormat.POSITION);
   check(glGetProgrami(shader.getId(),GL_LINK_STATUS)!=0,"link");
-  for(String u:new String[]{"InvViewProj","Count","Beam0","Beam1","Beam2","Beam3"})check(shader.getUniform(u)!=null,"uniform "+u);
+  for(String u:new String[]{"InvViewProj","Count","Underwater","Beam0","Beam1","Beam2","Beam3"})check(shader.getUniform(u)!=null,"uniform "+u);
   System.out.println("PASS Minecraft ShaderInstance compiled and linked the packaged shader and uniforms");
   main=new TextureTarget(W,H,true,false);
   copy=new TextureTarget(W,H,false,false);
@@ -70,6 +71,7 @@ public class ProjectorTest {
   GlStateManager._bindTexture(0);
   shader.safeGetUniform("InvViewProj").set(new Matrix4f(PROJ).invert());
   shader.safeGetUniform("Count").set(lights.length);
+  shader.safeGetUniform("Underwater").set(underwater?1:0);
   for(int i=0;i<lights.length;i++)shader.safeGetUniform("Beam"+i).set(lights[i]);
   LampRenderer.project(main,copy,shader,tex==0?main.getColorTextureId():tex);
   main.bindWrite(true);
@@ -84,6 +86,45 @@ public class ProjectorTest {
  }
  static int center(BufferedImage img){return img.getRGB(W/2,H/2)&0xffffff;}
  static int red(BufferedImage img){return center(img)>>16;}
+ // Render a black-to-gray step wedge at 5 blocks. One sky pixel sits inside
+ // the cone so a broken depth guard cannot pass by virtue of the cone cutoff.
+ static void darkness(){
+  rgb.clear();depth.clear();
+  int[] ramp={0,1,2,4,8,16,25,52,190,240,0};
+  for(int y=0;y<H;y++)for(int x=0;x<W;x++){
+   int i=x-W/2;
+   int c=i>=0&&i<ramp.length?ramp[i]:0;
+   rgb.putInt(c*0x01010100+255);
+   depth.put(i==10?1f:FAR*(5-NEAR)/(5*(FAR-NEAR)));
+  }
+  rgb.flip();depth.flip();
+  underwater=true;
+  var off=draw(0);
+  check(center(off)==0,"no beam when disabled");
+  for(Suit suit:Suit.values()){
+   var beam=Beam.of(suit);
+   var light=beam.uniforms(Vec3.ZERO,look,clear);
+   underwater=false;
+   var dry=draw(0,light);
+   underwater=true;
+   var wet=draw(0,light);
+   int core=center(wet);
+   check(red(wet)>=55 && red(wet)>red(dry)*5,"dark-surface floor "+suit);
+   check(suit==Suit.LINEMAN?(core&255)>red(wet):red(wet)>(core&255),"underwater tint "+suit);
+   int last=-1;
+   for(int i=0;i<8;i++){
+    int r=(wet.getRGB(W/2+i,H/2)>>>16)&255;
+    check(r>last,"shadow contrast "+suit+" value "+ramp[i]);
+    last=r;
+   }
+   for(int i=7;i<=10;i++)check(wet.getRGB(W/2+i,H/2)==dry.getRGB(W/2+i,H/2),"midtones and sky "+suit);
+   check(wet.getRGB(0,0)==off.getRGB(0,0),"dark water off-axis "+suit);
+   check(red(draw(0,beam.uniforms(new Vec3(0,0,16),look,clear)))==0,"dark water range "+suit);
+   System.out.println("PASS "+suit+" underwater at 5 blocks, black surface RGB "+
+      red(wet)+"/"+((core>>8)&255)+"/"+(core&255)+" (original red "+red(dry)+"), shadow contrast, range, edges, sky and highlights");
+  }
+  underwater=false;
+ }
  static void test()throws Exception{
   rgb.clear();depth.clear();
   for(int j=0;j<W*H;j++){rgb.putInt(0x191919ff);depth.put(FAR*(5-NEAR)/(5*(FAR-NEAR)));}
@@ -116,16 +157,24 @@ public class ProjectorTest {
   var own=Beam.of(Suit.LINEMAN).uniforms(Vec3.ZERO,look,clear);
   check(red(draw(map.getId(),own,other))==red(draw(0,own)),"blocked source does not stack");
   check(red(draw(0,own,own,own,own))>red(draw(0,own)),"multiple sources");
+  underwater=true;
+  check(red(draw(map.getId(),other))==25,"wall still occludes underwater");
+  underwater=false;
   map.close();
   System.out.println("PASS multiple lights, intervening wall, unobstructed path, framebuffer and texture sampling");
  }
  public static void main(String[] args)throws Exception{
-  init();test();
+  init();test();darkness();
   if(args.length>0){
    rgb.clear();depth.clear();scene(Path.of(args[0]));
    ImageIO.write(draw(0),"png",new File("off.png"));
-   for(var s:Suit.values())
-    ImageIO.write(draw(0,Beam.of(s).uniforms(Vec3.ZERO,look,clear)),"png",new File(s.name()+".png"));
+   for(var s:Suit.values()){
+    var lamp=Beam.of(s).uniforms(Vec3.ZERO,look,clear);
+    underwater=false;
+    ImageIO.write(draw(0,lamp),"png",new File(s.name()+"-baseline.png"));
+    underwater=true;
+    ImageIO.write(draw(0,lamp),"png",new File(s.name()+".png"));
+   }
   }
   shader.close();main.destroyBuffers();copy.destroyBuffers();
  }

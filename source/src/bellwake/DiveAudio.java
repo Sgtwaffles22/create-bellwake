@@ -59,12 +59,13 @@ final class DiveAudio {
             }
             if(cooldown>0)cooldown--;
             if(delta<.002)return false;
-            double stride=switch(suit){case SOUNDER->.91;case BREAKER->.79;case LINEMAN->.86;};
+            // Space the shared sound and silt impact farther apart as the boots swing.
+            double stride=switch(suit){case SOUNDER->1.02;case BREAKER->.89;case LINEMAN->.96;};
             distance=Math.min(distance+delta,1.25*stride);
             if(distance<stride || cooldown>0)return false;
             distance-=stride;
             left=!left;
-            cooldown=suit==Suit.BREAKER?9:7;
+            cooldown=suit==Suit.BREAKER?10:8;
             return true;
         }
     }

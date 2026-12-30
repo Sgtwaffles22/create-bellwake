@@ -1,6 +1,8 @@
 {
   "values": [
     "minecraft:shipwreck",
-    "minecraft:shipwreck_beached"
+    "minecraft:shipwreck_beached",
+    "bellwake:salvage_tug",
+    "bellwake:ocean_liner"
   ]
 }

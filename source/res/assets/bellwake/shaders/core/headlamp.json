@@ -14,6 +14,14 @@
   ],
   "uniforms": [
     {
+      "name": "Underwater",
+      "type": "int",
+      "count": 1,
+      "values": [
+        0
+      ]
+    },
+    {
       "name": "Count",
       "type": "int",
       "count": 1,

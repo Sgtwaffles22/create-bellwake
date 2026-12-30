@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "bellwake:salvage_tug",
+      "weight": 3
+    },
+    {
+      "structure": "bellwake:ocean_liner",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 22,
+    "separation": 9,
+    "salt": 94307604
+  }
+}

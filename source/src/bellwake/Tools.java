@@ -12,6 +12,8 @@ import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -105,7 +107,7 @@ public final class Tools {
     public static List<Contact> scan(ServerLevel level,BlockPos center) {
         var nearest=new TreeSet<Contact>(Comparator.comparingDouble((Contact c)->center.distSqr(c.position()))
             .thenComparing(Contact::position));
-        Contact wreck=null;
+        var starts=new HashSet<StructureStart>();
         var registry=level.registryAccess().registryOrThrow(Registries.STRUCTURE);
         for(int x=(center.getX()-RANGE)>>4;x<=((center.getX()+RANGE)>>4);x++)
             for(int z=(center.getZ()-RANGE)>>4;z<=((center.getZ()+RANGE)>>4);z++) {
@@ -118,13 +120,32 @@ public final class Tools {
                         if(nearest.size()>4)nearest.pollLast();
                     }
                 }
-                for (var start:chunk.getAllStarts().values()) {
-                    if(!start.isValid() || !registry.wrapAsHolder(start.getStructure()).is(WRECKS))continue;
-                    BlockPos pos=start.getBoundingBox().getCenter();
-                    if(center.distSqr(pos)<=RANGE*RANGE && (wreck==null||center.distSqr(pos)<center.distSqr(wreck.position())))
-                        wreck=new Contact(pos,true);
+                starts.addAll(chunk.getAllStarts().values());
+                // The bow may be in range even when the start chunk is not.
+                // Follow only references to loaded pieces and deduplicate by start.
+                for(var ref:chunk.getAllReferences().entrySet()) {
+                    if(!(ref.getKey() instanceof MetalWreck))continue;
+                    for(long id:ref.getValue()){
+                        var owner=level.getChunkSource().getChunkNow(ChunkPos.getX(id),ChunkPos.getZ(id));
+                        if(owner==null)continue;
+                        var start=owner.getStartForStructure(ref.getKey());
+                        if(start!=null)starts.add(start);
+                    }
                 }
             }
+        Contact wreck=null;
+        double best=Double.POSITIVE_INFINITY;
+        for(var start:starts) {
+            if(!start.isValid() || !registry.wrapAsHolder(start.getStructure()).is(WRECKS))continue;
+            var box=start.getBoundingBox();
+            BlockPos pos=box.getCenter();
+            double distance=start.getStructure() instanceof MetalWreck ?
+                AABB.of(box).distanceToSqr(Vec3.atCenterOf(center)) : center.distSqr(pos);
+            if(distance<=RANGE*RANGE && distance<best){
+                best=distance;
+                wreck=new Contact(pos,true);
+            }
+        }
         var hits=new ArrayList<Contact>();
         if(wreck!=null)hits.add(wreck);
         for(var c:nearest) if(hits.size()<4)hits.add(c);

@@ -14,6 +14,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -84,6 +85,7 @@ public final class LampRenderer {
                 shader.safeGetUniform("Beam"+i).set(beam.uniforms(origin.subtract(eye),forward,grid));
             }
             shader.safeGetUniform("Count").set(count);
+            shader.safeGetUniform("Underwater").set(camera.getFluidInCamera()==FogType.WATER ? 1 : 0);
             shader.safeGetUniform("InvViewProj").set(new Matrix4f(event.getProjectionMatrix()).mul(event.getModelViewMatrix()).invert());
             project(main,scratch,shader,shadows.texture(main.getColorTextureId()));
         }finally{
