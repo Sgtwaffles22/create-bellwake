@@ -23,13 +23,13 @@ final class HelmetWorkshop {
         return Math.clamp(data.copyTag().getInt(CRACKS), 0, STAGES);
     }
 
-    // Record only increases in severity. Equipment sync sends it to the wearer.
-    static boolean strain(ItemStack helmet, Pressure gauge) {
-        if (!gauge.over()) return false;
+    // Return the newly reached stage, or zero if the lens did not change.
+    static int strain(ItemStack helmet, Pressure gauge) {
+        if (!gauge.over()) return 0;
         int stage = 1 + Math.min(STAGES - 1, (gauge.depth() - gauge.limit()) * 20 / gauge.limit());
-        if (stage <= cracks(helmet)) return false;
+        if (stage <= cracks(helmet)) return 0;
         CustomData.update(DataComponents.CUSTOM_DATA, helmet, tag -> tag.putInt(CRACKS, stage));
-        return true;
+        return stage;
     }
 
     static ItemStack reglaze(ItemStack helmet) {

@@ -59,8 +59,13 @@ public record Pressure(int depth, int limit) {
         var suit = Diving.suit(p);
         var gauge = read(p,suit);
         // The glass can crack in Creative for testing. Only sealed suits build strain.
-        if (suit != null && HelmetWorkshop.strain(p.getItemBySlot(EquipmentSlot.HEAD), gauge))
-            p.getInventory().setChanged();
+        if (suit != null) {
+            int stage = HelmetWorkshop.strain(p.getItemBySlot(EquipmentSlot.HEAD), gauge);
+            if (stage > 0) {
+                p.getInventory().setChanged();
+                DiveAudio.crack(p, stage);
+            }
+        }
         if (!gauge.over() || p.isCreative()) {
             EXPOSURE.remove(p);
             return;

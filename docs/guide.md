@@ -1,4 +1,4 @@
-# Create: Bellwake 1.7.0-alpha.11 · Industrial Diving
+# Create: Bellwake 1.7.0-alpha.12 · Industrial Diving
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
@@ -56,7 +56,7 @@ The installation is permanent in this alpha. A second pair cannot be installed. 
 
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.0-alpha.11.jar**. Keep just one Bellwake JAR. Install 1.7.0-alpha.11 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.0-alpha.12.jar**. Keep just one Bellwake JAR. Install 1.7.0-alpha.12 and Create on both client and server. Existing Bellwake armor retains its item IDs.
 2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Create: Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
 3. In Creative, take a fully charged copper or netherite backtank from the **Create: Bellwake** tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. The smaller frame puts depth beside oxygen and the lamp switch beneath depth. The display shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
@@ -191,6 +191,10 @@ If you load an old save underwater, check your depth immediately. Old armor keep
 ## Replacing cracked visor glass
 
 A sealed suit’s visor cracks on the first whole meter past its depth rating, even during the one-second grace period for health damage. New branches spread at 5%, 10%, 15%, 20% and 25% beyond the rating. For a Sounder in The Long Descent the six stages start at **601, 630, 660, 690, 720 and 750 m**.
+
+**Listen for the glass.** Each new stage has its own sound. A small snap grows into a series of sharp cracks as fractures spread. Only the wearer hears it. A sudden drop across several stages plays just the deepest stage. Holding depth, ascending or putting a damaged helmet back on will not repeat the sound. A replacement lens starts fresh.
+
+Adjust **Music & Sounds → Players** to change the volume. With subtitles enabled, look for **Visor glass cracks**, **Cracks spread across visor** and **Visor glass splinters**.
 
 Each helmet remembers its worst stage through ascent, equipment changes and world reloads. Hover over the helmet to check its condition. You can test cracks in Creative. Spectators and incomplete suits never accumulate new cracks. The cracks affect your view only. They leave the seal, oxygen use, armor durability and depth rating unchanged.
 

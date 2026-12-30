@@ -19,6 +19,8 @@ final class DiveAudio {
     static final Supplier<SoundEvent> LOW=sound("oxygen.low"),EMPTY=sound("oxygen.empty");
     static final Supplier<SoundEvent> LIMIT=sound("pressure.limit"), ASCEND=sound("pressure.ascend");
     static final Supplier<SoundEvent> CREAK=sound("pressure.creak");
+    private static final List<Supplier<SoundEvent>> GLASS=java.util.stream.IntStream
+        .rangeClosed(1,HelmetWorkshop.STAGES).mapToObj(i -> sound("pressure.glass_"+i)).toList();
     static final Supplier<SoundEvent> CURRENT=sound("ambient.current"),HULL=sound("ambient.hull"),
         CHAIN=sound("ambient.chain"),VENT=sound("ambient.vent");
     static final Supplier<SoundEvent> DEPLOY=sound("rescue.deploy"), RISE=sound("rescue.rise"),
@@ -29,6 +31,11 @@ final class DiveAudio {
             String key=suit.name().toLowerCase(Locale.ROOT)+".";
             SETS.put(suit,new Set(sound(key+"breath"),sound(key+"step"),sound(key+"tool"),sound(key+"land")));
         }
+    }
+    // Only the wearer hears new damage. Skipped stages never queue a burst of sounds.
+    static void crack(ServerPlayer p,int stage){
+        if(!p.isSilent())
+            p.playNotifySound(GLASS.get(stage-1).get(),SoundSource.PLAYERS,.43f+.045f*stage,1);
     }
     static void tool(ServerPlayer p,Suit suit){
         if(!p.isSilent())p.serverLevel().playSound(null,p.getX(),p.getEyeY()-.45,p.getZ(),

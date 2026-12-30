@@ -235,5 +235,8 @@
   "bellwake.rescue.shallow": "Already at the waterline. Reserve intact.",
   "subtitles.bellwake.pressure.limit": "Suit nears depth limit",
   "subtitles.bellwake.pressure.ascend": "Depth limit exceeded! Ascend!",
-  "subtitles.bellwake.pressure.creak": "Diving suit creaks under pressure"
+  "subtitles.bellwake.pressure.creak": "Diving suit creaks under pressure",
+  "subtitles.bellwake.pressure.glass.hairline": "Visor glass cracks",
+  "subtitles.bellwake.pressure.glass.spread": "Cracks spread across visor",
+  "subtitles.bellwake.pressure.glass.splinter": "Visor glass splinters"
 }

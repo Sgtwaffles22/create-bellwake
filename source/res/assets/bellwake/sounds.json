@@ -159,5 +159,41 @@
       "bellwake:pressure/creak_2",
       "bellwake:pressure/creak_3"
     ]
+  },
+  "pressure.glass_1": {
+    "subtitle": "subtitles.bellwake.pressure.glass.hairline",
+    "sounds": [
+      "bellwake:pressure/glass_1"
+    ]
+  },
+  "pressure.glass_2": {
+    "subtitle": "subtitles.bellwake.pressure.glass.hairline",
+    "sounds": [
+      "bellwake:pressure/glass_2"
+    ]
+  },
+  "pressure.glass_3": {
+    "subtitle": "subtitles.bellwake.pressure.glass.spread",
+    "sounds": [
+      "bellwake:pressure/glass_3"
+    ]
+  },
+  "pressure.glass_4": {
+    "subtitle": "subtitles.bellwake.pressure.glass.spread",
+    "sounds": [
+      "bellwake:pressure/glass_4"
+    ]
+  },
+  "pressure.glass_5": {
+    "subtitle": "subtitles.bellwake.pressure.glass.splinter",
+    "sounds": [
+      "bellwake:pressure/glass_5"
+    ]
+  },
+  "pressure.glass_6": {
+    "subtitle": "subtitles.bellwake.pressure.glass.splinter",
+    "sounds": [
+      "bellwake:pressure/glass_6"
+    ]
   }
 }
