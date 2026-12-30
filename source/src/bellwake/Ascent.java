@@ -94,14 +94,22 @@ public final class Ascent {
         s.lastY=p.getY();
         s.end=p.tickCount+Math.min(1600,80+(int)Math.ceil((surface-p.getEyeY())/2.8));
         p.displayClientMessage(Component.translatable("bellwake.rescue.launch"),true);
-        p.level().playSound(null,p.blockPosition(),DiveAudio.VENT.get(),SoundSource.PLAYERS,1f,.78f);
+        // Bind the release to the diver, who can leave a stationary sound in five ticks.
+        if(!p.isSilent())p.level().playSound(null,p,DiveAudio.DEPLOY.get(),SoundSource.PLAYERS,.88f,1);
         signal(p,true);
         thrust(p,s);
     }
     private static void signal(ServerPlayer p,boolean on){
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new Signals.Lift(p.getId(),on));
     }
-    private static void stop(ServerPlayer p){
+    private static void stop(ServerPlayer p,State s){
+        // Losing water eligibility is normal as the eyes cross the surface. Other
+        // stops (a collision, unsealing, death or a dimension change) stay quiet.
+        if(p.isAlive() && !p.isSilent() && !p.isSpectator() && Diving.suit(p)!=null
+            && s.dimension==p.level().dimension() && Math.abs(p.getEyeY()-s.target)<.25
+            && p.level().getBlockState(BlockPos.containing(p.getX(),s.target,p.getZ())).isAir()){
+            p.level().playSound(null,p.getX(),s.target,p.getZ(),DiveAudio.SURFACE.get(),SoundSource.PLAYERS,.72f,1);
+        }
         DIVERS.remove(p);
         p.setDeltaMovement(Vec3.ZERO);
         p.hurtMarked=true;
@@ -112,7 +120,7 @@ public final class Ascent {
         double remaining=s.target-p.getEyeY();
         double speed=Math.min(SPEED,remaining);
         if(remaining<.05 || !p.level().noBlockCollision(p,p.getBoundingBox().expandTowards(0,speed,0))){
-            stop(p);
+            stop(p,s);
             return;
         }
         p.setDeltaMovement(0,speed,0);
@@ -125,7 +133,7 @@ public final class Ascent {
         var s=DIVERS.get(p);
         if(s!=null && s.end!=0){
             if(!eligible(p) || s.dimension!=p.level().dimension() || p.tickCount>=s.end ||
-                    p.tickCount-s.lastRise>40){stop(p);return;}
+                    p.tickCount-s.lastRise>40){stop(p,s);return;}
             if(p.getY()>s.lastY+.1){s.lastRise=p.tickCount;s.lastY=p.getY();}
             if(p.tickCount%10==0)signal(p,true);
             thrust(p,s);

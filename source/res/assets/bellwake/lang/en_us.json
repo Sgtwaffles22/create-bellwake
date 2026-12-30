@@ -221,5 +221,8 @@
   "bellwake.ponder.suit.text_4": "Equip all four matching pieces. Carry a charged backtank in your inventory.",
   "bellwake.ponder.suit.text_5": "Check the air gauge before diving. The helmet light can be switched with the lamp key (default N).",
   "bellwake.ponder.tag.industrial_diving": "Create: Bellwake",
-  "bellwake.ponder.tag.industrial_diving.description": "Build a suit, charge its air supply and recover cargo from flooded wrecks."
+  "bellwake.ponder.tag.industrial_diving.description": "Build a suit, charge its air supply and recover cargo from flooded wrecks.",
+  "subtitles.bellwake.rescue.deploy": "Emergency pack inflates",
+  "subtitles.bellwake.rescue.rise": "Emergency pack jets rush",
+  "subtitles.bellwake.rescue.surface": "Diver breaks the surface"
 }

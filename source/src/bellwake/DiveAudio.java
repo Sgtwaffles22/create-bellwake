@@ -19,6 +19,8 @@ final class DiveAudio {
     static final Supplier<SoundEvent> LOW=sound("oxygen.low"),EMPTY=sound("oxygen.empty");
     static final Supplier<SoundEvent> CURRENT=sound("ambient.current"),HULL=sound("ambient.hull"),
         CHAIN=sound("ambient.chain"),VENT=sound("ambient.vent");
+    static final Supplier<SoundEvent> DEPLOY=sound("rescue.deploy"), RISE=sound("rescue.rise"),
+        SURFACE=sound("rescue.surface");
     static final Map<Suit,Set> SETS=new EnumMap<>(Suit.class);
     static {
         for(Suit suit:Suit.values()){

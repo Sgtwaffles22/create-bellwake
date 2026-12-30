@@ -49,6 +49,7 @@ public final class HelmetAudio {
         var player=mc.player;
         var manager=mc.getSoundManager();
         if(player!=owner && owner!=null)reset(manager);
+        if(player==null || !mc.isPaused())AscentSound.update(manager,player);
         if(player==null){ocean.reset(manager);Signals.VENTS.clear();return;}
         if(mc.isPaused())return;
         otherDivers(player);

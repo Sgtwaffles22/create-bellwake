@@ -115,5 +115,23 @@
     "sounds": [
       "bellwake:ambient/vent"
     ]
+  },
+  "rescue.deploy": {
+    "subtitle": "subtitles.bellwake.rescue.deploy",
+    "sounds": [
+      "bellwake:rescue/deploy"
+    ]
+  },
+  "rescue.rise": {
+    "subtitle": "subtitles.bellwake.rescue.rise",
+    "sounds": [
+      "bellwake:rescue/rise"
+    ]
+  },
+  "rescue.surface": {
+    "subtitle": "subtitles.bellwake.rescue.surface",
+    "sounds": [
+      "bellwake:rescue/surface"
+    ]
   }
 }
