@@ -1,6 +1,10 @@
-![Bellwake](docs/banner.png)
+![Create: Bellwake](docs/banner.png)
 
-# Bellwake 1.6.0 · The Lost Fleet
+# Create: Bellwake
+
+**Current stable release: 1.6.0 · The Lost Fleet**
+
+Formerly Bellwake, the project now uses the name **Create: Bellwake**. The existing 1.6.0 release retains its original JAR filename and in-game labels; the mod ID remains `bellwake`.
 
 Follow a bronze propeller to the Petrel’s listening post, swim beneath the Spindle’s cable drums or look for the piano in the Marigold’s ruined ballroom. Three new wrecks join the tug and liner in newly generated ocean chunks. Each has a signed book, a sealed cargo locker and a flooded route through the hull.
 
