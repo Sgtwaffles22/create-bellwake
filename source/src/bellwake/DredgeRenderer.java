@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.util.FastColor;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.neoforged.api.distmarker.Dist;
@@ -46,13 +47,29 @@ public final class DredgeRenderer extends MobRenderer<Dredgeback,DredgeRenderer.
     }
 
     static final class Rig extends EntityModel<Dredgeback>{
-        private float phase,stride,spin,brace,look;
+        private float phase,stride,spin,brace,look,windup,thrust,heat;
+
+        private static float ease(float t){
+            t=Mth.clamp(t,0,1);
+            return t*t*(3-2*t);
+        }
         @Override public void setupAnim(Dredgeback mob,float walk,float amount,float age,float yaw,float pitch){
             phase=walk*Dredgeback.GAIT;
             stride=Mth.clamp(amount*3,0,1);
             brace=mob.isAggressive()?1:0;
-            spin=age*(brace>0?1.18f:.065f);
-            look=Mth.clamp(yaw,-25,25)*.34f;
+            // Use the server's clock so newly tracking players see the remaining warning.
+            float t=mob.drillTime(age-mob.tickCount);
+            float hit=Dredgeback.WINDUP, end=hit+Dredgeback.RECOVERY;
+            float load=ease(t/(hit-4));
+            float drive=ease((t-hit+4)/4);
+            float retract=ease((t-hit-2)/(end-hit-2));
+            windup=load*(1-drive);
+            thrust=drive*(1-retract);
+            heat=ease(t/7)*(1-retract);
+            stride*=1-heat;
+            // Four additional turns over the attack. End at the ordinary shaft angle.
+            spin=age*(brace>0?.38f:.065f)+8*Mth.PI*ease(t/end);
+            look=Mth.clamp(yaw,-25,25)*.34f*(1-heat);
         }
         private static void pivot(PoseStack p,float x,float y,float angle){
             p.translate(x/16,-y/16,0);
@@ -63,7 +80,6 @@ public final class DredgeRenderer extends MobRenderer<Dredgeback,DredgeRenderer.
             pose.pushPose();
             pose.translate(0,1.501,0);
             float swing=Mth.cos(phase)*stride;
-            float thrust=Mth.sin(attackTime*Mth.PI);
             // Alternate planted soles. The knee advances over the boot during recovery.
             for(int i=0;i<2;i++){
                 int side=2*i-1;
@@ -77,22 +93,24 @@ public final class DredgeRenderer extends MobRenderer<Dredgeback,DredgeRenderer.
                 part(i+3,pose,out,light,overlay,tint);
                 pose.popPose();
             }
-            pose.translate(0,.048f*swing*swing,0);
-            pose.mulPose(Axis.YP.rotationDegrees(look+swing*4-thrust*15));
-            part(0,pose,out,light,overlay,tint);
+            pose.translate(0,.048f*swing*swing+.045f*windup,0);
+            pose.mulPose(Axis.YP.rotationDegrees(look+swing*4+windup*9-thrust*15));
+            int visor=FastColor.ARGB32.multiply(tint,FastColor.ARGB32.lerp(heat,-1,0xffff2419));
+            for(var face:PARTS.get(0))
+                face.draw(pose.last(),out,light,overlay,face.glow()?visor:tint);
             pose.pushPose();
-            pivot(pose,16,52,13*swing+12*thrust);
+            pivot(pose,16,52,13*swing-19*windup+12*thrust);
             part(6,pose,out,light,overlay,tint);
-            pivot(pose,20,39,-5*brace);
+            pivot(pose,20,39,-5*brace-12*windup);
             part(7,pose,out,light,overlay,tint);
             pose.popPose();
 
             // The gearbox is fixed to the right elbow. Only the teeth and auger turn.
-            pivot(pose,-16,52,-9*swing*(1-thrust)-6*brace-16*thrust);
+            pivot(pose,-16,52,-9*swing*(1-thrust)-6*brace+22*windup-16*thrust);
             part(5,pose,out,light,overlay,tint);
             pose.translate(-20/16f,-39/16f,0);
-            pose.mulPose(Axis.ZP.rotationDegrees(7-31*thrust));
-            pose.mulPose(Axis.XP.rotationDegrees(79-8*brace-11*thrust));
+            pose.mulPose(Axis.ZP.rotationDegrees(7+6*windup-31*thrust));
+            pose.mulPose(Axis.XP.rotationDegrees(79-8*brace-46*windup-11*thrust));
             drill(pose,out,light,overlay,tint,spin,false);
             pose.popPose();
         }

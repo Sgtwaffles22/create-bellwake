@@ -11,6 +11,12 @@ Use a separate test world or a backup. This local build adds a 4.5-block-tall se
 3. Hold the usual mining button with the drill in your main hand and your head underwater. It mines diamond-tier pickaxe blocks, including obsidian. Each normal block mined costs one unit of backtank air plus ordinary breathing and tool wear. Watch the gauge.
 4. The Dredgeback patrols until attacked or a nearby diver mines a pickaxe block within 12 blocks. Any tool can provoke it. Creative and spectator players are safe. Move beyond 24 blocks, leave the water or avoid provoking it again for 20 seconds to end the pursuit.
 
+### Dodging the Dredgeback
+
+Watch for the Dredgeback to plant its boots, draw the drill back and turn its amber visor red. The rising grind gives you 0.8 seconds to move. Swim sideways across its aim, back out of reach or put a solid block between you and the drill. The Dredgeback commits to its initial direction even if you change course.
+
+A direct hit deals 8 damage (four hearts before protection). The drill retracts over 0.6 seconds. Take that opening to put some distance between you and the suit. It cannot begin another windup for two seconds from the start of the last one.
+
 ### Crafting the Pneumatic Drill
 
 | Left | Center | Right |

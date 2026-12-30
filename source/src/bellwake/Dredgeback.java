@@ -6,6 +6,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
@@ -34,7 +38,19 @@ public final class Dredgeback extends PathfinderMob {
     static final Supplier<EntityType<Dredgeback>> TYPE=TYPES.register("dredgeback",() ->
         EntityType.Builder.of(Dredgeback::new,MobCategory.WATER_CREATURE).sized(2.55f,4.5f)
             .eyeHeight(3.6f).clientTrackingRange(10).build("bellwake:dredgeback"));
+    static final int WINDUP=16, RECOVERY=12;
+    private static final EntityDataAccessor<Long> DRILL_START=
+        SynchedEntityData.defineId(Dredgeback.class,EntityDataSerializers.LONG);
     private int calmAt;
+
+    @Override protected void defineSynchedData(SynchedEntityData.Builder data){
+        super.defineSynchedData(data);
+        data.define(DRILL_START,-1L);
+    }
+    float drillTime(float partial){
+        long start=entityData.get(DRILL_START);
+        return start<0?-1:level().getGameTime()-start+partial;
+    }
 
     static void register(IEventBus bus){
         TYPES.register(bus);
@@ -108,9 +124,7 @@ public final class Dredgeback extends PathfinderMob {
     }
 
     @Override protected void registerGoals(){
-        goalSelector.addGoal(1,new MeleeAttackGoal(this,1.12,true){
-            @Override protected int getAttackInterval(){return 32;}
-        });
+        goalSelector.addGoal(1,new DrillGoal());
         // Keep patrolling after the vanilla idle timer passes 100 ticks.
         goalSelector.addGoal(3,new RandomStrollGoal(this,.72,38,false){
             @Override protected Vec3 getPosition(){
@@ -154,20 +168,91 @@ public final class Dredgeback extends PathfinderMob {
         if(hit && !level().isClientSide && source.getEntity() instanceof LivingEntity attacker)provoke(attacker);
         return hit;
     }
+    private boolean pursuing(LivingEntity target){
+        return target!=null && tickCount<calmAt && target.isAlive() && canAttack(target)
+            && distanceToSqr(target)<=24*24 && target.isInWater() && level().getDifficulty()!=Difficulty.PEACEFUL;
+    }
     @Override protected void customServerAiStep(){
         super.customServerAiStep();
-        var target=getTarget();
-        if(target!=null && (tickCount>=calmAt || !target.isAlive() || !canAttack(target)
-                || distanceToSqr(target)>24*24 || !target.isInWater() || level().getDifficulty()==Difficulty.PEACEFUL)){
+        if(getTarget()!=null && !pursuing(getTarget())){
             setTarget(null);
             getNavigation().stop();
         }
         setAggressive(getTarget()!=null);
     }
     @Override protected AABB getAttackBoundingBox(){return super.getAttackBoundingBox().inflate(.65,0,.65);}
-    @Override public boolean doHurtTarget(Entity victim){
-        if(!isInWater() || !victim.isInWater() || !hasLineOfSight(victim))return false;
-        playSound(SoundEvents.GRINDSTONE_USE,.8f,.67f);
-        return super.doHurtTarget(victim);
+
+    /** Approach normally, then plant the boots and commit to a single drilling line. */
+    private final class DrillGoal extends MeleeAttackGoal {
+        private LivingEntity marked;
+        private Vec3 forward;
+        private float heading;
+        private long nextAttack;
+
+        DrillGoal(){super(Dredgeback.this,1.12,true);}
+
+        @Override protected void checkAndPerformAttack(LivingEntity target){
+            long now=level().getGameTime();
+            if(now<nextAttack || !isInWater() || !pursuing(target) || !canPerformAttack(target))return;
+            Vec3 delta=target.position().subtract(position()).multiply(1,0,1);
+            if(delta.lengthSqr()<.001)return;
+            forward=delta.normalize();
+            if(!inLine(target))return;
+            heading=(float)Math.toDegrees(Math.atan2(-forward.x,forward.z));
+            marked=target;
+            nextAttack=now+WINDUP+RECOVERY+12;
+            entityData.set(DRILL_START,now);
+            plant();
+            playSound(SoundEvents.PISTON_CONTRACT,.9f,.58f);
+            playSound(SoundEvents.GRINDSTONE_USE,.8f,.58f);
+        }
+
+        private void plant(){
+            getNavigation().stop();
+            setSpeed(0);
+            setYRot(heading);
+            setYBodyRot(heading);
+            setYHeadRot(heading);
+            getLookControl().setLookAt(getX()+forward.x*3,getEyeY(),getZ()+forward.z*3);
+        }
+
+        private boolean inLine(LivingEntity target){
+            // Only the bit's path at chest height can hit. A low wall can block the
+            // drill even if the 3.6-block-high helmet can still see over it.
+            Vec3 from=position().add(0,1.2,0);
+            Vec3 tip=from.add(forward.scale(2.12));
+            var box=target.getBoundingBox().inflate(.43);
+            if(box.contains(from))return false;
+            var contact=box.clip(from,tip);
+            return contact.isPresent() && level().clip(new ClipContext(from,contact.get(),
+                ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,mob)).getType()==HitResult.Type.MISS;
+        }
+
+        @Override public void tick(){
+            if(marked==null){super.tick();return;}
+            long age=level().getGameTime()-entityData.get(DRILL_START);
+            if(marked!=getTarget() || !pursuing(marked) || !isInWater() || age>=WINDUP+RECOVERY){
+                release();
+                return;
+            }
+            plant();
+            if(age==WINDUP/2)playSound(SoundEvents.GRINDSTONE_USE,.95f,1.24f);
+            if(age==WINDUP){
+                playSound(SoundEvents.PISTON_EXTEND,.95f,.65f);
+                var tip=position().add(forward.scale(2)).add(0,1.25,0);
+                if(level() instanceof ServerLevel server)
+                    server.sendParticles(ParticleTypes.BUBBLE,tip.x,tip.y,tip.z,16,.19,.2,.19,.065);
+                if(isWithinMeleeAttackRange(marked) && inLine(marked) && hasLineOfSight(marked)
+                        && doHurtTarget(marked))playSound(SoundEvents.IRON_GOLEM_ATTACK,.9f,.72f);
+            }
+        }
+        private void release(){
+            marked=null;
+            entityData.set(DRILL_START,-1L);
+        }
+        @Override public void stop(){
+            release();
+            super.stop();
+        }
     }
 }
