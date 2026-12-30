@@ -1,3 +1,5 @@
+![Bellwake](docs/banner.png)
+
 # Bellwake Diving Suits
 
 Explore submerged wrecks with three diving suits powered by Create backtanks. Find a wreck with Sounder’s sonar, pry open a hatch with Breaker, or bring a flooded circuit back online with Lineman.
