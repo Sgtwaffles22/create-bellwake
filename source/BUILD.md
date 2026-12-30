@@ -13,7 +13,7 @@ The game-server test runs in check/ with its own temporary world. Test classes a
 
 To repackage edited Blockbench geometry, keep the original top-level limb names, pivots, 512 × 512 atlases and unrotated UVs. Save standalone textures alongside the six .bbmodel files. From the root of the complete pack, use Python 3 and a new destination name
 
-    python3 source/repack.py models bellwake-1.21.1-1.4.1.jar my-bellwake.jar
+    python3 source/repack.py models bellwake-1.21.1-1.4.2.jar my-bellwake.jar
 
 The script updates the first-person meshes, wearable meshes and shared textures. Rebuild preview renders and icons separately if you change their appearance.
 

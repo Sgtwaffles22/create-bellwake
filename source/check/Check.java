@@ -196,7 +196,44 @@ public class Check {
   diver.tickCount+=5;
   ok(Headlamps.toggle(diver) && Headlamps.lit(diver),"helmet works independently without a tank");
  }
+ static void creativeTabTests(ServerLevel l){
+  var tabs=BuiltInRegistries.CREATIVE_MODE_TAB;
+  var tab=tabs.get(ResourceLocation.parse("bellwake:equipment"));
+  var params=new CreativeModeTab.ItemDisplayParameters(l.enabledFeatures(),false,l.registryAccess());
+  ok(tab!=null && tab.getDisplayName().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents title
+   && title.getKey().equals("itemGroup.bellwake.equipment"),"Bellwake Creative tab registered with translatable title");
+  tab.buildContents(params);
+  ok(tab.shouldDisplay() && ItemStack.matches(tab.getIconItem(),item("bellwake:sounder_helmet")),"Creative tab visible with Sounder helmet icon");
+  var gear=List.copyOf(tab.getDisplayItems());
+  var expected=new ArrayList<String>();
+  for(String suit:List.of("sounder","breaker","lineman"))
+   for(String piece:List.of("helmet","chestplate","leggings","boots"))expected.add("bellwake:"+suit+"_"+piece);
+  expected.addAll(List.of("bellwake:pressure_relay","create:copper_backtank","create:netherite_backtank"));
+  ok(gear.stream().map(s->BuiltInRegistries.ITEM.getKey(s.getItem()).toString()).toList().equals(expected)
+   && gear.stream().allMatch(s->s.getCount()==1),"Creative tab contains 15 single items in suit, relay and tank order");
+  for(var stack:gear.subList(13,15))
+   ok(BacktankUtil.getAir(stack)>0 && BacktankUtil.getAir(stack)==BacktankUtil.maxAir(stack),
+    BuiltInRegistries.ITEM.getKey(stack.getItem())+" fully charged from Creative tab");
+  for(int i=0;i<3;i++){
+   var diver=new Diver(l);
+   for(var stack:gear.subList(i*4,i*4+4))
+    diver.setItemSlot(((ArmorItem)stack.getItem()).getEquipmentSlot(),stack.copy());
+   var supply=gear.get(13+i%2);
+   diver.getInventory().setItem(8,supply.copy());
+   var initial=Oxygen.read(diver);
+   diver.submerge(true);ticks(diver,20);
+   ok(initial.sealed() && initial.level()==100 && Oxygen.read(diver).air()==initial.air()-1
+    && BacktankUtil.getAir(supply)==initial.air(),expected.get(i*4)+" Creative equipment seals and draws air from a copied tank");
+  }
+  var combat=tabs.get(ResourceLocation.parse("minecraft:combat"));
+  var redstone=tabs.get(ResourceLocation.parse("minecraft:redstone_blocks"));
+  combat.buildContents(params);redstone.buildContents(params);
+  ok(gear.subList(0,12).stream().allMatch(s->combat.getDisplayItems().stream().anyMatch(v->ItemStack.matches(s,v)))
+   && redstone.getDisplayItems().stream().anyMatch(v->ItemStack.matches(gear.get(12),v)),
+   "Creative Combat and Redstone Blocks retain all previous Bellwake entries");
+ }
  static void tests(ServerLevel l) throws Exception {
+  creativeTabTests(l);
   lampTests(l);
   var heard=new ArrayList<String>();
   NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.PlayLevelSoundEvent.AtPosition event)->{

@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="bellwake"
-version="1.4.1"
+version="1.4.2"
 displayName="Bellwake Diving Suits"
 description="Sounder, Breaker and Lineman. Create-powered diving equipment, sonar, hydraulic claws and electrical repairs."
 [[dependencies.bellwake]]

@@ -1,17 +1,25 @@
-# Bellwake Diving Suits 1.4.1
+# Bellwake Diving Suits 1.4.2
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **bellwake-1.21.1-1.4.1.jar**. Keep just one Bellwake JAR. Install 1.4.1 and Create on both client and server. Both sides need matching versions for the new lamp switch message. Existing Bellwake armor retains its item IDs.
-2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, find the suits under Combat and the Pressure Relay under Redstone Blocks.
-3. Place a Create copper or netherite backtank on dry ground. Drive its top shaft with rotational power. Pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
+1. With the game closed, replace any previous Bellwake JAR with **bellwake-1.21.1-1.4.2.jar**. Keep just one Bellwake JAR. Install 1.4.2 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
+3. In Creative, take a fully charged copper or netherite backtank from the Bellwake tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. It shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
 5. **V** activates the built-in tool. Rebind it in Options → Controls → Key Binds → Bellwake. Use the physical hand in the table. On a right-handed character the right hand is the main hand. Empty the required hand, including any shield or torch. On a left-handed character the hand assignments reverse in inventory.
 6. Press **N** to switch your helmet light on or off. Rebind Toggle helmet light under Options → Controls → Key Binds → Bellwake. The icon below the pressure gauge shows the current key and lights up when the switch is on.
 
-## Helmet lights in 1.4.1
+## Creative inventory
+
+Press **E** in Creative mode and look for the Sounder helmet tab labeled **Bellwake**. If your modpack has several pages of tabs, use the arrows above the inventory to find it.
+
+The first twelve slots contain Sounder, Breaker and Lineman, each in helmet, chestplate, leggings and boots order. The Pressure Relay comes next, followed by two full Create backtanks. Carry a tank in your regular inventory and leave the Bellwake chestplate equipped. The tools are built into the suits. Press **V** with the appropriate hand empty to use one.
+
+Creative mode supplies unlimited air. To test the gauge and alarm, take a tank and switch to Survival before diving.
+
+## Helmet lights
 
 Look at the ocean floor or down a corridor. The beam follows your view. Each helmet starts with the light off and remembers the switch setting when you remove it. A removed helmet gives no light. A worn helmet works underwater and in dry compartments, even without the other pieces or a charged tank. The switch uses no air and works with both hands occupied.
 
@@ -136,6 +144,8 @@ Equip the following set, charge a Create backtank and enter Survival. Swap sound
     /give @s bellwake:pressure_relay
 
 ## Test scope
+
+The 1.4.2 test server built the Creative tab with a non-operator inventory, checked the icon and all 15 entries, and equipped copies of all three suits. Both types of backtank started full. The original Combat and Redstone Blocks entries also passed. The tab has not been visually checked in a running graphical client.
 
 The build was tested with the specified Create version in an isolated NeoForge game server using a simulated player. Additional headless checks exercised armor rendering, vertical movement calculations and packet serialization. The visor layout, key binding and multiplayer experience have not been playtested in a graphical client or the full modpack. The equipment uses iron armor durability and protection. Headless tests also sampled every half tick of each tool cycle, including the return to idle and both hand preferences. The final camera and lighting may differ with shaders, FOV settings or other hand-rendering mods.
 

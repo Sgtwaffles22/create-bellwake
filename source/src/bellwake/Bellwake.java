@@ -11,6 +11,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import com.simibubi.create.AllDataComponents;
+import com.simibubi.create.AllItems;
 import com.simibubi.create.content.equipment.armor.BacktankUtil;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
@@ -28,6 +30,8 @@ public final class Bellwake {
     static final DeferredRegister<ParticleType<?>> PARTICLES=DeferredRegister.create(Registries.PARTICLE_TYPE,"bellwake");
     static final Supplier<SimpleParticleType> EXHALE=PARTICLES.register("exhale",()->new SimpleParticleType(false){});
     static final Supplier<ParticleType<ColorParticleOption>> SILT=PARTICLES.register("silt",Sediment::type);
+    private static final DeferredRegister<CreativeModeTab> TABS =
+        DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "bellwake");
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("bellwake");
     static final List<DeferredItem<Piece>> PIECES = new ArrayList<>();
 
@@ -43,9 +47,26 @@ public final class Bellwake {
                 PIECES.add(ITEMS.register(suit + "_" + type.getName(), () -> new Piece(suit, type)));
             }
         }
+        TABS.register("equipment", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.bellwake.equipment"))
+            .icon(PIECES.getFirst()::toStack)
+            .displayItems((parameters, output) -> {
+                // Registration order keeps the four pieces of each suit together.
+                for (var piece : PIECES) output.accept(piece.get());
+                output.accept(RELAY_ITEM.get());
+                // Build fresh, full tanks using Create's current capacity settings.
+                // Limit these extra variants to this tab so Create retains its own search entries.
+                for (var tank : List.of(AllItems.COPPER_BACKTANK, AllItems.NETHERITE_BACKTANK)) {
+                    var stack = new ItemStack(tank.get());
+                    stack.set(AllDataComponents.BACKTANK_AIR, BacktankUtil.maxAir(stack));
+                    output.accept(stack, CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+                }
+            })
+            .build());
         BLOCKS.register(bus);
         PARTICLES.register(bus);
         ITEMS.register(bus);
+        TABS.register(bus);
         DiveAudio.EVENTS.register(bus);
         NeoForge.EVENT_BUS.addListener(DiveAudio::tick);
         bus.addListener(Bellwake::setup);
