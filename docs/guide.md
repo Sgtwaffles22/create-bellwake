@@ -331,7 +331,9 @@ This behavior follows The Long Descent’s ocean dive fade setting. Night Vision
 
 Press **N** to switch the lamp on or off. Each helmet remembers its setting. It works underwater and in dry compartments with both hands occupied, even without a complete suit or a charged tank. The lamp uses no air.
 
-All three helmets now use Minecraft's block lighting. A level-14 light follows your gaze up to four blocks ahead. It stops on your side of a wall, container or floor. Light spreads in all directions from that spot and moves in block-sized steps. Turn toward a chest or a Create machine to see its own textures and animation. At a glass window the light stays on your side, and Minecraft determines how much shines through.
+Each helmet keeps a bright level-14 spot up to four blocks ahead. Softer lights follow your aim farther out and to the sides. Sounder has the longest, narrowest beam. Lineman balances width and distance. Breaker spreads the most light across the deck.
+
+Aim at a chest or a Create machine to see its normal textures and animation. Each part of the beam stops on your side of solid surfaces. Minecraft handles the light spreading around corners and through glass. Expect soft edges and block-sized steps as you turn. The three beams share Minecraft's normal light color.
 
 Nearby players with this build can see the light. Each client tracks up to four active helmets within 32 blocks, prioritizing the camera wearer. Taking off the helmet removes its light. The effect is local to the client and never replaces air, water or blocks, so it leaves saved lighting and mob spawning unchanged. The normal water fog and The Long Descent's darkness still apply outside the lit area.
 

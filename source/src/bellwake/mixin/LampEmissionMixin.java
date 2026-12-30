@@ -17,7 +17,7 @@ abstract class LampEmissionMixin implements LampLight.Access {
 
     @Inject(method="getEmission",at=@At("RETURN"),cancellable=true)
     private void bellwake$emit(long pos,BlockState state,CallbackInfoReturnable<Integer> result){
-        if(bellwake$lights.emits(pos) && result.getReturnValueI()<LampLight.LEVEL)
-            result.setReturnValue(LampLight.LEVEL);
+        int lamp=bellwake$lights.emission(pos);
+        if(lamp>result.getReturnValueI())result.setReturnValue(lamp);
     }
 }

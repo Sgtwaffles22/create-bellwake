@@ -96,7 +96,7 @@ Right-click to use a tool or press **V**. The key chooses a tool in your main ha
 
 ## Helmet lights and landing sounds
 
-The local 1.7.1 preview uses Minecraft block lighting for all three helmets. A pool of light follows your gaze up to four blocks ahead and stops at the nearest solid surface. A heavy metal impact plays when you descend onto the ocean floor. Download the [earlier lamp comparison](previews/Bellwake-headlamps.html) and open it in a browser, or [listen to the landings](previews/Bellwake-landings.wav) in Sounder, Lineman and Breaker order.
+The local 1.7.1 preview uses Minecraft block lighting for all three helmets. The bright spot follows your gaze up to four blocks ahead. Sounder reaches farthest, Breaker lights the widest area and Lineman falls in between. A heavy metal impact plays when you descend onto the ocean floor. Download the [earlier lamp comparison](previews/Bellwake-headlamps.html) and open it in a browser, or [listen to the landings](previews/Bellwake-landings.wav) in Sounder, Lineman and Breaker order.
 
 ## Creative inventory
 
