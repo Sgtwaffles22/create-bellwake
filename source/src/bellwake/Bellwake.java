@@ -154,7 +154,8 @@ public final class Bellwake {
                     .withStyle(ChatFormatting.YELLOW));
                 int cracks=HelmetWorkshop.cracks(stack);
                 if(cracks>0){
-                    lines.add(Component.translatable("bellwake.glass.damage",cracks,HelmetWorkshop.STAGES)
+                    lines.add(Component.translatable("bellwake.glass.damage",cracks,HelmetWorkshop.STAGES,
+                        Math.round(100f*cracks/HelmetWorkshop.STAGES))
                         .withStyle(ChatFormatting.RED));
                     lines.add(Component.translatable("bellwake.glass.repair",GLASS.get().getDescription())
                         .withStyle(ChatFormatting.GOLD));

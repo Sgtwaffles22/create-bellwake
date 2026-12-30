@@ -171,7 +171,7 @@ final class WorkshopScenes {
         var helmet=HelmetWorkshop.fitGoggles(stack("breaker_helmet"));
         HelmetWorkshop.strain(helmet,new Pressure(1980,1800));
         w.depot(BASE,helmet);
-        w.note(BASE,"Diving past the limit cracks your visor. Put the damaged helmet on a Depot.",100);
+        w.note(BASE,"Cracked glass leaks air underwater. Put the damaged helmet on a Depot.",100);
         w.scene.idle(103);
         w.apply(BASE,"pressure_glass",HelmetWorkshop.reglaze(helmet),
             "Give the powered Deployer one Pressure-Resistant Glass. Select Use mode.");

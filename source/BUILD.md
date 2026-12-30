@@ -7,13 +7,13 @@ From the `source` directory, set `L` to the absolute client libraries directory,
     source ./setup-env.sh
     bash build.sh
 
-The build writes `build/create-bellwake-1.21.1-1.7.0-alpha.12.jar`. It compiles the Java sources and packages the resources, including the helmet shaders. The optional artwork and model generators below are only needed when changing assets.
+The build writes `build/create-bellwake-1.21.1-1.7.0-alpha.13.jar`. It compiles the Java sources and packages the resources, including the helmet shaders. The optional artwork and model generators below are only needed when changing assets.
 
 To use your own NeoForge project, copy src/bellwake under src/main/java and res under src/main/resources, and include Create on both classpaths.
 
 To repackage edited Blockbench geometry, keep the original top-level limb names, pivots, 512 × 512 atlases and unrotated UVs. Save standalone textures alongside the six .bbmodel files. From the project root, use Python 3 and a new destination name for the edited JAR.
 
-    python3 source/repack.py models source/build/create-bellwake-1.21.1-1.7.0-alpha.12.jar my-bellwake.jar
+    python3 source/repack.py models source/build/create-bellwake-1.21.1-1.7.0-alpha.13.jar my-bellwake.jar
 
 The script updates the first-person meshes, wearable meshes and shared textures. Rebuild preview renders and icons separately if you change their appearance.
 
@@ -24,6 +24,10 @@ The three *_fp.bbmodel files use a right-handed camera coordinate system in sixt
 Mechanism.java defines pivots, easing and lengths. SuitRenderer handles first-person tools and excludes the two tool bones from armor. HeldTools renders the selected mechanism on each player arm using the original limb pivots. Run `java ToolArt.java` to regenerate the three inventory icons. Signals sends the successful tool activation to tracking clients and the user. Animation timing is procedural Java, so the Blockbench files open in their static poses. The optional viewmodels.py source regenerates and overwrites the three *_fp.bbmodel projects from the original models. Run it from source with python3 viewmodels.py ../models only when regenerating the original art.
 
 ## Helmet artwork
+
+Run `java -Djava.awt.headless=true ArmorArt.java` to regenerate the twelve 32 × 32 inventory sprites. Run `java -Djava.awt.headless=true LeakArt.java` for the water overlays and leak indicator. VisorLeak draws animated drops at locations on the edge strips from CrackArt. Keep these coordinates aligned when changing the fracture artwork.
+
+Diving.breathe tracks air debt in sixths of a tick. The existing bellwake.breath field counts whole ticks. The bellwake.fraction field holds the remainder. Oxygen.display estimates time at the current leak rate while the gauge and alarms read actual tank contents.
 
 The frame, air, lamp and depth PNGs under res/assets/bellwake/textures/gui/helmet are ready for build.sh. The optional command java -Djava.awt.headless=true HelmetArt.java regenerates the frames, air gauges and depth atlas. Run java -Djava.awt.headless=true CrackArt.java to regenerate the six visor stages in cracks.png. Each stage occupies two 256 × 432 edge strips. Pressure.java supplies the shared gauge and damage thresholds. The frame is 640 × 360 with 136 × 100 corner slices and a clear center. Each air atlas contains 101 states in row order starting with empty. Each cell is 208 × 76, nine columns across. Helmet.java handles layout, Visor.java draws before the vanilla HUD and Oxygen.java reads synchronized Create data.
 
@@ -70,7 +74,7 @@ NeoForge loads `bellwake.mixins.json` only when the `descent` mod is present. In
 
 Recipes and recipe-book unlocks live under res/data/bellwake/recipe and res/data/bellwake/advancement/recipes. Create compacts two iron sheets and a brass sheet in a basin, then a deployer can apply a sturdy sheet. Regenerate the two inventory icons with python3 plate_art.py. Run python3 rescue_model.py to rebuild the ascent module models, atlas and blockstate variants. Both scripts use Pillow. Run java ModuleArt.java to regenerate the inspection icon. The packaged resources are sufficient for a normal build.
 
-RescueTank extends Create’s BacktankBlock. Bellwake registers its block with the Create backtank block entity, and Ascent spends its independent reserve on the server. Signals uses protocol 6 for the key request and deployed state. HeldTools draws the active pack on the player. Use matching mod versions on client and server.
+RescueTank extends Create’s BacktankBlock. Bellwake registers its block with the Create backtank block entity, and Ascent spends its independent reserve on the server. Signals uses protocol 6 for the key request and deployed state. HeldTools draws the active pack on the player. A successful ascent ends in a single vertical impulse of 1.45 blocks per tick when four blocks above the standing diver are clear. Gravity and drag take over immediately. Use matching mod versions on client and server.
 
 The bellwake.inspection.json configuration includes DeepPlantsMixin for natural kelp and seagrass generation and InspectionLightMixin for the Creative wearer. The optional InspectionFadeMixin in bellwake.mixins.json handles The Long Descent’s fade while inspecting. OceanAudio and AmbientClock use the four prebuilt mono Vorbis cues in res/assets/bellwake/sounds/ambient. These edited Sound effects ship separately from the procedural gear sounds and do not need regeneration.
 

@@ -78,14 +78,20 @@ public final class Diving {
         if (!p.isCreative() && !Ascent.rising(p)) {
             if (air(suppliedTanks(p))<1) return;
             if (!p.level().isClientSide) {
-                // Accumulate across short dips so bobbing cannot create free air.
+                // Keep fractional ticks through short dips and changes of helmet.
+                // The old counter holds whole ticks, so existing dives keep their progress.
                 var state=p.getPersistentData();
-                int ticks=state.getInt("bellwake.breath")+1;
-                if (ticks>=20) {
+                int scale=HelmetWorkshop.STAGES;
+                int stage=HelmetWorkshop.cracks(p.getItemBySlot(EquipmentSlot.HEAD));
+                int units=state.getInt("bellwake.breath")*scale+state.getInt("bellwake.fraction")
+                    +scale+stage;
+                if (units>=20*scale) {
                     if (!spend(p,1)) return;
-                    ticks=0;
+                    units-=20*scale;
                 }
-                state.putInt("bellwake.breath",ticks);
+                state.putInt("bellwake.breath",units/scale);
+                if(units%scale==0)state.remove("bellwake.fraction");
+                else state.putInt("bellwake.fraction",units%scale);
             }
         }
         event.setCanBreathe(true);

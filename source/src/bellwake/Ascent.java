@@ -12,14 +12,13 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** An independent, single-launch air reservoir. Only the server can spend it. */
 public final class Ascent {
     private static final Map<ServerPlayer,State> DIVERS=new WeakHashMap<>();
-    private static final double SPEED=3.4;
+    private static final double SPEED=3.4, BREACH_SPEED=1.45;
     private static final class State {
         // Track which real tank ran dry. Removing the last filled tank next to
         // an empty spare must never spend a rescue charge.
@@ -29,10 +28,12 @@ public final class Ascent {
         double target,lastY;
         net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension;
     }
-    private static boolean eligible(Player p){
+    private static boolean suited(Player p){
         return p.isAlive() && !p.isSpectator() && !p.isPassenger() && !p.isFallFlying()
-            && !p.getAbilities().flying && p.getEyeInFluidType()==NeoForgeMod.WATER_TYPE.value()
-            && Diving.suit(p)!=null;
+            && !p.getAbilities().flying && Diving.suit(p)!=null;
+    }
+    private static boolean eligible(Player p){
+        return p.getEyeInFluidType()==NeoForgeMod.WATER_TYPE.value() && suited(p);
     }
     static boolean rising(Player p){
         if(p instanceof ServerPlayer server){
@@ -115,16 +116,23 @@ public final class Ascent {
     private static void signal(ServerPlayer p,boolean on){
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new Signals.Lift(p.getId(),on));
     }
-    private static void stop(ServerPlayer p,State s){
-        // Losing water eligibility is normal as the eyes cross the surface. Other
-        // stops (a collision, unsealing, death or a dimension change) stay quiet.
-        if(p.isAlive() && !p.isSilent() && !p.isSpectator() && Diving.suit(p)!=null
-            && s.dimension==p.level().dimension() && Math.abs(p.getEyeY()-s.target)<.25
-            && p.level().getBlockState(BlockPos.containing(p.getX(),s.target,p.getZ())).isAir()){
-            p.level().playSound(null,p.getX(),s.target,p.getZ(),DiveAudio.SURFACE.get(),SoundSource.PLAYERS,.72f,1);
-        }
+    private static void stop(ServerPlayer p,State s,boolean surfaced){
         DIVERS.remove(p);
-        p.setDeltaMovement(Vec3.ZERO);
+        double boost=0;
+        if(surfaced){
+            if(!p.isSilent())p.level().playSound(null,p.getX(),s.target,p.getZ(),
+                DiveAudio.SURFACE.get(),SoundSource.PLAYERS,.72f,1);
+            // Allow rescues into small air pockets without firing into the ceiling.
+            // Check the standing box again in case the diver moved sideways.
+            var clearance=p.getBoundingBox().expandTowards(0,4+Math.max(0,1.8-p.getBbHeight()),0);
+            if(p.level().noBlockCollision(p,clearance)){
+                boost=BREACH_SPEED;
+                p.serverLevel().sendParticles(ParticleTypes.SPLASH,p.getX(),s.target,p.getZ(),
+                    36,.42,.18,.42,.24);
+            }
+        }
+        // A single impulse. Vanilla drag, collisions and gravity handle the arc.
+        p.setDeltaMovement(0,boost,0);
         p.hurtMarked=true;
         p.fallDistance=0;
         signal(p,false);
@@ -132,8 +140,8 @@ public final class Ascent {
     private static void thrust(ServerPlayer p,State s){
         double remaining=s.target-p.getEyeY();
         double speed=Math.min(SPEED,remaining);
-        if(remaining<.05 || !p.level().noBlockCollision(p,p.getBoundingBox().expandTowards(0,speed,0))){
-            stop(p,s);
+        if(!p.level().noBlockCollision(p,p.getBoundingBox().expandTowards(0,speed,0))){
+            stop(p,s,false);
             return;
         }
         p.setDeltaMovement(0,speed,0);
@@ -145,8 +153,16 @@ public final class Ascent {
     static void tick(ServerPlayer p){
         var s=DIVERS.get(p);
         if(s!=null && s.end!=0){
-            if(!eligible(p) || s.dimension!=p.level().dimension() || p.tickCount>=s.end ||
-                    p.tickCount-s.lastRise>40){stop(p,s);return;}
+            if(!suited(p) || s.dimension!=p.level().dimension() || p.tickCount>=s.end ||
+                    p.tickCount-s.lastRise>40){stop(p,s,false);return;}
+            double remaining=s.target-p.getEyeY();
+            // Eye submersion can end just before the integer waterline.
+            if(remaining<.05 || p.getEyeInFluidType()!=NeoForgeMod.WATER_TYPE.value()){
+                boolean surfaced=remaining<.55 && remaining> -1.6 &&
+                    p.level().getBlockState(BlockPos.containing(p.getX(),s.target,p.getZ())).isAir();
+                stop(p,s,surfaced);
+                return;
+            }
             if(p.getY()>s.lastY+.1){s.lastRise=p.tickCount;s.lastY=p.getY();}
             if(p.tickCount%10==0)signal(p,true);
             thrust(p,s);

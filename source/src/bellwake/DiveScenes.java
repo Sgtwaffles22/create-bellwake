@@ -159,11 +159,17 @@ final class DiveScenes {
             s.world().modifyEntity(diver,entity -> entity.setPos(escape?2.1:3.5,y,3.5));
             s.idle(1);
         }
-        s.idle(20);
         if(escape) {
-            w.note(surface,"The module stops at the first open air. Pick a safe route and recharge before diving again.",110);
+            for(int i=1;i<=24;i++){
+                double t=i/24.0;
+                double y=4.3+5.6*t*(1-t);
+                s.world().modifyEntity(diver,entity -> entity.setPos(2.1,y,3.5));
+                s.idle(1);
+            }
+            w.note(surface,"With room overhead, the pack blasts you out of the water. Recharge it before diving again.",110);
             s.idle(113);
         } else {
+            s.idle(20);
             w.note(new BlockPos(5,3,3),"LIMIT warns at 90% of your rating. Sounder, Lineman and Breaker have increasing depth limits.",112);
             s.idle(115);
             w.note(new BlockPos(5,1,3),"ASCEND means you are too deep. Rise immediately to avoid pressure damage.",92);

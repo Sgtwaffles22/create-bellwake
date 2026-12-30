@@ -1,4 +1,4 @@
-# Create: Bellwake 1.7.0-alpha.12 · Industrial Diving
+# Create: Bellwake 1.7.0-alpha.13 · Industrial Diving
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
@@ -56,7 +56,7 @@ The installation is permanent in this alpha. A second pair cannot be installed. 
 
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.0-alpha.12.jar**. Keep just one Bellwake JAR. Install 1.7.0-alpha.12 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.0-alpha.13.jar**. Keep just one Bellwake JAR. Install 1.7.0-alpha.13 and Create on both client and server. Existing Bellwake armor retains its item IDs.
 2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Create: Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
 3. In Creative, take a fully charged copper or netherite backtank from the **Create: Bellwake** tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. The smaller frame puts depth beside oxygen and the lamp switch beneath depth. The display shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
@@ -134,7 +134,7 @@ Charge a Create Copper or Netherite Backtank by placing it on dry ground and pow
 
 1. Place the empty module on dry ground. Drive the top shaft until full. Right-click with an empty hand to pick it up. The **Create: Bellwake** Creative tab supplies a charged one.
 2. Carry it loose like a backtank. With a sealed suit underwater, press **K** to launch. Rebind the key in Controls under **Create: Bellwake**. In Survival it also launches when the last connected breathing tank runs dry. Removing a tank does not trigger it.
-3. Keep an open water column above you. A ceiling blocks launch and preserves the charge. Move clear and press K again for a manual attempt. An automatic attempt retries while the empty tank stays connected. The pack lifts you to the first open air above, which can be an air pocket. Pressure damage still applies beyond the suit rating.
+3. Keep an open water column above you. A ceiling blocks launch and preserves the charge. Move clear and press K again for a manual attempt. An automatic attempt retries while the empty tank stays connected. At the first open air, the pack gives you a final upward kick. You burst out of open water and fall back under normal gravity. If an air pocket has less than four blocks of clearance above your standing body, the pack stops at the waterline. Pressure damage still applies beyond the suit rating.
 4. Other players can see the orange cylinders and bubble trail during ascent. The module stays in your inventory after the launch. Refill it to full before the next dive.
 
 A latch snaps and compressed air fills the pack on both manual and automatic launches. The rush of water follows you until the lift ends, and a splash signals that you reached the waterline. Nearby players can hear all three sounds. An interrupted ascent stops the jet sound without a splash. Adjust **Music & Sounds → Players** or enable **Show Subtitles**.
@@ -196,7 +196,11 @@ A sealed suit’s visor cracks on the first whole meter past its depth rating, e
 
 Adjust **Music & Sounds → Players** to change the volume. With subtitles enabled, look for **Visor glass cracks**, **Cracks spread across visor** and **Visor glass splinters**.
 
-Each helmet remembers its worst stage through ascent, equipment changes and world reloads. Hover over the helmet to check its condition. You can test cracks in Creative. Spectators and incomplete suits never accumulate new cracks. The cracks affect your view only. They leave the seal, oxygen use, armor durability and depth rating unchanged.
+Each helmet remembers its worst stage through ascent, equipment changes and world reloads. Hover over the helmet to check its condition. You can test cracks in Creative. Spectators and incomplete suits never accumulate new cracks. While your eyes are underwater in a complete suit, a damaged visor shows **LEAK** beside the lamp. Droplets run down the fractures and water collects at the bottom edge. The water clears on surfacing. The same cracks leak again on your next dive.
+
+Each stage adds one sixth to the normal air cost of underwater breathing. A stage 3 visor uses 50% more air. Stage 6 uses twice as much. With 720 units of air your estimated breathing time falls from 12 minutes to 8 minutes at stage 3 and 6 minutes at stage 6. The helmet tooltip shows the increase rounded to the nearest percent. Tool costs, pressure limits and armor durability stay the same. Creative players can see the leak without spending air. The emergency module keeps its own reserve.
+
+A replacement lens stops the leaks and restores normal air use immediately.
 
 1. Use a Mechanical Press on one Create Framed Glass to make **Pressure-Resistant Glass**.
 2. Put the cracked helmet on a Depot under a powered, downward-facing Deployer. Leave one empty block between the machines.
@@ -351,7 +355,7 @@ Wear any Bellwake helmet in first person to see its frame. Four matching pieces 
 | Breaker | A copper grille with two side guards | An amber piston indicator moves along a 20-segment scale. |
 | Lineman | An octagonal brass port with navy fittings | A blue glass tube fills from the bottom between two copper coils. |
 
-The time in minutes and seconds is the combined supply at normal underwater breathing speed. Using a tool also spends air. The gauge reads the synchronized Create air values and capacities of all connected tanks, including empty tanks and Capacity upgrades. Its scale represents the fraction of total capacity left. Swapping tanks can change both the time and the fraction. The red warning starts at 10%.
+The timer estimates how long your combined air supply will last underwater at the current visor damage stage. Using a tool also spends air. The gauge reads the synchronized Create air values and capacities of all connected tanks, including empty tanks and Capacity upgrades. Its scale represents the fraction of total capacity left. Swapping tanks can change both the time and the fraction. The red warning starts at 10%.
 
 **UNSEALED** means the other three suit pieces are missing or mismatched. **NO TANK** means the suit is sealed and has no connected backtank. **EMPTY** means connected tanks have run out. Check your vanilla breath bubbles and surface. **CREATIVE** displays a full gauge for unlimited breathing.
 
@@ -371,7 +375,7 @@ The sonar dish, piston jaws and electrical contacts animate on successful use in
 
 ## Air and movement
 
-A sealed suit uses one unit of Create air per 20 submerged ticks when you need to breathe. The lowest filled tank drains first, then the next. Capacity enchantments and Create's capacity settings apply. Other Create tools can share the same supply. Surfacing restores your normal breath. Recharge tanks with Create machinery. When the tanks run out the usual Minecraft breath meter takes over, so leave time to resurface. Tools also use air on land. Movement bonuses keep working with an empty tank.
+An intact sealed suit uses one unit of Create air per 20 submerged ticks when you need to breathe. A fully cracked visor uses one unit every 10 ticks. The lowest filled tank drains first, then the next. Capacity enchantments and Create's capacity settings apply. Other Create tools can share the same supply. Surfacing restores your normal breath. Recharge tanks with Create machinery. When the tanks run out the usual Minecraft breath meter takes over, so leave time to resurface. Tools also use air on land. Movement bonuses keep working with an empty tank.
 
 Use the usual swim and sprint controls. Hold Jump to rise and Sneak to descend. The following speed values are bonuses to the NeoForge swim attribute. Actual speed depends on swimming pose, currents, equipment and other effects.
 

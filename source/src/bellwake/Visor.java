@@ -105,6 +105,8 @@ public final class Visor {
         int aqua=0xff81e7d3,gold=0xffffca76,red=0xffff8264;
         boolean creative=oxygen.creative();
         int shade=oxygen.level()>10?aqua:red;
+        boolean leaking=oxygen.sealed() && oxygen.cracks()>0 &&
+            p.getEyeInFluidType()==net.neoforged.neoforge.common.NeoForgeMod.WATER_TYPE.value();
         String time=oxygen.display();
         String name=switch(suit){case SOUNDER->"SOUNDER";case BREAKER->"BREAKER";case LINEMAN->"LINEMAN";};
         String state;
@@ -125,9 +127,11 @@ public final class Visor {
                 RenderSystem.enableBlend();
                 RenderSystem.defaultBlendFunc();
                 var surface=new Surface(g,mc.font);
-                Helmet.glass(surface,width,height,HelmetWorkshop.cracks(p.getItemBySlot(EquipmentSlot.HEAD)));
+                Helmet.glass(surface,width,height,oxygen.cracks());
+                if(leaking)VisorLeak.water(surface,width,height,oxygen.cracks(),p.tickCount);
                 design.draw(surface,width,height,oxygen,state);
                 design.depth(surface,pressure,oxygen.sealed());
+                if(leaking)VisorLeak.warning(surface);
                 boolean lit=Headlamps.lit(p);
                 surface.sprite(lit?ON:OFF,Helmet.LAMP_X,Helmet.LAMP_Y,62,26,0,0,62,26,62,26);
                 String key=LAMP.getTranslatedKeyMessage().getString();
@@ -142,6 +146,7 @@ public final class Visor {
             left=Math.round(20*sx);
         }else{
             if(!oxygen.sealed())return;
+            if(leaking)name+="  LEAK";
             int w=Math.max(137,Math.max(mc.font.width(state)+14,mc.font.width(name)+mc.font.width(time)+28));
             String depth=(pressure.over()?"ASCEND ":pressure.near()?"LIMIT ":"Depth ")+pressure.meters()+"  "+pressure.atmosphere();
             w=Math.max(w,mc.font.width(depth)+14);
