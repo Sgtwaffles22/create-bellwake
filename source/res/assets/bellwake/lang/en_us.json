@@ -224,5 +224,7 @@
   "bellwake.ponder.tag.industrial_diving.description": "Build a suit, charge its air supply and recover cargo from flooded wrecks.",
   "subtitles.bellwake.rescue.deploy": "Emergency pack inflates",
   "subtitles.bellwake.rescue.rise": "Emergency pack jets rush",
-  "subtitles.bellwake.rescue.surface": "Diver breaks the surface"
+  "subtitles.bellwake.rescue.surface": "Diver breaks the surface",
+  "subtitles.bellwake.rescue.blocked": "Emergency ascent blocked",
+  "bellwake.rescue.shallow": "Already at the waterline. Reserve intact."
 }

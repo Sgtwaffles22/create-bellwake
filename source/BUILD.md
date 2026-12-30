@@ -7,13 +7,13 @@ From the `source` directory, set `L` to the absolute client libraries directory,
     source ./setup-env.sh
     bash build.sh
 
-The build writes `build/create-bellwake-1.21.1-1.7.0-alpha.7.jar`. It compiles the Java sources and packages the resources, including the helmet shaders. The optional artwork and model generators below are only needed when changing assets.
+The build writes `build/create-bellwake-1.21.1-1.7.0-alpha.8.jar`. It compiles the Java sources and packages the resources, including the helmet shaders. The optional artwork and model generators below are only needed when changing assets.
 
 To use your own NeoForge project, copy src/bellwake under src/main/java and res under src/main/resources, and include Create on both classpaths.
 
 To repackage edited Blockbench geometry, keep the original top-level limb names, pivots, 512 × 512 atlases and unrotated UVs. Save standalone textures alongside the six .bbmodel files. From the project root, use Python 3 and a new destination name for the edited JAR.
 
-    python3 source/repack.py models source/build/create-bellwake-1.21.1-1.7.0-alpha.7.jar my-bellwake.jar
+    python3 source/repack.py models source/build/create-bellwake-1.21.1-1.7.0-alpha.8.jar my-bellwake.jar
 
 The script updates the first-person meshes, wearable meshes and shared textures. Rebuild preview renders and icons separately if you change their appearance.
 
@@ -31,7 +31,7 @@ The frame, air, lamp and depth PNGs under res/assets/bellwake/textures/gui/helme
 
 The JAR uses the ready-to-play mono Vorbis files in res/assets/bellwake/sounds/gear. No external audio program is required to build or run the mod. The optional python3 design.py command regenerates the original procedural sounds, event manifest, subtitle entries and audio preview. Use python3 landing.py to regenerate the three metal landing sounds. Run the scripts from source/ only if you want to overwrite the bundled sound assets. It needs NumPy and libsndfile with Ogg Vorbis and MP3 support.
 
-The three emergency pack effects in res/assets/bellwake/sounds/rescue are edited mono Vorbis clips from an original Sound recording. Keep these files when regenerating the procedural suit audio. The server sends the deployment and surface events. AscentSound.java follows the existing Lift messages on the client to play one moving loop per active diver.
+The four emergency pack effects in res/assets/bellwake/sounds/rescue are edited mono Vorbis clips from original Sound recordings. The blocked warning is a private Players notification. Keep these files when regenerating the procedural suit audio. The server sends the deployment and surface events. AscentSound.java follows the existing Lift messages on the client to play one moving loop per active diver.
 
 DiveAudio.java registers the events and sends nearby tool and step sounds. HelmetAudio.java plays private sound instances on the client. Regulator.java schedules them using Oxygen.read. Use the existing event names when making a resource pack.
 

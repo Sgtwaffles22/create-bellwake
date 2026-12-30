@@ -24,8 +24,8 @@ public final class Ascent {
         // Track which real tank ran dry. Removing the last filled tank next to
         // an empty spare must never spend a rescue charge.
         ItemStack lastSupply=ItemStack.EMPTY;
-        boolean pending;
-        int nextTry,end,lastRise;
+        boolean autoBlocked;
+        int nextTry,nextWarning,end,lastRise;
         double target,lastY;
         net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension;
     }
@@ -56,7 +56,7 @@ public final class Ascent {
         while(pos.getY()<level.getMaxBuildHeight()-1 && level.getFluidState(pos).is(FluidTags.WATER))
             pos.move(0,1,0);
         double y=pos.getY()+.12;
-        if(!level.getBlockState(pos).isAir() || y-p.getEyeY()<.25)return Double.NaN;
+        if(!level.getBlockState(pos).isAir())return Double.NaN;
         var box=p.getBoundingBox();
         double height=y-p.getEyeY()+Math.max(0,1.8-p.getBbHeight());
         if(!level.noBlockCollision(p,box.expandTowards(0,height,0)))return Double.NaN;
@@ -80,13 +80,26 @@ public final class Ascent {
         }
         double surface=surface(p);
         if(!Double.isFinite(surface)){
-            if(!automatic || !s.pending)p.displayClientMessage(Component.translatable("bellwake.rescue.blocked"),true);
-            s.pending=automatic;
+            // Only an actual obstruction can latch the warning. Automatic retries
+            // keep checking the water column without replaying the alarm.
+            if(!automatic || !s.autoBlocked){
+                p.displayClientMessage(Component.translatable("bellwake.rescue.blocked"),true);
+                if(!p.isSilent() && p.tickCount>=s.nextWarning){
+                    p.playNotifySound(DiveAudio.BLOCKED.get(),SoundSource.PLAYERS,.65f,1);
+                    s.nextWarning=p.tickCount+20;
+                }
+            }
+            if(automatic)s.autoBlocked=true;
+            return;
+        }
+        if(surface-p.getEyeY()<.25){
+            s.autoBlocked=false;
+            if(!automatic)p.displayClientMessage(Component.translatable("bellwake.rescue.shallow"),true);
             return;
         }
         module.set(AllDataComponents.BACKTANK_AIR,0);
         p.getInventory().setChanged();
-        s.pending=false;
+        s.autoBlocked=false;
         s.lastSupply=ItemStack.EMPTY;
         s.target=surface;
         s.dimension=p.level().dimension();
@@ -139,8 +152,16 @@ public final class Ascent {
             thrust(p,s);
             return;
         }
-        if(!eligible(p) || p.isCreative()){
+        if(!eligible(p)){
             DIVERS.remove(p);
+            return;
+        }
+        if(p.isCreative()){
+            // Creative has manual launch only. Retain its warning cooldown.
+            if(s!=null){
+                s.lastSupply=ItemStack.EMPTY;
+                s.autoBlocked=false;
+            }
             return;
         }
         if(charged(p).isEmpty()){DIVERS.remove(p);return;}
@@ -155,10 +176,9 @@ public final class Ascent {
         }
         if(!supply.isEmpty() || !connected){
             s.lastSupply=supply;
-            s.pending=false;
+            s.autoBlocked=false;
             return;
         }
         if(p.tickCount>=s.nextTry)launch(p,s,true);
-        else s.pending=true;
     }
 }

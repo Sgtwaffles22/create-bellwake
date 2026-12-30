@@ -133,5 +133,11 @@
     "sounds": [
       "bellwake:rescue/surface"
     ]
+  },
+  "rescue.blocked": {
+    "subtitle": "subtitles.bellwake.rescue.blocked",
+    "sounds": [
+      "bellwake:rescue/blocked"
+    ]
   }
 }

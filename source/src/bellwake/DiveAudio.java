@@ -20,7 +20,7 @@ final class DiveAudio {
     static final Supplier<SoundEvent> CURRENT=sound("ambient.current"),HULL=sound("ambient.hull"),
         CHAIN=sound("ambient.chain"),VENT=sound("ambient.vent");
     static final Supplier<SoundEvent> DEPLOY=sound("rescue.deploy"), RISE=sound("rescue.rise"),
-        SURFACE=sound("rescue.surface");
+        SURFACE=sound("rescue.surface"), BLOCKED=sound("rescue.blocked");
     static final Map<Suit,Set> SETS=new EnumMap<>(Suit.class);
     static {
         for(Suit suit:Suit.values()){
