@@ -1,33 +1,78 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
-  "pattern": [
-    "BPB",
-    "TMT",
-    "SFS"
-  ],
-  "key": {
-    "B": {
-      "item": "create:brass_sheet"
-    },
-    "P": {
-      "item": "create:precision_mechanism"
-    },
-    "T": {
-      "item": "create:fluid_tank"
-    },
-    "M": {
-      "item": "create:mechanical_pump"
-    },
-    "S": {
-      "item": "create:sturdy_sheet"
-    },
-    "F": {
-      "item": "create:propeller"
-    }
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "bellwake:twin_tank_frame"
   },
-  "result": {
-    "id": "bellwake:emergency_ascent",
-    "count": 1
+  "loops": 1,
+  "results": [
+    {
+      "id": "bellwake:emergency_ascent"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "bellwake:incomplete_emergency_ascent"
+        },
+        {
+          "item": "create:mechanical_pump"
+        }
+      ],
+      "results": [
+        {
+          "id": "bellwake:incomplete_emergency_ascent"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "bellwake:incomplete_emergency_ascent"
+        },
+        {
+          "item": "create:propeller"
+        }
+      ],
+      "results": [
+        {
+          "id": "bellwake:incomplete_emergency_ascent"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "bellwake:incomplete_emergency_ascent"
+        },
+        {
+          "item": "create:precision_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "bellwake:incomplete_emergency_ascent"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "bellwake:incomplete_emergency_ascent"
+        }
+      ],
+      "results": [
+        {
+          "id": "bellwake:incomplete_emergency_ascent"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "bellwake:incomplete_emergency_ascent"
   }
 }

@@ -16,6 +16,9 @@
     },
     {
       "item": "create:brass_ingot"
+    },
+    {
+      "item": "bellwake:reinforced_seal"
     }
   ],
   "result": {

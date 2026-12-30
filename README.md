@@ -1,8 +1,12 @@
 ![Bellwake](docs/banner.png)
 
-# Bellwake 1.7.0-alpha.1 · Industrial Diving
+# Bellwake 1.7.0-alpha.2 · Industrial Diving
 
-**Development build** · Fit Engineer’s Goggles to a Sounder, Lineman or Breaker helmet with a Create Deployer. The upgraded helmet works with Create’s machinery readouts while keeping its lamp, wear and enchantments. See the [installation steps](docs/guide.md#fitting-engineers-goggles). The release branch remains at 1.6.1.
+**Alpha 2** · Make seals in batches of four and assemble helmet lamps and twin-tank frames with Mechanical Crafters. Build a Breaker helmet or a refillable emergency module on a Create assembly line. [View the recipes and routing instructions](docs/guide.md#industrial-manufacturing).
+
+![Bellwake manufacturing recipes](previews/Bellwake-manufacturing.png)
+
+Fit Engineer’s Goggles to a Sounder, Lineman or Breaker helmet with a Create Deployer. The upgraded helmet works with Create’s machinery readouts while keeping its lamp, wear and enchantments. See the [installation steps](docs/guide.md#fitting-engineers-goggles). The release branch remains at 1.6.1.
 
 Build Reinforced Plates with a Mechanical Press and fit Sturdy Sheets with a Deployer. Craft Lineman and Breaker from fresh iron armor and keep your earlier suits. Bring a charged emergency module and press **K** under open water to return to the surface. It also launches automatically when your connected air supply runs out in Survival.
 
@@ -82,11 +86,11 @@ In very dark water the first-person beam restores nearby plating colors and brin
 
 ## Creative inventory
 
-Press **E** in Creative mode and choose the **Bellwake** tab with the Sounder helmet icon. Use the page arrows if your modpack has multiple pages of tabs. Pick any complete suit, the Pressure Relay, and a fully charged copper or netherite Create backtank. Keep the tank in your inventory so the suit chestplate stays equipped. The three tools follow the five hull plating blocks and are followed by the two plates, a charged Emergency Ascent Module and the Creative Inspection Module.
+Press **E** in Creative mode and choose the **Bellwake** tab with the Sounder helmet icon. Use the page arrows if your modpack has multiple pages of tabs. Pick any complete suit, the Pressure Relay, and a fully charged copper or netherite Create backtank. Keep the tank in your inventory so the suit chestplate stays equipped. The three tools follow the five hull plating blocks and are followed by the two plates, four manufacturing components, a charged Emergency Ascent Module and the Creative Inspection Module.
 
 ## First dive
 
-1. Install Create and the file `bellwake-1.21.1-1.7.0-alpha.1.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
+1. Install Create and the file `bellwake-1.21.1-1.7.0-alpha.2.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
 2. Wear all four pieces of one suit. In Survival, charge a copper or netherite backtank with Create machinery, then carry it in your inventory, hotbar, or offhand.
 3. Press **N** to toggle the headlamp. Each helmet remembers its setting. The beam follows your view and uses no air.
 4. Hold a tool and press **V**. All three keys can be rebound under **Controls → Key Binds → Bellwake**.

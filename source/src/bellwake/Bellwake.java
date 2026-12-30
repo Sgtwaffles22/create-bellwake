@@ -12,6 +12,7 @@ import net.minecraft.ChatFormatting;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.AllItems;
@@ -41,6 +42,16 @@ public final class Bellwake {
     static final DeferredItem<InspectionModule> INSPECTION=ITEMS.register("inspection_module",InspectionModule::new);
     static final DeferredItem<Item> REINFORCED=ITEMS.registerSimpleItem("reinforced_plate",new Item.Properties());
     static final DeferredItem<Item> ABYSSAL=ITEMS.registerSimpleItem("abyssal_plate",new Item.Properties());
+    static final List<DeferredItem<Item>> COMPONENTS = List.of(
+        "pressure_glass", "reinforced_seal", "helmet_lamp", "twin_tank_frame"
+    ).stream().map(name -> ITEMS.registerSimpleItem(name, new Item.Properties())).toList();
+
+    // Only the assembly line should create work in progress with valid step data.
+    static final DeferredItem<SequencedAssemblyItem> INCOMPLETE_HELMET = ITEMS.register(
+        "incomplete_breaker_helmet", () -> new SequencedAssemblyItem(new Item.Properties().stacksTo(1)));
+    static final DeferredItem<SequencedAssemblyItem> INCOMPLETE_ASCENT = ITEMS.register(
+        "incomplete_emergency_ascent", () -> new SequencedAssemblyItem(new Item.Properties().stacksTo(1)));
+
     static final List<DeferredItem<DiveTool>> TOOLS=List.of(
         ITEMS.register("sonar",()->new DiveTool(Diving.Suit.SOUNDER,"Sonar",2,120)),
         ITEMS.register("hydraulic_claw",()->new DiveTool(Diving.Suit.BREAKER,"Pry",4,30)),
@@ -86,6 +97,7 @@ public final class Bellwake {
                 for (var tool : TOOLS) output.accept(tool.get());
                 output.accept(REINFORCED.get());
                 output.accept(ABYSSAL.get());
+                for (var component : COMPONENTS) output.accept(component.get());
                 var reserve=ASCENT.toStack();
                 reserve.set(AllDataComponents.BACKTANK_AIR,BacktankUtil.maxAir(reserve));
                 output.accept(reserve);

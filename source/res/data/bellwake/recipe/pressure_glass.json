@@ -1,0 +1,14 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "create:framed_glass"
+    }
+  ],
+  "results": [
+    {
+      "id": "bellwake:pressure_glass",
+      "count": 1
+    }
+  ]
+}

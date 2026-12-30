@@ -9,13 +9,13 @@
       "item": "bellwake:reinforced_plate"
     },
     {
-      "item": "create:andesite_alloy"
-    },
-    {
       "item": "create:electron_tube"
     },
     {
-      "item": "minecraft:glass"
+      "item": "bellwake:helmet_lamp"
+    },
+    {
+      "item": "bellwake:reinforced_seal"
     }
   ],
   "result": {

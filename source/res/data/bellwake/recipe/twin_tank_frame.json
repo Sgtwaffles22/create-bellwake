@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "S": {
+      "item": "create:sturdy_sheet"
+    }
+  },
+  "pattern": [
+    "BB",
+    "TT",
+    "SS"
+  ],
+  "result": {
+    "id": "bellwake:twin_tank_frame",
+    "count": 1
+  },
+  "show_notification": false
+}

@@ -78,5 +78,11 @@
   "item.bellwake.reinforced_plate": "Reinforced Plate",
   "item.bellwake.abyssal_plate": "Abyssal Plate",
   "bellwake.goggles.installed": "Engineer's Goggles installed",
-  "bellwake.goggles.hint": "Fit Engineer's Goggles with a Deployer"
+  "bellwake.goggles.hint": "Fit Engineer's Goggles with a Deployer",
+  "item.bellwake.pressure_glass": "Pressure-Resistant Glass",
+  "item.bellwake.reinforced_seal": "Reinforced Seal",
+  "item.bellwake.helmet_lamp": "Helmet Lamp Assembly",
+  "item.bellwake.twin_tank_frame": "Twin-Tank Frame",
+  "item.bellwake.incomplete_breaker_helmet": "Incomplete Breaker Helmet",
+  "item.bellwake.incomplete_emergency_ascent": "Incomplete Emergency Ascent Module"
 }

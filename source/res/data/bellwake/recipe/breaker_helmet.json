@@ -1,25 +1,94 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "ingredients": [
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "minecraft:iron_helmet"
+  },
+  "loops": 1,
+  "results": [
     {
-      "item": "minecraft:iron_helmet"
-    },
-    {
-      "item": "bellwake:abyssal_plate"
-    },
-    {
-      "item": "create:andesite_alloy"
-    },
-    {
-      "item": "minecraft:piston"
-    },
-    {
-      "item": "minecraft:glass"
+      "id": "bellwake:breaker_helmet"
     }
   ],
-  "result": {
-    "id": "bellwake:breaker_helmet",
-    "count": 1
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "bellwake:incomplete_breaker_helmet"
+        },
+        {
+          "item": "bellwake:abyssal_plate"
+        }
+      ],
+      "results": [
+        {
+          "id": "bellwake:incomplete_breaker_helmet"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "bellwake:incomplete_breaker_helmet"
+        },
+        {
+          "item": "minecraft:piston"
+        }
+      ],
+      "results": [
+        {
+          "id": "bellwake:incomplete_breaker_helmet"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "bellwake:incomplete_breaker_helmet"
+        },
+        {
+          "item": "bellwake:reinforced_seal"
+        }
+      ],
+      "results": [
+        {
+          "id": "bellwake:incomplete_breaker_helmet"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "bellwake:incomplete_breaker_helmet"
+        },
+        {
+          "item": "bellwake:helmet_lamp"
+        }
+      ],
+      "results": [
+        {
+          "id": "bellwake:incomplete_breaker_helmet"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "bellwake:incomplete_breaker_helmet"
+        }
+      ],
+      "results": [
+        {
+          "id": "bellwake:incomplete_breaker_helmet"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "bellwake:incomplete_breaker_helmet"
   }
 }

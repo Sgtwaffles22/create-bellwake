@@ -1,4 +1,4 @@
-# Bellwake 1.7.0-alpha.1 · Industrial Diving
+# Bellwake 1.7.0-alpha.2 · Industrial Diving
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
@@ -13,7 +13,7 @@ The installation is permanent in this alpha. A second pair cannot be installed. 
 
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **bellwake-1.21.1-1.7.0-alpha.1.jar**. Keep just one Bellwake JAR. Install 1.7.0-alpha.1 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+1. With the game closed, replace any previous Bellwake JAR with **bellwake-1.21.1-1.7.0-alpha.2.jar**. Keep just one Bellwake JAR. Install 1.7.0-alpha.2 and Create on both client and server. Existing Bellwake armor retains its item IDs.
 2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
 3. In Creative, take a fully charged copper or netherite backtank from the Bellwake tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. The smaller frame puts depth beside oxygen and the lamp switch beneath depth. The display shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
@@ -22,30 +22,72 @@ The installation is permanent in this alpha. A second pair cannot be installed. 
 
 ## Building a suit
 
-Wear all four pieces of the same suit to seal it. Mixed armor and unprotected divers have a 100 m limit. Deep ratings apply in The Long Descent and other dimensions with a minimum build height of Y −512 or lower.
+Wear all four pieces of the same suit to seal it. The limit for unprotected divers and mixed armor is 100 m. Deep ratings apply when the minimum build height is Y −512 or lower.
 
-| Suit | Standard | Deep | Material per piece | Extra ingredient per piece |
+| Suit | Standard | Deep | Plate per piece | Extra ingredient per piece |
 |---|---:|---:|---|---|
-| Sounder | 105 m | 600 m | 1 Copper Sheet | Prismarine Crystals × 1 |
-| Lineman | 115 m | 1,200 m | 1 Reinforced Plate | 1 Electron Tube |
-| Breaker | 125 m | 1,800 m | 1 Abyssal Plate | 1 Piston |
+| Sounder | 105 m | 600 m | Copper Sheet | Prismarine Crystals |
+| Lineman | 115 m | 1,200 m | Reinforced Plate | Electron Tube |
+| Breaker | 125 m | 1,800 m | Abyssal Plate | Piston |
 
-For each piece, combine the corresponding plain iron armor piece, one Andesite Alloy and both ingredients from its row. Add one Glass block for a helmet or one Brass Ingot for a chestplate. Arrange them anywhere on a crafting table. Use plain iron armor because enchantments do not transfer.
+Use fresh iron armor. Crafting a new suit consumes the iron pieces and does not transfer enchantments. Your existing Bellwake suits stay intact. The recipes require no wreck salvage.
 
-- **Reinforced Plate** — Put two Iron Sheets and one Brass Sheet in a Basin under a powered Mechanical Press. One cycle makes one plate.
-- **Abyssal Plate** — Put a Reinforced Plate on a Depot or belt. Use a powered Deployer holding a Sturdy Sheet to apply it. One cycle makes one plate.
+- **Chestplate, leggings and boots** — Combine the corresponding iron armor piece with one Andesite Alloy, the plate and the extra ingredient from the table. Add one Brass Ingot for a chestplate. Lineman and Breaker also need one Reinforced Seal per piece.
+- **Sounder helmet** — Combine an Iron Helmet, Copper Sheet, Andesite Alloy, Prismarine Crystals and Glass on a crafting table. All four Sounder recipes are unchanged.
+- **Lineman helmet** — Combine an Iron Helmet, Reinforced Plate, Electron Tube, Reinforced Seal and Helmet Lamp Assembly on a crafting table.
+- **Breaker helmet** — Use the assembly line below. A fresh helmet can receive Engineer’s Goggles after the final press.
 
-Pick up the material for a tier to unlock its four armor recipes. A full Lineman set uses eight Iron Sheets and four Brass Sheets for the plating. A full Breaker set uses those same amounts plus four Sturdy Sheets. Both suits start with fresh iron armor. You keep all previously built suits and can manufacture the plates before visiting a wreck.
+## Industrial manufacturing
+
+For one full Lineman or Breaker suit, make four plates of the correct tier, one batch of four seals and one lamp assembly.
+
+| Output | Machine | Inputs |
+|---|---|---|
+| 1 Reinforced Plate | Mechanical Press over a Basin | 2 Iron Sheets and 1 Brass Sheet |
+| 1 Abyssal Plate | Deployer | Apply a Sturdy Sheet to a Reinforced Plate |
+| 1 Pressure-Resistant Glass | Mechanical Press over a Depot or belt | 1 Create Framed Glass, available by stonecutting ordinary glass |
+| 4 Reinforced Seals | Mechanical Mixer over a Basin | 1 Dried Kelp, 1 Slimeball and 1 Iron Sheet. No heat or fluid required |
+
+### Mechanical Crafter layouts
+
+Read each row from the front of the machine. The lamp uses five Mechanical Crafters in a cross. Omit the corners or use Crafter Slot Covers on them. Route the top and both sides toward the center, then point the center down through the bottom slot. Take the output below it.
+
+**Helmet Lamp Assembly**
+
+| Left | Center | Right |
+|---|---|---|
+| — | Brass Sheet | — |
+| Andesite Alloy | Pressure-Resistant Glass | Andesite Alloy |
+| — | Electron Tube | — |
+
+**Twin-Tank Frame**
+
+Point all three left slots toward the right, then point the right column down. Collect the frame under the bottom right slot.
+
+| Left | Right |
+|---|---|
+| Brass Sheet | Brass Sheet |
+| Fluid Tank | Fluid Tank |
+| Sturdy Sheet | Sturdy Sheet |
+
+### Sequenced assembly
+
+Put the starting item on a Depot or belt. Aim powered Deployers down in Use mode and supply the components in order. With a single Deployer, swap the held item between passes. Finish with a Mechanical Press. Both sequences run once, with a guaranteed result. The unfinished item carries progress between stations.
+
+| Station | Breaker helmet | Emergency Ascent Module |
+|---|---|---|
+| Start | Iron Helmet | Twin-Tank Frame |
+| Deployer 1 | Abyssal Plate | Mechanical Pump |
+| Deployer 2 | Piston | Propeller |
+| Deployer 3 | Reinforced Seal | Precision Mechanism |
+| Deployer 4 | Helmet Lamp Assembly | Skip this station |
+| Mechanical Press | Finished Breaker helmet | Empty, reusable module |
+
+The previous table recipes for the Breaker helmet and Emergency Ascent Module have been retired. Already crafted items keep their IDs and functions. The module still costs the original nine Create parts, including the six used in the frame.
 
 ## Emergency ascent
 
-Charge a Create Copper or Netherite Backtank by placing it on dry ground and powering its top shaft. Carry charged tanks in your main inventory, hotbar or offhand and wear your suit chestplate. Bags and shulker boxes disconnect the tanks. The **Emergency Ascent Module** holds a separate reserve. Craft it in this arrangement using only Create items.
-
-| Left | Middle | Right |
-|---|---|---|
-| Brass Sheet | Precision Mechanism | Brass Sheet |
-| Fluid Tank | Mechanical Pump | Fluid Tank |
-| Sturdy Sheet | Propeller | Sturdy Sheet |
+Charge a Create Copper or Netherite Backtank by placing it on dry ground and powering its top shaft. Carry charged tanks in your main inventory, hotbar or offhand and wear your suit chestplate. Bags and shulker boxes disconnect the tanks. The **Emergency Ascent Module** holds a separate reserve.
 
 1. Place the empty module on dry ground. Drive the top shaft until full. Right-click with an empty hand to pick it up. The Bellwake Creative tab supplies a charged one.
 2. Carry it loose like a backtank. With a sealed suit underwater, press **K** to launch. Rebind the key in Controls under Bellwake. In Survival it also launches when the last connected breathing tank runs dry. Removing a tank does not trigger it.
@@ -156,7 +198,7 @@ The chests roll their contents when opened. They do not refill. Mine the ship’
 
 Press **E** in Creative mode and look for the Sounder helmet tab labeled **Bellwake**. If your modpack has several pages of tabs, use the arrows above the inventory to find it.
 
-The first twelve slots contain Sounder, Breaker and Lineman, each in helmet, chestplate, leggings and boots order. The Pressure Relay comes next, followed by two full Create backtanks. Carry a tank in your regular inventory and leave the Bellwake chestplate equipped. Next come five hull plating blocks and the three handheld tools, followed by the two plates, a charged Emergency Ascent Module and the Creative Inspection Module for a total of 27 slots. The tools also appear under Tools & Utilities.
+The first twelve slots contain Sounder, Breaker and Lineman, each in helmet, chestplate, leggings and boots order. The Pressure Relay comes next, followed by two full Create backtanks. Carry a tank in your regular inventory and leave the Bellwake chestplate equipped. Next come five hull plating blocks and the three handheld tools, followed by the two plates, four manufacturing components, a charged Emergency Ascent Module and the Creative Inspection Module for a total of 31 slots. The two unfinished assemblies only appear during production. The tools also appear under Tools & Utilities.
 
 Creative mode supplies unlimited air. To test the gauge and alarm, take a tank and switch to Survival before diving.
 

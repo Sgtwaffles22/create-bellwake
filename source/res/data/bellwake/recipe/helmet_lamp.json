@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "G": {
+      "item": "bellwake:pressure_glass"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    }
+  },
+  "pattern": [
+    " B ",
+    "AGA",
+    " E "
+  ],
+  "result": {
+    "id": "bellwake:helmet_lamp",
+    "count": 1
+  },
+  "show_notification": false
+}
