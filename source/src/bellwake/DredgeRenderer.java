@@ -34,11 +34,11 @@ public final class DredgeRenderer extends MobRenderer<Dredgeback,DredgeRenderer.
     private static void part(int i,PoseStack pose,VertexConsumer out,int light,int overlay,int tint){
         for(var face:PARTS.get(i))face.draw(pose.last(),out,light,overlay,tint);
     }
-    static void drill(PoseStack pose,VertexConsumer out,int light,int overlay,int tint,float angle,boolean grip){
+    static void drill(PoseStack pose,VertexConsumer out,int light,int overlay,int tint,float angle,boolean cuff){
         pose.pushPose();
-        if(grip)pose.scale(.66f,.66f,.66f);
+        if(cuff)pose.scale(Dredgeback.MODEL_SCALE,Dredgeback.MODEL_SCALE,Dredgeback.MODEL_SCALE);
         part(8,pose,out,light,overlay,tint);
-        if(grip)part(10,pose,out,light,overlay,tint);
+        if(cuff)part(10,pose,out,light,overlay,tint);
         pose.pushPose();
         pose.mulPose(Axis.ZP.rotation(angle));
         part(9,pose,out,light,overlay,tint);
@@ -125,22 +125,38 @@ public final class DredgeRenderer extends MobRenderer<Dredgeback,DredgeRenderer.
         var arm=event.getHand()==InteractionHand.MAIN_HAND?p.getMainArm():p.getMainArm().getOpposite();
         var out=event.getMultiBufferSource().getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
         float age=p.tickCount+event.getPartialTick();
-        boolean spinning=event.getHand()==InteractionHand.MAIN_HAND && mc.gameMode!=null
-            && mc.gameMode.isDestroying() && PneumaticDrill.submerged(p);
+        boolean main=event.getHand()==InteractionHand.MAIN_HAND;
+        float power=main?DrillDrive.load(p,event.getPartialTick()):0;
+        float spin=main?DrillDrive.rotation(p,event.getPartialTick()):age*.065f;
         firstPerson(event.getPoseStack(),out,event.getPackedLight(),arm,age,event.getSwingProgress(),
-            event.getEquipProgress(),spinning);
+            event.getEquipProgress(),power,spin);
         event.setCanceled(true);
     }
     static void firstPerson(PoseStack pose,VertexConsumer out,int light,HumanoidArm arm,float age,
-                            float swing,float equip,boolean spinning){
+                            float swing,float equip,float power,float spin){
         pose.pushPose();
-        float push=Mth.sin(Mth.PI*swing);
+        float pull=Mth.sin(Mth.PI*power);
+        float drive=Mechanism.smooth(power,.36f,1);
+        float recoil=.011f*Mth.sin(spin*3)*drive;
+        float push=Mth.sin(Mth.PI*swing)*(1-power);
         if(arm==HumanoidArm.LEFT)pose.scale(-1,1,1);
-        pose.translate(.46f-.055f*push,-.34f-.55f*equip+.04f*push+.005f*Mth.sin(age*.12f),-.73f-.08f*push);
-        pose.mulPose(Axis.YP.rotationDegrees(17));
-        pose.mulPose(Axis.XP.rotationDegrees(10+5*push));
-        pose.scale(.77f,.77f,.77f);
-        drill(pose,out,light,OverlayTexture.NO_OVERLAY,-1,spinning?age*1.36f:0,true);
+        pose.translate(.48f-.055f*drive+.026f*pull,-.34f-.59f*equip+.055f*drive
+                +.009f*Mth.sin(age*.13f)+recoil,-.76f+.075f*pull-.16f*drive-.065f*push);
+        pose.mulPose(Axis.YP.rotationDegrees(18-2*drive+2*push));
+        pose.mulPose(Axis.XP.rotationDegrees(3+6*drive-5*pull+3*push));
+        pose.mulPose(Axis.ZP.rotationDegrees(7+6*pull-31*drive));
+        drill(pose,out,light,OverlayTexture.NO_OVERLAY,-1,spin,true);
+        pose.popPose();
+    }
+    static void wornDrill(PoseStack pose,VertexConsumer out,int light,HumanoidArm arm,
+                          float pitch,float power,float spin){
+        pose.pushPose();
+        float pull=Mth.sin(Mth.PI*power);
+        float thrust=Mechanism.smooth(power,.36f,1);
+        pose.translate(0,.41f-.04f*pull,-.045f-.08f*thrust);
+        pose.mulPose(Axis.XP.rotationDegrees(Mth.lerp(power,47,60+.34f*Mth.clamp(pitch,-75,75))-10*pull));
+        pose.mulPose(Axis.ZP.rotationDegrees((arm==HumanoidArm.LEFT?-1:1)*(7+6*pull-31*thrust)));
+        drill(pose,out,light,OverlayTexture.NO_OVERLAY,-1,spin,true);
         pose.popPose();
     }
 }

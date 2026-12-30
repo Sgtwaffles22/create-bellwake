@@ -2,7 +2,9 @@
 
 # Create: Bellwake
 
-[Local 1.7.1 build · Dredgeback and Pneumatic Drill](docs/guide.md#dredgeback-and-pneumatic-drill)
+[Local 1.7.1 build · Wreck patrols and Pneumatic Drill](docs/guide.md#wreck-patrols)
+
+Dredgebacks guard the five metal shipwrecks. The Pneumatic Drill uses their rotating auger with a brass wrist cuff, braced mining pose and pneumatic sound effects.
 
 **[1.7.0 · Industrial Diving](https://github.com/Sgtwaffles22/bellwake/releases/tag/v1.7.0)**
 

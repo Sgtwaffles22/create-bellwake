@@ -250,5 +250,10 @@
   "subtitles.bellwake.dredgeback.breath": "Dredgeback breathes",
   "subtitles.bellwake.dredgeback.step": "Dredgeback boots clang",
   "subtitles.bellwake.dredgeback.groan": "Dredgeback groans",
-  "subtitles.bellwake.dredgeback.drill": "Dredgeback drill spins up"
+  "subtitles.bellwake.dredgeback.drill": "Dredgeback drill spins up",
+  "subtitles.bellwake.auger.lock": "Drill cuff locks",
+  "subtitles.bellwake.auger.start": "Pneumatic drill spins up",
+  "subtitles.bellwake.auger.run": "Pneumatic drill bores",
+  "subtitles.bellwake.auger.chip": "Drill breaks rock",
+  "subtitles.bellwake.auger.brake": "Drill vents air"
 }

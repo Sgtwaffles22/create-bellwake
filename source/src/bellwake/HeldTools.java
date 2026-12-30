@@ -73,12 +73,10 @@ public final class HeldTools {
                 if(held.getItem() instanceof PneumaticDrill){
                     matrices.pushPose();
                     getParentModel().translateToHand(arm,matrices);
-                    matrices.translate(0,.49,-.08);
-                    matrices.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-18));
-                    matrices.scale(.8f,.8f,.8f);
-                    boolean drill=player.swinging && player.swingingArm==hand && player.isUnderWater();
-                    DredgeRenderer.drill(matrices,buffers.getBuffer(RenderType.entityCutoutNoCull(DredgeRenderer.TEXTURE)),
-                        light,OverlayTexture.NO_OVERLAY,-1,drill?age*1.36f:0,true);
+                    boolean main=hand==InteractionHand.MAIN_HAND;
+                    DredgeRenderer.wornDrill(matrices,buffers.getBuffer(RenderType.entityCutoutNoCull(DredgeRenderer.TEXTURE)),
+                        light,arm,pitch,main?DrillDrive.load(player,partial):0,
+                        main?DrillDrive.rotation(player,partial):age*.065f);
                     matrices.popPose();
                     continue;
                 }

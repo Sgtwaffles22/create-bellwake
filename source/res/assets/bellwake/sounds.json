@@ -267,5 +267,36 @@
         "attenuation_distance": 24
       }
     ]
+  },
+  "auger.lock": {
+    "subtitle": "subtitles.bellwake.auger.lock",
+    "sounds": [
+      "bellwake:auger/lock"
+    ]
+  },
+  "auger.start": {
+    "subtitle": "subtitles.bellwake.auger.start",
+    "sounds": [
+      "bellwake:auger/start"
+    ]
+  },
+  "auger.run": {
+    "subtitle": "subtitles.bellwake.auger.run",
+    "sounds": [
+      "bellwake:auger/run"
+    ]
+  },
+  "auger.chip": {
+    "subtitle": "subtitles.bellwake.auger.chip",
+    "sounds": [
+      "bellwake:auger/chip_1",
+      "bellwake:auger/chip_2"
+    ]
+  },
+  "auger.brake": {
+    "subtitle": "subtitles.bellwake.auger.brake",
+    "sounds": [
+      "bellwake:auger/brake"
+    ]
   }
 }

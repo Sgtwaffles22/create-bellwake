@@ -13,7 +13,7 @@ To use your own NeoForge project, copy src/bellwake under src/main/java and res 
 
 ### Dredgeback artwork
 
-Run `python3 dredgeback.py` from the source directory with NumPy and Pillow to regenerate the binary mesh, 1024 × 1024 texture, drill icon and editable Blockbench rest pose. Back up any hand edits first. The generator is the source for the runtime mesh. The Blockbench export embeds its texture and uses the same joints and UVs. DredgeRenderer animates the walk and drill in Java. The handheld drill shares the gearbox and spindle and adds a smaller grip.
+Run `python3 dredgeback.py` from the source directory with NumPy and Pillow to regenerate the binary mesh, 1024 × 1024 texture, drill icon and editable Blockbench rest pose. Back up any hand edits first. The generator is the source for the runtime mesh. The Blockbench export embeds its texture and uses the same joints and UVs. DredgeRenderer animates the walk and drill in Java. The player drill shares the gearbox and spindle with the Dredgeback. Joint 10 is its wrist cuff. DrillDrive and DrillArmMixin coordinate the clutch, player arms, sleeves and motor. Six mono samples in sounds/auger cover five drill events. Keep them when regenerating suit sounds.
 
 ### Wearable suits and their tools
 

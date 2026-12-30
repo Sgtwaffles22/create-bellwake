@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,7 +22,7 @@ final class PneumaticDrill extends PickaxeItem {
         super(Tiers.DIAMOND,new Item.Properties().attributes(DiggerItem.createAttributes(Tiers.DIAMOND,2,-2.9f)));
     }
     static boolean submerged(Player p){return p.getEyeInFluidType()==NeoForgeMod.WATER_TYPE.value();}
-    private static boolean ready(Player p,BlockState state){
+    static boolean ready(Player p,BlockState state){
         return p.isCreative() || (state.is(BlockTags.MINEABLE_WITH_PICKAXE) && submerged(p)
                 && Diving.suit(p)!=null && Diving.air(Diving.suppliedTanks(p))>0);
     }
@@ -43,7 +42,7 @@ final class PneumaticDrill extends PickaxeItem {
             && Diving.spend(p,1)){
             var center=pos.getCenter();
             server.sendParticles(ParticleTypes.BUBBLE,center.x,center.y,center.z,8,.28,.22,.28,.045);
-            if(!p.isSilent())server.playSound(null,pos,SoundEvents.GRINDSTONE_USE,SoundSource.PLAYERS,.35f,1.45f);
+            if(!p.isSilent())server.playSound(null,pos,DiveAudio.DRILL_CHIP.get(),SoundSource.PLAYERS,.6f,.94f+p.getRandom().nextFloat()*.12f);
         }
         return super.mineBlock(stack,level,state,pos,user);
     }

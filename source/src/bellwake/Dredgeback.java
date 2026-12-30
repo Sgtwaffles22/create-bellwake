@@ -6,6 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -17,6 +18,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -48,6 +50,7 @@ public final class Dredgeback extends PathfinderMob {
     private static final EntityDataAccessor<Long> DRILL_START=
         SynchedEntityData.defineId(Dredgeback.class,EntityDataSerializers.LONG);
     private int calmAt;
+    private WreckPatrol patrol;
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder data){
         super.defineSynchedData(data);
@@ -77,16 +80,32 @@ public final class Dredgeback extends PathfinderMob {
         setPathfindingMalus(PathType.WATER_BORDER,0);
         xpReward=12;
     }
-    private static boolean floor(LevelReader l,BlockPos pos){
+    static boolean floor(LevelReader l,BlockPos pos){
         var below=pos.below();
         return l.getFluidState(pos).is(FluidTags.WATER) &&
             l.getBlockState(below).isFaceSturdy(l,below,Direction.UP);
     }
     public static boolean canSpawn(EntityType<Dredgeback> type,ServerLevelAccessor l,MobSpawnType reason,
                                    BlockPos pos,RandomSource random){
-        return pos.getY()<=l.getSeaLevel()-6 && floor(l,pos) && submerged(l,pos);
+        if(pos.getY()>l.getSeaLevel()-6 || !floor(l,pos) || !submerged(l,pos))return false;
+        if(reason!=MobSpawnType.NATURAL && reason!=MobSpawnType.CHUNK_GENERATION)return true;
+        return l instanceof ServerLevel level && WreckPatrol.nearby(level,pos)!=null;
     }
-    private static boolean submerged(LevelReader level,BlockPos pos){
+    @Override public SpawnGroupData finalizeSpawn(ServerLevelAccessor level,DifficultyInstance difficulty,
+                                                   MobSpawnType reason,SpawnGroupData group){
+        var data=super.finalizeSpawn(level,difficulty,reason,group);
+        if(level instanceof ServerLevel server)patrol.assign(WreckPatrol.nearby(server,blockPosition()));
+        return data;
+    }
+    @Override public void addAdditionalSaveData(CompoundTag tag){
+        super.addAdditionalSaveData(tag);
+        if(patrol!=null)patrol.save(tag);
+    }
+    @Override public void readAdditionalSaveData(CompoundTag tag){
+        super.readAdditionalSaveData(tag);
+        if(patrol!=null)patrol.load(tag);
+    }
+    static boolean submerged(LevelReader level,BlockPos pos){
         for(int i=1;i<WATER_BLOCKS;i++)if(!level.getFluidState(pos.above(i)).is(FluidTags.WATER))return false;
         return true;
     }
@@ -157,9 +176,12 @@ public final class Dredgeback extends PathfinderMob {
 
     @Override protected void registerGoals(){
         goalSelector.addGoal(1,new DrillGoal());
-        // Keep patrolling after the vanilla idle timer passes 100 ticks.
+        patrol=new WreckPatrol(this);
+        goalSelector.addGoal(2,patrol);
+        // Existing free-roaming divers and manual spawns away from ships.
         goalSelector.addGoal(3,new RandomStrollGoal(this,.72,38,false){
             @Override protected Vec3 getPosition(){
+                if(patrol.assigned())return null;
                 var level=mob.level();
                 var pos=mob.blockPosition();
                 for(int i=0;i<12;i++){
@@ -189,7 +211,7 @@ public final class Dredgeback extends PathfinderMob {
                 mob.provoke(player);
     }
     private void provoke(LivingEntity attacker){
-        if(level().getDifficulty()==Difficulty.PEACEFUL || !canAttack(attacker)
+        if(level().getDifficulty()==Difficulty.PEACEFUL || !canAttack(attacker) || !patrol.inRange(attacker.blockPosition())
             || attacker instanceof Dredgeback)return;
         if(getTarget()!=attacker)playSound(SoundEvents.COPPER_BULB_TURN_ON,1,.55f);
         setTarget(attacker);
@@ -202,6 +224,7 @@ public final class Dredgeback extends PathfinderMob {
     }
     private boolean pursuing(LivingEntity target){
         return target!=null && tickCount<calmAt && target.isAlive() && canAttack(target)
+            && patrol.inRange(blockPosition()) && patrol.inRange(target.blockPosition())
             && distanceToSqr(target)<=24*24 && target.isInWater() && level().getDifficulty()!=Difficulty.PEACEFUL;
     }
     @Override protected void customServerAiStep(){

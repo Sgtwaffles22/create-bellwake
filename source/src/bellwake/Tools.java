@@ -118,6 +118,22 @@ public final class Tools {
             pos.getX()+.5,pos.getY()+.6,pos.getZ()+.5,18,.43,.43,.43,.12);
     }
 
+    static void collectStarts(ServerLevel level,net.minecraft.world.level.chunk.LevelChunk chunk,
+                              Set<StructureStart> starts) {
+        starts.addAll(chunk.getAllStarts().values());
+        // The bow may be in range even when the start chunk is not.
+        // Follow only references to loaded pieces and deduplicate by start.
+        for(var ref:chunk.getAllReferences().entrySet()) {
+            if(!(ref.getKey() instanceof MetalWreck))continue;
+            for(long id:ref.getValue()){
+                var owner=level.getChunkSource().getChunkNow(ChunkPos.getX(id),ChunkPos.getZ(id));
+                if(owner==null)continue;
+                var start=owner.getStartForStructure(ref.getKey());
+                if(start!=null)starts.add(start);
+            }
+        }
+    }
+
     public static List<Contact> scan(ServerLevel level,BlockPos center) {
         var nearest=new TreeSet<Contact>(Comparator.comparingDouble((Contact c)->center.distSqr(c.position()))
             .thenComparing(Contact::position));
@@ -134,18 +150,7 @@ public final class Tools {
                         if(nearest.size()>4)nearest.pollLast();
                     }
                 }
-                starts.addAll(chunk.getAllStarts().values());
-                // The bow may be in range even when the start chunk is not.
-                // Follow only references to loaded pieces and deduplicate by start.
-                for(var ref:chunk.getAllReferences().entrySet()) {
-                    if(!(ref.getKey() instanceof MetalWreck))continue;
-                    for(long id:ref.getValue()){
-                        var owner=level.getChunkSource().getChunkNow(ChunkPos.getX(id),ChunkPos.getZ(id));
-                        if(owner==null)continue;
-                        var start=owner.getStartForStructure(ref.getKey());
-                        if(start!=null)starts.add(start);
-                    }
-                }
+                collectStarts(level,chunk,starts);
             }
         Contact wreck=null;
         double best=Double.POSITIVE_INFINITY;

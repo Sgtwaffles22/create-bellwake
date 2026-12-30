@@ -207,12 +207,25 @@ def auger():
         box('silver',r*math.cos(a),r*math.sin(a),14.1+i*.294,
             min(2.7,r*.77),r*.38+.13,1.53-i*.012,(math.degrees(math.atan(.84/r)),0,i*20))
     box('silver',0,0,33,.68,.68,1.87,(0,0,45))
+    # Player-only wrist socket. The Dredgeback has an elbow here.
     bone=10
-    box('leather',0,-7,3,3,8,4,(-13,0,0))
-    box('brass',0,-11,4,4,2,4.74)
-    box('copper',0,-6.2,5.26,2,2.5,1.64)
-    box('brass',0,5.19,2,4.8,1.41,3.6)
-    box('lamp',0,5.39,.17,3.1,.91,.54)
+    band('gasket',-2.3,4.95,3.75)
+    band('leather',-5.2,4.5,3.0)
+    band('brassdark',-6.5,5.15,1.39)
+    band('copper',-1.58,5.41,1.06)
+    for i in range(8):
+        a=math.pi*i/4;c,s=math.cos(a),math.sin(a)
+        box('plate',5.55*c,5.55*s,-3.82,1.26,4.52,4.28,(0,0,i*45))
+        for z in (-5.32,-2.34):
+            box('bolt',6.23*c,6.23*s,z,.56,.83,.81,(0,0,i*45))
+    for x in (-1,1):
+        box('brassdark',x*5.47,2.5,.1,2.4,2.42,6.23)
+        box('steel',x*5.47,2.5,-4.02,1.29,1.32,3.41)
+        box('trim',x*5.47,2.5,-2.86,2.58,2.49,.92)
+    box('brass',0,6.21,-1.32,4.84,2.06,4.99)
+    box('gasket',0,7.28,-1.32,3.94,.36,4.37)
+    for z in (-2.56,-1.32,-.08):
+        box('lamp',0,7.49,z,2.75,.28,.68)
 
 N=1024
 def tile(m,w,h,rng):
@@ -285,7 +298,7 @@ def blockbench(quads):
         roots[parent]['children'].append(roots[child])
     cubes=[]
     for idx,(joint,material,center,size,angles) in enumerate(parts):
-        if joint==10:continue  # Only the handheld version has a grip.
+        if joint==10:continue  # Only the player has a wrist socket.
         if joint>=8:center=center+elbow
         size=size+(idx%137)*.000065
         faces={name:dict(uv=quads[idx*6+k][4].tolist(),texture=0)
@@ -345,7 +358,7 @@ if __name__=='__main__':
   f.write(struct.pack('>i',len(quads)))
   for bone,m,p,n,uv in quads:
    f.write(struct.pack('>BB19f',bone,int(m in ['glass','lamp']),*(n*[1,-1,-1]),*(p*[1,-1,-1]/16).flatten(),*(uv/N)))
- icon=project(quads,atlas,(0,79,44),32,True)
+ icon=project(quads,atlas,(0,73,42),64,True)
  empty=icon[:,:,3]==0
  outline=~empty
  for axis in [0,1]:

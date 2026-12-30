@@ -23,6 +23,8 @@ final class DiveAudio {
     static final Supplier<SoundEvent> DIVER_BREATH=dredgeback("breath",16),
         DIVER_STEP=dredgeback("step",24), DIVER_GROAN=dredgeback("groan",56),
         DIVER_DRILL=dredgeback("drill",24);
+    static final Supplier<SoundEvent> DRILL_LOCK=sound("auger.lock"), DRILL_START=sound("auger.start"),
+        DRILL_RUN=sound("auger.run"), DRILL_CHIP=sound("auger.chip"), DRILL_BRAKE=sound("auger.brake");
     static final Supplier<SoundEvent> LOW=sound("oxygen.low"),EMPTY=sound("oxygen.empty");
     static final Supplier<SoundEvent> LIMIT=sound("pressure.limit"), ASCEND=sound("pressure.ascend");
     static final Supplier<SoundEvent> CREAK=sound("pressure.creak");

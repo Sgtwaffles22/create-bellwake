@@ -11,7 +11,15 @@ Use a separate test world or a backup. The Dredgeback stands 2.7 blocks tall, 1.
 3. Hold the usual mining button with the drill in your main hand and your head underwater. It mines diamond-tier pickaxe blocks, including obsidian. Each normal block mined costs one unit of backtank air plus ordinary breathing and tool wear. Watch the gauge.
 4. The Dredgeback patrols until attacked or a nearby diver mines a pickaxe block within 12 blocks. Any tool can provoke it. Creative and spectator players are safe. Move beyond 24 blocks, leave the water or avoid provoking it again for 20 seconds to end the pursuit.
 
-Dredgebacks spawn alone on the ocean floor. Their natural spawn weight is now 4, down from 12. Actual encounter rates depend on the other water creatures in each biome and the available seabed. Existing Dredgebacks and spawn eggs are unaffected.
+### Wreck patrols
+
+Natural Dredgebacks spawn alone on the seabed outside a generated Bellwake hull, within 16 blocks of its footprint and eight blocks vertically of its keel. The salvage tug, ocean liner, survey submarine, cable layer and paddle steamer qualify. The spawn weight stays at 4. A wreck can be unguarded. Vanilla shipwrecks and player-built ships do not attract guards.
+
+Guards walk the perimeter about five blocks from the hull. They can reverse course if terrain blocks the route. A guard breaks off pursuit beyond 24 blocks from its ship and returns to the nearest part of the patrol. It remembers its ship across saves. Older free-roaming divers remain in the world. Eggs and commands still work away from wrecks. To test a patrol, use an egg on the seabed five blocks out from the side of a generated metal ship.
+
+### Using the drill
+
+Equip the Pneumatic Drill in your main hand. The brass cuff seats on your forearm and the auger hangs low like the Dredgeback’s. Hold the mining button against submerged stone to brace and spin up. The rotating shaft reaches full speed in about 0.4 seconds. Listen for the motor, rock impacts and the air release as you stop. Adjust these sounds under **Players**. Use F5 to watch your diver carry and raise the drill.
 
 ### Dodging the Dredgeback
 
