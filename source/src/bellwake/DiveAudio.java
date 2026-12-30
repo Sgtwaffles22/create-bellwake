@@ -17,6 +17,8 @@ final class DiveAudio {
         return EVENTS.register(id,SoundEvent::createVariableRangeEvent);
     }
     static final Supplier<SoundEvent> LOW=sound("oxygen.low"),EMPTY=sound("oxygen.empty");
+    static final Supplier<SoundEvent> CURRENT=sound("ambient.current"),HULL=sound("ambient.hull"),
+        CHAIN=sound("ambient.chain"),VENT=sound("ambient.vent");
     static final Map<Suit,Set> SETS=new EnumMap<>(Suit.class);
     static {
         for(Suit suit:Suit.values()){
@@ -98,12 +100,12 @@ final class DiveAudio {
             if(cooldown>0)cooldown--;
             if(delta<.002)return false;
             // Space the shared sound and silt impact farther apart as the boots swing.
-            double stride=switch(suit){case SOUNDER->1.02;case BREAKER->.89;case LINEMAN->.96;};
+            double stride=switch(suit){case SOUNDER->1.11;case BREAKER->.97;case LINEMAN->1.04;};
             distance=Math.min(distance+delta,1.25*stride);
             if(distance<stride || cooldown>0)return false;
             distance-=stride;
             left=!left;
-            cooldown=suit==Suit.BREAKER?10:8;
+            cooldown=suit==Suit.BREAKER?11:9;
             return true;
         }
     }

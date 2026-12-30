@@ -11,7 +11,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllDataComponents;
+import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.equipment.armor.BacktankUtil;
 import java.util.List;
@@ -36,6 +38,9 @@ public final class Bellwake {
     private static final DeferredRegister<CreativeModeTab> TABS =
         DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "bellwake");
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("bellwake");
+    static final DeferredItem<InspectionModule> INSPECTION=ITEMS.register("inspection_module",InspectionModule::new);
+    static final DeferredItem<Item> REINFORCED=ITEMS.registerSimpleItem("reinforced_plate",new Item.Properties());
+    static final DeferredItem<Item> ABYSSAL=ITEMS.registerSimpleItem("abyssal_plate",new Item.Properties());
     static final List<DeferredItem<DiveTool>> TOOLS=List.of(
         ITEMS.register("sonar",()->new DiveTool(Diving.Suit.SOUNDER,"Sonar",2,120)),
         ITEMS.register("hydraulic_claw",()->new DiveTool(Diving.Suit.BREAKER,"Pry",4,30)),
@@ -43,6 +48,10 @@ public final class Bellwake {
     static final List<DeferredItem<Piece>> PIECES = new ArrayList<>();
 
     static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("bellwake");
+    static final DeferredBlock<RescueTank> RESERVE=BLOCKS.register("emergency_ascent",
+        ()->new RescueTank(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion()));
+    static final DeferredItem<RescueTank.Module> ASCENT=ITEMS.register("emergency_ascent",
+        ()->new RescueTank.Module(RESERVE.get()));
     static final DeferredBlock<Relay> RELAY = BLOCKS.register("pressure_relay", Relay::new);
     static final DeferredItem<BlockItem> RELAY_ITEM = ITEMS.registerSimpleBlockItem(RELAY);
     private static final List<DeferredItem<BlockItem>> PLATING = List.of(
@@ -75,8 +84,16 @@ public final class Bellwake {
                 }
                 for (var plating : PLATING) output.accept(plating.get());
                 for (var tool : TOOLS) output.accept(tool.get());
+                output.accept(REINFORCED.get());
+                output.accept(ABYSSAL.get());
+                var reserve=ASCENT.toStack();
+                reserve.set(AllDataComponents.BACKTANK_AIR,BacktankUtil.maxAir(reserve));
+                output.accept(reserve);
+                output.accept(INSPECTION.get());
             })
             .build());
+        bus.addListener((net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent e)->
+            e.modify(com.simibubi.create.AllBlockEntityTypes.BACKTANK.get(),RESERVE.get()));
         MetalWreck.register(bus);
         BLOCKS.register(bus);
         PARTICLES.register(bus);
@@ -91,7 +108,12 @@ public final class Bellwake {
         bus.addListener(Bellwake::addToCreative);
     }
     private static void setup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> BacktankUtil.addBacktankSupplier(Diving::suppliedTanks));
+        event.enqueueWork(() -> {
+            BacktankUtil.addBacktankSupplier(Diving::suppliedTanks);
+            // Read the pack's live Create setting, including any server overrides.
+            BlockStressValues.IMPACTS.register(RESERVE.get(),
+                () -> BlockStressValues.getImpact(AllBlocks.COPPER_BACKTANK.get()));
+        });
     }
     private static void addToCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("redstone_blocks")))

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "BPB",
+    "TMT",
+    "SFS"
+  ],
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "M": {
+      "item": "create:mechanical_pump"
+    },
+    "S": {
+      "item": "create:sturdy_sheet"
+    },
+    "F": {
+      "item": "create:propeller"
+    }
+  },
+  "result": {
+    "id": "bellwake:emergency_ascent",
+    "count": 1
+  }
+}

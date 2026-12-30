@@ -91,5 +91,29 @@
     "sounds": [
       "bellwake:gear/lineman_land"
     ]
+  },
+  "ambient.current": {
+    "subtitle": "subtitles.bellwake.ambient.current",
+    "sounds": [
+      "bellwake:ambient/current"
+    ]
+  },
+  "ambient.hull": {
+    "subtitle": "subtitles.bellwake.ambient.hull",
+    "sounds": [
+      "bellwake:ambient/hull"
+    ]
+  },
+  "ambient.chain": {
+    "subtitle": "subtitles.bellwake.ambient.chain",
+    "sounds": [
+      "bellwake:ambient/chain"
+    ]
+  },
+  "ambient.vent": {
+    "subtitle": "subtitles.bellwake.ambient.vent",
+    "sounds": [
+      "bellwake:ambient/vent"
+    ]
   }
 }

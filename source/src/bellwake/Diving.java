@@ -1,5 +1,7 @@
 package bellwake;
 
+import com.simibubi.create.AllDataComponents;
+import com.simibubi.create.AllTags;
 import com.simibubi.create.content.equipment.armor.BacktankItem;
 import com.simibubi.create.content.equipment.armor.BacktankUtil;
 import java.util.*;
@@ -41,7 +43,12 @@ public final class Diving {
         if (!(entity instanceof Player p) || suit(p)==null || p.isSpectator()) return List.of();
         var tanks=new ArrayList<ItemStack>();
         for (var item:p.getInventory().items) if (item.getItem() instanceof BacktankItem) tanks.add(item);
-        if (p.getOffhandItem().getItem() instanceof BacktankItem) tanks.add(p.getOffhandItem());
+        // An add-on chestpiece can be deliberately connected in the offhand.
+        // Spare armor in inventory and the independent rescue reserve stay isolated.
+        var off=p.getOffhandItem();
+        if (!off.is(Bellwake.ASCENT.get()) && (off.getItem() instanceof BacktankItem ||
+                (off.has(AllDataComponents.BACKTANK_AIR) &&
+                 AllTags.AllItemTags.PRESSURIZED_AIR_SOURCES.matches(off)))) tanks.add(off);
         return tanks;
     }
     static int air(List<ItemStack> tanks) {
@@ -68,7 +75,7 @@ public final class Diving {
     public static void breathe(LivingBreatheEvent event) {
         if (event.canBreathe() || !(event.getEntity() instanceof Player p) || p.isSpectator()
                 || p.getEyeInFluidType()!=NeoForgeMod.WATER_TYPE.value() || suit(p)==null) return;
-        if (!p.isCreative()) {
+        if (!p.isCreative() && !Ascent.rising(p)) {
             if (air(suppliedTanks(p))<1) return;
             if (!p.level().isClientSide) {
                 // Accumulate across short dips so bobbing cannot create free air.
@@ -94,6 +101,7 @@ public final class Diving {
     }
     public static void tick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        Ascent.tick(p);
         Pressure.tick(p);
         Suit current=p.isInWater() && !p.isSpectator() && !p.isPassenger()?suit(p):null;
         apply(p,NeoForgeMod.SWIM_SPEED,current==null?0:current.swim);

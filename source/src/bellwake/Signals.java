@@ -12,6 +12,23 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.HandlerThread;
 
 final class Signals {
+    record Rescue() implements CustomPacketPayload {
+        static final Type<Rescue> ID=new Type<>(Bellwake.id("rescue"));
+        static final Rescue PRESS=new Rescue();
+        public Type<Rescue> type(){return ID;}
+    }
+    record Lift(int wearer,boolean active) implements CustomPacketPayload {
+        static final Type<Lift> ID=new Type<>(Bellwake.id("lift"));
+        static final StreamCodec<FriendlyByteBuf,Lift> CODEC=StreamCodec.of((buf,v)->{
+            buf.writeVarInt(v.wearer);buf.writeBoolean(v.active);
+        },buf->new Lift(buf.readVarInt(),buf.readBoolean()));
+        public Type<Lift> type(){return ID;}
+    }
+    static final Map<Player,Integer> LIFTS=new WeakHashMap<>();
+    static boolean lifting(Player p){
+        Integer until=LIFTS.get(p);
+        return until!=null && p.isAlive() && until>=p.tickCount;
+    }
     record SwitchLamp() implements CustomPacketPayload {
         static final Type<SwitchLamp> ID=new Type<>(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("bellwake","lamp"));
         static final SwitchLamp PRESS=new SwitchLamp();
@@ -64,7 +81,16 @@ final class Signals {
     static final Map<Player,Reading> READINGS=new WeakHashMap<>();
     record Reading(long until,Echo echo){}
     static void register(RegisterPayloadHandlersEvent event) {
-        var channel=event.registrar("5").executesOn(HandlerThread.MAIN);
+        var channel=event.registrar("6").executesOn(HandlerThread.MAIN);
+        channel.playToServer(Rescue.ID,StreamCodec.unit(Rescue.PRESS),(request,ctx)->{
+            if(ctx.player() instanceof ServerPlayer p)Ascent.request(p);
+        });
+        channel.playToClient(Lift.ID,Lift.CODEC,(v,ctx)->{
+            if(ctx.player().level().getEntity(v.wearer) instanceof Player p){
+                if(v.active)LIFTS.put(p,p.tickCount+25);
+                else LIFTS.remove(p);
+            }
+        });
         channel.playToServer(SwitchLamp.ID,StreamCodec.unit(SwitchLamp.PRESS),(request,ctx)->{
             if(ctx.player() instanceof ServerPlayer p)Headlamps.toggle(p);
         });

@@ -14,6 +14,7 @@ import bellwake.Diving.Suit;
 
 @EventBusSubscriber(modid="bellwake",value=Dist.CLIENT)
 public final class HelmetAudio {
+    private static final OceanAudio ocean=new OceanAudio();
     private static LocalPlayer owner;
     private static Suit worn;
     private static Regulator clock;
@@ -48,14 +49,15 @@ public final class HelmetAudio {
         var player=mc.player;
         var manager=mc.getSoundManager();
         if(player!=owner && owner!=null)reset(manager);
-        if(player==null){Signals.VENTS.clear();return;}
+        if(player==null){ocean.reset(manager);Signals.VENTS.clear();return;}
         if(mc.isPaused())return;
         otherDivers(player);
         Suit suit=player.isAlive() && !player.isSpectator() && player.isUnderWater()?Diving.suit(player):null;
         if(suit!=worn)reset(manager);
-        if(suit==null)return;
+        if(suit==null){ocean.tick(mc,false);return;}
         if(clock==null){owner=player;worn=suit;clock=new Regulator();}
         var cue=clock.tick(suit,Oxygen.read(player));
+        ocean.tick(mc,cue.warning()!=Regulator.Warning.NONE);
         if(cue.ventAge()>=0)Exhaust.emit(player,suit,cue.ventAge(),
                 mc.getCameraEntity()==player && mc.options.getCameraType().isFirstPerson());
         if(cue.stopBreath() && breath!=null){manager.stop(breath);breath=null;}

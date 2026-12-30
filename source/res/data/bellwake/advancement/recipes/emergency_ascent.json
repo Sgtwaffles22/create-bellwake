@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "create:mechanical_pump"
+          }
+        ]
+      }
+    },
+    "crafted": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "bellwake:emergency_ascent"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_material",
+      "crafted"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "bellwake:emergency_ascent"
+    ]
+  }
+}

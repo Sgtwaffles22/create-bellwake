@@ -19,7 +19,7 @@ import bellwake.Diving.Suit;
 
 @EventBusSubscriber(modid="bellwake",value=Dist.CLIENT)
 public final class Visor {
-    private static KeyMapping KEY,LAMP;
+    private static KeyMapping KEY,LAMP,RESCUE;
     private static final ResourceLocation ON=ResourceLocation.fromNamespaceAndPath("bellwake","textures/gui/helmet/lamp_on.png");
     private static final ResourceLocation OFF=ResourceLocation.fromNamespaceAndPath("bellwake","textures/gui/helmet/lamp_off.png");
     @SubscribeEvent public static void keys(RegisterKeyMappingsEvent e){
@@ -27,20 +27,25 @@ public final class Visor {
         e.register(KEY);
         LAMP=new KeyMapping("key.bellwake.lamp",GLFW.GLFW_KEY_N,"key.categories.bellwake");
         e.register(LAMP);
+        RESCUE=new KeyMapping("key.bellwake.rescue",GLFW.GLFW_KEY_K,"key.categories.bellwake");
+        e.register(RESCUE);
     }
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
         Minecraft mc=Minecraft.getInstance();
         LocalPlayer p=mc.player;
-        if(KEY==null || LAMP==null)return;
-        boolean press=false,light=false;
+        if(KEY==null || LAMP==null || RESCUE==null)return;
+        boolean press=false,light=false,rescue=false;
+        while(RESCUE.consumeClick())rescue=true;
         while(LAMP.consumeClick())light=true;
         while(KEY.consumeClick())press=true;
         if(p==null || p.isSpectator() || mc.isPaused() || !p.isAlive())return;
+        if(rescue && mc.screen==null && p.isUnderWater() && Diving.suit(p)!=null)
+            PacketDistributor.sendToServer(Signals.Rescue.PRESS);
         if(light && mc.screen==null && Headlamps.helmet(p)!=null)
             PacketDistributor.sendToServer(Signals.SwitchLamp.PRESS);
         if(press && mc.screen==null && p.getItemInHand(Tools.hand(p)).getItem() instanceof DiveTool)
             PacketDistributor.sendToServer(Signals.Activate.PRESS);
-        if(!p.isInWater() || p.getAbilities().flying || p.isPassenger() || p.isFallFlying())return;
+        if(Signals.lifting(p) || !p.isInWater() || p.getAbilities().flying || p.isPassenger() || p.isFallFlying())return;
         Suit suit=Diving.suit(p);
         if(suit==null)return;
         var v=p.getDeltaMovement();

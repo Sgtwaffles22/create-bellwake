@@ -179,7 +179,7 @@ def finish(x,goal):
  return y
 names=['sounder','breaker','lineman']
 def render():
- events={k:v for k,v in json.loads((bank/"sounds.json").read_text()).items() if k.endswith(".land")}
+ events={k:v for k,v in json.loads((bank/"sounds.json").read_text()).items() if k.endswith(".land") or k.startswith("ambient.")}
  labels=json.loads((bank/'lang/en_us.json').read_text())
  def add(key,caption,takes,level):
   subtitle='subtitles.bellwake.'+key

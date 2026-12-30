@@ -44,7 +44,7 @@ public final class WreckWater {
             // water settles. A dry camera was already rejected at the entrance.
             if (cover.isAir() && ++airGaps > 2) return false;
             if (!hull) {
-                if (!nearHull(loaded, x, i, z)) return false;
+                if (nearHull(loaded, x, i, z)==null) return false;
                 hull = true;
             }
         }
@@ -53,7 +53,7 @@ public final class WreckWater {
 
     // Fixtures and glass may be overhead. Look for a cluster of plates around
     // that obstruction, including across a chunk seam. Never request chunk loads.
-    private static boolean nearHull(LevelChunk current, int x, int roof, int z) {
+    static BlockPos nearHull(LevelChunk current, int x, int roof, int z) {
         int plates = 0;
         int bottom = Math.max(roof - RADIUS, current.getMinBuildHeight());
         int top = Math.min(roof + RADIUS, current.getMaxBuildHeight() - 1);
@@ -70,10 +70,11 @@ public final class WreckWater {
                     for (int h = base; h <= end; h++)
                         for (int a = left; a <= right; a++)
                             for (int b = near; b <= far; b++)
-                                if (section.getBlockState(a, h & 15, b).is(PLATE) && ++plates == 3) return true;
+                                if (section.getBlockState(a, h & 15, b).is(PLATE) && ++plates == 3)
+                                    return new BlockPos((cx<<4)+a,h,(cz<<4)+b);
                 }
             }
         }
-        return false;
+        return null;
     }
 }

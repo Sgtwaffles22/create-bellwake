@@ -7,13 +7,13 @@ From the `source` directory, set `L` to the absolute client libraries directory,
     source ./setup-env.sh
     bash build.sh
 
-The build writes `build/bellwake-1.21.1-1.6.0.jar`. It compiles the Java sources and packages the resources, including the helmet shaders. The optional artwork and model generators below are only needed when changing assets.
+The build writes `build/bellwake-1.21.1-1.6.1.jar`. It compiles the Java sources and packages the resources, including the helmet shaders. The optional artwork and model generators below are only needed when changing assets.
 
 To use your own NeoForge project, copy src/bellwake under src/main/java and res under src/main/resources, and include Create on both classpaths.
 
 To repackage edited Blockbench geometry, keep the original top-level limb names, pivots, 512 × 512 atlases and unrotated UVs. Save standalone textures alongside the six .bbmodel files. From the project root, use Python 3 and a new destination name for the edited JAR.
 
-    python3 source/repack.py models source/build/bellwake-1.21.1-1.6.0.jar my-bellwake.jar
+    python3 source/repack.py models source/build/bellwake-1.21.1-1.6.1.jar my-bellwake.jar
 
 The script updates the first-person meshes, wearable meshes and shared textures. Rebuild preview renders and icons separately if you change their appearance.
 
@@ -37,13 +37,13 @@ DiveAudio.java registers the events and sends nearby tool and step sounds. Helme
 
 The build uses the packaged PNGs and particle manifests under res/assets/bellwake. Run java BubbleArt.java and java SiltArt.java from source/ only if you want to replace those sprites with regenerated originals.
 
-Respiration.java synchronizes bubble bursts with the regulator. Signals.java sends tracking clients the start of each exhale and any early cancellation on protocol version 5. Exhaust.java places the vents in the head frame. ExhaleParticle.java handles buoyancy, current and lifetime. DiveAudio.java shares the footstep timing with Sediment.java, which checks boot contact and sends a color particle packet. SiltParticle.java handles expansion, settling and fade.
+Respiration.java synchronizes bubble bursts with the regulator. Signals.java sends tracking clients the start of each exhale and any early cancellation on protocol version 6. Exhaust.java places the vents in the head frame. ExhaleParticle.java handles buoyancy, current and lifetime. DiveAudio.java shares the footstep timing with Sediment.java, which checks boot contact and sends a color particle packet. SiltParticle.java handles expansion, settling and fade.
 
 ## Helmet beams
 
-Headlamps.java stores the server-authorized switch on the helmet using vanilla item custom data. Clients receive changes through the normal equipment synchronization. Signals.java accepts the switch press on protocol version 5. The wearer must have a Bellwake helmet equipped. The helmet model uses the prefix `Lamp lens / ` on the emissive head cubes. Keep those names when repacking. LampArt.java can regenerate both switch icons.
+Headlamps.java stores the server-authorized switch on the helmet using vanilla item custom data. Clients receive changes through the normal equipment synchronization. Signals.java accepts the switch press on protocol version 6. The wearer must have a Bellwake helmet equipped. The helmet model uses the prefix `Lamp lens / ` on the emissive head cubes. Keep those names when repacking. LampArt.java can regenerate both switch icons.
 
-Beam.java defines distances, angular limits and RGB intensity. LampRenderer.java runs the world lighting pass at AFTER_LEVEL and before the hand render. HullShadows.java samples loaded chunks for secondary views. The depth pass reconstructs the currently visible surface, and LampMaterials caches sprite coordinates from loaded sections within a 32-block cube for dark first-person dives. The shader samples the current block atlas for opaque faces and approximates wood and metal on chests. The core shader is in res/assets/bellwake/shaders/core. LampRenderer sets the Underwater uniform from the camera fluid. The underwater shader uses depth derivatives to shade very dark surfaces within the beam.
+Beam.java defines distances, angular limits and RGB intensity. LampRenderer.java runs the world lighting pass at AFTER_LEVEL and before the hand render. HullShadows.java samples loaded chunks for secondary views. The depth pass reconstructs the currently visible surface, and LampMaterials caches per-face sprite coordinates from loaded sections within a 32-block cube for dark first-person dives. The shader samples the current block atlas for opaque faces and the chest atlas for standard single chests. The core shader is in res/assets/bellwake/shaders/core. LampRenderer sets the Underwater uniform from the camera fluid. The underwater shader uses depth derivatives to shade very dark surfaces within the beam.
 
 ## Metal wrecks
 
@@ -59,3 +59,15 @@ Ship relays use `bellwake:pressure_relay[indicator=false,lit=false]`. The existi
 ## Deep water under a hull
 
 NeoForge loads `bellwake.mixins.json` only when the `descent` mod is present. Include the `bellwake/mixin` package when compiling in another project. The optional hook in `DiveColumnMixin` handles a covered water column after The Long Descent rejects its direct path to the surface. `WreckWater` checks for a cluster of at least three blocks tagged `bellwake:hull_plating` within five blocks of the first obstruction, then checks the ocean above. It reads loaded chunks only. A player-built submerged structure using the same plates can also qualify. The hook leaves fog, brightness, effects and fade timing to The Long Descent.
+
+## Pressure plates and modules
+
+Recipes and recipe-book unlocks live under res/data/bellwake/recipe and res/data/bellwake/advancement/recipes. Create compacts two iron sheets and a brass sheet in a basin, then a deployer can apply a sturdy sheet. Regenerate the two inventory icons with python3 plate_art.py. Run python3 rescue_model.py to rebuild the ascent module models, atlas and blockstate variants. Both scripts use Pillow. Run java ModuleArt.java to regenerate the inspection icon. The packaged resources are sufficient for a normal build.
+
+RescueTank extends Create’s BacktankBlock. Bellwake registers its block with the Create backtank block entity, and Ascent spends its independent reserve on the server. Signals uses protocol 6 for the key request and deployed state. HeldTools draws the active pack on the player. Use matching mod versions on client and server.
+
+The bellwake.inspection.json configuration includes DeepPlantsMixin for natural kelp and seagrass generation and InspectionLightMixin for the Creative wearer. The optional InspectionFadeMixin in bellwake.mixins.json handles The Long Descent’s fade while inspecting. OceanAudio and AmbientClock use the four prebuilt mono Vorbis cues in res/assets/bellwake/sounds/ambient. These edited Sound effects ship separately from the procedural gear sounds and do not need regeneration.
+
+### Create compatibility
+
+The emergency module supplies a live stress lookup in Create’s BlockStressValues.IMPACTS registry. It follows the server’s copper_backtank setting. The normal backtank block entity supplies comparator updates. Inventory backtanks and a compatible offhand source are returned as the original stacks so tools share breathing air. An add-on item must be in the Create pressurized_air_sources tag and have the BACKTANK_AIR component to connect this way. The emergency module is excluded.

@@ -97,7 +97,8 @@ public final class LampRenderer {
             Vector4f grid=fade>0?materials.prepare(mc.level,eye,fade):new Vector4f(0,0,0,0);
             int blocks=fade>0?mc.getModelManager().getAtlas(
                 net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS).getId():fallback;
-            project(main,scratch,shader,shadows.texture(fallback),grid,fade>0?materials.texture():fallback,blocks);
+            project(main,scratch,shader,shadows.texture(fallback),grid,fade>0?materials.texture():fallback,blocks,
+                fade>0?mc.getModelManager().getAtlas(net.minecraft.client.renderer.Sheets.CHEST_SHEET).getId():fallback);
         }finally{
             main.bindWrite(true);
             if(depth)RenderSystem.enableDepthTest();else RenderSystem.disableDepthTest();
@@ -107,7 +108,8 @@ public final class LampRenderer {
     }
 
     static void project(RenderTarget main,RenderTarget scratch,ShaderInstance shader,int cells,
-                        Vector4f grid,int map,int blocks){
+                        Vector4f grid,int map,int blocks,int chests){
+        shader.setSampler("ChestAtlas",chests);
         shader.safeGetUniform("MaterialGrid").set(grid);
         shader.setSampler("MaterialMap",map);
         shader.setSampler("BlockAtlas",blocks);
