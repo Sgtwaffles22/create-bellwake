@@ -1,10 +1,10 @@
-# Bellwake 1.5.4 · Pressure and Diving Tools
+# Bellwake 1.5.5 · Dark Wreck Interiors
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **bellwake-1.21.1-1.5.4.jar**. Keep just one Bellwake JAR. Install 1.5.4 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+1. With the game closed, replace any previous Bellwake JAR with **bellwake-1.21.1-1.5.5.jar**. Keep just one Bellwake JAR. Install 1.5.5 and Create on both client and server. Existing Bellwake armor retains its item IDs.
 2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
 3. In Creative, take a fully charged copper or netherite backtank from the Bellwake tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. It shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
@@ -29,9 +29,9 @@ If you load an old save underwater, check your depth immediately. Old armor keep
 
 ## Finding a wreck
 
-**Both wrecks are unlit in 1.5.4.** Natural daylight can reach the deck, portholes and hull breaches. Bring a helmet and press **N** before entering the enclosed compartments. A wreck’s Pressure Relays still control hatches, but their indicators stay dark. A relay that you craft or place yourself still lights up when powered.
+**Both wrecks are unlit in 1.5.5.** Natural daylight can reach the deck, portholes and hull breaches. Bring a helmet and press **N** before entering the enclosed compartments. A wreck’s Pressure Relays still control hatches, but their indicators stay dark. A relay that you craft or place yourself still lights up when powered.
 
-New wrecks check the floor across the hull, including the carved ocean floor in The Long Descent 3.9.1. Earlier wrecks keep their original layout and height. To see the fix for floating hulls, explore an ocean where the ships have yet to generate.
+New wrecks check the floor across the hull, including the carved ocean floor in The Long Descent 3.9.2. Earlier wrecks keep their original layout and height. To see the fix for floating hulls, explore an ocean where the ships have yet to generate.
 
 With structure generation enabled, explore **new ocean chunks** in the Overworld. Previously explored seabeds stay as they were. Back up an existing world before changing mods. The tug needs enough water above its stack. The liner only appears in deep ocean biomes. Both need a fairly level patch of seabed. Long stretches of shallow water can be empty.
 
@@ -80,6 +80,12 @@ Press **E** in Creative mode and look for the Sounder helmet tab labeled **Bellw
 The first twelve slots contain Sounder, Breaker and Lineman, each in helmet, chestplate, leggings and boots order. The Pressure Relay comes next, followed by two full Create backtanks. Carry a tank in your regular inventory and leave the Bellwake chestplate equipped. Next come five hull plating blocks and the three handheld tools, for a total of 23 slots. The tools also appear under Tools & Utilities.
 
 Creative mode supplies unlimited air. To test the gauge and alarm, take a tank and switch to Survival before diving.
+
+## Darkness inside a wreck
+
+In The Long Descent’s deep oceans, swimming under a solid deck used to make the sea outside the windows turn bright blue. Bellwake now keeps the depth effect active in flooded rooms, even with your helmet light off. It uses the hull blocks already in the world, so you can revisit an existing wreck. No new chunks are needed for the lighting fix.
+
+This behavior follows The Long Descent’s ocean dive fade setting. Night Vision and Conduit Power can still improve visibility. Ordinary shallow water keeps its usual daylight. To check the fix, switch the lamp off with **N** and swim from open deep water into the bridge. Look out of the windows for several seconds. The water should stay dark. Turn the lamp back on to inspect the room.
 
 ## Helmet lights
 
@@ -222,9 +228,9 @@ Equip the following set, charge a Create backtank and enter Survival. Swap sound
 
 ## Test scope
 
-Tests in three normal worlds and three worlds with The Long Descent 3.9.1 checked actual keel contact and confirmed a clear swim path through the waterline entrance and a solid hull around it. They located and generated both ships, checked their saved structure data, traced flooded paths to the chests, opened the vault with each tool and rolled the loot. The test also checked block light emission when each ship generated, while its relays were powered and after the hatches closed. Offline previews show the actual ship templates with illustrative seabed, water and ambient daylight. In-game visibility depends on biome, effects and shader settings.
+Tests in three normal worlds and three worlds with The Long Descent 3.9.2 checked actual keel contact and confirmed a clear swim path through the waterline entrance and a solid hull around it. They located and generated both ships, checked their saved structure data, traced flooded paths to the chests, opened the vault with each tool and rolled the loot. The test also checked block light emission when each ship generated, while its relays were powered and after the hatches closed. Offline previews show the actual ship templates with illustrative seabed, water and ambient daylight. In-game visibility depends on biome, effects and shader settings.
 
-The 1.5.4 test server built the Creative tab with a non-operator inventory, checked the icon and all 23 entries, and equipped copies of all three suits. Both types of backtank started full. The original Combat and Redstone Blocks entries also passed. The tab has not been visually checked in a running graphical client.
+The 1.5.5 test server built the Creative tab with a non-operator inventory, checked the icon and all 23 entries, and equipped copies of all three suits. Both types of backtank started full. The original Combat and Redstone Blocks entries also passed. The tab has not been visually checked in a running graphical client.
 
 The build was tested with the specified Create version in an isolated NeoForge game server using a simulated player. Additional headless checks exercised armor rendering, vertical movement calculations and packet serialization. The visor layout, key binding and multiplayer experience have not been playtested in a graphical client or the full modpack. The equipment uses iron armor durability and protection. Headless tests also sampled every half tick of each tool cycle, including the return to idle and both hand preferences. The final camera and lighting may differ with shaders, FOV settings or other hand-rendering mods.
 

@@ -7,7 +7,7 @@ mkdir -p "$out"/{mods,config,probe,launch}
 cp -r check/launch/META-INF "$out/launch/"
 cp -r check/probe/META-INF "$out/probe/"
 ln -s "$S" "$out/libraries"
-cp "$CREATE" "${1:-build/bellwake-1.21.1-1.5.4.jar}" "$out/mods/"
+cp "$CREATE" "${1:-build/bellwake-1.21.1-1.5.5.jar}" "$out/mods/"
 if [ -n "${OCEAN_DESCENT_JAR:-}" ]; then cp "$OCEAN_DESCENT_JAR" "$out/mods/"; fi
 echo 'versionCheck = false' > "$out/config/fml.toml"
 sed -e 's/--launchTarget forgeserver/--launchTarget belltest/' -e 's/-DlegacyClassPath=/-DlegacyClassPath=launch.jar:/' "$S/$(dirname "$N")/unix_args.txt" > "$out/runargs"

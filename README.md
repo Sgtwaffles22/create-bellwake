@@ -1,14 +1,16 @@
 ![Bellwake](docs/banner.png)
 
-# Bellwake 1.5.4 · Pressure and Diving Tools
+# Bellwake 1.5.5 · Dark Wreck Interiors
 
 Choose your suit for the depth of the dive, then pack the tools you need. You can now descend in Breaker, scan the hull with sonar and open the vault with a repair fork, all on the same Create air supply.
+
+**New in 1.5.5** · When you swim under a deck in The Long Descent’s deep oceans, the water seen through windows and hull breaches stays as dark as the water outside. The fix works on existing wrecks. Press **N** to light the compartment with your helmet.
 
 **Upgrading from 1.5.3?** Your armor still fits. Tools are now separate items. Craft them or take them from the Bellwake Creative tab before heading out. Check your depth before resuming a dive in Survival.
 
 **Minecraft Java 1.21.1** · **NeoForge 21.1.269** · **Create 6.0.10** · **Java 21**
 
-[Player guide](docs/guide.md) · [Build instructions](source/BUILD.md) · [Test report](docs/tests-1.5.4.txt)
+[Player guide](docs/guide.md) · [Build instructions](source/BUILD.md) · [Test report](docs/tests-1.5.5.txt)
 
 ![The sunken salvage tug and ocean liner](previews/Bellwake-wrecks.png)
 
@@ -72,7 +74,7 @@ Press **E** in Creative mode and choose the **Bellwake** tab with the Sounder he
 
 ## First dive
 
-1. Install Create and the file `bellwake-1.21.1-1.5.4.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
+1. Install Create and the file `bellwake-1.21.1-1.5.5.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
 2. Wear all four pieces of one suit. In Survival, charge a copper or netherite backtank with Create machinery, then carry it in your inventory, hotbar, or offhand.
 3. Press **N** to toggle the headlamp. Each helmet remembers its setting. The beam follows your view and uses no air.
 4. Hold a tool and press **V**. Both keys can be rebound under **Controls → Key Binds → Bellwake**.
@@ -87,4 +89,4 @@ Press **E** in Creative mode and choose the **Bellwake** tab with the Sounder he
 - [Previews](previews) include suit renders, tool animations, and an audio demonstration.
 - [Build and test instructions](source/BUILD.md) explain how to use local game libraries and repack edited models.
 
-The [1.5.4 test report](docs/tests-1.5.4.txt) covers an isolated NeoForge server, headless client checks, and offscreen OpenGL rendering. Live graphical and multiplayer playtesting remains outstanding.
+The [1.5.5 test report](docs/tests-1.5.5.txt) covers an isolated NeoForge server, headless client checks, and offscreen OpenGL rendering. Live graphical and multiplayer playtesting remains outstanding.

@@ -201,6 +201,7 @@ public class OceanCheck {
             steel += count;
         }
         checkSeabed(level, name, box, keel);
+        if (PRESET.startsWith("descent:")) checkDive(level, hull, name);
         if (PRESET.startsWith("descent:") && box.minY() < -900 && name.equals("bellwake:ocean_liner")) {
             // Submerge simulated players in the actual water above the ship.
             for (String suit : List.of("sounder","breaker","lineman")) {
@@ -366,6 +367,67 @@ public class OceanCheck {
         var state = level.getBlockState(hatch);
         return state.getValue(TrapDoorBlock.POWERED) && state.getValue(TrapDoorBlock.OPEN)
             && state.getFluidState().is(FluidTags.WATER);
+    }
+
+    // Invoke the actual optional mod after NeoForge has applied Bellwake's mixin.
+    // A full block over a wet camera used to make The Long Descent reset depth to zero.
+    static void checkDive(ServerLevel level, TemplateStructurePiece hull, String name) {
+        try {
+            var open = Class.forName("descent.client.DiveColumn").getMethod("open",
+                net.minecraft.world.level.chunk.ChunkAccess.class, BlockPos.class, int.class);
+            var box = hull.getBoundingBox();
+            int sea = level.getSeaLevel();
+            int covered = 0, matches = 0, at1081 = 0;
+            List<String> failures = new ArrayList<>();
+            BlockPos sample = null;
+            // Sample all source-water cells placed in this wreck under a non-water roof.
+            for (var water : hull.template().filterBlocks(hull.templatePosition(), hull.placeSettings(), Blocks.WATER)) {
+                BlockPos eye = water.pos();
+                if (!level.getFluidState(eye).is(FluidTags.WATER)) continue;
+                BlockPos roof = eye.above();
+                while (roof.getY() <= box.maxY() && level.getFluidState(roof).is(FluidTags.WATER)) roof = roof.above();
+                if (roof.getY() > box.maxY()) continue;
+                var chunk = level.getChunkAt(eye);
+                if (!chunk.getNoiseBiome(eye.getX()>>2,(sea-1)>>2,eye.getZ()>>2).is(BiomeTags.IS_OCEAN)) continue;
+                covered++;
+                if ((boolean)open.invoke(null, chunk, eye, sea)) {
+                    matches++;
+                    if (sea - eye.getY() - 1 == 1081) { at1081++; sample = eye; }
+                } else if (failures.size() < 4) failures.add(eye.toShortString()+" under "+level.getBlockState(roof).getBlock());
+            }
+            check(covered > 100 && matches == covered, name+" dive fade retained under decks at "+matches+"/"+covered+
+                " covered camera positions"+(failures.isEmpty()?"":" misses "+failures));
+            if (name.endsWith("ocean_liner") && box.minY() < -900) {
+                check(at1081>0, "Deep liner retains dive fade at "+at1081+" positions at 1081 m with lamp off");
+                // Verify a sustained stay under cover using the same depth gate and fade timer as OceanDive.
+                var dive = Class.forName("descent.client.DiveState");
+                var ctor = dive.getDeclaredConstructor(java.util.random.RandomGenerator.class);
+                var fade = dive.getDeclaredMethod("fade",double.class,boolean.class,boolean.class);
+                ctor.setAccessible(true);
+                fade.setAccessible(true);
+                Object diver = ctor.newInstance(new Random(7));
+                float dark = 0;
+                for (int t = 0; t < 30; t++) dark = (float)fade.invoke(diver,1081.5,false,true);
+                float outside = dark;
+                for (int t = 0; t < 100; t++) {
+                    boolean ocean = (boolean)open.invoke(null,level.getChunkAt(sample),sample,sea);
+                    dark = (float)fade.invoke(diver,ocean ? 1081.5 : 0.0,false,true);
+                    if (dark != outside) throw new AssertionError("Brightening inside hull at tick "+t);
+                }
+                check(outside == 1f && dark == outside, "1081 m ambient darkness stays at full strength for 100 ticks under cover");
+                BlockPos wet = box.getCenter().atY(box.maxY()+4);
+                var chunk = level.getChunkAt(wet);
+                check((boolean)open.invoke(null,chunk,wet,sea), "Normal deep ocean stays open above the liner");
+                var before = level.getBlockState(wet.above());
+                level.setBlock(wet.above(),Blocks.STONE.defaultBlockState(),Block.UPDATE_CLIENTS);
+                check(!(boolean)open.invoke(null,chunk,wet,sea), "Stone overhang still blocks the ocean test");
+                level.setBlock(wet.above(),before,Block.UPDATE_CLIENTS);
+                check(!(boolean)open.invoke(null,chunk,wet.atY(sea+2),sea) &&
+                      !(boolean)open.invoke(null,null,wet,sea), "Dry and unloaded camera columns remain excluded");
+            }
+        } catch (ReflectiveOperationException error) {
+            throw new AssertionError(error);
+        }
     }
 
     static void checkDark(ServerLevel level, TemplateStructurePiece hull, String stage) {

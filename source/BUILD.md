@@ -13,7 +13,7 @@ The game-server test runs in check/ with its own temporary world. Test classes a
 
 To repackage edited Blockbench geometry, keep the original top-level limb names, pivots, 512 × 512 atlases and unrotated UVs. Save standalone textures alongside the six .bbmodel files. From the root of the complete pack, use Python 3 and a new destination name
 
-    python3 source/repack.py models bellwake-1.21.1-1.5.4.jar my-bellwake.jar
+    python3 source/repack.py models bellwake-1.21.1-1.5.5.jar my-bellwake.jar
 
 The script updates the first-person meshes, wearable meshes and shared textures. Rebuild preview renders and icons separately if you change their appearance.
 
@@ -67,9 +67,15 @@ New wrecks use `salvage_tug.nbt` and `ocean_liner_waterline.nbt` in `res/data/be
 
 The geometry check follows the curve of the port hull around the atrium and checks both restored deck edges. The ocean test creates an isolated temporary server under `check/` with normal Overworld terrain and structures. It locates and inspects both ships, verifies the 3 × 2 entrance and the surrounding hull in the generated orientation, checks chunk references and saved starts, scans with handheld sonar in Breaker, tests both vault controls, checks navigable water paths and unpacks each loot table. The test checks both ships for block light emission before, during and after relay activation. Look for `OCEAN TESTS PASSED`. Run the regular suit tests separately. Keep only the current mod JAR in build/ and check/mods/.
 
-With The Long Descent 3.9.1 installed separately, set `OCEAN_DESCENT_JAR` to its absolute JAR path, `OCEAN_TEST_HEAP=4G` and `OCEAN_TEST_PRESET=descent:hadal` or `descent:large_oceans` to run the same checks against deep terrain. Seabed.java uses that mod’s ocean sampler when enabled. The server verifies that actual terrain supports the keel after world generation.
+With The Long Descent 3.9.2 installed separately, set `OCEAN_DESCENT_JAR` to its absolute JAR path, `OCEAN_TEST_HEAP=4G` and `OCEAN_TEST_PRESET=descent:hadal` or `descent:large_oceans` to run the same checks against deep terrain. Seabed.java uses that mod’s ocean sampler when enabled. The server verifies that actual terrain supports the keel after world generation.
 
 MetalWreck.java fits the bounding box to a sampled seabed and checks nearby vanilla placement grids before accepting a site. Structure IDs, biome filters and placement spacing are under `res/data/bellwake/worldgen`. Loot weights and book text live in `res/data/bellwake/loot_table/chests`. The `bellwake:wrecks` tag includes the two vessels and both vanilla shipwreck types. To regenerate the five hull textures from their original palettes, run `java PlatingArt.java`.
 
 
 Ship relays use `bellwake:pressure_relay[indicator=false,lit=false]`. The existing `lit` flag is the redstone contact. The `indicator` flag controls the model and light emission independently, defaulting to true on player-placed relays. Wrecks use false so that operating a hatch cannot illuminate the room.
+
+## Deep water under a hull
+
+NeoForge loads `bellwake.mixins.json` only when the `descent` mod is present. Include the `bellwake/mixin` package when compiling in another project. The optional hook in `DiveColumnMixin` handles a covered water column after The Long Descent rejects its direct path to the surface. `WreckWater` checks for a cluster of at least three blocks tagged `bellwake:hull_plating` within five blocks of the first obstruction, then checks the ocean above. It reads loaded chunks only. A player-built submerged structure using the same plates can also qualify. The hook leaves fog, brightness, effects and fade timing to The Long Descent.
+
+With the optional mod present, the ocean probe invokes its actual camera-column method on generated wrecks. It checks flooded cells under decks and holds a simulated camera at 1,081 m for 100 ticks to detect gradual brightening. The normal world tests run with the integration absent.
