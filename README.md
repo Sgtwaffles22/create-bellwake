@@ -2,15 +2,19 @@
 
 # Create: Bellwake
 
-[Local 1.7.1 build · Wreck patrols and Pneumatic Drill](docs/guide.md#wreck-patrols)
+**[1.7.1 Beta 1 · Wreck Patrols](https://github.com/Sgtwaffles22/create-bellwake/releases/tag/v1.7.1-beta.1)**
+
+[Download the beta JAR](https://github.com/Sgtwaffles22/create-bellwake/releases/download/v1.7.1-beta.1/create-bellwake-1.21.1-1.7.1-beta.1.jar) · [Wreck patrols and Pneumatic Drill](docs/guide.md#wreck-patrols) · [Beta test report](docs/tests-1.7.1-beta.1.txt)
+
+Back up your world before trying the beta. Use the same build on the client and server.
 
 Dredgebacks guard the five metal shipwrecks. The Pneumatic Drill uses their rotating auger with a brass wrist cuff, braced mining pose and pneumatic sound effects.
 
-**[1.7.0 · Industrial Diving](https://github.com/Sgtwaffles22/bellwake/releases/tag/v1.7.0)**
+**[1.7.0 · Industrial Diving](https://github.com/Sgtwaffles22/create-bellwake/releases/tag/v1.7.0)**
 
 Listen for water inside your helmet. A hairline crack lets in isolated drops. Wider fractures turn the drips into a steady spray and can double your air use. [Replace the lens](docs/guide.md#replacing-cracked-visor-glass) to stop the leak. A charged emergency pack can launch you clear of the water if your air runs out.
 
-[Download the mod](https://github.com/Sgtwaffles22/bellwake/releases/download/v1.7.0/create-bellwake-1.21.1-1.7.0.jar) · [Browse all 22 Ponder lessons](docs/guide.md#ponder-tutorials) · [Preview the visor leaks](previews/Visor-Leaks.gif)
+[Download stable 1.7.0](https://github.com/Sgtwaffles22/create-bellwake/releases/download/v1.7.0/create-bellwake-1.21.1-1.7.0.jar) · [Browse all 22 Ponder lessons](docs/guide.md#ponder-tutorials) · [Preview the visor leaks](previews/Visor-Leaks.gif)
 
 Formerly **Bellwake**, the mod keeps the same `bellwake` ID. The original 1.6.0 release keeps its earlier filename and in-game labels. Replace the older JAR on both client and server, keeping only one version installed.
 
@@ -98,15 +102,15 @@ Right-click to use a tool or press **V**. The key chooses a tool in your main ha
 
 ## Helmet lights and landing sounds
 
-The local 1.7.1 preview uses Minecraft block lighting for all three helmets. The bright spot follows your gaze up to four blocks ahead. Sounder reaches farthest, Breaker lights the widest area and Lineman falls in between. A heavy metal impact plays when you descend onto the ocean floor. Download the [earlier lamp comparison](previews/Bellwake-headlamps.html) and open it in a browser, or [listen to the landings](previews/Bellwake-landings.wav) in Sounder, Lineman and Breaker order.
+The 1.7.1 beta uses Minecraft block lighting for all three helmets. The bright spot follows your gaze up to four blocks ahead. Sounder reaches farthest, Breaker lights the widest area and Lineman falls in between. A heavy metal impact plays when you descend onto the ocean floor. Download the [earlier lamp comparison](previews/Bellwake-headlamps.html) and open it in a browser, or [listen to the landings](previews/Bellwake-landings.wav) in Sounder, Lineman and Breaker order.
 
 ## Creative inventory
 
-Press **E** in Creative mode and choose the **Create: Bellwake** tab with the Sounder helmet icon. Use the page arrows if your modpack has multiple pages of tabs. Pick any complete suit, the Pressure Relay, and a fully charged copper or netherite Create backtank. Keep the tank in your inventory so the suit chestplate stays equipped. The three tools follow the five hull plating blocks and are followed by the two plates, four manufacturing components, a charged Emergency Ascent Module and the Creative Inspection Module.
+Press **E** in Creative mode and choose the **Create: Bellwake** tab with the Sounder helmet icon. Use the page arrows if your modpack has multiple pages of tabs. Pick any complete suit, the Pressure Relay, and a fully charged copper or netherite Create backtank. Keep the tank in your inventory so the suit chestplate stays equipped. The three original tools follow the five hull plating blocks and are followed by the two plates, four manufacturing components, a charged Emergency Ascent Module, the Pneumatic Drill, the Dredgeback Spawn Egg and the Creative Inspection Module.
 
 ## First dive
 
-1. Install Create and the file `create-bellwake-1.21.1-1.7.0.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
+1. Install Create and the file `create-bellwake-1.21.1-1.7.1-beta.1.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
 2. Wear all four pieces of one suit. In Survival, charge a copper or netherite backtank with Create machinery, then carry it in your inventory, hotbar, or offhand.
 3. Press **N** to toggle the headlamp. Each helmet remembers its setting. The lamp follows your view and uses no air.
 4. Hold a tool and press **V**. All three keys can be rebound under **Controls → Key Binds → Create: Bellwake**.

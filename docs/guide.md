@@ -1,4 +1,4 @@
-# Create: Bellwake 1.7.1 · Dredgeback and weighted diving
+# Create: Bellwake 1.7.1-beta.1 · Dredgeback and weighted diving
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
@@ -97,7 +97,7 @@ The installation is permanent. A second pair cannot be installed. The Deployer b
 
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.1.jar**. Keep just one Bellwake JAR. Install 1.7.1 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.1-beta.1.jar**. Keep just one Bellwake JAR. Install 1.7.1-beta.1 and Create on both client and server. Existing Bellwake armor retains its item IDs.
 2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Create: Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
 3. In Creative, take a fully charged copper or netherite backtank from the **Create: Bellwake** tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. The smaller frame puts depth beside oxygen and the lamp switch beneath depth. The display shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.

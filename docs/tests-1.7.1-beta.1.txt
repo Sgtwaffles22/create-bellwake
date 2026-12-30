@@ -1,0 +1,17 @@
+Create: Bellwake 1.7.1 Beta 1 — Wreck Patrols
+Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10
+
+Automated server checks
+929 checks passed on an isolated NeoForge server. The mod loader recognized version 1.7.1-beta.1.
+All five metal wrecks qualified at the 16-block boundary and failed at 17 blocks. Open ocean floor and a vanilla wreck did not qualify. A guard saved and reloaded beside a salvage tug visited both sides, bow and stern, disengaged beyond the chase limit and returned to its ship.
+A successful drill break consumed one air unit and one durability point and produced one rock impact.
+
+Headless client checks
+The client test included Sodium 0.8.15, Lithium 0.15.4 and The Long Descent 3.9.5.
+All 22 Ponder scenes completed. Checks covered 80 drill strike frames, 64 player drill frames, landing particles and a four-helmet rotation test. No residual block light remained after the lamps were disabled.
+
+Build checks
+The source archive rebuilt the same compiled classes and resources. The only file changed from the pre-beta wreck patrol JAR was the version declaration in the mod metadata.
+
+Scope
+The tests used controlled scenes and registered structure starts. They do not measure wild encounter frequency, live audio balance or frame rates during play. Please back up your world before testing the beta.
