@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
@@ -50,13 +51,22 @@ public record Pressure(int depth, int limit) {
     }
 
     public static void tick(ServerPlayer p) {
-        if (!p.isAlive() || p.isCreative() || p.isSpectator() ||
+        if (!p.isAlive() || p.isSpectator() ||
                 p.getEyeInFluidType() != NeoForgeMod.WATER_TYPE.value()) {
             EXPOSURE.remove(p);
             return;
         }
-        var gauge = read(p,Diving.suit(p));
-        if (!gauge.over()) {
+        var suit = Diving.suit(p);
+        var gauge = read(p,suit);
+        // The glass can crack in Creative for testing. Only sealed suits build strain.
+        if (suit != null) {
+            int stage = HelmetWorkshop.strain(p.getItemBySlot(EquipmentSlot.HEAD), gauge);
+            if (stage > 0) {
+                p.getInventory().setChanged();
+                DiveAudio.crack(p, stage);
+            }
+        }
+        if (!gauge.over() || p.isCreative()) {
             EXPOSURE.remove(p);
             return;
         }

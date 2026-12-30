@@ -14,10 +14,14 @@ import bellwake.Diving.Suit;
 
 @EventBusSubscriber(modid="bellwake",value=Dist.CLIENT)
 public final class HelmetAudio {
+    private static final OceanAudio ocean=new OceanAudio();
     private static LocalPlayer owner;
     private static Suit worn;
     private static Regulator clock;
-    private static SoundInstance breath,alarm;
+    private static DepthAlarm depthAlarm;
+    private static SuitStrain strain;
+    private static LeakAudio leak;
+    private static SoundInstance breath,alarm,depthTone,creak,water;
     private static SoundInstance play(SoundManager manager,SoundEvent event,float volume,float pitch){
         var sound=new SimpleSoundInstance(event.getLocation(),SoundSource.PLAYERS,volume,pitch,
             SoundInstance.createUnseededRandom(),false,0,SoundInstance.Attenuation.NONE,0,0,0,true);
@@ -27,6 +31,12 @@ public final class HelmetAudio {
     private static void reset(SoundManager manager){
         if(breath!=null)manager.stop(breath);
         if(alarm!=null)manager.stop(alarm);
+        if(depthTone!=null)manager.stop(depthTone);
+        if(creak!=null)manager.stop(creak);
+        if(water!=null)manager.stop(water);
+        water=null;leak=null;
+        creak=null;strain=null;
+        depthTone=null;depthAlarm=null;
         breath=null;alarm=null;clock=null;owner=null;worn=null;
     }
     private static void otherDivers(LocalPlayer viewer){
@@ -48,14 +58,47 @@ public final class HelmetAudio {
         var player=mc.player;
         var manager=mc.getSoundManager();
         if(player!=owner && owner!=null)reset(manager);
-        if(player==null){Signals.VENTS.clear();return;}
+        if(player==null || !mc.isPaused())AscentSound.update(manager,player);
+        if(player==null){ocean.reset(manager);Signals.VENTS.clear();return;}
         if(mc.isPaused())return;
         otherDivers(player);
         Suit suit=player.isAlive() && !player.isSpectator() && player.isUnderWater()?Diving.suit(player):null;
         if(suit!=worn)reset(manager);
-        if(suit==null)return;
-        if(clock==null){owner=player;worn=suit;clock=new Regulator();}
-        var cue=clock.tick(suit,Oxygen.read(player));
+        if(suit==null){ocean.tick(mc,false);return;}
+        if(clock==null){
+            owner=player;worn=suit;
+            clock=new Regulator();
+            depthAlarm=new DepthAlarm();
+            strain=new SuitStrain(new java.util.Random());
+            leak=new LeakAudio(new java.util.Random());
+        }
+        var oxygen=Oxygen.read(player);
+        var cue=clock.tick(suit,oxygen);
+        var pressure=Pressure.read(player,suit);
+        var depthCue=depthAlarm.tick(pressure);
+        if(depthCue!=DepthAlarm.Cue.NONE){
+            if(depthTone!=null)manager.stop(depthTone);
+            depthTone=switch(depthCue){
+                case LIMIT -> play(manager,DiveAudio.LIMIT.get(),.54f,1);
+                case ASCEND -> play(manager,DiveAudio.ASCEND.get(),.64f,1);
+                case STOP, NONE -> null;
+            };
+        }
+        boolean alarmStarts=cue.ring() || depthCue==DepthAlarm.Cue.LIMIT || depthCue==DepthAlarm.Cue.ASCEND;
+        var drip=leak.tick(oxygen.cracks(),alarmStarts);
+        if(water!=null && (oxygen.cracks()==0 || alarmStarts || drip!=null)){
+            manager.stop(water);
+            water=null;
+        }
+        if(drip!=null)water=play(manager,DiveAudio.LEAK.get(drip.bank()).get(),drip.volume(),drip.pitch());
+        var flex=strain.tick(suit,pressure,alarmStarts);
+        if(creak!=null && (!SuitStrain.audible(pressure) || alarmStarts || flex!=null)){
+            manager.stop(creak);
+            creak=null;
+        }
+        if(flex!=null)creak=play(manager,DiveAudio.CREAK.get(),flex.volume(),flex.pitch());
+        ocean.tick(mc,cue.warning()!=Regulator.Warning.NONE || pressure.over()
+                || (depthTone!=null && manager.isActive(depthTone)));
         if(cue.ventAge()>=0)Exhaust.emit(player,suit,cue.ventAge(),
                 mc.getCameraEntity()==player && mc.options.getCameraType().isFirstPerson());
         if(cue.stopBreath() && breath!=null){manager.stop(breath);breath=null;}

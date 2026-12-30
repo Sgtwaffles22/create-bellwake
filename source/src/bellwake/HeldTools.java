@@ -52,6 +52,21 @@ public final class HeldTools {
                 AbstractClientPlayer player, float walk, float amount, float partial, float age,
                 float yaw, float pitch) {
             if (player.isSpectator()) return;
+            if(Signals.lifting(player) && !player.isInvisible()){
+                // Back-mounted rescue pack. The outer red cylinders and reflective
+                // bands stay legible below the reach of ambient skylight.
+                matrices.pushPose();
+                getParentModel().body.translateAndRotate(matrices);
+                matrices.translate(0,.315,.725);
+                matrices.mulPose(com.mojang.math.Axis.XP.rotationDegrees(180));
+                float pulse=.5f+.5f*(float)Math.sin(age*.65f);
+                matrices.scale(1.14f,1.05f,1.04f);
+                int beacon=net.minecraft.client.renderer.LightTexture.pack(11+(int)(pulse*4),15);
+                net.minecraft.client.Minecraft.getInstance().getItemRenderer().renderStatic(
+                    Bellwake.ASCENT.toStack(),net.minecraft.world.item.ItemDisplayContext.FIXED,beacon,
+                    OverlayTexture.NO_OVERLAY,matrices,buffers,player.level(),player.getId());
+                matrices.popPose();
+            }
             for (InteractionHand hand : InteractionHand.values()) {
                 if (!(player.getItemInHand(hand).getItem() instanceof DiveTool tool)) continue;
                 HumanoidArm arm = hand == InteractionHand.MAIN_HAND

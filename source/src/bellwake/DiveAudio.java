@@ -17,12 +17,27 @@ final class DiveAudio {
         return EVENTS.register(id,SoundEvent::createVariableRangeEvent);
     }
     static final Supplier<SoundEvent> LOW=sound("oxygen.low"),EMPTY=sound("oxygen.empty");
+    static final Supplier<SoundEvent> LIMIT=sound("pressure.limit"), ASCEND=sound("pressure.ascend");
+    static final Supplier<SoundEvent> CREAK=sound("pressure.creak");
+    private static final List<Supplier<SoundEvent>> GLASS=java.util.stream.IntStream
+        .rangeClosed(1,HelmetWorkshop.STAGES).mapToObj(i -> sound("pressure.glass_"+i)).toList();
+    static final List<Supplier<SoundEvent>> LEAK=List.of(
+        sound("pressure.drip"),sound("pressure.trickle"),sound("pressure.spray"));
+    static final Supplier<SoundEvent> CURRENT=sound("ambient.current"),HULL=sound("ambient.hull"),
+        CHAIN=sound("ambient.chain"),VENT=sound("ambient.vent");
+    static final Supplier<SoundEvent> DEPLOY=sound("rescue.deploy"), RISE=sound("rescue.rise"),
+        SURFACE=sound("rescue.surface"), BLOCKED=sound("rescue.blocked");
     static final Map<Suit,Set> SETS=new EnumMap<>(Suit.class);
     static {
         for(Suit suit:Suit.values()){
             String key=suit.name().toLowerCase(Locale.ROOT)+".";
             SETS.put(suit,new Set(sound(key+"breath"),sound(key+"step"),sound(key+"tool"),sound(key+"land")));
         }
+    }
+    // Only the wearer hears new damage. Skipped stages never queue a burst of sounds.
+    static void crack(ServerPlayer p,int stage){
+        if(!p.isSilent())
+            p.playNotifySound(GLASS.get(stage-1).get(),SoundSource.PLAYERS,.43f+.045f*stage,1);
     }
     static void tool(ServerPlayer p,Suit suit){
         if(!p.isSilent())p.serverLevel().playSound(null,p.getX(),p.getEyeY()-.45,p.getZ(),
@@ -98,12 +113,12 @@ final class DiveAudio {
             if(cooldown>0)cooldown--;
             if(delta<.002)return false;
             // Space the shared sound and silt impact farther apart as the boots swing.
-            double stride=switch(suit){case SOUNDER->1.02;case BREAKER->.89;case LINEMAN->.96;};
+            double stride=switch(suit){case SOUNDER->1.11;case BREAKER->.97;case LINEMAN->1.04;};
             distance=Math.min(distance+delta,1.25*stride);
             if(distance<stride || cooldown>0)return false;
             distance-=stride;
             left=!left;
-            cooldown=suit==Suit.BREAKER?10:8;
+            cooldown=suit==Suit.BREAKER?11:9;
             return true;
         }
     }

@@ -6,13 +6,16 @@
       "item": "minecraft:iron_boots"
     },
     {
-      "item": "create:copper_sheet"
+      "item": "bellwake:reinforced_plate"
     },
     {
       "item": "create:andesite_alloy"
     },
     {
       "item": "create:electron_tube"
+    },
+    {
+      "item": "bellwake:reinforced_seal"
     }
   ],
   "result": {

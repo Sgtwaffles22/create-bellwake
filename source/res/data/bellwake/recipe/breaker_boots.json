@@ -6,13 +6,16 @@
       "item": "minecraft:iron_boots"
     },
     {
-      "item": "create:copper_sheet"
+      "item": "bellwake:abyssal_plate"
     },
     {
       "item": "create:andesite_alloy"
     },
     {
       "item": "minecraft:piston"
+    },
+    {
+      "item": "bellwake:reinforced_seal"
     }
   ],
   "result": {

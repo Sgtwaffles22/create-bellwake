@@ -2,6 +2,7 @@
   "vertex": "bellwake:headlamp",
   "fragment": "bellwake:headlamp",
   "samplers": [
+    {"name": "ChestAtlas"},
     {"name": "MaterialMap"},
     {"name": "BlockAtlas"},
     {

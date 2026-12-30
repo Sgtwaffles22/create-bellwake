@@ -2,6 +2,7 @@
 uniform sampler2D Scene;
 uniform sampler2D MaterialMap;
 uniform sampler2D BlockAtlas;
+uniform sampler2D ChestAtlas;
 uniform vec4 MaterialGrid;
 uniform sampler2D Depth;
 uniform sampler2D Hull;
@@ -62,37 +63,72 @@ ivec2 unpackPair(ivec2 at){
     ivec4 b=ivec4(texelFetch(MaterialMap,at,0)*255.0+0.5);
     return b.xz+256*b.yw;
 }
+// Contrast is local to one sprite. Do not sample the next tile at a plate edge.
+vec4 surfaceColor(sampler2D atlas,ivec2 tile,ivec2 size,vec2 st,float d){
+    ivec2 end=tile+size-1;
+    if(any(lessThan(size,ivec2(1))) || any(greaterThanEqual(end,textureSize(atlas,0))))return vec4(0);
+    ivec2 at=clamp(tile+ivec2(st*vec2(size)),tile,end);
+    vec4 pixel=texelFetch(atlas,at,0);
+    vec3 average=(texelFetch(atlas,max(tile,at-ivec2(1,0)),0).rgb+
+                  texelFetch(atlas,max(tile,at-ivec2(0,1)),0).rgb+
+                  texelFetch(atlas,min(end,at+ivec2(1,0)),0).rgb+
+                  texelFetch(atlas,min(end,at+ivec2(0,1)),0).rgb)*0.25;
+    vec3 grain=clamp(pixel.rgb-average,vec3(-0.075),vec3(0.075));
+    pixel.rgb=clamp(pixel.rgb+grain*(1.0-smoothstep(4.0,9.0,d)),0.0,1.0);
+    return pixel;
+}
+// Rotate back into the chest renderer's local space. Use the active resource
+// pack's entity atlas, including the small off-center seams on the lid.
+vec4 chestFace(ivec2 tile,ivec2 size,vec3 q,vec3 n,int facing,float d){
+    for(int i=0;i<facing;i++){
+        q.xz=vec2(q.z,1.0-q.x);
+        n.xz=vec2(n.z,-n.x);
+    }
+    vec3 t=q*16.0;
+    bool lockPart=t.z>15.04 && t.y>=6.96 && t.y<=11.04 && abs(t.x-8.0)<1.04;
+    bool lid=t.y>10.0;
+    vec3 origin=lockPart?vec3(7,7,15):vec3(1,lid?9:0,1);
+    vec3 extent=lockPart?vec3(2,4,1):vec3(14,lid?5:10,14);
+    vec3 r=clamp(t-origin,vec3(0.001),extent-0.001);
+    vec2 uv;
+    vec3 a=abs(n);
+    if(a.y>max(a.x,a.z)){
+        uv=n.y>0.0?vec2(extent.z+extent.x+r.x,r.z):vec2(extent.z+r.x,extent.z-r.z);
+    }else if(a.x>a.z){
+        uv=vec2(n.x>0.0?extent.z+extent.x+r.z:extent.z-r.z,extent.z+r.y);
+    }else{
+        uv=vec2(n.z>0.0?2.0*(extent.z+extent.x)-r.x:extent.z+r.x,extent.z+r.y);
+    }
+    if(!lid && !lockPart)uv.y+=19.0;
+    return surfaceColor(ChestAtlas,tile,size,uv/64.0,d);
+}
 vec4 material(vec3 p,vec3 n){
     vec3 pos=p+MaterialGrid.xyz;
     vec3 cell=floor(pos+normalize(p)*0.004);
     if(any(lessThan(cell,vec3(0))) || any(greaterThanEqual(cell,vec3(32))))return vec4(0);
-    ivec2 address=ivec2(cell.x+32.0*cell.z,cell.y);
-    ivec2 tile=unpackPair(address);
-    ivec2 size=unpackPair(address+ivec2(0,32));
+    int slot=unpackPair(ivec2(cell.x+32.0*cell.z,cell.y)).x;
+    if(slot<=0 || slot>=1024)return vec4(0);
     vec3 q=pos-cell;
-    n=abs(n);
-    bool top=n.y>max(n.x,n.z);
-    bool side=n.x>n.z;
-    vec2 st=top?q.xz:vec2(side?q.z:q.x,1.0-q.y);
-    if(size.x==0){
-        if(tile.x!=1)return vec4(0);
-        // A chest uses a separate moving model. Shade its inset wood panels,
-        // rim and raised metal catch independently from the hull behind it.
-        float u=abs(st.x-0.5);
-        float edge=min(min(st.x,1.0-st.x),min(st.y,1.0-st.y));
-        vec3 wood=vec3(0.74,0.42,0.15);
-        if(top?edge<0.125:(u>0.375 || q.y<0.065 || abs(q.y-0.625)<0.035 || q.y>0.815))
-            wood*=0.4;
-        if(!top && u<0.065 && q.y>0.49 && q.y<0.70)wood=vec3(0.72,0.76,0.78);
-        return vec4(wood,1.0);
+    int type=unpackPair(ivec2(slot,34)).x;
+    if(type>=128){
+        if(type>131)return vec4(0);
+        return chestFace(unpackPair(ivec2(slot,32)),unpackPair(ivec2(slot,33)),q,n,type-128,length(p));
     }
-    // Reject fragments in front of a wall, including entities and held geometry.
+    vec3 a=abs(n);
+    bool top=a.y>max(a.x,a.z);
+    bool side=a.x>a.z;
     float face=top?q.y:(side?q.x:q.z);
     if(min(abs(face),abs(1.0-face))>0.009)return vec4(0);
-    ivec2 texel=tile+clamp(ivec2(st*vec2(size)),ivec2(0),size-1);
-    if(any(greaterThanEqual(texel,textureSize(BlockAtlas,0))))return vec4(0);
-    return texelFetch(BlockAtlas,texel,0);
+    int index=top?(n.y>0.0?1:0):side?(n.x>0.0?5:4):(n.z>0.0?3:2);
+    ivec2 address=ivec2(slot,32+3*index);
+    int flags=unpackPair(address+ivec2(0,2)).x;
+    vec2 st=top?q.xz:vec2(side?q.z:q.x,q.y);
+    if((flags&1)!=0)st=st.yx;
+    if((flags&2)!=0)st.x=1.0-st.x;
+    if((flags&4)!=0)st.y=1.0-st.y;
+    return surfaceColor(BlockAtlas,unpackPair(address),unpackPair(address+ivec2(0,1)),st,length(p));
 }
+
 void main(){
     vec4 source=texture(Scene,uv);
     fragColor=source;

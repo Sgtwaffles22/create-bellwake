@@ -3,8 +3,8 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="bellwake"
-version="1.6.0"
-displayName="Bellwake Diving Suits"
+version="1.7.0"
+displayName="Create: Bellwake"
 description="Sounder, Breaker and Lineman. Create-powered diving equipment, sonar, hydraulic claws, electrical repairs, and sunken metal ships with flooded compartments and salvage."
 [[dependencies.bellwake]]
 modId="neoforge"
@@ -28,3 +28,6 @@ side="BOTH"
 [[mixins]]
 config="bellwake.mixins.json"
 requiredMods=["descent"]
+
+[[mixins]]
+config="bellwake.inspection.json"

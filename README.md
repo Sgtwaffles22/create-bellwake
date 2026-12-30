@@ -2,17 +2,29 @@
 
 # Create: Bellwake
 
-**Current stable release: 1.6.0 · The Lost Fleet**
+**[1.7.0 · Industrial Diving](https://github.com/Sgtwaffles22/bellwake/releases/tag/v1.7.0)**
 
-Formerly Bellwake, the project now uses the name **Create: Bellwake**. The existing 1.6.0 release retains its original JAR filename and in-game labels; the mod ID remains `bellwake`.
+Listen for water inside your helmet. A hairline crack lets in isolated drops. Wider fractures turn the drips into a steady spray and can double your air use. [Replace the lens](docs/guide.md#replacing-cracked-visor-glass) to stop the leak. A charged emergency pack can launch you clear of the water if your air runs out.
 
-Follow a bronze propeller to the Petrel’s listening post, swim beneath the Spindle’s cable drums or look for the piano in the Marigold’s ruined ballroom. Three new wrecks join the tug and liner in newly generated ocean chunks. Each has a signed book, a sealed cargo locker and a flooded route through the hull.
+[Download the mod](https://github.com/Sgtwaffles22/bellwake/releases/download/v1.7.0/create-bellwake-1.21.1-1.7.0.jar) · [Browse all 22 Ponder lessons](docs/guide.md#ponder-tutorials) · [Preview the visor leaks](previews/Visor-Leaks.gif)
+
+Formerly **Bellwake**, the mod keeps the same `bellwake` ID. The original 1.6.0 release keeps its earlier filename and in-game labels. Replace the older JAR on both client and server, keeping only one version installed.
+
+Make seals in batches of four and assemble helmet lamps and twin-tank frames with Mechanical Crafters. Build a Breaker helmet or a refillable emergency module on a Create assembly line. [View the recipes and routing instructions](docs/guide.md#industrial-manufacturing).
+
+![Bellwake manufacturing recipes](previews/Bellwake-manufacturing.png)
+
+Fit Engineer’s Goggles to a Sounder, Lineman or Breaker helmet with a Create Deployer. The upgraded helmet works with Create’s machinery readouts while keeping its lamp, wear and enchantments. See the [installation steps](docs/guide.md#fitting-engineers-goggles).
+
+Build Reinforced Plates with a Mechanical Press and fit Sturdy Sheets with a Deployer. Craft Lineman and Breaker from fresh iron armor and keep your earlier suits. Bring a charged emergency module and press **K** under open water to return to the surface. It also launches automatically when your connected air supply runs out in Survival.
+
+![Breaker and deployed ascent module with the two plate recipes](previews/Bellwake-equipment.png)
 
 **Before resuming a deep dive** · Unprotected divers now take pressure damage beyond 100 m. The depth gauge sits beside the air supply on a smaller helmet frame. Check the rating before removing armor underwater.
 
 **Minecraft Java 1.21.1** · **NeoForge 21.1.269** · **Create 6.0.10** · **Java 21**
 
-[Player guide](docs/guide.md) · [Source ZIP](https://github.com/Sgtwaffles22/bellwake/releases/download/v1.6.0/Bellwake-1.6.0-source.zip) · [Build instructions](source/BUILD.md) · [Test report](docs/tests-1.6.0.txt)
+[Player guide](docs/guide.md) · [Build instructions](source/BUILD.md) · [1.7.0 test report](docs/tests-1.7.0.txt)
 
 ![Petrel, Spindle and Marigold from top to bottom](previews/Bellwake-fleet.png)
 
@@ -62,6 +74,8 @@ Follow the lower row of portholes on the port side below the bridge. A short cha
 
 Deep ratings apply where the minimum build height is Y −512 or lower, including The Long Descent’s deep oceans. The visor shows the active limit. In Survival and Adventure, **LIMIT** warns you at 90%. **ASCEND** means you have exceeded the rating. Get back to the rated depth or shallower within one second to avoid damage.
 
+![Sounder, Breaker and Lineman inventory icons](previews/Diving-suits.png)
+
 ![Compact helmet layouts with simulated readings for The Long Descent](previews/Bellwake-compact-hud.png)
 
 ## Pack your tools
@@ -82,14 +96,14 @@ In very dark water the first-person beam restores nearby plating colors and brin
 
 ## Creative inventory
 
-Press **E** in Creative mode and choose the **Bellwake** tab with the Sounder helmet icon. Use the page arrows if your modpack has multiple pages of tabs. Pick any complete suit, the Pressure Relay, and a fully charged copper or netherite Create backtank. Keep the tank in your inventory so the suit chestplate stays equipped. The three tools follow the five hull plating blocks at the end of the tab.
+Press **E** in Creative mode and choose the **Create: Bellwake** tab with the Sounder helmet icon. Use the page arrows if your modpack has multiple pages of tabs. Pick any complete suit, the Pressure Relay, and a fully charged copper or netherite Create backtank. Keep the tank in your inventory so the suit chestplate stays equipped. The three tools follow the five hull plating blocks and are followed by the two plates, four manufacturing components, a charged Emergency Ascent Module and the Creative Inspection Module.
 
 ## First dive
 
-1. Install Create and the file `bellwake-1.21.1-1.6.0.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
+1. Install Create and the file `create-bellwake-1.21.1-1.7.0.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
 2. Wear all four pieces of one suit. In Survival, charge a copper or netherite backtank with Create machinery, then carry it in your inventory, hotbar, or offhand.
 3. Press **N** to toggle the headlamp. Each helmet remembers its setting. The beam follows your view and uses no air.
-4. Hold a tool and press **V**. Both keys can be rebound under **Controls → Key Binds → Bellwake**.
+4. Hold a tool and press **V**. All three keys can be rebound under **Controls → Key Binds → Create: Bellwake**.
 5. Watch the air gauge. The reserve alarm sounds at 10% and becomes more frequent at 5%. At zero, normal Minecraft breath loss resumes.
 6. Watch your depth and reserve enough air for the return to the surface.
 
@@ -101,4 +115,4 @@ Press **E** in Creative mode and choose the **Bellwake** tab with the Sounder he
 - [Previews](previews) include suit renders, tool animations, and an audio demonstration.
 - [Build instructions](source/BUILD.md) explain how to use local game libraries and repack edited models.
 
-The [1.6.0 test report](docs/tests-1.6.0.txt) covers natural generation on isolated servers, suit mechanics, headless HUD checks and offscreen OpenGL rendering. The previews use offline renders. Live graphical and multiplayer playtesting remains outstanding.
+The [1.7.0 test report](docs/tests-1.7.0.txt) covers natural generation on isolated servers, suit mechanics, Create compatibility and offscreen OpenGL rendering. The previews use offline renders. Live graphical and multiplayer playtesting remains outstanding.

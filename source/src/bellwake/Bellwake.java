@@ -11,7 +11,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 import com.simibubi.create.AllDataComponents;
+import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.equipment.armor.BacktankUtil;
 import java.util.List;
@@ -36,6 +39,21 @@ public final class Bellwake {
     private static final DeferredRegister<CreativeModeTab> TABS =
         DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "bellwake");
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("bellwake");
+    static final DeferredItem<InspectionModule> INSPECTION=ITEMS.register("inspection_module",InspectionModule::new);
+    static final DeferredItem<Item> REINFORCED=ITEMS.registerSimpleItem("reinforced_plate",new Item.Properties());
+    static final DeferredItem<Item> ABYSSAL=ITEMS.registerSimpleItem("abyssal_plate",new Item.Properties());
+    static final DeferredItem<Item> GLASS=ITEMS.registerSimpleItem("pressure_glass",new Item.Properties());
+    static final List<DeferredItem<Item>> COMPONENTS = List.of(GLASS,
+        ITEMS.registerSimpleItem("reinforced_seal",new Item.Properties()),
+        ITEMS.registerSimpleItem("helmet_lamp",new Item.Properties()),
+        ITEMS.registerSimpleItem("twin_tank_frame",new Item.Properties()));
+
+    // Only the assembly line should create work in progress with valid step data.
+    static final DeferredItem<SequencedAssemblyItem> INCOMPLETE_HELMET = ITEMS.register(
+        "incomplete_breaker_helmet", () -> new SequencedAssemblyItem(new Item.Properties().stacksTo(1)));
+    static final DeferredItem<SequencedAssemblyItem> INCOMPLETE_ASCENT = ITEMS.register(
+        "incomplete_emergency_ascent", () -> new SequencedAssemblyItem(new Item.Properties().stacksTo(1)));
+
     static final List<DeferredItem<DiveTool>> TOOLS=List.of(
         ITEMS.register("sonar",()->new DiveTool(Diving.Suit.SOUNDER,"Sonar",2,120)),
         ITEMS.register("hydraulic_claw",()->new DiveTool(Diving.Suit.BREAKER,"Pry",4,30)),
@@ -43,6 +61,10 @@ public final class Bellwake {
     static final List<DeferredItem<Piece>> PIECES = new ArrayList<>();
 
     static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("bellwake");
+    static final DeferredBlock<RescueTank> RESERVE=BLOCKS.register("emergency_ascent",
+        ()->new RescueTank(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).noOcclusion()));
+    static final DeferredItem<RescueTank.Module> ASCENT=ITEMS.register("emergency_ascent",
+        ()->new RescueTank.Module(RESERVE.get()));
     static final DeferredBlock<Relay> RELAY = BLOCKS.register("pressure_relay", Relay::new);
     static final DeferredItem<BlockItem> RELAY_ITEM = ITEMS.registerSimpleBlockItem(RELAY);
     private static final List<DeferredItem<BlockItem>> PLATING = List.of(
@@ -75,14 +97,24 @@ public final class Bellwake {
                 }
                 for (var plating : PLATING) output.accept(plating.get());
                 for (var tool : TOOLS) output.accept(tool.get());
+                output.accept(REINFORCED.get());
+                output.accept(ABYSSAL.get());
+                for (var component : COMPONENTS) output.accept(component.get());
+                var reserve=ASCENT.toStack();
+                reserve.set(AllDataComponents.BACKTANK_AIR,BacktankUtil.maxAir(reserve));
+                output.accept(reserve);
+                output.accept(INSPECTION.get());
             })
             .build());
+        bus.addListener((net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent e)->
+            e.modify(com.simibubi.create.AllBlockEntityTypes.BACKTANK.get(),RESERVE.get()));
         MetalWreck.register(bus);
         BLOCKS.register(bus);
         PARTICLES.register(bus);
         ITEMS.register(bus);
         TABS.register(bus);
         DiveAudio.EVENTS.register(bus);
+        NeoForge.EVENT_BUS.addListener(HelmetWorkshop::findRecipe);
         NeoForge.EVENT_BUS.addListener(DiveAudio::tick);
         bus.addListener(Bellwake::setup);
         bus.addListener(Signals::register);
@@ -91,7 +123,13 @@ public final class Bellwake {
         bus.addListener(Bellwake::addToCreative);
     }
     private static void setup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> BacktankUtil.addBacktankSupplier(Diving::suppliedTanks));
+        event.enqueueWork(() -> {
+            HelmetWorkshop.register();
+            BacktankUtil.addBacktankSupplier(Diving::suppliedTanks);
+            // Read the pack's live Create setting, including any server overrides.
+            BlockStressValues.IMPACTS.register(RESERVE.get(),
+                () -> BlockStressValues.getImpact(AllBlocks.COPPER_BACKTANK.get()));
+        });
     }
     private static void addToCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("redstone_blocks")))
@@ -111,8 +149,21 @@ public final class Bellwake {
         }
         @Override public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
             super.appendHoverText(stack,ctx,lines,flag);
-            if(getEquipmentSlot()==EquipmentSlot.HEAD)lines.add(Component.translatable(
-                Headlamps.enabled(stack)?"bellwake.lamp.on":"bellwake.lamp.off").withStyle(ChatFormatting.YELLOW));
+            if(getEquipmentSlot()==EquipmentSlot.HEAD){
+                lines.add(Component.translatable(Headlamps.enabled(stack)?"bellwake.lamp.on":"bellwake.lamp.off")
+                    .withStyle(ChatFormatting.YELLOW));
+                int cracks=HelmetWorkshop.cracks(stack);
+                if(cracks>0){
+                    lines.add(Component.translatable("bellwake.glass.damage",cracks,HelmetWorkshop.STAGES,
+                        Math.round(100f*cracks/HelmetWorkshop.STAGES))
+                        .withStyle(ChatFormatting.RED));
+                    lines.add(Component.translatable("bellwake.glass.repair",GLASS.get().getDescription())
+                        .withStyle(ChatFormatting.GOLD));
+                }
+                boolean fitted=HelmetWorkshop.hasGoggles(stack);
+                lines.add(Component.translatable(fitted?"bellwake.goggles.installed":"bellwake.goggles.hint")
+                    .withStyle(fitted?ChatFormatting.GREEN:ChatFormatting.DARK_AQUA));
+            }
             var model=Diving.Suit.of(suit);
             lines.add(Component.translatable("bellwake.depth",Pressure.limit(model,-64),
                 Pressure.limit(model,-512)).withStyle(ChatFormatting.GRAY));

@@ -1,0 +1,33 @@
+Bellwake 1.6.1 · Local release checks
+Minecraft 1.21.1, Java 21, NeoForge 21.1.269 and Create 6.0.10
+
+The isolated server passed 291 equipment and gameplay checks. These included
+the Creative tab's 27 entries, 19 recipes, both plate manufacturing processes,
+all 12 armor outputs and the rejection of incorrect tier materials.
+
+The charged emergency module used Create's backtank entity. The stress
+impact matched copper at 4 SU per RPM. A second instance with the copper
+setting changed to 7.5 also measured 7.5. Comparator outputs at empty,
+partial and full charge were 0, 2 and 15. Mining preserved partial charge
+and Create sneak-wrench pickup returned a single fully charged module.
+
+The second instance loaded Create Stuff & Additions 2.1.5a. Its tagged
+netherite jetpack with Create air connected once in the offhand and stayed
+disconnected in storage. The breathing test consumed one unit in 20 ticks.
+A Capacity II backtank increased HUD capacity for each suit. Each suit
+retained its reserve after disconnecting the full tank while an empty
+spare was present. Blocked, manual and automatic launches used simulated
+players and a water column with movement advanced by the test harness.
+
+The Long Descent 3.9.2 hadal world, seed 271828, passed 190 checks covering
+all five ships. The survey covered 82 generated chunk samples. No kelp
+or seagrass was found deeper than 100 m, and 2,393 shallow vegetation
+blocks were counted. Flooded paths, loot and unlit hatches passed.
+
+Minecraft's audio decoder read 27 effects. Ambient timing and variety
+passed over 100 seeds. The offscreen OpenGL run passed 18 shader checks
+including deep chests, plating, range and overlapping beams.
+
+The source ZIP rebuilt with 326 matching JAR entries including class files
+and regenerated equipment art and structure data. In-game graphical
+rendering, multiplayer latency and the full modpack remain unverified.

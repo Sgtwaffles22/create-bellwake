@@ -1,15 +1,161 @@
-# Bellwake 1.6.0 · The Lost Fleet
+# Create: Bellwake 1.7.0 · Industrial Diving
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
+## Ponder tutorials
+
+In your inventory, hover over an item and hold the Ponder key, **W** by default. Use the scene arrows when an item has multiple lessons. The timeline lets you revisit individual steps. You can also browse the **Create: Bellwake** section of the Ponder Index.
+
+| Start with | Lesson |
+|---|---|
+| Any Sounder armor piece | Sounder • Swimming between wrecks |
+| Any Lineman armor piece | Lineman • Holding depth for repairs |
+| Any Breaker armor piece | Breaker • Mining on the seabed |
+| Any Sounder armor piece | Building a first diving suit |
+| Reinforced Plate | Pressing Reinforced Plates |
+| Abyssal Plate or Reinforced Plate | Reinforcing a plate for the abyss |
+| Reinforced Seal | Mixing Reinforced Seals |
+| Pressure-Resistant Glass | Pressing a pressure-resistant lens |
+| Helmet Lamp Assembly, Pressure-Resistant Glass or Lineman helmet | Assembling helmet lamps |
+| Twin-Tank Frame | Building a twin-tank frame |
+| Breaker helmet, Abyssal Plate, lamp or seal | Building the Breaker helmet |
+| Emergency Ascent Module or Twin-Tank Frame | Assembling the emergency module |
+| Any suit chestplate or Emergency Ascent Module | Charging two separate air supplies |
+| Any Bellwake diving helmet or Pressure-Resistant Glass | [Replacing cracked visor glass](#replacing-cracked-visor-glass) |
+| Any Bellwake diving helmet | Fitting Engineer’s Goggles |
+| Any Bellwake armor piece | Understanding depth and pressure |
+| Emergency Ascent Module | Making an emergency ascent |
+| Handheld Sonar | Following a Handheld Sonar bearing |
+| Hydraulic Claw | Prying open doors and hatches |
+| Repair Fork | Switching circuits with the Repair Fork |
+| Pressure Relay | [Controlling underwater machinery with a Pressure Relay](#underwater-relay-station) |
+| Sonar, Hydraulic Claw, Repair Fork or Pressure Relay | Opening a flooded cargo hatch |
+
+The first page on each armor piece shows its suit in action. Watch the diver’s eye level against the colored scale. Green is safe, amber means **LIMIT**, and red means **ASCEND**. The scale illustrates the warnings. Your visor shows the current world's rating and your actual depth.
+
+| Suit | Standard warning / maximum | The Long Descent warning / maximum |
+|---|---:|---:|
+| Sounder | 95 / 105 m | 540 / 600 m |
+| Lineman | 104 / 115 m | 1,080 / 1,200 m |
+| Breaker | 113 / 125 m | 1,620 / 1,800 m |
+
+Each diving tool opens its own lesson first. Advance one page to see the shared cargo hatch lesson. In the Sonar example, **Cache 6m  R45°  Y-2** means the barrel is about six blocks away. Turn right until the visor reads **AHEAD**, then look two blocks below eye level. The animation pauses between steps. In the world, each scan lasts nine seconds.
+
+The two incomplete assemblies also open their respective manufacturing lessons. The depth cutaway illustrates relative depths. Read your visor for the actual limit in the current world.
+
+**Upgrading from Bellwake** — Replace the previous mod JAR. The mod name is now **Create: Bellwake**. The internal ID remains `bellwake`, so existing item IDs, recipe references and structure commands stay the same.
+
+## Fitting Engineer’s Goggles
+
+1. Point a powered Create Deployer down at a Depot or belt, with a one-block gap. Select Use mode.
+2. Give the Deployer one pair of Engineer’s Goggles. Put an unmodified Bellwake helmet on the Depot or belt. Any of the three suits works.
+3. Collect the helmet and check for the green installation line in its tooltip. The goggles are consumed. The helmet keeps its current damage, name, enchantments and lamp setting.
+4. Wear the helmet and look at a Create machine to see its normal goggle information. The lamp switch is independent. Removing the helmet removes this source of goggle information.
+
+The installation is permanent. A second pair cannot be installed. The Deployer builds the result from your particular helmet, so the upgrade is described in its tooltip and has no dedicated JEI listing yet.
+
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **bellwake-1.21.1-1.6.0.jar**. Keep just one Bellwake JAR. Install 1.6.0 and Create on both client and server. Existing Bellwake armor retains its item IDs.
-2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
-3. In Creative, take a fully charged copper or netherite backtank from the Bellwake tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
+1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.0.jar**. Keep just one Bellwake JAR. Install 1.7.0 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Create: Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
+3. In Creative, take a fully charged copper or netherite backtank from the **Create: Bellwake** tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. The smaller frame puts depth beside oxygen and the lamp switch beneath depth. The display shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
 5. Craft a tool or take one from Creative. Right-click to use a tool or press **V**. The key chooses a tool in your main hand first, then checks your offhand. If you hold two tools, swap hands with **F** to select the other one. Each tool type has its own cooldown.
-6. Press **N** to switch the helmet light. Rebind either key in Options → Controls → Key Binds → Bellwake.
+6. Press **N** to switch the helmet light. Rebind the keys in Options → Controls → Key Binds → Create: Bellwake.
+
+## Building a suit
+
+Wear all four pieces of the same suit to seal it. The limit for unprotected divers and mixed armor is 100 m. Deep ratings apply when the minimum build height is Y −512 or lower.
+
+| Suit | Standard | Deep | Plate per piece | Extra ingredient per piece |
+|---|---:|---:|---|---|
+| Sounder | 105 m | 600 m | Copper Sheet | Prismarine Crystals |
+| Lineman | 115 m | 1,200 m | Reinforced Plate | Electron Tube |
+| Breaker | 125 m | 1,800 m | Abyssal Plate | Piston |
+
+Use fresh iron armor. Crafting a new suit consumes the iron pieces and does not transfer enchantments. Your existing Bellwake suits stay intact. The recipes require no wreck salvage.
+
+- **Chestplate, leggings and boots** — Combine the corresponding iron armor piece with one Andesite Alloy, the plate and the extra ingredient from the table. Add one Brass Ingot for a chestplate. Lineman and Breaker also need one Reinforced Seal per piece.
+- **Sounder helmet** — Combine an Iron Helmet, Copper Sheet, Andesite Alloy, Prismarine Crystals and Glass on a crafting table. All four Sounder recipes are unchanged.
+- **Lineman helmet** — Combine an Iron Helmet, Reinforced Plate, Electron Tube, Reinforced Seal and Helmet Lamp Assembly on a crafting table.
+- **Breaker helmet** — Use the assembly line below. A fresh helmet can receive Engineer’s Goggles after the final press.
+
+## Industrial manufacturing
+
+For one full Lineman or Breaker suit, make four plates of the correct tier, one batch of four seals and one lamp assembly.
+
+| Output | Machine | Inputs |
+|---|---|---|
+| 1 Reinforced Plate | Mechanical Press over a Basin | 2 Iron Sheets and 1 Brass Sheet |
+| 1 Abyssal Plate | Deployer | Apply a Sturdy Sheet to a Reinforced Plate |
+| 1 Pressure-Resistant Glass | Mechanical Press over a Depot or belt | 1 Create Framed Glass, available by stonecutting ordinary glass |
+| 4 Reinforced Seals | Mechanical Mixer over a Basin | 1 Dried Kelp, 1 Slimeball and 1 Iron Sheet. No heat or fluid required |
+
+### Mechanical Crafter layouts
+
+Read each row from the front of the machine. The lamp uses five Mechanical Crafters in a cross. Omit the corners or use Crafter Slot Covers on them. Route the top and both sides toward the center, then point the center down through the bottom slot. Take the output below it.
+
+**Helmet Lamp Assembly**
+
+| Left | Center | Right |
+|---|---|---|
+| — | Brass Sheet | — |
+| Andesite Alloy | Pressure-Resistant Glass | Andesite Alloy |
+| — | Electron Tube | — |
+
+**Twin-Tank Frame**
+
+Point all three left slots toward the right, then point the right column down. Collect the frame under the bottom right slot.
+
+| Left | Right |
+|---|---|
+| Brass Sheet | Brass Sheet |
+| Fluid Tank | Fluid Tank |
+| Sturdy Sheet | Sturdy Sheet |
+
+### Sequenced assembly
+
+Put the starting item on a Depot or belt. Aim powered Deployers down in Use mode and supply the components in order. With a single Deployer, swap the held item between passes. Finish with a Mechanical Press. Both sequences run once, with a guaranteed result. The unfinished item carries progress between stations.
+
+| Station | Breaker helmet | Emergency Ascent Module |
+|---|---|---|
+| Start | Iron Helmet | Twin-Tank Frame |
+| Deployer 1 | Abyssal Plate | Mechanical Pump |
+| Deployer 2 | Piston | Propeller |
+| Deployer 3 | Reinforced Seal | Precision Mechanism |
+| Deployer 4 | Helmet Lamp Assembly | Skip this station |
+| Mechanical Press | Finished Breaker helmet | Empty, reusable module |
+
+The previous table recipes for the Breaker helmet and Emergency Ascent Module have been retired. Already crafted items keep their IDs and functions. The module still costs the original nine Create parts, including the six used in the frame.
+
+## Emergency ascent
+
+Charge a Create Copper or Netherite Backtank by placing it on dry ground and powering its top shaft. Carry charged tanks in your main inventory, hotbar or offhand and wear your suit chestplate. Bags and shulker boxes disconnect the tanks. The **Emergency Ascent Module** holds a separate reserve.
+
+1. Place the empty module on dry ground. Drive the top shaft until full. Right-click with an empty hand to pick it up. The **Create: Bellwake** Creative tab supplies a charged one.
+2. Carry it loose like a backtank. With a sealed suit underwater, press **K** to launch. Rebind the key in Controls under **Create: Bellwake**. In Survival it also launches when the last connected breathing tank runs dry. Removing a tank does not trigger it.
+3. Keep an open water column above you. A ceiling blocks launch and preserves the charge. Move clear and press K again for a manual attempt. An automatic attempt retries while the empty tank stays connected. At the first open air, the pack gives you a final upward kick. You burst out of open water and fall back under normal gravity. If an air pocket has less than four blocks of clearance above your standing body, the pack stops at the waterline. Pressure damage still applies beyond the suit rating.
+4. Other players can see the orange cylinders and bubble trail during ascent. The module stays in your inventory after the launch. Refill it to full before the next dive.
+
+A latch snaps and compressed air fills the pack on both manual and automatic launches. The rush of water follows you until the lift ends, and a splash signals that you reached the waterline. Nearby players can hear all three sounds. An interrupted ascent stops the jet sound without a splash. Adjust **Music & Sounds → Players** or enable **Show Subtitles**.
+
+**Emergency ascent blocked** — Only the diver hears the descending double buzz. Automatic retries stay quiet while the route remains blocked. Manual attempts can repeat the warning once per second. An empty pack, an incomplete suit and an open waterline do not trigger the obstruction warning.
+
+## Connecting Create equipment
+
+The module uses the same stress setting as a Copper Backtank. At the default 4 SU per RPM, a 64 RPM shaft adds 256 SU of load. Connect a comparator to the module. It reads 0 when empty and 15 when full. A Create wrench used while sneaking in Survival picks up the module with its air intact.
+
+Standard Create backtanks work from the inventory and offhand, including Capacity enchantments. To connect other compatible equipment, hold it in the offhand. It must carry Create’s air component and belong to its pressurized air sources tag. Spare add-on armor in the main inventory stays disconnected.
+
+## Exploring the wrecks
+
+**N** toggles the helmet lamp. The preview restores surface detail on very dark opaque blocks and standard single chests in the first-person beam. Special models, translucent surfaces and shader packs may look different. **V** activates a held Bellwake tool.
+
+For bright inspection in Creative, take the **Creative Inspection Module** from the **Create: Bellwake** tab and keep it in your inventory while submerged in a matching suit. Remove it to check ordinary lighting. The effect is local to the wearer and has no Survival recipe.
+
+Suit footsteps are spaced farther apart. Listen for currents from 24 m down and for hull groans, chain movement and escaping air near submerged hull plating. The Ambience slider controls the new sounds. Low-air alarms take priority.
+
+In new terrain, vanilla kelp and seagrass stop generating deeper than 100 m. Roots at exactly 100 m are allowed. Existing chunks and player-planted vegetation are unchanged.
 
 ## Depth and pressure
 
@@ -23,11 +169,48 @@ Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
 Deep ratings apply where the minimum build height is Y −512 or lower, including The Long Descent’s deep oceans. The visor shows the active limit. In Survival and Adventure, **LIMIT** warns you at 90%. **ASCEND** means you have exceeded the rating. Get back to the rated depth or shallower within one second to avoid damage.
 
+**Suit creaks** start when you reach 75% of your active rating. At first you hear occasional soft clicks and plate movement. Near the limit, the metal groans about every four to five seconds. Beyond the rating, the creaks get louder and come roughly every two to three seconds. The effect levels off at 125% of the rating and falls silent as you rise below 75%. Sounder has the lightest tone, Lineman sits in the middle and Breaker sounds heavier.
+
+The creaks are private to the diver. They carry the subtitle **Diving suit creaks under pressure** and leave the start of each depth or oxygen warning clear. They do not affect suit durability or change when pressure damage starts.
+
+**Helmet alarms** work with all four matching pieces, even without a connected tank. Only the wearer hears them. You can test them in Creative without taking pressure damage. They work with the HUD hidden.
+
+| Visor | Sound | When it stops |
+|---|---|---|
+| LIMIT | One low chime as you reach 90% of the rating | The chime plays once. Bobbing at the boundary cannot retrigger it for two seconds. |
+| ASCEND | Three urgent siren blasts immediately above the rating, repeating every three seconds | Return to the rated depth or shallower. Passing back through amber does not trigger another chime. |
+
+For example, in a standard world Sounder chimes at 95 m, stays amber through 105 m and sounds the siren at 106 m. Leaving the water or breaking the suit seal stops the helmet alarm. The oxygen alarm runs independently. Adjust **Music & Sounds → Players** or enable **Show Subtitles**.
+
 Depth is the number of whole blocks your eyes are below the dimension’s sea level in water. At the surface or in dry rooms the meter returns to zero. The pressure estimate starts at 1.0 atm and rises by 0.1 atm per meter. It measures the surrounding water pressure independently of the air in your tank.
 
 Every 20 consecutive ticks beyond the rating, a diver takes **one heart** of damage, **two hearts** at 10% or more beyond the limit, or **three hearts** at 25% or more. Armor and shields do not block pressure. Returning to the rated depth resets that timer. Creative and spectator players take no pressure damage. An open suit shows **OPEN** and loses the seal needed for backtank breathing and tool use.
 
 If you load an old save underwater, check your depth immediately. Old armor keeps its item IDs. Obtain the three tools separately. No items are automatically added to your inventory.
+
+## Replacing cracked visor glass
+
+A sealed suit’s visor cracks on the first whole meter past its depth rating, even during the one-second grace period for health damage. New branches spread at 5%, 10%, 15%, 20% and 25% beyond the rating. For a Sounder in The Long Descent the six stages start at **601, 630, 660, 690, 720 and 750 m**.
+
+**Listen for the glass.** Each new stage has its own sound. A small snap grows into a series of sharp cracks as fractures spread. Only the wearer hears it. A sudden drop across several stages plays just the deepest stage. Holding depth, ascending or putting a damaged helmet back on will not repeat the sound. A replacement lens starts fresh.
+
+Adjust **Music & Sounds → Players** to change the volume. With subtitles enabled, look for **Visor glass cracks**, **Cracks spread across visor** and **Visor glass splinters**.
+
+Each helmet remembers its worst stage through ascent, equipment changes and world reloads. Hover over the helmet to check its condition. You can test cracks in Creative. Spectators and incomplete suits never accumulate new cracks. While your eyes are underwater in a complete suit, a damaged visor shows **LEAK** beside the lamp. Droplets run down the fractures and water collects at the bottom edge. The water clears on surfacing. The same cracks leak again on your next dive.
+
+**Listen for water after the glass cracks.** Stages 1 and 2 produce isolated drops. At stages 3 and 4 the drops turn into short trickles. At stages 5 and 6 you hear bursts of spray. The sounds grow louder and more frequent with each stage, from about one drop every four seconds to a burst roughly every second. Unlike the depth alarm, the leak follows the damaged lens into shallow water.
+
+Only the wearer hears the leak. Surfacing, breaking the seal or replacing the lens stops the sound. Adjust **Music & Sounds → Players** or enable subtitles for **Water drips inside helmet**, **Water trickles through visor** and **Water sprays through visor**. The leak pauses briefly when an oxygen or depth warning starts.
+
+Each stage adds one sixth to the normal air cost of underwater breathing. A stage 3 visor uses 50% more air. Stage 6 uses twice as much. With 720 units of air your estimated breathing time falls from 12 minutes to 8 minutes at stage 3 and 6 minutes at stage 6. The helmet tooltip shows the increase rounded to the nearest percent. Tool costs, pressure limits and armor durability stay the same. Creative players can see the leak without spending air. The emergency module keeps its own reserve.
+
+A replacement lens stops the leaks and restores normal air use immediately.
+
+1. Use a Mechanical Press on one Create Framed Glass to make **Pressure-Resistant Glass**.
+2. Put the cracked helmet on a Depot under a powered, downward-facing Deployer. Leave one empty block between the machines.
+3. Set the Deployer to **Use** mode and give it one Pressure-Resistant Glass. One cycle replaces the whole lens. The helmet keeps any fitted goggles, lamp setting, custom name, enchantments and existing armor wear. Intact helmets consume no glass.
+
+Hold **W** over a helmet or Pressure-Resistant Glass and select **Replacing cracked visor glass** to watch the repair.
 
 ## Finding a wreck
 
@@ -49,7 +232,7 @@ On seed **0** in a fresh Normal world with the versions above, try the submarine
 
 Handheld Sonar detects Bellwake wrecks within 48 blocks of the hull bounds when the center chunk is loaded. You can ping a ship from either end and follow the marker to its center, even when that marker is more than 48 blocks away. The other three contacts show nearby containers. Keep enough air for the return journey. The interiors are flooded, including the cabins and the purser’s vault.
 
-Each new ship has an iron cargo hatch. Use the Repair Fork on its adjacent relay or the Hydraulic Claw on the hatch. Leave it open until you swim back out. All three books hint at a future city. You can read them in any order. The city does not generate in 1.6.0.
+Each new ship has an iron cargo hatch. Use the Repair Fork on its adjacent relay or the Hydraulic Claw on the hatch. Leave it open until you swim back out. All three books hint at a future city. You can read them in any order. The city does not generate in this build.
 
 ### Petrel · Survey submarine
 
@@ -97,9 +280,9 @@ The chests roll their contents when opened. They do not refill. Mine the ship’
 
 ## Creative inventory
 
-Press **E** in Creative mode and look for the Sounder helmet tab labeled **Bellwake**. If your modpack has several pages of tabs, use the arrows above the inventory to find it.
+Press **E** in Creative mode and look for the Sounder helmet tab labeled **Create: Bellwake**. If your modpack has several pages of tabs, use the arrows above the inventory to find it.
 
-The first twelve slots contain Sounder, Breaker and Lineman, each in helmet, chestplate, leggings and boots order. The Pressure Relay comes next, followed by two full Create backtanks. Carry a tank in your regular inventory and leave the Bellwake chestplate equipped. Next come five hull plating blocks and the three handheld tools, for a total of 23 slots. The tools also appear under Tools & Utilities.
+The first twelve slots contain Sounder, Breaker and Lineman, each in helmet, chestplate, leggings and boots order. The Pressure Relay comes next, followed by two full Create backtanks. Carry a tank in your regular inventory and leave the Bellwake chestplate equipped. Next come five hull plating blocks and the three handheld tools, followed by the two plates, four manufacturing components, a charged Emergency Ascent Module and the Creative Inspection Module for a total of 31 slots. The two unfinished assemblies only appear during production. The tools also appear under Tools & Utilities.
 
 Creative mode supplies unlimited air. To test the gauge and alarm, take a tank and switch to Survival before diving.
 
@@ -121,7 +304,7 @@ Look at the ocean floor or down a corridor. The beam follows your view. Each hel
 
 The beam brings out the shape of dark walls and floors at depth. The new intensity limits preserve block colors up close and when beams overlap. This is visual lighting. It brightens the visible scene and leaves the world's blocks, light values and mob spawning rules unchanged. You can see other divers' lamps and their beams. Each client draws up to four nearby beams within 32 blocks, prioritizing the camera wearer. Full opaque blocks cast shadows for other viewpoints. Glass, partial blocks and special modded geometry can let light through. Existing fog and water visibility still limit your view. No additional lighting mod is required.
 
-Below 32 m the first-person lamp gradually restores detail in nearly black surfaces. In deep water it uses the block’s representative texture and simplified chest shading inside the beam. Multi-texture blocks, moving lids and resource packs may look different from daylight. Depth alone never switches the lamp on. Press **N** to turn it off.
+Below 32 m the first-person lamp gradually restores detail in nearly black surfaces. In deep water it uses face textures for opaque blocks and the standard single chest atlas inside the beam. Multi-texture blocks, moving lids and resource packs may look different from daylight. Depth alone never switches the lamp on. Press **N** to turn it off.
 
 ## Bubbles and sediment
 
@@ -151,7 +334,7 @@ Equip four matching pieces and submerge your head. The regulator and reserve ala
 
 Each suit plays its own heavy metal landing when a descent ends on the seabed. Faster impacts sound louder. Standing still or bobbing in place does not repeat the impact. The tool in your hand determines whether you hear a sonar ping, hydraulic pistons or an electrical arc.
 
-Other players nearby hear footsteps and tools. Steps follow distance traveled on the seabed. Since 1.5.2, each step and its sediment puff occur about 12% farther apart at the same walking speed. Pitch, volume and movement speed are unchanged. Sneaking softens them. Floating, riding and sprint swimming disable them. The tool sound starts when the server accepts an action. Each breathing sound has two variations and each footstep has three. Use Music & Sounds → Players to adjust these effects and enable Show Subtitles for captions.
+Other players nearby hear footsteps and tools. Steps follow distance traveled on the seabed. Sediment puffs accompany each step. Sneaking softens them. Floating, riding and sprint swimming disable them. The tool sound starts when the server accepts an action. Each breathing sound has two variations and each footstep has three. Use Music & Sounds → Players to adjust these effects and enable Show Subtitles for captions.
 
 ### Air reserve
 
@@ -176,7 +359,7 @@ Wear any Bellwake helmet in first person to see its frame. Four matching pieces 
 | Breaker | A copper grille with two side guards | An amber piston indicator moves along a 20-segment scale. |
 | Lineman | An octagonal brass port with navy fittings | A blue glass tube fills from the bottom between two copper coils. |
 
-The time in minutes and seconds is the combined supply at normal underwater breathing speed. Using a tool also spends air. The gauge reads the synchronized Create air values and capacities of all connected tanks, including empty tanks and Capacity upgrades. Its scale represents the fraction of total capacity left. Swapping tanks can change both the time and the fraction. The red warning starts at 10%.
+The timer estimates how long your combined air supply will last underwater at the current visor damage stage. Using a tool also spends air. The gauge reads the synchronized Create air values and capacities of all connected tanks, including empty tanks and Capacity upgrades. Its scale represents the fraction of total capacity left. Swapping tanks can change both the time and the fraction. The red warning starts at 10%.
 
 **UNSEALED** means the other three suit pieces are missing or mismatched. **NO TANK** means the suit is sealed and has no connected backtank. **EMPTY** means connected tanks have run out. Check your vanilla breath bubbles and surface. **CREATIVE** displays a full gauge for unlimited breathing.
 
@@ -196,7 +379,7 @@ The sonar dish, piston jaws and electrical contacts animate on successful use in
 
 ## Air and movement
 
-A sealed suit uses one unit of Create air per 20 submerged ticks when you need to breathe. The lowest filled tank drains first, then the next. Capacity enchantments and Create's capacity settings apply. Other Create tools can share the same supply. Surfacing restores your normal breath. Recharge tanks with Create machinery. When the tanks run out the usual Minecraft breath meter takes over, so leave time to resurface. Tools also use air on land. Movement bonuses keep working with an empty tank.
+An intact sealed suit uses one unit of Create air per 20 submerged ticks when you need to breathe. A fully cracked visor uses one unit every 10 ticks. The lowest filled tank drains first, then the next. Capacity enchantments and Create's capacity settings apply. Other Create tools can share the same supply. Surfacing restores your normal breath. Recharge tanks with Create machinery. When the tanks run out the usual Minecraft breath meter takes over, so leave time to resurface. Tools also use air on land. Movement bonuses keep working with an empty tank.
 
 Use the usual swim and sprint controls. Hold Jump to rise and Sneak to descend. The following speed values are bonuses to the NeoForge swim attribute. Actual speed depends on swimming pose, currents, equipment and other effects.
 
@@ -214,6 +397,22 @@ Use the usual swim and sprint controls. Hold Jump to rise and Sneak to descend. 
 
 **Repair Fork.** Aim at a Pressure Relay, copper bulb, lever, button or Create powered latch and press V. The fork operates the targeted device. To build a flooded power station, place a Pressure Relay touching a redstone lamp or iron door. Pulse the relay once to supply a continuous level-15 signal, then pulse it again to switch it off. The relay supplies redstone power. A Create drivetrain still needs a source of rotation.
 
+## Underwater relay station
+
+Hover over the Pressure Relay and hold **W** for the control station. Advance one page to see the flooded cargo hatch.
+
+1. Place an iron trapdoor and a redstone lamp against opposite sides of a Pressure Relay. Each must touch a face of the relay. No dust is needed between them.
+2. Wear a complete diving suit and carry a charged backtank. Aim the Repair Fork at the relay and right-click or press **V**. The lamp lights and the hatch opens. Both stay on until you switch the relay off again.
+3. Put a Create Clutch on top of the relay. Align its shaft with an independent source of rotation on one side and the machine on the other. The lesson uses a Creative Motor. In Survival, connect a water wheel or another rotating shaft.
+4. To reverse the output instead of stopping it, stop the drive and replace the Clutch with a Gearshift on the same axis. Restore rotation and toggle the relay.
+
+| Relay | Lamp and hatch | Clutch output | Gearshift output |
+|---|---|---|---|
+| Off (0) | Dark and closed | Turns with the input | Turns with the input |
+| On (15) | Lit and open | Stopped | Turns in reverse |
+
+The Clutch and Gearshift are alternative setups. The relay controls the transmission while the input shaft keeps turning. If a wreck relay has a broken indicator, check the hatch or a nearby lamp to see whether power is on.
+
 ## Crafting
 
 Pick up a Create shaft to unlock the three shaped tool recipes. Use a crafting table and read each row from left to right. A dash marks a slot to leave empty.
@@ -224,15 +423,7 @@ Pick up a Create shaft to unlock the three shaped tool recipes. Use a crafting t
 | Hydraulic Claw | iron ingot / – / iron ingot | andesite alloy / piston / andesite alloy | – / shaft / – |
 | Repair Fork | copper sheet / – / copper sheet | – / electron tube / – | – / shaft / – |
 
-The 12 armor recipes and Pressure Relay are shapeless. Pick up a Create copper sheet to discover the armor recipes and an electron tube for the relay.
-
-Each armor piece takes the corresponding vanilla iron armor item, one Create copper sheet, one Create andesite alloy and one specialty ingredient from the list below. Add one glass block for a helmet or one Create brass ingot for a chestplate. Use plain armor because crafting creates a fresh item without carrying enchantments over.
-
-- Sounder uses one prismarine crystals item per piece.
-- Breaker uses one piston per piece.
-- Lineman uses one Create electron tube per piece.
-
-One Pressure Relay takes a copper bulb, redstone dust and a Create electron tube.
+The Pressure Relay recipe is shapeless. Combine a copper bulb, redstone dust and a Create electron tube. Pick up the electron tube to unlock it.
 
 ## Quick test with commands
 
@@ -248,10 +439,6 @@ Equip the following set, charge a Create backtank and enter Survival. Swap sound
     /give @s bellwake:hydraulic_claw
     /give @s bellwake:repair_fork
 
-## Test scope
+## Verification
 
-Tests in two normal worlds and two worlds with The Long Descent 3.9.2 checked actual keel contact and confirmed a clear swim path through the waterline entrance and a solid hull around it. They located and generated all five ships, checked their saved structure data, traced flooded paths to the chests, opened the vault with each tool and rolled the loot. The test also checked block light emission when each ship generated, while its relays were powered and after the hatches closed. Offline previews show the actual ship templates with illustrative seabed, water and ambient daylight. In-game visibility depends on biome, effects and shader settings.
-
-The 1.6.0 test server built the Creative tab with a non-operator inventory, checked the icon and all 23 entries, and equipped copies of all three suits. Both types of backtank started full. The original Combat and Redstone Blocks entries also passed. The tab has not been visually checked in a running graphical client.
-
-The server used simulated players. Headless checks exercised the compact HUD and the lighting shader. The full modpack, live multiplayer and graphical gameplay remain untested.
+The isolated server runs used simulated players. The lighting and sound checks ran offscreen. The complete modpack, live multiplayer movement and the in-game appearance of the new equipment still need a gameplay check.

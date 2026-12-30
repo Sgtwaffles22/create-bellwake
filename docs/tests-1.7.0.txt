@@ -1,0 +1,16 @@
+Create: Bellwake 1.7.0 · Industrial Diving
+Minecraft Java 1.21.1, NeoForge 21.1.269, Create 6.0.10, Java 21
+
+The isolated server passed 809 checks, including the equipment tab, armor
+crafting, Create manufacturing, tank connections, emergency ascent, leak
+rates and repair. The 34 registered sounds matched the sound definitions.
+
+The leak scheduler ran for 12,000 ticks at each of six damage stages, with
+no alarm and with warnings at 60 and 30 tick intervals. Volume and frequency
+rose at each stage in every run. Without alarms, stages 1 through 6 produced
+140, 188, 244, 325, 428 and 572 cues over ten simulated minutes each.
+Intact and repaired glass produced no leak cues.
+
+All 22 Ponder lessons completed in the headless client, including replacing
+the damaged lens and launching out of open water. Automated playback does
+not verify every camera angle, sound mix or graphics mod combination.

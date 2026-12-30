@@ -91,5 +91,133 @@
     "sounds": [
       "bellwake:gear/lineman_land"
     ]
+  },
+  "ambient.current": {
+    "subtitle": "subtitles.bellwake.ambient.current",
+    "sounds": [
+      "bellwake:ambient/current"
+    ]
+  },
+  "ambient.hull": {
+    "subtitle": "subtitles.bellwake.ambient.hull",
+    "sounds": [
+      "bellwake:ambient/hull"
+    ]
+  },
+  "ambient.chain": {
+    "subtitle": "subtitles.bellwake.ambient.chain",
+    "sounds": [
+      "bellwake:ambient/chain"
+    ]
+  },
+  "ambient.vent": {
+    "subtitle": "subtitles.bellwake.ambient.vent",
+    "sounds": [
+      "bellwake:ambient/vent"
+    ]
+  },
+  "rescue.deploy": {
+    "subtitle": "subtitles.bellwake.rescue.deploy",
+    "sounds": [
+      "bellwake:rescue/deploy"
+    ]
+  },
+  "rescue.rise": {
+    "subtitle": "subtitles.bellwake.rescue.rise",
+    "sounds": [
+      "bellwake:rescue/rise"
+    ]
+  },
+  "rescue.surface": {
+    "subtitle": "subtitles.bellwake.rescue.surface",
+    "sounds": [
+      "bellwake:rescue/surface"
+    ]
+  },
+  "rescue.blocked": {
+    "subtitle": "subtitles.bellwake.rescue.blocked",
+    "sounds": [
+      "bellwake:rescue/blocked"
+    ]
+  },
+  "pressure.limit": {
+    "subtitle": "subtitles.bellwake.pressure.limit",
+    "sounds": [
+      "bellwake:pressure/limit"
+    ]
+  },
+  "pressure.ascend": {
+    "subtitle": "subtitles.bellwake.pressure.ascend",
+    "sounds": [
+      "bellwake:pressure/ascend"
+    ]
+  },
+  "pressure.creak": {
+    "subtitle": "subtitles.bellwake.pressure.creak",
+    "sounds": [
+      "bellwake:pressure/creak_1",
+      "bellwake:pressure/creak_2",
+      "bellwake:pressure/creak_3"
+    ]
+  },
+  "pressure.glass_1": {
+    "subtitle": "subtitles.bellwake.pressure.glass.hairline",
+    "sounds": [
+      "bellwake:pressure/glass_1"
+    ]
+  },
+  "pressure.glass_2": {
+    "subtitle": "subtitles.bellwake.pressure.glass.hairline",
+    "sounds": [
+      "bellwake:pressure/glass_2"
+    ]
+  },
+  "pressure.glass_3": {
+    "subtitle": "subtitles.bellwake.pressure.glass.spread",
+    "sounds": [
+      "bellwake:pressure/glass_3"
+    ]
+  },
+  "pressure.glass_4": {
+    "subtitle": "subtitles.bellwake.pressure.glass.spread",
+    "sounds": [
+      "bellwake:pressure/glass_4"
+    ]
+  },
+  "pressure.glass_5": {
+    "subtitle": "subtitles.bellwake.pressure.glass.splinter",
+    "sounds": [
+      "bellwake:pressure/glass_5"
+    ]
+  },
+  "pressure.glass_6": {
+    "subtitle": "subtitles.bellwake.pressure.glass.splinter",
+    "sounds": [
+      "bellwake:pressure/glass_6"
+    ]
+  },
+  "pressure.drip": {
+    "subtitle": "subtitles.bellwake.pressure.drip",
+    "sounds": [
+      "bellwake:pressure/drip_1",
+      "bellwake:pressure/drip_2",
+      "bellwake:pressure/drip_3"
+    ]
+  },
+  "pressure.trickle": {
+    "subtitle": "subtitles.bellwake.pressure.trickle",
+    "sounds": [
+      "bellwake:pressure/trickle_1",
+      "bellwake:pressure/trickle_2",
+      "bellwake:pressure/trickle_3"
+    ]
+  },
+  "pressure.spray": {
+    "subtitle": "subtitles.bellwake.pressure.spray",
+    "sounds": [
+      "bellwake:pressure/spray_1",
+      "bellwake:pressure/spray_2",
+      "bellwake:pressure/spray_3"
+    ]
   }
 }
