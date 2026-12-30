@@ -1,0 +1,172 @@
+package bellwake;
+
+import java.util.function.Supplier;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ColorParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.phys.*;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.event.level.BlockDropsEvent;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** A heavy, neutral seabed diver. Only the server makes combat decisions. */
+public final class Dredgeback extends PathfinderMob {
+    private static final DeferredRegister<EntityType<?>> TYPES=DeferredRegister.create(Registries.ENTITY_TYPE,"bellwake");
+    static final Supplier<EntityType<Dredgeback>> TYPE=TYPES.register("dredgeback",() ->
+        EntityType.Builder.of(Dredgeback::new,MobCategory.WATER_CREATURE).sized(2.55f,4.5f)
+            .eyeHeight(3.6f).clientTrackingRange(10).build("bellwake:dredgeback"));
+    private int calmAt;
+
+    static void register(IEventBus bus){
+        TYPES.register(bus);
+        bus.addListener((EntityAttributeCreationEvent e)->e.put(TYPE.get(),createMobAttributes()
+            .add(Attributes.MAX_HEALTH,64).add(Attributes.ARMOR,10)
+            .add(Attributes.ATTACK_DAMAGE,8).add(Attributes.MOVEMENT_SPEED,.22)
+            .add(Attributes.FOLLOW_RANGE,24).add(Attributes.KNOCKBACK_RESISTANCE,.85)
+            .add(Attributes.STEP_HEIGHT,1.1).build()));
+        // IN_WATER requires water below the feet, which excludes the seabed.
+        bus.addListener((RegisterSpawnPlacementsEvent e)->e.register(TYPE.get(),
+            SpawnPlacementTypes.NO_RESTRICTIONS,Heightmap.Types.OCEAN_FLOOR_WG,
+            Dredgeback::canSpawn,RegisterSpawnPlacementsEvent.Operation.REPLACE));
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,Dredgeback::mined);
+    }
+    private Dredgeback(EntityType<? extends Dredgeback> type,Level level){
+        super(type,level);
+        setPathfindingMalus(PathType.WATER,0);
+        setPathfindingMalus(PathType.WATER_BORDER,0);
+        xpReward=12;
+    }
+    private static boolean floor(LevelReader l,BlockPos pos){
+        var below=pos.below();
+        return l.getFluidState(pos).is(FluidTags.WATER) &&
+            l.getBlockState(below).isFaceSturdy(l,below,Direction.UP);
+    }
+    public static boolean canSpawn(EntityType<Dredgeback> type,ServerLevelAccessor l,MobSpawnType reason,
+                                   BlockPos pos,RandomSource random){
+        return pos.getY()<=l.getSeaLevel()-6 && floor(l,pos) && submerged(l,pos);
+    }
+    private static boolean submerged(LevelReader level,BlockPos pos){
+        for(int i=1;i<5;i++)if(!level.getFluidState(pos.above(i)).is(FluidTags.WATER))return false;
+        return true;
+    }
+    @Override public boolean checkSpawnObstruction(LevelReader l){
+        return l.isUnobstructed(this) && l.noBlockCollision(this,getBoundingBox());
+    }
+    @Override public int getMaxSpawnClusterSize(){return 1;}
+    @Override protected boolean isAffectedByFluids(){return false;}
+    @Override public boolean isPushedByFluid(){return false;}
+    @Override public boolean canDrownInFluidType(net.neoforged.neoforge.fluids.FluidType type){return false;}
+    @Override protected SoundEvent getHurtSound(DamageSource damage){return SoundEvents.IRON_GOLEM_HURT;}
+    @Override protected SoundEvent getDeathSound(){return SoundEvents.IRON_GOLEM_DEATH;}
+    @Override protected void playStepSound(BlockPos pos,net.minecraft.world.level.block.state.BlockState state){
+        playSound(SoundEvents.IRON_GOLEM_STEP,.6f,.72f);
+    }
+
+    private int lastStep;
+    static final float GAIT=.82f;
+    @Override public void aiStep(){
+        super.aiStep();
+        if(!level().isClientSide || !isInWater())return;
+        double yaw=Math.toRadians(yBodyRot);
+        double c=Math.cos(yaw),s=Math.sin(yaw);
+        if(tickCount%47<5 && isUnderWater()){
+            double valve=(tickCount/47%2==0?.385:-.385);
+            level().addParticle(ParticleTypes.BUBBLE,getX()+c*valve+.775*s,getY()+4.48,
+                getZ()+s*valve-.775*c,0,.04,0);
+        }
+        int step=(int)Math.floor(walkAnimation.position()*GAIT/Math.PI);
+        if(step==lastStep)return;
+        lastStep=step;
+        if(!onGround())return;
+        double side=(step%2==0?.56:-.56);
+        double x=getX()+c*side-s*.35,z=getZ()+s*side+c*.35;
+        var bed=level().getBlockState(BlockPos.containing(x,getY()-.08,z));
+        if(bed.isAir() || bed.liquid())return;
+        var silt=ColorParticleOption.create(Bellwake.SILT.get(),Sediment.tint(bed));
+        for(int i=0;i<12;i++)
+            level().addParticle(silt,x,getY()+.09,z,random.triangle(0,.09),.025+random.nextDouble()*.05,
+                random.triangle(0,.09));
+    }
+
+    @Override protected void registerGoals(){
+        goalSelector.addGoal(1,new MeleeAttackGoal(this,1.12,true){
+            @Override protected int getAttackInterval(){return 32;}
+        });
+        goalSelector.addGoal(3,new RandomStrollGoal(this,.72,38){
+            @Override protected Vec3 getPosition(){
+                var level=mob.level();
+                var pos=mob.blockPosition();
+                for(int i=0;i<12;i++){
+                    var p=pos.offset(random.nextInt(17)-8,3,random.nextInt(17)-8);
+                    if(!level.hasChunkAt(p))continue;
+                    for(int j=0;j<8;j++,p=p.below()){
+                        if(!floor(level,p))continue;
+                        var point=Vec3.atBottomCenterOf(p);
+                        if(submerged(level,p)
+                            && level.noBlockCollision(mob,mob.getBoundingBox().move(point.subtract(mob.position()))))
+                            return point;
+                        break;
+                    }
+                }
+                return null;
+            }
+        });
+        goalSelector.addGoal(5,new RandomLookAroundGoal(this));
+    }
+
+    private static void mined(BlockDropsEvent event){
+        if(!(event.getBreaker() instanceof Player player) || player.isCreative() || player.isSpectator()
+            || !player.isUnderWater() || !event.getState().is(BlockTags.MINEABLE_WITH_PICKAXE))return;
+        var center=event.getPos().getCenter();
+        for(var mob:event.getLevel().getEntitiesOfClass(Dredgeback.class,new AABB(event.getPos()).inflate(12)))
+            if(mob.isInWater() && mob.distanceToSqr(center)<=144 && mob.distanceToSqr(player)<=144)
+                mob.provoke(player);
+    }
+    private void provoke(LivingEntity attacker){
+        if(level().getDifficulty()==Difficulty.PEACEFUL || !canAttack(attacker)
+            || attacker instanceof Dredgeback)return;
+        if(getTarget()!=attacker)playSound(SoundEvents.COPPER_BULB_TURN_ON,1,.55f);
+        setTarget(attacker);
+        calmAt=tickCount+400;
+    }
+    @Override public boolean hurt(DamageSource source,float amount){
+        boolean hit=super.hurt(source,amount);
+        if(hit && !level().isClientSide && source.getEntity() instanceof LivingEntity attacker)provoke(attacker);
+        return hit;
+    }
+    @Override protected void customServerAiStep(){
+        super.customServerAiStep();
+        var target=getTarget();
+        if(target!=null && (tickCount>=calmAt || !target.isAlive() || !canAttack(target)
+                || distanceToSqr(target)>24*24 || !target.isInWater() || level().getDifficulty()==Difficulty.PEACEFUL)){
+            setTarget(null);
+            getNavigation().stop();
+        }
+        setAggressive(getTarget()!=null);
+    }
+    @Override protected AABB getAttackBoundingBox(){return super.getAttackBoundingBox().inflate(.65,0,.65);}
+    @Override public boolean doHurtTarget(Entity victim){
+        if(!isInWater() || !victim.isInWater() || !hasLineOfSight(victim))return false;
+        playSound(SoundEvents.GRINDSTONE_USE,.8f,.67f);
+        return super.doHurtTarget(victim);
+    }
+}

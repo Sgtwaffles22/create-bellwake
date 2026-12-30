@@ -39,6 +39,9 @@ public final class Bellwake {
     private static final DeferredRegister<CreativeModeTab> TABS =
         DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "bellwake");
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("bellwake");
+    static final DeferredItem<PneumaticDrill> DRILL=ITEMS.register("pneumatic_drill",PneumaticDrill::new);
+    static final DeferredItem<SpawnEggItem> EGG=ITEMS.register("dredgeback_spawn_egg",()->
+        new net.neoforged.neoforge.common.DeferredSpawnEggItem(Dredgeback.TYPE,0x145055,0xf1a23c,new Item.Properties()));
     static final DeferredItem<InspectionModule> INSPECTION=ITEMS.register("inspection_module",InspectionModule::new);
     static final DeferredItem<Item> REINFORCED=ITEMS.registerSimpleItem("reinforced_plate",new Item.Properties());
     static final DeferredItem<Item> ABYSSAL=ITEMS.registerSimpleItem("abyssal_plate",new Item.Properties());
@@ -103,11 +106,15 @@ public final class Bellwake {
                 var reserve=ASCENT.toStack();
                 reserve.set(AllDataComponents.BACKTANK_AIR,BacktankUtil.maxAir(reserve));
                 output.accept(reserve);
+                output.accept(DRILL.get());
+                output.accept(EGG.get());
                 output.accept(INSPECTION.get());
             })
             .build());
         bus.addListener((net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent e)->
             e.modify(com.simibubi.create.AllBlockEntityTypes.BACKTANK.get(),RESERVE.get()));
+        Dredgeback.register(bus);
+        NeoForge.EVENT_BUS.addListener(PneumaticDrill::speed);
         MetalWreck.register(bus);
         BLOCKS.register(bus);
         PARTICLES.register(bus);
@@ -135,7 +142,8 @@ public final class Bellwake {
         if (event.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("redstone_blocks")))
             event.accept(RELAY_ITEM.get());
         if (event.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("tools_and_utilities")))
-            for (var tool:TOOLS) event.accept(tool.get());
+            {for (var tool:TOOLS) event.accept(tool.get()); event.accept(DRILL.get());}
+        if(event.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("spawn_eggs")))event.accept(EGG.get());
         if (event.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("combat")))
             for (var item : PIECES) event.accept(item.get());
     }

@@ -111,6 +111,8 @@ public final class Visor {
         String name=switch(suit){case SOUNDER->"SOUNDER";case BREAKER->"BREAKER";case LINEMAN->"LINEMAN";};
         String state;
         if(!oxygen.sealed())state="Match armor";
+        else if(p.getMainHandItem().getItem() instanceof PneumaticDrill)
+            state=!PneumaticDrill.submerged(p)?"Submerge drill":air==0&&!creative?"Low air":creative?"Drill":"Drill  -1s";
         else if(!(p.getItemInHand(Tools.hand(p)).getItem() instanceof DiveTool tool))state="Hold a tool";
         else {
             float cd=p.getCooldowns().getCooldownPercent(tool,0);

@@ -33,6 +33,7 @@ public final class HeldTools {
             // Only player models have this layer. Keep the handheld item for mobs and stands.
             ItemPropertyFunction player = (stack, level, wearer, seed) ->
                 wearer instanceof AbstractClientPlayer ? 1f : 0f;
+            ItemProperties.register(Bellwake.DRILL.get(), Bellwake.id("player"), player);
             for (var handle : Bellwake.TOOLS)
                 ItemProperties.register(handle.get(), Bellwake.id("player"), player);
         });
@@ -68,9 +69,23 @@ public final class HeldTools {
                 matrices.popPose();
             }
             for (InteractionHand hand : InteractionHand.values()) {
-                if (!(player.getItemInHand(hand).getItem() instanceof DiveTool tool)) continue;
+                var held=player.getItemInHand(hand);
+                if(!(held.getItem() instanceof PneumaticDrill || held.getItem() instanceof DiveTool))continue;
                 HumanoidArm arm = hand == InteractionHand.MAIN_HAND
                     ? player.getMainArm() : player.getMainArm().getOpposite();
+                if(held.getItem() instanceof PneumaticDrill){
+                    matrices.pushPose();
+                    getParentModel().translateToHand(arm,matrices);
+                    matrices.translate(0,.49,-.08);
+                    matrices.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-18));
+                    matrices.scale(.8f,.8f,.8f);
+                    boolean drill=player.swinging && player.swingingArm==hand && player.isUnderWater();
+                    DredgeRenderer.drill(matrices,buffers.getBuffer(RenderType.entityCutoutNoCull(DredgeRenderer.TEXTURE)),
+                        light,OverlayTexture.NO_OVERLAY,-1,drill?age*1.36f:0,true);
+                    matrices.popPose();
+                    continue;
+                }
+                var tool=(DiveTool)held.getItem();
                 var cycle = Mechanism.sample(tool.model, Signals.elapsed(player, tool.model, hand, partial));
                 var out = buffers.getBuffer(RenderType.entityCutoutNoCull(tool.texture));
                 matrices.pushPose();

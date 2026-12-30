@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {"rolls": 1, "entries": [{"type":"minecraft:item","name":"create:mechanical_drill"}]},
+    {"rolls": 1, "entries": [{"type":"minecraft:item","name":"bellwake:reinforced_plate"}]}
+  ]
+}

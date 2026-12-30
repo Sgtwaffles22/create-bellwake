@@ -1,0 +1,12 @@
+{
+  "type":"minecraft:crafting_shaped",
+  "category":"equipment",
+  "pattern":[" D ","SPS"," H "],
+  "key":{
+    "D":{"item":"create:mechanical_drill"},
+    "S":{"item":"create:brass_sheet"},
+    "P":{"item":"bellwake:reinforced_plate"},
+    "H":{"item":"create:shaft"}
+  },
+  "result":{"id":"bellwake:pneumatic_drill","count":1}
+}

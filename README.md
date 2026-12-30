@@ -2,6 +2,8 @@
 
 # Create: Bellwake
 
+[Local 1.8.0 prototype · Dredgeback and Pneumatic Drill](docs/guide.md#dredgeback-and-pneumatic-drill)
+
 **[1.7.0 · Industrial Diving](https://github.com/Sgtwaffles22/bellwake/releases/tag/v1.7.0)**
 
 Listen for water inside your helmet. A hairline crack lets in isolated drops. Wider fractures turn the drips into a steady spray and can double your air use. [Replace the lens](docs/guide.md#replacing-cracked-visor-glass) to stop the leak. A charged emergency pack can launch you clear of the water if your air runs out.

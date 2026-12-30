@@ -1,6 +1,25 @@
-# Create: Bellwake 1.7.0 · Industrial Diving
+# Create: Bellwake 1.8.0-prototype.1 · Dredgeback prototype
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
+
+## Dredgeback and Pneumatic Drill
+
+Use a separate test world or a backup. This local prototype adds a 4.5-block-tall seabed diver. Look for the **Dredgeback Spawn Egg** and **Pneumatic Drill** near the end of the Create: Bellwake tab.
+
+1. Use the egg on a flat, open ocean floor with five blocks of water above it. You can also stand on the bottom and run `/summon bellwake:dredgeback ~ ~ ~`, then move clear.
+2. Equip a complete matching suit and keep a filled Create backtank in your inventory. Take the drill or run `/give @s bellwake:pneumatic_drill`. Switch to Survival on Easy or harder.
+3. Hold the usual mining button with the drill in your main hand and your head underwater. It mines diamond-tier pickaxe blocks, including obsidian. Each normal block mined costs one unit of backtank air plus ordinary breathing and tool wear. Watch the gauge.
+4. The Dredgeback patrols until attacked or a nearby diver mines a pickaxe block within 12 blocks. Any tool can provoke it. Creative and spectator players are safe. Move beyond 24 blocks, leave the water or avoid provoking it again for 20 seconds to end the pursuit.
+
+### Crafting the Pneumatic Drill
+
+| Left | Center | Right |
+|---|---|---|
+| — | Create Mechanical Drill | — |
+| Create Brass Sheet | Bellwake Reinforced Plate | Create Brass Sheet |
+| — | Create Shaft | — |
+
+The Dredgeback drops the Mechanical Drill and Reinforced Plate. Both parts can also be made without fighting it.
 
 ## Ponder tutorials
 
@@ -56,7 +75,7 @@ The installation is permanent. A second pair cannot be installed. The Deployer b
 
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.0.jar**. Keep just one Bellwake JAR. Install 1.7.0 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.8.0-prototype.1.jar**. Keep just one Bellwake JAR. Install 1.8.0-prototype.1 and Create on both client and server. Existing Bellwake armor retains its item IDs.
 2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Create: Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
 3. In Creative, take a fully charged copper or netherite backtank from the **Create: Bellwake** tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. The smaller frame puts depth beside oxygen and the lamp switch beneath depth. The display shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
@@ -282,7 +301,7 @@ The chests roll their contents when opened. They do not refill. Mine the ship’
 
 Press **E** in Creative mode and look for the Sounder helmet tab labeled **Create: Bellwake**. If your modpack has several pages of tabs, use the arrows above the inventory to find it.
 
-The first twelve slots contain Sounder, Breaker and Lineman, each in helmet, chestplate, leggings and boots order. The Pressure Relay comes next, followed by two full Create backtanks. Carry a tank in your regular inventory and leave the Bellwake chestplate equipped. Next come five hull plating blocks and the three handheld tools, followed by the two plates, four manufacturing components, a charged Emergency Ascent Module and the Creative Inspection Module for a total of 31 slots. The two unfinished assemblies only appear during production. The tools also appear under Tools & Utilities.
+The first twelve slots contain Sounder, Breaker and Lineman, each in helmet, chestplate, leggings and boots order. The Pressure Relay comes next, followed by two full Create backtanks. Carry a tank in your regular inventory and leave the Bellwake chestplate equipped. Next come five hull plating blocks and the three handheld tools, followed by the two plates, four manufacturing components, a charged Emergency Ascent Module, the Pneumatic Drill, the Dredgeback Spawn Egg and the Creative Inspection Module for a total of 33 slots. The two unfinished assemblies only appear during production. The tools also appear under Tools & Utilities.
 
 Creative mode supplies unlimited air. To test the gauge and alarm, take a tank and switch to Survival before diving.
 

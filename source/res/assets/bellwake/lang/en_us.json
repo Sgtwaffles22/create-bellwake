@@ -1,4 +1,9 @@
 {
+  "entity.bellwake.dredgeback": "Dredgeback",
+  "item.bellwake.dredgeback_spawn_egg": "Dredgeback Spawn Egg",
+  "item.bellwake.pneumatic_drill": "Pneumatic Drill",
+  "bellwake.drill.hint": "Hold attack underwater to mine rock and ores",
+  "bellwake.drill.air": "Sealed suit • 1 backtank air per block",
   "itemGroup.bellwake.equipment": "Create: Bellwake",
   "item.bellwake.breaker_boots": "Breaker Boots",
   "item.bellwake.breaker_chestplate": "Breaker Chestplate",
