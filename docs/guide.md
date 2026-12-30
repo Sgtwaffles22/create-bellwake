@@ -1,6 +1,31 @@
-# Bellwake 1.7.0-alpha.2 · Industrial Diving
+# Create: Bellwake 1.7.0-alpha.3 · Industrial Diving
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
+
+## Ponder tutorials
+
+In your inventory, hover over an item and hold the Ponder key, **W** by default. Use the scene arrows when an item has multiple lessons. The timeline lets you revisit individual steps. You can also browse the **Create: Bellwake** section of the Ponder Index.
+
+| Start with | Lesson |
+|---|---|
+| Any Sounder armor piece | Building a first diving suit |
+| Reinforced Plate | Pressing Reinforced Plates |
+| Abyssal Plate or Reinforced Plate | Reinforcing a plate for the abyss |
+| Reinforced Seal | Mixing Reinforced Seals |
+| Pressure-Resistant Glass | Pressing a pressure-resistant lens |
+| Helmet Lamp Assembly, Pressure-Resistant Glass or Lineman helmet | Assembling helmet lamps |
+| Twin-Tank Frame | Building a twin-tank frame |
+| Breaker helmet, Abyssal Plate, lamp or seal | Building the Breaker helmet |
+| Emergency Ascent Module or Twin-Tank Frame | Assembling the emergency module |
+| Any suit chestplate or Emergency Ascent Module | Charging two separate air supplies |
+| Any Bellwake diving helmet | Fitting Engineer’s Goggles |
+| Any Bellwake armor piece | Understanding depth and pressure |
+| Emergency Ascent Module | Making an emergency ascent |
+| Sonar, Hydraulic Claw, Repair Fork or Pressure Relay | Opening a flooded cargo hatch |
+
+The two incomplete assemblies also open their respective manufacturing lessons. The depth cutaway illustrates relative depths. Read your visor for the actual limit in the current world.
+
+**Upgrading from Bellwake** — Replace the previous mod JAR. The mod name is now **Create: Bellwake**. The internal ID remains `bellwake`, so existing item IDs, recipe references and structure commands stay the same.
 
 ## Fitting Engineer’s Goggles
 
@@ -13,12 +38,12 @@ The installation is permanent in this alpha. A second pair cannot be installed. 
 
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **bellwake-1.21.1-1.7.0-alpha.2.jar**. Keep just one Bellwake JAR. Install 1.7.0-alpha.2 and Create on both client and server. Existing Bellwake armor retains its item IDs.
-2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
-3. In Creative, take a fully charged copper or netherite backtank from the Bellwake tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
+1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.0-alpha.3.jar**. Keep just one Bellwake JAR. Install 1.7.0-alpha.3 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Create: Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
+3. In Creative, take a fully charged copper or netherite backtank from the **Create: Bellwake** tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. The smaller frame puts depth beside oxygen and the lamp switch beneath depth. The display shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
 5. Craft a tool or take one from Creative. Right-click to use a tool or press **V**. The key chooses a tool in your main hand first, then checks your offhand. If you hold two tools, swap hands with **F** to select the other one. Each tool type has its own cooldown.
-6. Press **N** to switch the helmet light. Rebind the keys in Options → Controls → Key Binds → Bellwake.
+6. Press **N** to switch the helmet light. Rebind the keys in Options → Controls → Key Binds → Create: Bellwake.
 
 ## Building a suit
 
@@ -89,8 +114,8 @@ The previous table recipes for the Breaker helmet and Emergency Ascent Module ha
 
 Charge a Create Copper or Netherite Backtank by placing it on dry ground and powering its top shaft. Carry charged tanks in your main inventory, hotbar or offhand and wear your suit chestplate. Bags and shulker boxes disconnect the tanks. The **Emergency Ascent Module** holds a separate reserve.
 
-1. Place the empty module on dry ground. Drive the top shaft until full. Right-click with an empty hand to pick it up. The Bellwake Creative tab supplies a charged one.
-2. Carry it loose like a backtank. With a sealed suit underwater, press **K** to launch. Rebind the key in Controls under Bellwake. In Survival it also launches when the last connected breathing tank runs dry. Removing a tank does not trigger it.
+1. Place the empty module on dry ground. Drive the top shaft until full. Right-click with an empty hand to pick it up. The **Create: Bellwake** Creative tab supplies a charged one.
+2. Carry it loose like a backtank. With a sealed suit underwater, press **K** to launch. Rebind the key in Controls under **Create: Bellwake**. In Survival it also launches when the last connected breathing tank runs dry. Removing a tank does not trigger it.
 3. Keep an open water column above you. A ceiling blocks launch and preserves the charge. Move clear and press K again for a manual attempt. An automatic attempt retries while the empty tank stays connected. The pack lifts you to the first open air above, which can be an air pocket. Pressure damage still applies beyond the suit rating.
 4. Other players can see the orange cylinders and bubble trail during ascent. The module stays in your inventory after the launch. Refill it to full before the next dive.
 
@@ -104,7 +129,7 @@ Standard Create backtanks work from the inventory and offhand, including Capacit
 
 **N** toggles the helmet lamp. The preview restores surface detail on very dark opaque blocks and standard single chests in the first-person beam. Special models, translucent surfaces and shader packs may look different. **V** activates a held Bellwake tool.
 
-For bright inspection in Creative, take the **Creative Inspection Module** from the Bellwake tab and keep it in your inventory while submerged in a matching suit. Remove it to check ordinary lighting. The effect is local to the wearer and has no Survival recipe.
+For bright inspection in Creative, take the **Creative Inspection Module** from the **Create: Bellwake** tab and keep it in your inventory while submerged in a matching suit. Remove it to check ordinary lighting. The effect is local to the wearer and has no Survival recipe.
 
 Suit footsteps are spaced farther apart. Listen for currents from 24 m down and for hull groans, chain movement and escaping air near submerged hull plating. The Ambience slider controls the new sounds. Low-air alarms take priority.
 
@@ -196,7 +221,7 @@ The chests roll their contents when opened. They do not refill. Mine the ship’
 
 ## Creative inventory
 
-Press **E** in Creative mode and look for the Sounder helmet tab labeled **Bellwake**. If your modpack has several pages of tabs, use the arrows above the inventory to find it.
+Press **E** in Creative mode and look for the Sounder helmet tab labeled **Create: Bellwake**. If your modpack has several pages of tabs, use the arrows above the inventory to find it.
 
 The first twelve slots contain Sounder, Breaker and Lineman, each in helmet, chestplate, leggings and boots order. The Pressure Relay comes next, followed by two full Create backtanks. Carry a tank in your regular inventory and leave the Bellwake chestplate equipped. Next come five hull plating blocks and the three handheld tools, followed by the two plates, four manufacturing components, a charged Emergency Ascent Module and the Creative Inspection Module for a total of 31 slots. The two unfinished assemblies only appear during production. The tools also appear under Tools & Utilities.
 

@@ -44,6 +44,6 @@ final class Seabed {
 
     static void unsupported(ReflectiveOperationException e) {
         if (warned.compareAndSet(false, true))
-            LogUtils.getLogger().warn("Bellwake cannot read the active deep-ocean floor. Skipping unsafe wreck placements.", e);
+            LogUtils.getLogger().warn("Create: Bellwake cannot read the active deep-ocean floor. Skipping unsafe wreck placements.", e);
     }
 }

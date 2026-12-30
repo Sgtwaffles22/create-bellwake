@@ -1,8 +1,12 @@
-![Bellwake](docs/banner.png)
+# Create: Bellwake 1.7.0-alpha.3 · Industrial Diving
 
-# Bellwake 1.7.0-alpha.2 · Industrial Diving
+**Alpha 3** · Hover over a diving item and hold **W** to open its Create Ponder lessons. Find the full collection under **Create: Bellwake** in the Ponder Index. [Browse all 14 lessons](docs/guide.md#ponder-tutorials).
 
-**Alpha 2** · Make seals in batches of four and assemble helmet lamps and twin-tank frames with Mechanical Crafters. Build a Breaker helmet or a refillable emergency module on a Create assembly line. [View the recipes and routing instructions](docs/guide.md#industrial-manufacturing).
+![Diving suits of Bellwake](docs/banner.png)
+
+The updated mod name keeps the original `bellwake` namespace. Replace the previous JAR when upgrading. Keep only one version installed.
+
+Make seals in batches of four and assemble helmet lamps and twin-tank frames with Mechanical Crafters. Build a Breaker helmet or a refillable emergency module on a Create assembly line. [View the recipes and routing instructions](docs/guide.md#industrial-manufacturing).
 
 ![Bellwake manufacturing recipes](previews/Bellwake-manufacturing.png)
 
@@ -86,14 +90,14 @@ In very dark water the first-person beam restores nearby plating colors and brin
 
 ## Creative inventory
 
-Press **E** in Creative mode and choose the **Bellwake** tab with the Sounder helmet icon. Use the page arrows if your modpack has multiple pages of tabs. Pick any complete suit, the Pressure Relay, and a fully charged copper or netherite Create backtank. Keep the tank in your inventory so the suit chestplate stays equipped. The three tools follow the five hull plating blocks and are followed by the two plates, four manufacturing components, a charged Emergency Ascent Module and the Creative Inspection Module.
+Press **E** in Creative mode and choose the **Create: Bellwake** tab with the Sounder helmet icon. Use the page arrows if your modpack has multiple pages of tabs. Pick any complete suit, the Pressure Relay, and a fully charged copper or netherite Create backtank. Keep the tank in your inventory so the suit chestplate stays equipped. The three tools follow the five hull plating blocks and are followed by the two plates, four manufacturing components, a charged Emergency Ascent Module and the Creative Inspection Module.
 
 ## First dive
 
-1. Install Create and the file `bellwake-1.21.1-1.7.0-alpha.2.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
+1. Install Create and the file `create-bellwake-1.21.1-1.7.0-alpha.3.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
 2. Wear all four pieces of one suit. In Survival, charge a copper or netherite backtank with Create machinery, then carry it in your inventory, hotbar, or offhand.
 3. Press **N** to toggle the headlamp. Each helmet remembers its setting. The beam follows your view and uses no air.
-4. Hold a tool and press **V**. All three keys can be rebound under **Controls → Key Binds → Bellwake**.
+4. Hold a tool and press **V**. All three keys can be rebound under **Controls → Key Binds → Create: Bellwake**.
 5. Watch the air gauge. The reserve alarm sounds at 10% and becomes more frequent at 5%. At zero, normal Minecraft breath loss resumes.
 6. Watch your depth and reserve enough air for the return to the surface.
 

@@ -20,6 +20,12 @@ final class GoggleUpgrade {
         return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(KEY);
     }
 
+    static ItemStack fit(ItemStack helmet) {
+        var output = helmet.copyWithCount(1);
+        CustomData.update(DataComponents.CUSTOM_DATA, output, tag -> tag.putBoolean(KEY, true));
+        return output;
+    }
+
     static void register() {
         GogglesItem.addIsWearingPredicate(player -> Headlamps.helmet(player) != null
             && installed(player.getItemBySlot(EquipmentSlot.HEAD)));
@@ -37,8 +43,7 @@ final class GoggleUpgrade {
         // Build the output from this individual stack. A fixed JSON result would
         // erase wear, enchantments, lamp state, custom names and add-on data.
         event.addRecipe(() -> {
-            var output = helmet.copyWithCount(1);
-            CustomData.update(DataComponents.CUSTOM_DATA, output, tag -> tag.putBoolean(KEY, true));
+            var output = fit(helmet);
             var id = Bellwake.id("deploying/" + piece.suit + "_goggles");
             var recipe = new ItemApplicationRecipe.Builder<DeployerApplicationRecipe>(
                     DeployerApplicationRecipe::new, id)
