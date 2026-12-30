@@ -37,8 +37,12 @@ public final class BellwakePonder implements PonderPlugin {
     }
 
     @Override public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
-        lesson(helper, "suiting_up", DiveScenes::suit,
-            "sounder_helmet", "sounder_chestplate", "sounder_leggings", "sounder_boots");
+        // Keep the suit overview first on every armor piece, including crafted helmets.
+        for (String suit : List.of("sounder", "lineman", "breaker")) {
+            String[] pieces={suit+"_helmet", suit+"_chestplate", suit+"_leggings", suit+"_boots"};
+            lesson(helper, suit+"_dive", (b,u) -> SuitScenes.show(b,u,Diving.Suit.of(suit)), pieces);
+            if (suit.equals("sounder")) lesson(helper, "suiting_up", DiveScenes::suit, pieces);
+        }
         lesson(helper, "compacting", WorkshopScenes::plates, "reinforced_plate");
         lesson(helper, "deploying", WorkshopScenes::abyssal, "abyssal_plate", "reinforced_plate");
         lesson(helper, "mixing", WorkshopScenes::seals, "reinforced_seal");

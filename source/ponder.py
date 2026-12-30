@@ -170,3 +170,32 @@ s.put(4,1,1,'minecraft:lever',face='floor',facing='north')
 s.put(2,1,1,'minecraft:stone_button',face='floor',facing='north')
 s.put(0,1,1,'powered_toggle_latch',facing='south')
 s.write('fork')
+
+# Diving lanes share the same depth key. The diver's eyes line up with
+# green, amber and red as the scene moves through the pressure warnings.
+for suit in ('sounder','lineman','breaker'):
+    s=Set(7)
+    for y,colour in enumerate(('red','red','yellow','lime','lime'),1):
+        s.put(5,y,4,'minecraft:'+colour+'_concrete')
+        for x in range(1,6):
+            s.put(x,y,6,'minecraft:'+('light_blue' if y>3 else 'blue')+'_stained_glass')
+    s.put(5,6,4,'minecraft:cut_copper')
+    if suit=='sounder':
+        for x in (1,5):
+            for z in (1,3):
+                s.put(x,1,z,'minecraft:prismarine_bricks')
+                s.put(x,2,z,'bellwake:verdigris_plating')
+        s.put(1,1,4,'minecraft:barrel',facing='up')
+    elif suit=='lineman':
+        for y in range(1,5):
+            s.put(1,y,4,'bellwake:iron_plating')
+        s.put(1,5,4,'bellwake:pressure_relay',lit='false',indicator='true')
+        s.put(2,5,4,'minecraft:redstone_lamp',lit='false')
+        s.put(0,5,4,'bellwake:ochre_plating')
+    else:
+        for x,z in ((0,2),(0,3),(1,3),(1,4),(2,4)):
+            s.put(x,1,z,'minecraft:deepslate')
+        s.put(1,1,2,'minecraft:deepslate_iron_ore')
+        s.put(1,2,2,'minecraft:deepslate_iron_ore')
+        s.put(0,2,3,'minecraft:deepslate')
+    s.write(suit+'_dive')
