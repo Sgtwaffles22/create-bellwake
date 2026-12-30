@@ -199,3 +199,26 @@ for suit in ('sounder','lineman','breaker'):
         s.put(1,2,2,'minecraft:deepslate_iron_ore')
         s.put(0,2,3,'minecraft:deepslate')
     s.write(suit+'_dive')
+
+# Flooded service deck. Relay, lamp and hatch share the front row. The
+# clutch sits on the relay, leaving both shaft ends accessible.
+s=Set(7)
+for x in range(1,6):
+    for y in range(1,4):
+        s.put(x,y,6,'minecraft:light_blue_stained_glass' if y==3 else 'minecraft:blue_stained_glass')
+for x in range(1,6):
+    s.put(x,1,4,'bellwake:iron_plating' if x%2 else 'bellwake:verdigris_plating')
+s.put(2,1,3,'minecraft:barrel',facing='north')
+s.put(3,1,3,'bellwake:ochre_plating')
+s.put(4,1,3,'bellwake:rusted_plating')
+s.put(2,2,3,'minecraft:iron_trapdoor',facing='north',half='bottom',waterlogged='true',open='false')
+s.put(3,2,3,'bellwake:pressure_relay',indicator='true',lit='false')
+s.put(4,2,3,'minecraft:redstone_lamp',lit='false')
+s.put(5,1,3,'bellwake:rusted_plating')
+s.put(5,2,3,'bellwake:iron_plating')
+s.put(5,3,3,'creative_motor',facing='west')
+s.put(3,3,3,'clutch',axis='x',powered='false')
+for x in (2,4):
+    s.put(x,3,3,'shaft',axis='x',waterlogged='true')
+s.put(1,3,3,'cogwheel',axis='x',waterlogged='true')
+s.write('relay')

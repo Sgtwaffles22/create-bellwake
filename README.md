@@ -1,6 +1,6 @@
-# Create: Bellwake 1.7.0-alpha.5 · Industrial Diving
+# Create: Bellwake 1.7.0-alpha.6 · Industrial Diving
 
-**Alpha 5** · Hover over any suit piece and hold **W**. Swim between wrecks in Sounder, hold depth for a repair in Lineman, or settle onto the seabed in Breaker. Each lesson shows when the visor warns you in standard worlds and The Long Descent. [Browse all 20 lessons](docs/guide.md#ponder-tutorials).
+**Alpha 6** · Hover over a Pressure Relay and hold **W** to build an underwater control station. Switch a lamp and hatch, stop an output shaft with a Clutch, then reverse it with a Gearshift. [Browse all 21 lessons](docs/guide.md#ponder-tutorials).
 
 ![Diving suits of Bellwake](docs/banner.png)
 
@@ -94,7 +94,7 @@ Press **E** in Creative mode and choose the **Create: Bellwake** tab with the So
 
 ## First dive
 
-1. Install Create and the file `create-bellwake-1.21.1-1.7.0-alpha.5.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
+1. Install Create and the file `create-bellwake-1.21.1-1.7.0-alpha.6.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
 2. Wear all four pieces of one suit. In Survival, charge a copper or netherite backtank with Create machinery, then carry it in your inventory, hotbar, or offhand.
 3. Press **N** to toggle the headlamp. Each helmet remembers its setting. The beam follows your view and uses no air.
 4. Hold a tool and press **V**. All three keys can be rebound under **Controls → Key Binds → Create: Bellwake**.

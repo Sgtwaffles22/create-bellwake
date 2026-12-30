@@ -1,4 +1,4 @@
-# Create: Bellwake 1.7.0-alpha.5 · Industrial Diving
+# Create: Bellwake 1.7.0-alpha.6 · Industrial Diving
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
@@ -27,6 +27,7 @@ In your inventory, hover over an item and hold the Ponder key, **W** by default.
 | Handheld Sonar | Following a Handheld Sonar bearing |
 | Hydraulic Claw | Prying open doors and hatches |
 | Repair Fork | Switching circuits with the Repair Fork |
+| Pressure Relay | [Controlling underwater machinery with a Pressure Relay](#underwater-relay-station) |
 | Sonar, Hydraulic Claw, Repair Fork or Pressure Relay | Opening a flooded cargo hatch |
 
 The first page on each armor piece shows its suit in action. Watch the diver’s eye level against the colored scale. Green is safe, amber means **LIMIT**, and red means **ASCEND**. The scale illustrates the warnings. Your visor shows the current world's rating and your actual depth.
@@ -54,7 +55,7 @@ The installation is permanent in this alpha. A second pair cannot be installed. 
 
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.0-alpha.5.jar**. Keep just one Bellwake JAR. Install 1.7.0-alpha.5 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.0-alpha.6.jar**. Keep just one Bellwake JAR. Install 1.7.0-alpha.6 and Create on both client and server. Existing Bellwake armor retains its item IDs.
 2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Create: Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
 3. In Creative, take a fully charged copper or netherite backtank from the **Create: Bellwake** tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. The smaller frame puts depth beside oxygen and the lamp switch beneath depth. The display shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
@@ -353,6 +354,22 @@ Use the usual swim and sprint controls. Hold Jump to rise and Sneak to descend. 
 **Hydraulic Claw.** Aim directly at a closed iron or copper door or trapdoor within ordinary interaction reach and press V. The claw opens it without destroying the block. Both door halves move together. Normal redstone updates can close it again. The bellwake:hydraulic_hatches block tag can include additional doors with an open property.
 
 **Repair Fork.** Aim at a Pressure Relay, copper bulb, lever, button or Create powered latch and press V. The fork operates the targeted device. To build a flooded power station, place a Pressure Relay touching a redstone lamp or iron door. Pulse the relay once to supply a continuous level-15 signal, then pulse it again to switch it off. The relay supplies redstone power. A Create drivetrain still needs a source of rotation.
+
+## Underwater relay station
+
+Hover over the Pressure Relay and hold **W** for the control station. Advance one page to see the flooded cargo hatch.
+
+1. Place an iron trapdoor and a redstone lamp against opposite sides of a Pressure Relay. Each must touch a face of the relay. No dust is needed between them.
+2. Wear a complete diving suit and carry a charged backtank. Aim the Repair Fork at the relay and right-click or press **V**. The lamp lights and the hatch opens. Both stay on until you switch the relay off again.
+3. Put a Create Clutch on top of the relay. Align its shaft with an independent source of rotation on one side and the machine on the other. The lesson uses a Creative Motor. In Survival, connect a water wheel or another rotating shaft.
+4. To reverse the output instead of stopping it, stop the drive and replace the Clutch with a Gearshift on the same axis. Restore rotation and toggle the relay.
+
+| Relay | Lamp and hatch | Clutch output | Gearshift output |
+|---|---|---|---|
+| Off (0) | Dark and closed | Turns with the input | Turns with the input |
+| On (15) | Lit and open | Stopped | Turns in reverse |
+
+The Clutch and Gearshift are alternative setups. The relay controls the transmission while the input shaft keeps turning. If a wreck relay has a broken indicator, check the hatch or a nearby lamp to see whether power is on.
 
 ## Crafting
 

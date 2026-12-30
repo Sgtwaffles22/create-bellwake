@@ -64,6 +64,7 @@ public final class BellwakePonder implements PonderPlugin {
         lesson(helper, "sonar", ToolScenes::sonar, "sonar");
         lesson(helper, "claw", ToolScenes::claw, "hydraulic_claw");
         lesson(helper, "fork", ToolScenes::fork, "repair_fork");
+        lesson(helper, "relay", RelayScene::show, "pressure_relay");
         lesson(helper, "hatch", DiveScenes::hatch,
             "sonar", "hydraulic_claw", "repair_fork", "pressure_relay");
     }
