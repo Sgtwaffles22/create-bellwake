@@ -7,6 +7,18 @@
     {
       "structure": "bellwake:ocean_liner",
       "weight": 2
+    },
+    {
+      "structure": "bellwake:survey_submarine",
+      "weight": 2
+    },
+    {
+      "structure": "bellwake:cable_layer",
+      "weight": 2
+    },
+    {
+      "structure": "bellwake:paddle_steamer",
+      "weight": 2
     }
   ],
   "placement": {

@@ -1,13 +1,13 @@
-# Bellwake 1.5.5 · Dark Wreck Interiors
+# Bellwake 1.6.0 · The Lost Fleet
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **bellwake-1.21.1-1.5.5.jar**. Keep just one Bellwake JAR. Install 1.5.5 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+1. With the game closed, replace any previous Bellwake JAR with **bellwake-1.21.1-1.6.0.jar**. Keep just one Bellwake JAR. Install 1.6.0 and Create on both client and server. Existing Bellwake armor retains its item IDs.
 2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
 3. In Creative, take a fully charged copper or netherite backtank from the Bellwake tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
-4. Check the visor at top left. It shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
+4. Check the visor at top left. The smaller frame puts depth beside oxygen and the lamp switch beneath depth. The display shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
 5. Craft a tool or take one from Creative. Right-click to use a tool or press **V**. The key chooses a tool in your main hand first, then checks your offhand. If you hold two tools, swap hands with **F** to select the other one. Each tool type has its own cooldown.
 6. Press **N** to switch the helmet light. Rebind either key in Options → Controls → Key Binds → Bellwake.
 
@@ -15,34 +15,53 @@ Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
 | Suit | Standard depth | Deep worlds | Underwater movement |
 |---|---:|---:|---|
-| Sounder | 48 m | 600 m | Fastest swimmer |
-| Lineman | 80 m | 1,200 m | Holds depth when you stop swimming |
-| Breaker | 120 m | 1,800 m | Settles to the bottom for salvage work |
+| Sounder | 105 m | 600 m | Fastest swimmer |
+| Lineman | 115 m | 1,200 m | Holds depth when you stop swimming |
+| Breaker | 125 m | 1,800 m | Settles to the bottom for salvage work |
+
+**Without a complete matching suit, the limit is 100 m in every world.** Mixed armor, a missing piece and Water Breathing give no extra pressure protection. In Survival and Adventure an amber warning appears at 90 m. At 101 m it turns red. Stay beyond the limit for 20 consecutive ticks and you take damage. Creative and Spectator are exempt.
 
 Deep ratings apply where the minimum build height is Y −512 or lower, including The Long Descent’s deep oceans. The visor shows the active limit. In Survival and Adventure, **LIMIT** warns you at 90%. **ASCEND** means you have exceeded the rating. Get back to the rated depth or shallower within one second to avoid damage.
 
 Depth is the number of whole blocks your eyes are below the dimension’s sea level in water. At the surface or in dry rooms the meter returns to zero. The pressure estimate starts at 1.0 atm and rises by 0.1 atm per meter. It measures the surrounding water pressure independently of the air in your tank.
 
-Every 20 consecutive ticks beyond the rating, a diver in a sealed suit takes **one heart** of damage, **two hearts** at 10% or more beyond the limit, or **three hearts** at 25% or more. Armor and shields do not block pressure. Returning to the rated depth resets that timer. Creative and spectator players take no pressure damage. An open suit shows **OPEN** and loses the seal needed for backtank breathing and tool use.
+Every 20 consecutive ticks beyond the rating, a diver takes **one heart** of damage, **two hearts** at 10% or more beyond the limit, or **three hearts** at 25% or more. Armor and shields do not block pressure. Returning to the rated depth resets that timer. Creative and spectator players take no pressure damage. An open suit shows **OPEN** and loses the seal needed for backtank breathing and tool use.
 
 If you load an old save underwater, check your depth immediately. Old armor keeps its item IDs. Obtain the three tools separately. No items are automatically added to your inventory.
 
 ## Finding a wreck
 
-**Both wrecks are unlit in 1.5.5.** Natural daylight can reach the deck, portholes and hull breaches. Bring a helmet and press **N** before entering the enclosed compartments. A wreck’s Pressure Relays still control hatches, but their indicators stay dark. A relay that you craft or place yourself still lights up when powered.
+**All five wrecks are unlit.** Natural daylight can reach the deck, portholes and hull breaches. Bring a helmet and press **N** before entering the enclosed compartments. A wreck’s Pressure Relays still control hatches, but their indicators stay dark. A relay that you craft or place yourself still lights up when powered.
 
 New wrecks check the floor across the hull, including the carved ocean floor in The Long Descent 3.9.2. Earlier wrecks keep their original layout and height. To see the fix for floating hulls, explore an ocean where the ships have yet to generate.
 
-With structure generation enabled, explore **new ocean chunks** in the Overworld. Previously explored seabeds stay as they were. Back up an existing world before changing mods. The tug needs enough water above its stack. The liner only appears in deep ocean biomes. Both need a fairly level patch of seabed. Long stretches of shallow water can be empty.
+With structure generation enabled, explore **new ocean chunks** in the Overworld. Previously explored seabeds stay as they were. Back up an existing world before changing mods. The tug needs enough water above its stack. The liner only appears in deep ocean biomes. All five need a fairly level patch of seabed. Long stretches of shallow water can be empty.
 
-With cheats or operator permission, use either command and head for the reported X and Z coordinates. Dive from the surface. The command locates the starting chunk, which can be several blocks away from the nearest entrance.
+With cheats or operator permission, use any of these commands and head for the reported X and Z coordinates. Dive from the surface. The command locates the starting chunk, which can be several blocks away from the nearest entrance.
 
+    /locate structure bellwake:survey_submarine
+    /locate structure bellwake:cable_layer
+    /locate structure bellwake:paddle_steamer
     /locate structure bellwake:salvage_tug
     /locate structure bellwake:ocean_liner
 
-For a quick dive in a fresh test world, select the normal world type and use seed **271828** with the versions above. The tug is centered at X −696, Z −184, and the liner at X −568, Z −680. To see the new entrance, dive from the surface at X −581, Z −698. At Y 40, face east toward the ship. Other terrain or structure mods can change these sites.
+On seed **0** in a fresh Normal world with the versions above, try the submarine at X −344, Z −1384, the cable layer at X 1816, Z −1256 or the steamer at X 1160, Z −1208. Terrain and structure mods can change these sites.
 
 Handheld Sonar detects Bellwake wrecks within 48 blocks of the hull bounds when the center chunk is loaded. You can ping a ship from either end and follow the marker to its center, even when that marker is more than 48 blocks away. The other three contacts show nearby containers. Keep enough air for the return journey. The interiors are flooded, including the cabins and the purser’s vault.
+
+Each new ship has an iron cargo hatch. Use the Repair Fork on its adjacent relay or the Hydraulic Claw on the hatch. Leave it open until you swim back out. All three books hint at a future city. You can read them in any order. The city does not generate in 1.6.0.
+
+### Petrel · Survey submarine
+
+Look for the twin periscopes and yellow hull. Slip through the port-side tear behind the sail or descend through the sail itself. Follow the ring frames to the starboard hydrophone desk for *The Fourth Chime*. The other two chests are in the machinery space and beneath the control room floor.
+
+### Spindle · Cable layer
+
+Two ochre cable drums and a stern gantry stand over a green hull. Swim into the torn port side below the forward drum. White insulators flank the cable hold. Check the machinery space, the stores and the locker between the drums. The bridge holds *Last Circuit*.
+
+### Marigold · Paddle steamer
+
+Follow a red paddle wheel aft to the broken gallery. The checkerboard ballroom has a piano and a strongbox under the floor. Look for *One Way Only* by the ticket desk. Three more chests are in the engine room, private cabin and bridge.
 
 ### Salvage tug
 
@@ -65,6 +84,9 @@ Swim along the central corridor between the aft cabins. Look down for an iron ha
 
 | Location | Possible finds |
 |---|---|
+| Petrel listening post | *The Fourth Chime*, amethyst, echo shards or a spyglass |
+| Spindle cable office | *Last Circuit*, copper, brass or Create components |
+| Marigold ticket booth | *One Way Only*, emeralds, gold or a clock |
 | Cargo hold | Ingots, coal, chains, prismarine crystals, gems |
 | Engine room | Create sheets, shafts, gears, brass, electron tubes, an occasional precision mechanism or Pressure Relay |
 | Bridge | A signed logbook, navigation equipment and chart supplies |
@@ -94,12 +116,12 @@ Look at the ocean floor or down a corridor. The beam follows your view. Each hel
 | Suit | Lamp | Maximum reach |
 |---|---|---|
 | Sounder | Narrow warm-white searchlight on the side of the helmet | 18 blocks |
-| Breaker | Wide amber floodlight above the grille | 12 blocks |
+| Breaker | Warm floodlight with soft edges and a wide pool on the deck | 12 blocks |
 | Lineman | Cool white work light above the brass faceplate | 15 blocks |
 
 The beam brings out the shape of dark walls and floors at depth. The new intensity limits preserve block colors up close and when beams overlap. This is visual lighting. It brightens the visible scene and leaves the world's blocks, light values and mob spawning rules unchanged. You can see other divers' lamps and their beams. Each client draws up to four nearby beams within 32 blocks, prioritizing the camera wearer. Full opaque blocks cast shadows for other viewpoints. Glass, partial blocks and special modded geometry can let light through. Existing fog and water visibility still limit your view. No additional lighting mod is required.
 
-Open Bellwake-headlamps.html from the previews folder in a browser to compare the previous beams with this version. The comparison uses offscreen renders in bright and dark conditions.
+Below 32 m the first-person lamp gradually restores detail in nearly black surfaces. In deep water it uses the block’s representative texture and simplified chest shading inside the beam. Multi-texture blocks, moving lids and resource packs may look different from daylight. Depth alone never switches the lamp on. Press **N** to turn it off.
 
 ## Bubbles and sediment
 
@@ -186,7 +208,7 @@ Use the usual swim and sprint controls. Hold Jump to rise and Sneak to descend. 
 
 ## Using the tools
 
-**Handheld Sonar.** Ping to locate up to four contacts in loaded chunks within 48 blocks. The nearest registered wreck takes priority. Other returns are container blocks such as chests and barrels. Distances and bearings update for nine seconds. Turn left for L or right for R until the display says AHEAD. Y−6 means six blocks below eye level. The scan doesn't read inventory contents. By default it recognizes the salvage tug, ocean liner, vanilla shipwrecks and beached wrecks. Additional structures can join the `bellwake:wrecks` structure tag.
+**Handheld Sonar.** Ping to locate up to four contacts in loaded chunks within 48 blocks. The nearest registered wreck takes priority. Other returns are container blocks such as chests and barrels. Distances and bearings update for nine seconds. Turn left for L or right for R until the display says AHEAD. Y−6 means six blocks below eye level. The scan doesn't read inventory contents. By default it recognizes all five Bellwake vessels, vanilla shipwrecks and beached wrecks. Additional structures can join the `bellwake:wrecks` structure tag.
 
 **Hydraulic Claw.** Aim directly at a closed iron or copper door or trapdoor within ordinary interaction reach and press V. The claw opens it without destroying the block. Both door halves move together. Normal redstone updates can close it again. The bellwake:hydraulic_hatches block tag can include additional doors with an open property.
 
@@ -228,14 +250,8 @@ Equip the following set, charge a Create backtank and enter Survival. Swap sound
 
 ## Test scope
 
-Tests in three normal worlds and three worlds with The Long Descent 3.9.2 checked actual keel contact and confirmed a clear swim path through the waterline entrance and a solid hull around it. They located and generated both ships, checked their saved structure data, traced flooded paths to the chests, opened the vault with each tool and rolled the loot. The test also checked block light emission when each ship generated, while its relays were powered and after the hatches closed. Offline previews show the actual ship templates with illustrative seabed, water and ambient daylight. In-game visibility depends on biome, effects and shader settings.
+Tests in two normal worlds and two worlds with The Long Descent 3.9.2 checked actual keel contact and confirmed a clear swim path through the waterline entrance and a solid hull around it. They located and generated all five ships, checked their saved structure data, traced flooded paths to the chests, opened the vault with each tool and rolled the loot. The test also checked block light emission when each ship generated, while its relays were powered and after the hatches closed. Offline previews show the actual ship templates with illustrative seabed, water and ambient daylight. In-game visibility depends on biome, effects and shader settings.
 
-The 1.5.5 test server built the Creative tab with a non-operator inventory, checked the icon and all 23 entries, and equipped copies of all three suits. Both types of backtank started full. The original Combat and Redstone Blocks entries also passed. The tab has not been visually checked in a running graphical client.
+The 1.6.0 test server built the Creative tab with a non-operator inventory, checked the icon and all 23 entries, and equipped copies of all three suits. Both types of backtank started full. The original Combat and Redstone Blocks entries also passed. The tab has not been visually checked in a running graphical client.
 
-The build was tested with the specified Create version in an isolated NeoForge game server using a simulated player. Additional headless checks exercised armor rendering, vertical movement calculations and packet serialization. The visor layout, key binding and multiplayer experience have not been playtested in a graphical client or the full modpack. The equipment uses iron armor durability and protection. Headless tests also sampled every half tick of each tool cycle, including the return to idle and both hand preferences. The final camera and lighting may differ with shaders, FOV settings or other hand-rendering mods.
-
-Minecraft’s JOrbis decoder read all 23 audio files. Server tests observed the sound events for steps, landings and tools. Headless checks covered warning transitions, cadence and tank recovery. The in-game mix has not been tested through a running graphical client.
-
-Particle tests checked the breath timing, helmet positions, observer message encoding and sprite resources. A simulated nearby player received the footstep packets in the test server. The full in-game effect has not been viewed in a graphical client or a live multiplayer session.
-
-Helmet tests covered switching, air usage, equipment synchronization, removal, dry rooms, visor independence and rebuilds. Offscreen OpenGL tests used Minecraft’s ShaderInstance with Mesa. Live graphical gameplay and compatibility with the full installed modpack, shaders or custom framebuffers remain unverified.
+The server used simulated players. Headless checks exercised the compact HUD and the lighting shader. The full modpack, live multiplayer and graphical gameplay remain untested.

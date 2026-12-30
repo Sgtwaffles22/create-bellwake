@@ -76,12 +76,25 @@ public final class Visor {
         LocalPlayer p=mc.player;
         if(KEY==null || LAMP==null || p==null || mc.getCameraEntity()!=p || p.isSpectator() || !p.isAlive()
             || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen() || p.isScoping())return;
+        // Unsealed divers have no reliable helmet display. Show a compact warning
+        // without requiring a tank, a specific armor item or a visible breath bar.
+        if(!p.isCreative() && Diving.suit(p)==null){
+            var bare=Pressure.read(p,null);
+            if(bare.near()){
+                var gui=event.getGuiGraphics();
+                String text=(bare.over()?"ASCEND  ":"PRESSURE  ")+bare.meters();
+                int x=(gui.guiWidth()-mc.font.width(text))/2;
+                int y=gui.guiHeight()/2+22;
+                gui.fill(x-4,y-3,x+mc.font.width(text)+4,y+11,0xdd071b23);
+                gui.drawString(mc.font,text,x,y,bare.over()?0xffff7154:0xffffb13d);
+            }
+        }
         if(!(p.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof Bellwake.Piece helm)
             || helm.getEquipmentSlot()!=EquipmentSlot.HEAD)return;
         Suit suit=Suit.of(helm.suit);
         GuiGraphics g=event.getGuiGraphics();
         Oxygen oxygen=Oxygen.read(p);
-        Pressure pressure=Pressure.read(p,suit);
+        Pressure pressure=Pressure.read(p,oxygen.sealed()?suit:null);
         Helmet design=Helmet.DESIGNS[suit.ordinal()];
         int air=oxygen.air(),cap=oxygen.capacity();
         int aqua=0xff81e7d3,gold=0xffffca76,red=0xffff8264;
@@ -110,16 +123,16 @@ public final class Visor {
                 design.draw(surface,width,height,oxygen,state);
                 design.depth(surface,pressure,oxygen.sealed());
                 boolean lit=Headlamps.lit(p);
-                surface.sprite(lit?ON:OFF,32,79,62,26,0,0,62,26,62,26);
+                surface.sprite(lit?ON:OFF,Helmet.LAMP_X,Helmet.LAMP_Y,62,26,0,0,62,26,62,26);
                 String key=LAMP.getTranslatedKeyMessage().getString();
                 int keyWidth=Math.min(21,Math.round(mc.font.width(key)*1.5f));
-                surface.text(key,76-keyWidth/2,84,21,12,lit?0xffffe7a8:0xffc5d2d2);
+                surface.text(key,Helmet.LAMP_X+44-keyWidth/2,Helmet.LAMP_Y+5,21,12,lit?0xffffe7a8:0xffc5d2d2);
             }finally{
                 g.pose().popPose();
                 RenderSystem.disableBlend();
             }
             if(!oxygen.sealed())return;
-            y=Math.round(126*sy);
+            y=Math.round(Helmet.SONAR_Y*sy);
             left=Math.round(20*sx);
         }else{
             if(!oxygen.sealed())return;

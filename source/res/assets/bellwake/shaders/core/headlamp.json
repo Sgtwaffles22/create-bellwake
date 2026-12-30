@@ -2,6 +2,8 @@
   "vertex": "bellwake:headlamp",
   "fragment": "bellwake:headlamp",
   "samplers": [
+    {"name": "MaterialMap"},
+    {"name": "BlockAtlas"},
     {
       "name": "Scene"
     },
@@ -13,6 +15,7 @@
     }
   ],
   "uniforms": [
+    {"name": "MaterialGrid", "type": "float", "count": 4, "values": [0, 0, 0, 0]},
     {
       "name": "Underwater",
       "type": "int",

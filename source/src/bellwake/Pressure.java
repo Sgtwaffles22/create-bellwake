@@ -20,11 +20,12 @@ public record Pressure(int depth, int limit) {
 
     public static int limit(Suit suit, int minBuildHeight) {
         // Extended-height dimensions include the Long Descent's 1090 m abyssal plains.
+        if (suit == null) return 100;
         boolean deep = minBuildHeight <= -512;
         return switch (suit) {
-            case SOUNDER -> deep ? 600 : 48;
-            case LINEMAN -> deep ? 1200 : 80;
-            case BREAKER -> deep ? 1800 : 120;
+            case SOUNDER -> deep ? 600 : 105;
+            case LINEMAN -> deep ? 1200 : 115;
+            case BREAKER -> deep ? 1800 : 125;
         };
     }
 
@@ -49,12 +50,12 @@ public record Pressure(int depth, int limit) {
     }
 
     public static void tick(ServerPlayer p) {
-        Suit suit = Diving.suit(p);
-        if (suit == null || !p.isAlive() || p.isCreative() || p.isSpectator()) {
+        if (!p.isAlive() || p.isCreative() || p.isSpectator() ||
+                p.getEyeInFluidType() != NeoForgeMod.WATER_TYPE.value()) {
             EXPOSURE.remove(p);
             return;
         }
-        var gauge = read(p,suit);
+        var gauge = read(p,Diving.suit(p));
         if (!gauge.over()) {
             EXPOSURE.remove(p);
             return;

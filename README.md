@@ -1,38 +1,44 @@
 ![Bellwake](docs/banner.png)
 
-# Bellwake 1.5.5 · Dark Wreck Interiors
+# Bellwake 1.6.0 · The Lost Fleet
 
-Choose your suit for the depth of the dive, then pack the tools you need. You can now descend in Breaker, scan the hull with sonar and open the vault with a repair fork, all on the same Create air supply.
+Follow a bronze propeller to the Petrel’s listening post, swim beneath the Spindle’s cable drums or look for the piano in the Marigold’s ruined ballroom. Three new wrecks join the tug and liner in newly generated ocean chunks. Each has a signed book, a sealed cargo locker and a flooded route through the hull.
 
-**New in 1.5.5** · When you swim under a deck in The Long Descent’s deep oceans, the water seen through windows and hull breaches stays as dark as the water outside. The fix works on existing wrecks. Press **N** to light the compartment with your helmet.
-
-**Upgrading from 1.5.3?** Your armor still fits. Tools are now separate items. Craft them or take them from the Bellwake Creative tab before heading out. Check your depth before resuming a dive in Survival.
+**Before resuming a deep dive** · Unprotected divers now take pressure damage beyond 100 m. The depth gauge sits beside the air supply on a smaller helmet frame. Check the rating before removing armor underwater.
 
 **Minecraft Java 1.21.1** · **NeoForge 21.1.269** · **Create 6.0.10** · **Java 21**
 
-[Player guide](docs/guide.md) · [Source ZIP](https://github.com/Sgtwaffles22/bellwake/releases/download/v1.5.5/Bellwake-1.5.5-source.zip) · [Build instructions](source/BUILD.md) · [Test report](docs/tests-1.5.5.txt)
+[Player guide](docs/guide.md) · [Source ZIP](https://github.com/Sgtwaffles22/bellwake/releases/download/v1.6.0/Bellwake-1.6.0-source.zip) · [Build instructions](source/BUILD.md) · [Test report](docs/tests-1.6.0.txt)
 
-![The sunken salvage tug and ocean liner](previews/Bellwake-wrecks.png)
+![Petrel, Spindle and Marigold from top to bottom](previews/Bellwake-fleet.png)
 
-*Offline renders of the ship templates with illustrative terrain and ambient daylight. Neither ship emits block light.*
+*Offline renders of the ship templates with illustrative terrain and ambient daylight. All five wrecks stay unlit.*
 
 ## Find a ship
 
-Search newly generated ocean chunks with structures enabled. Look for the tug’s yellow wheelhouse or the liner’s three red funnels. Handheld Sonar can pick up either ship within 48 blocks of its hull when the center chunk is loaded. Press **N** to switch on your helmet light before swimming into the hull or descending through a hatch. The ships have no light sources, even when their relays are powered. New wrecks check the seabed across the hull, including the deep ocean floor carved by The Long Descent. Wrecks already generated stay in place.
+Search newly generated ocean chunks with structures enabled. Handheld Sonar can pick up any of the five ships within 48 blocks of its hull when the center chunk is loaded. Press **N** to switch on your helmet light before swimming into the hull or descending through a hatch. The ships have no light sources, even when their relays are powered. New wrecks check the seabed across the hull, including the deep ocean floor carved by The Long Descent. Wrecks already generated stay in place.
 
 | Vessel | Where to search | What to explore |
 |---|---|---|
+| Petrel · Survey submarine | Oceans with enough depth | 71 blocks, twin periscopes, hydrophone desk and three chests |
+| Spindle · Cable layer | Oceans with enough depth | 89 blocks, cable drums, service aisles and four chests |
+| Marigold · Paddle steamer | Oceans with enough depth | 75 blocks, broken side wheel, ballroom and five chests |
 | Salvage tug | Oceans with enough depth | A 63-block hull, a salvage crane, twin boilers and three chests |
 | Ocean liner | Deep oceans | A 109-block hull, a flooded atrium, six passenger cabins and five chests including the purser’s vault |
 
-Use either of these commands with cheats enabled to locate a ship.
+Use any of these commands with cheats enabled to locate a ship.
 
+    /locate structure bellwake:survey_submarine
+    /locate structure bellwake:cable_layer
+    /locate structure bellwake:paddle_steamer
     /locate structure bellwake:salvage_tug
     /locate structure bellwake:ocean_liner
 
-![Engine room, cargo chest, flooded atrium and reading alcove](previews/Bellwake-interiors.png)
+![Submarine, cable layer and paddle steamer interiors](previews/Bellwake-compartments.png)
 
-*The top row shows the tug’s engine room and hold. The bottom row shows the liner’s atrium and reading alcove.*
+*Top to bottom, the Petrel’s pressure hull, the Spindle’s cable hold and the Marigold’s ballroom. The books hint at a future underwater city. The city does not generate in this release.*
+
+[See the original tug and liner](previews/Bellwake-wrecks.png) · [Explore their interiors](previews/Bellwake-interiors.png)
 
 ## The liner’s waterline entrance
 
@@ -44,13 +50,15 @@ Follow the lower row of portholes on the port side below the bridge. A short cha
 
 | Suit | Standard depth | Deep worlds | Underwater movement |
 |---|---:|---:|---|
-| Sounder | 48 m | 600 m | Fastest swimmer |
-| Lineman | 80 m | 1,200 m | Holds depth when you stop swimming |
-| Breaker | 120 m | 1,800 m | Settles to the bottom for salvage work |
+| Sounder | 105 m | 600 m | Fastest swimmer |
+| Lineman | 115 m | 1,200 m | Holds depth when you stop swimming |
+| Breaker | 125 m | 1,800 m | Settles to the bottom for salvage work |
+
+**Without a complete matching suit, the limit is 100 m in every world.** Mixed armor, a missing piece and Water Breathing give no extra pressure protection. In Survival and Adventure an amber warning appears at 90 m. At 101 m it turns red. Stay beyond the limit for 20 consecutive ticks and you take damage. Creative and Spectator are exempt.
 
 Deep ratings apply where the minimum build height is Y −512 or lower, including The Long Descent’s deep oceans. The visor shows the active limit. In Survival and Adventure, **LIMIT** warns you at 90%. **ASCEND** means you have exceeded the rating. Get back to the rated depth or shallower within one second to avoid damage.
 
-![The three depth gauges in safe, warning and over-limit conditions](previews/Bellwake-depth.png)
+![Compact helmet layouts with simulated readings for The Long Descent](previews/Bellwake-compact-hud.png)
 
 ## Pack your tools
 
@@ -66,7 +74,7 @@ Right-click to use a tool or press **V**. The key chooses a tool in your main ha
 
 ## Helmet lights and landing sounds
 
-The helmets now preserve block colors at close range, including where beams overlap. A heavy metal impact plays when you descend onto the ocean floor. Download the [interactive lamp comparison](previews/Bellwake-headlamps.html) and open it in a browser, or [listen to the landings](previews/Bellwake-landings.wav) in Sounder, Lineman and Breaker order.
+In very dark water the first-person beam restores nearby plating colors and brings out the shape of chest lids and catches. The rest of the wreck stays dark. A heavy metal impact plays when you descend onto the ocean floor. Download the [earlier lamp comparison](previews/Bellwake-headlamps.html) and open it in a browser, or [listen to the landings](previews/Bellwake-landings.wav) in Sounder, Lineman and Breaker order.
 
 ## Creative inventory
 
@@ -74,7 +82,7 @@ Press **E** in Creative mode and choose the **Bellwake** tab with the Sounder he
 
 ## First dive
 
-1. Install Create and the file `bellwake-1.21.1-1.5.5.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
+1. Install Create and the file `bellwake-1.21.1-1.6.0.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
 2. Wear all four pieces of one suit. In Survival, charge a copper or netherite backtank with Create machinery, then carry it in your inventory, hotbar, or offhand.
 3. Press **N** to toggle the headlamp. Each helmet remembers its setting. The beam follows your view and uses no air.
 4. Hold a tool and press **V**. Both keys can be rebound under **Controls → Key Binds → Bellwake**.
@@ -89,4 +97,4 @@ Press **E** in Creative mode and choose the **Bellwake** tab with the Sounder he
 - [Previews](previews) include suit renders, tool animations, and an audio demonstration.
 - [Build instructions](source/BUILD.md) explain how to use local game libraries and repack edited models.
 
-The [1.5.5 test report](docs/tests-1.5.5.txt) covers an isolated NeoForge server, headless client checks, and offscreen OpenGL rendering. Live graphical and multiplayer playtesting remains outstanding.
+The [1.6.0 test report](docs/tests-1.6.0.txt) covers natural generation on isolated servers, suit mechanics, headless HUD checks and offscreen OpenGL rendering. The previews use offline renders. Live graphical and multiplayer playtesting remains outstanding.

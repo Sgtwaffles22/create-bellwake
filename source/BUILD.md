@@ -7,13 +7,13 @@ From the `source` directory, set `L` to the absolute client libraries directory,
     source ./setup-env.sh
     bash build.sh
 
-The build writes `build/bellwake-1.21.1-1.5.5.jar`. It compiles the Java sources and packages the resources, including the helmet shaders. The optional artwork and model generators below are only needed when changing assets.
+The build writes `build/bellwake-1.21.1-1.6.0.jar`. It compiles the Java sources and packages the resources, including the helmet shaders. The optional artwork and model generators below are only needed when changing assets.
 
 To use your own NeoForge project, copy src/bellwake under src/main/java and res under src/main/resources, and include Create on both classpaths.
 
 To repackage edited Blockbench geometry, keep the original top-level limb names, pivots, 512 × 512 atlases and unrotated UVs. Save standalone textures alongside the six .bbmodel files. From the project root, use Python 3 and a new destination name for the edited JAR.
 
-    python3 source/repack.py models source/build/bellwake-1.21.1-1.5.5.jar my-bellwake.jar
+    python3 source/repack.py models source/build/bellwake-1.21.1-1.6.0.jar my-bellwake.jar
 
 The script updates the first-person meshes, wearable meshes and shared textures. Rebuild preview renders and icons separately if you change their appearance.
 
@@ -43,16 +43,16 @@ Respiration.java synchronizes bubble bursts with the regulator. Signals.java sen
 
 Headlamps.java stores the server-authorized switch on the helmet using vanilla item custom data. Clients receive changes through the normal equipment synchronization. Signals.java accepts the switch press on protocol version 5. The wearer must have a Bellwake helmet equipped. The helmet model uses the prefix `Lamp lens / ` on the emissive head cubes. Keep those names when repacking. LampArt.java can regenerate both switch icons.
 
-Beam.java defines distances, angular limits and RGB intensity. LampRenderer.java runs the world lighting pass at AFTER_LEVEL and before the hand render. HullShadows.java samples loaded chunks for secondary views. The depth pass reconstructs the currently visible surface, so the local first-person beam needs no extra block scans. The core shader is in res/assets/bellwake/shaders/core. LampRenderer sets the Underwater uniform from the camera fluid. The underwater shader uses depth derivatives to shade very dark surfaces within the beam.
+Beam.java defines distances, angular limits and RGB intensity. LampRenderer.java runs the world lighting pass at AFTER_LEVEL and before the hand render. HullShadows.java samples loaded chunks for secondary views. The depth pass reconstructs the currently visible surface, and LampMaterials caches sprite coordinates from loaded sections within a 32-block cube for dark first-person dives. The shader samples the current block atlas for opaque faces and approximates wood and metal on chests. The core shader is in res/assets/bellwake/shaders/core. LampRenderer sets the Underwater uniform from the camera fluid. The underwater shader uses depth derivatives to shade very dark surfaces within the beam.
 
 ## Metal wrecks
 
-New wrecks use `salvage_tug.nbt` and `ocean_liner_waterline.nbt` in `res/data/bellwake/structure/large`. The adjacent `ocean_liner.nbt` belongs to 1.5.2. Keep it and both templates one level above so saved starts can finish placing their original hulls. Wrecks generate after seagrass, letting explicit water keep relays and walkways clear. To edit the ships, change `ships/tug.py` or `ships/liner.py`. Both scripts use local X across the beam, Y above the keel and Z along the ship, starting at the bow. Explicit water clears sediment from flooded spaces. Missing positions preserve the original terrain. Rebuild the templates with Python 3 from this directory.
+New wrecks use `salvage_tug.nbt`, `ocean_liner_waterline.nbt`, `survey_submarine.nbt`, `cable_layer.nbt` and `paddle_steamer.nbt` in `res/data/bellwake/structure/large`. The adjacent `ocean_liner.nbt` belongs to 1.5.2. Keep it and both templates one level above so saved starts can finish placing their original hulls. Wrecks generate after seagrass, letting explicit water keep relays and walkways clear. To edit the ships, edit `tug.py`, `liner.py`, `survey.py`, `cable.py` or `paddle.py` in `ships/`. The last three share fittings in `yard.py`. All five scripts use local X across the beam, Y above the keel and Z along the ship, starting at the bow. Explicit water clears sediment from flooded spaces. Missing positions preserve the original terrain. Rebuild the templates with Python 3 from this directory.
 
     python3 ships/ship.py
     bash build.sh
 
-Seabed.java uses The Long Descent’s ocean sampler when enabled. MetalWreck.java fits the bounding box to a sampled seabed and checks nearby vanilla placement grids before accepting a site. Structure IDs, biome filters and placement spacing are under `res/data/bellwake/worldgen`. Loot weights and book text live in `res/data/bellwake/loot_table/chests`. The `bellwake:wrecks` tag includes the two vessels and both vanilla shipwreck types. To regenerate the five hull textures from their original palettes, run `java PlatingArt.java`.
+Seabed.java uses The Long Descent’s ocean sampler when enabled. MetalWreck.java fits the bounding box to a sampled seabed and checks nearby vanilla placement grids before accepting a site. Structure IDs, biome filters and placement spacing are under `res/data/bellwake/worldgen`. Loot weights and book text live in `res/data/bellwake/loot_table/chests`. The `bellwake:wrecks` tag includes all five vessels and both vanilla shipwreck types. To regenerate the five hull textures from their original palettes, run `java PlatingArt.java`.
 
 Ship relays use `bellwake:pressure_relay[indicator=false,lit=false]`. The existing `lit` flag is the redstone contact. The `indicator` flag controls the model and light emission independently, defaulting to true on player-placed relays. Wrecks use false so that operating a hatch cannot illuminate the room.
 

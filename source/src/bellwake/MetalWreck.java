@@ -141,9 +141,11 @@ public final class MetalWreck extends Structure {
         int keel = Math.min(amidships - 1, Math.min(depths[count/2] - 2, depths[count/5] - 1));
         // Settle up to one block farther into the bed to keep the funnel submerged.
         keel = Math.max(keel - 1, Math.min(keel, ctx.chunkGenerator().getSeaLevel() - 2 - size.getY()));
+        // Bed a low end of the hull one block deeper, or reject a steeper shelf.
+        keel = Math.min(keel, Math.max(keel - 1, depths[0] - 1));
         if (keel < ctx.heightAccessor().getMinBuildHeight() + 4 ||
             keel + size.getY() > ctx.chunkGenerator().getSeaLevel() - 2 ||
-            depths[0] < keel - 3 || depths[count-1] > keel + 7 || depths[count-1-count/5] > keel + 5)
+            depths[0] < keel || depths[count-1] > keel + 7 || depths[count-1-count/5] > keel + 5)
             return Integer.MIN_VALUE;
         return keel;
     }

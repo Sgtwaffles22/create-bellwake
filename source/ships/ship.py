@@ -1,4 +1,4 @@
-"""Rebuild both original Bellwake structure templates with stock Python 3."""
+"""Rebuild the Bellwake structure templates with stock Python 3."""
 from pathlib import Path
 from random import Random
 from struct import pack
@@ -6,7 +6,9 @@ import gzip
 import importlib
 
 ROOT = Path(__file__).resolve().parents[1] / 'res/data/bellwake/structure/large'
-SHIPS = {'tug': ('salvage_tug', 74041, 3), 'liner': ('ocean_liner_waterline', 85281, 5)}
+SHIPS = {'tug': ('salvage_tug', 74041, 3), 'liner': ('ocean_liner_waterline', 85281, 5),
+         'survey': ('survey_submarine', 45061, 3), 'cable': ('cable_layer', 26019, 4),
+         'paddle': ('paddle_steamer', 12651, 5)}
 DIRS = {'north': (0,-1), 'south': (0,1), 'east': (1,0), 'west': (-1,0)}
 
 
@@ -35,7 +37,7 @@ class Ship:
                     self.set(x,y,z,state)
 
     def chest(self, x, y, z, loot, facing='north'):
-        assert loot in ('bridge','engine_room','purser','provisions','cargo')
+        assert loot in ('bridge','engine_room','purser','provisions','cargo','listening_post','cable_office','ticket_booth')
         self.set(x,y,z,f'chest[facing={facing},type=single]')
         self.loot[x,y,z] = 'bellwake:chests/' + loot
 

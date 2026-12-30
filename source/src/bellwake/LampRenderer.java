@@ -27,14 +27,16 @@ public final class LampRenderer {
     private static ShaderInstance shader;
     private static TextureTarget scratch;
     private static final HullShadows shadows=new HullShadows();
+    private static final LampMaterials materials=new LampMaterials();
     private static int idle;
     @SubscribeEvent public static void load(RegisterShadersEvent event)throws IOException{
+        materials.release();
         event.registerShader(new ShaderInstance(event.getResourceProvider(),Bellwake.id("headlamp"),
             DefaultVertexFormat.POSITION),compiled->shader=compiled);
     }
     private static void release(){
         if(scratch!=null)scratch.destroyBuffers();
-        scratch=null;shadows.release();idle=0;
+        scratch=null;materials.release();shadows.release();idle=0;
     }
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event){
         if(RenderSystem.isOnRenderThread())release();
@@ -87,7 +89,15 @@ public final class LampRenderer {
             shader.safeGetUniform("Count").set(count);
             shader.safeGetUniform("Underwater").set(camera.getFluidInCamera()==FogType.WATER ? 1 : 0);
             shader.safeGetUniform("InvViewProj").set(new Matrix4f(event.getProjectionMatrix()).mul(event.getModelViewMatrix()).invert());
-            project(main,scratch,shader,shadows.texture(main.getColorTextureId()));
+            // Restore the nearby first-person material only when diving into deep water.
+            float fade=camera.getFluidInCamera()==FogType.WATER && !camera.isDetached() &&
+                    lights.get(0)==camera.getEntity()
+                ? Mth.clamp((float)(mc.level.getSeaLevel()-eye.y-32)/80f,0f,1f) : 0f;
+            int fallback=main.getColorTextureId();
+            Vector4f grid=fade>0?materials.prepare(mc.level,eye,fade):new Vector4f(0,0,0,0);
+            int blocks=fade>0?mc.getModelManager().getAtlas(
+                net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS).getId():fallback;
+            project(main,scratch,shader,shadows.texture(fallback),grid,fade>0?materials.texture():fallback,blocks);
         }finally{
             main.bindWrite(true);
             if(depth)RenderSystem.enableDepthTest();else RenderSystem.disableDepthTest();
@@ -96,7 +106,11 @@ public final class LampRenderer {
         }
     }
 
-    static void project(RenderTarget main,RenderTarget scratch,ShaderInstance shader,int cells){
+    static void project(RenderTarget main,RenderTarget scratch,ShaderInstance shader,int cells,
+                        Vector4f grid,int map,int blocks){
+        shader.safeGetUniform("MaterialGrid").set(grid);
+        shader.setSampler("MaterialMap",map);
+        shader.setSampler("BlockAtlas",blocks);
         shader.setSampler("Scene",main.getColorTextureId());
         shader.setSampler("Depth",main.getDepthTextureId());
         shader.setSampler("Hull",cells);

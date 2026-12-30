@@ -3,6 +3,9 @@
     "minecraft:shipwreck",
     "minecraft:shipwreck_beached",
     "bellwake:salvage_tug",
-    "bellwake:ocean_liner"
+    "bellwake:ocean_liner",
+    "bellwake:survey_submarine",
+    "bellwake:cable_layer",
+    "bellwake:paddle_steamer"
   ]
 }

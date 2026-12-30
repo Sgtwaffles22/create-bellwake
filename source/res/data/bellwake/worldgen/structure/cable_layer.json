@@ -1,0 +1,7 @@
+{
+  "type": "bellwake:metal_wreck",
+  "template": "bellwake:large/cable_layer",
+  "biomes": "#minecraft:is_ocean",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}
