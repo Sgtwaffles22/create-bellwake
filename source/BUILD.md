@@ -7,7 +7,7 @@ From the `source` directory, set `L` to the absolute client libraries directory,
     source ./setup-env.sh
     bash build.sh
 
-The build writes `build/create-bellwake-1.21.1-1.7.1.jar`. It compiles the Java sources and packages the resources, including the helmet shaders. The optional artwork and model generators below are only needed when changing assets.
+The build writes `build/create-bellwake-1.21.1-1.7.1.jar`. It compiles the Java sources and packages the resources. The optional artwork and model generators below are only needed when changing assets.
 
 To use your own NeoForge project, copy src/bellwake under src/main/java and res under src/main/resources, and include Create on both classpaths.
 
@@ -59,11 +59,11 @@ The build uses the packaged PNGs and particle manifests under res/assets/bellwak
 
 Respiration.java synchronizes bubble bursts with the regulator. Signals.java sends tracking clients the start of each exhale and any early cancellation on protocol version 6. Exhaust.java places the vents in the head frame. ExhaleParticle.java handles buoyancy, current and lifetime. DiveAudio.java shares the footstep timing with Sediment.java, which checks boot contact and sends a color particle packet. SiltParticle.java handles expansion, settling and fade.
 
-## Helmet beams
+## Helmet lights
 
 Headlamps.java stores the server-authorized switch on the helmet using vanilla item custom data. Clients receive changes through the normal equipment synchronization. Signals.java accepts the switch press on protocol version 6. The wearer must have a Bellwake helmet equipped. The helmet model uses the prefix `Lamp lens / ` on the emissive head cubes. Keep those names when repacking. LampArt.java can regenerate both switch icons.
 
-Beam.java defines distances, angular limits and RGB intensity. LampRenderer.java runs the world lighting pass at AFTER_LEVEL and before the hand render. HullShadows.java samples loaded chunks for secondary views. The depth pass reconstructs the currently visible surface, and LampMaterials caches per-face sprite coordinates from loaded sections within a 32-block cube for dark first-person dives. The shader samples the current block atlas for opaque faces and the chest atlas for standard single chests. The core shader is in res/assets/bellwake/shaders/core. LampRenderer sets the Underwater uniform from the camera fluid. The underwater shader uses depth derivatives to shade very dark surfaces within the beam.
+LampRenderer.java traces four blocks through loaded terrain on the client tick. LampLight keeps temporary emitters on the viewed world's block-light engine. LampEmissionMixin raises the emission at each source to at least 14. LampSectionMixin handles replacement light data from the server, withdrawing and restoring the sources across section borders. Both hooks are client entries in bellwake.inspection.json. The integrated server uses a separate engine with no helmet sources. No lamp shader or temporary world blocks are needed.
 
 ## Metal wrecks
 

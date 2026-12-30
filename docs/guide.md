@@ -180,7 +180,7 @@ Standard Create backtanks work from the inventory and offhand, including Capacit
 
 ## Exploring the wrecks
 
-**N** toggles the helmet lamp. The preview restores surface detail on very dark opaque blocks and standard single chests in the first-person beam. Special models, translucent surfaces and shader packs may look different. **V** activates a held Bellwake tool.
+**N** toggles the helmet lamp. Aim the pool of light at the seabed or a wreck wall. **V** activates a held Bellwake tool.
 
 For bright inspection in Creative, take the **Creative Inspection Module** from the **Create: Bellwake** tab and keep it in your inventory while submerged in a matching suit. Remove it to check ordinary lighting. The effect is local to the wearer and has no Survival recipe.
 
@@ -329,17 +329,11 @@ This behavior follows The Long Descent’s ocean dive fade setting. Night Vision
 
 ## Helmet lights
 
-Look at the ocean floor or down a corridor. The beam follows your view. Each helmet starts with the light off and remembers the switch setting when you remove it. A removed helmet gives no light. A worn helmet works underwater and in dry compartments, even without the other pieces or a charged tank. The switch uses no air and works with both hands occupied.
+Press **N** to switch the lamp on or off. Each helmet remembers its setting. It works underwater and in dry compartments with both hands occupied, even without a complete suit or a charged tank. The lamp uses no air.
 
-| Suit | Lamp | Maximum reach |
-|---|---|---|
-| Sounder | Narrow warm-white searchlight on the side of the helmet | 18 blocks |
-| Breaker | Warm floodlight with soft edges and a wide pool on the deck | 12 blocks |
-| Lineman | Cool white work light above the brass faceplate | 15 blocks |
+All three helmets now use Minecraft's block lighting. A level-14 light follows your gaze up to four blocks ahead. It stops on your side of a wall, container or floor. Light spreads in all directions from that spot and moves in block-sized steps. Turn toward a chest or a Create machine to see its own textures and animation. At a glass window the light stays on your side, and Minecraft determines how much shines through.
 
-The beam brings out the shape of dark walls and floors at depth. The new intensity limits preserve block colors up close and when beams overlap. This is visual lighting. It brightens the visible scene and leaves the world's blocks, light values and mob spawning rules unchanged. You can see other divers' lamps and their beams. Each client draws up to four nearby beams within 32 blocks, prioritizing the camera wearer. Full opaque blocks cast shadows for other viewpoints. Glass, partial blocks and special modded geometry can let light through. Existing fog and water visibility still limit your view. No additional lighting mod is required.
-
-Below 32 m the first-person lamp gradually restores detail in nearly black surfaces. In deep water it uses face textures for opaque blocks and the standard single chest atlas inside the beam. Multi-texture blocks, moving lids and resource packs may look different from daylight. Depth alone never switches the lamp on. Press **N** to turn it off.
+Nearby players with this build can see the light. Each client tracks up to four active helmets within 32 blocks, prioritizing the camera wearer. Taking off the helmet removes its light. The effect is local to the client and never replaces air, water or blocks, so it leaves saved lighting and mob spawning unchanged. The normal water fog and The Long Descent's darkness still apply outside the lit area.
 
 ## Bubbles and sediment
 

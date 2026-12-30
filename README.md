@@ -96,7 +96,7 @@ Right-click to use a tool or press **V**. The key chooses a tool in your main ha
 
 ## Helmet lights and landing sounds
 
-In very dark water the first-person beam restores nearby plating colors and brings out the shape of chest lids and catches. The rest of the wreck stays dark. A heavy metal impact plays when you descend onto the ocean floor. Download the [earlier lamp comparison](previews/Bellwake-headlamps.html) and open it in a browser, or [listen to the landings](previews/Bellwake-landings.wav) in Sounder, Lineman and Breaker order.
+The local 1.7.1 preview uses Minecraft block lighting for all three helmets. A pool of light follows your gaze up to four blocks ahead and stops at the nearest solid surface. A heavy metal impact plays when you descend onto the ocean floor. Download the [earlier lamp comparison](previews/Bellwake-headlamps.html) and open it in a browser, or [listen to the landings](previews/Bellwake-landings.wav) in Sounder, Lineman and Breaker order.
 
 ## Creative inventory
 
@@ -106,7 +106,7 @@ Press **E** in Creative mode and choose the **Create: Bellwake** tab with the So
 
 1. Install Create and the file `create-bellwake-1.21.1-1.7.0.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
 2. Wear all four pieces of one suit. In Survival, charge a copper or netherite backtank with Create machinery, then carry it in your inventory, hotbar, or offhand.
-3. Press **N** to toggle the headlamp. Each helmet remembers its setting. The beam follows your view and uses no air.
+3. Press **N** to toggle the headlamp. Each helmet remembers its setting. The lamp follows your view and uses no air.
 4. Hold a tool and press **V**. All three keys can be rebound under **Controls → Key Binds → Create: Bellwake**.
 5. Watch the air gauge. The reserve alarm sounds at 10% and becomes more frequent at 5%. At zero, normal Minecraft breath loss resumes.
 6. Watch your depth and reserve enough air for the return to the surface.
@@ -114,7 +114,7 @@ Press **E** in Creative mode and choose the **Create: Bellwake** tab with the So
 ## Explore the project
 
 - [Player guide](docs/guide.md) covers recipes, movement, oxygen, tools, and commands.
-- [Java sources](source/src/bellwake) and [resources](source/res) include the shader, sounds, particles, and recipes.
+- [Java sources](source/src/bellwake) and [resources](source/res) include the lighting code, sounds, particles, and recipes.
 - [Editable models](models) include Blockbench projects, GLBs, and texture atlases.
 - [Previews](previews) include suit renders, tool animations, and an audio demonstration.
 - [Build instructions](source/BUILD.md) explain how to use local game libraries and repack edited models.

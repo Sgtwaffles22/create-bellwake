@@ -4,5 +4,5 @@
   "package": "bellwake.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["DeepPlantsMixin"],
-  "client": ["InspectionLightMixin"]
+  "client": ["InspectionLightMixin", "LampEmissionMixin", "LampSectionMixin"]
 }
