@@ -1,6 +1,6 @@
-# Create: Bellwake 1.7.0-alpha.8 · Industrial Diving
+# Create: Bellwake 1.7.0-alpha.9 · Industrial Diving
 
-**Alpha 8** · A descending double buzz warns you if the Emergency Ascent Module detects an obstruction. The pack keeps its charge. [See how to clear the route](docs/guide.md#emergency-ascent) · [Browse all 21 Ponder lessons](docs/guide.md#ponder-tutorials).
+**Alpha 9** · A single helmet chime warns you at 90% of your suit’s depth rating. Go beyond the rating and a repeating three-blast alarm tells you to ascend. [Check the depth limits](docs/guide.md#depth-and-pressure) · [Browse all 21 Ponder lessons](docs/guide.md#ponder-tutorials).
 
 ![Diving suits of Bellwake](docs/banner.png)
 
@@ -94,7 +94,7 @@ Press **E** in Creative mode and choose the **Create: Bellwake** tab with the So
 
 ## First dive
 
-1. Install Create and the file `create-bellwake-1.21.1-1.7.0-alpha.8.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
+1. Install Create and the file `create-bellwake-1.21.1-1.7.0-alpha.9.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
 2. Wear all four pieces of one suit. In Survival, charge a copper or netherite backtank with Create machinery, then carry it in your inventory, hotbar, or offhand.
 3. Press **N** to toggle the headlamp. Each helmet remembers its setting. The beam follows your view and uses no air.
 4. Hold a tool and press **V**. All three keys can be rebound under **Controls → Key Binds → Create: Bellwake**.

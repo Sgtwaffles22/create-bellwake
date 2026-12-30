@@ -18,7 +18,8 @@ public final class HelmetAudio {
     private static LocalPlayer owner;
     private static Suit worn;
     private static Regulator clock;
-    private static SoundInstance breath,alarm;
+    private static DepthAlarm depthAlarm;
+    private static SoundInstance breath,alarm,depthTone;
     private static SoundInstance play(SoundManager manager,SoundEvent event,float volume,float pitch){
         var sound=new SimpleSoundInstance(event.getLocation(),SoundSource.PLAYERS,volume,pitch,
             SoundInstance.createUnseededRandom(),false,0,SoundInstance.Attenuation.NONE,0,0,0,true);
@@ -28,6 +29,8 @@ public final class HelmetAudio {
     private static void reset(SoundManager manager){
         if(breath!=null)manager.stop(breath);
         if(alarm!=null)manager.stop(alarm);
+        if(depthTone!=null)manager.stop(depthTone);
+        depthTone=null;depthAlarm=null;
         breath=null;alarm=null;clock=null;owner=null;worn=null;
     }
     private static void otherDivers(LocalPlayer viewer){
@@ -56,9 +59,20 @@ public final class HelmetAudio {
         Suit suit=player.isAlive() && !player.isSpectator() && player.isUnderWater()?Diving.suit(player):null;
         if(suit!=worn)reset(manager);
         if(suit==null){ocean.tick(mc,false);return;}
-        if(clock==null){owner=player;worn=suit;clock=new Regulator();}
+        if(clock==null){owner=player;worn=suit;clock=new Regulator();depthAlarm=new DepthAlarm();}
         var cue=clock.tick(suit,Oxygen.read(player));
-        ocean.tick(mc,cue.warning()!=Regulator.Warning.NONE);
+        var pressure=Pressure.read(player,suit);
+        var depthCue=depthAlarm.tick(pressure);
+        if(depthCue!=DepthAlarm.Cue.NONE){
+            if(depthTone!=null)manager.stop(depthTone);
+            depthTone=switch(depthCue){
+                case LIMIT -> play(manager,DiveAudio.LIMIT.get(),.54f,1);
+                case ASCEND -> play(manager,DiveAudio.ASCEND.get(),.64f,1);
+                case STOP, NONE -> null;
+            };
+        }
+        ocean.tick(mc,cue.warning()!=Regulator.Warning.NONE || pressure.over()
+                || (depthTone!=null && manager.isActive(depthTone)));
         if(cue.ventAge()>=0)Exhaust.emit(player,suit,cue.ventAge(),
                 mc.getCameraEntity()==player && mc.options.getCameraType().isFirstPerson());
         if(cue.stopBreath() && breath!=null){manager.stop(breath);breath=null;}

@@ -139,5 +139,17 @@
     "sounds": [
       "bellwake:rescue/blocked"
     ]
+  },
+  "pressure.limit": {
+    "subtitle": "subtitles.bellwake.pressure.limit",
+    "sounds": [
+      "bellwake:pressure/limit"
+    ]
+  },
+  "pressure.ascend": {
+    "subtitle": "subtitles.bellwake.pressure.ascend",
+    "sounds": [
+      "bellwake:pressure/ascend"
+    ]
   }
 }

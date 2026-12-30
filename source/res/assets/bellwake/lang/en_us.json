@@ -226,5 +226,7 @@
   "subtitles.bellwake.rescue.rise": "Emergency pack jets rush",
   "subtitles.bellwake.rescue.surface": "Diver breaks the surface",
   "subtitles.bellwake.rescue.blocked": "Emergency ascent blocked",
-  "bellwake.rescue.shallow": "Already at the waterline. Reserve intact."
+  "bellwake.rescue.shallow": "Already at the waterline. Reserve intact.",
+  "subtitles.bellwake.pressure.limit": "Suit nears depth limit",
+  "subtitles.bellwake.pressure.ascend": "Depth limit exceeded! Ascend!"
 }
