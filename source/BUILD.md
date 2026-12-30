@@ -7,13 +7,13 @@ From the `source` directory, set `L` to the absolute client libraries directory,
     source ./setup-env.sh
     bash build.sh
 
-The build writes `build/create-bellwake-1.21.1-1.7.0-alpha.3.jar`. It compiles the Java sources and packages the resources, including the helmet shaders. The optional artwork and model generators below are only needed when changing assets.
+The build writes `build/create-bellwake-1.21.1-1.7.0-alpha.4.jar`. It compiles the Java sources and packages the resources, including the helmet shaders. The optional artwork and model generators below are only needed when changing assets.
 
 To use your own NeoForge project, copy src/bellwake under src/main/java and res under src/main/resources, and include Create on both classpaths.
 
 To repackage edited Blockbench geometry, keep the original top-level limb names, pivots, 512 × 512 atlases and unrotated UVs. Save standalone textures alongside the six .bbmodel files. From the project root, use Python 3 and a new destination name for the edited JAR.
 
-    python3 source/repack.py models source/build/create-bellwake-1.21.1-1.7.0-alpha.3.jar my-bellwake.jar
+    python3 source/repack.py models source/build/create-bellwake-1.21.1-1.7.0-alpha.4.jar my-bellwake.jar
 
 The script updates the first-person meshes, wearable meshes and shared textures. Rebuild preview renders and icons separately if you change their appearance.
 
@@ -84,6 +84,6 @@ The component icons ship in res/assets/bellwake/textures/item. Run python3 compo
 
 ## Create Ponder
 
-The client registers BellwakePonder through FMLClientSetupEvent. Create 6.0.10 bundles Ponder 1.0.82 and the existing setup script extracts the embedded libraries. Keep them on the compile classpath. WorkshopScenes and DiveScenes use the Create scene builder to animate the equipment. The original Bellwake resource namespace remains in use throughout.
+The client registers BellwakePonder through FMLClientSetupEvent. Create 6.0.10 bundles Ponder 1.0.82 and the existing setup script extracts the embedded libraries. Keep them on the compile classpath. WorkshopScenes, DiveScenes and ToolScenes use the Create scene builder to animate the equipment. The original Bellwake resource namespace remains in use throughout.
 
-The eleven schematic files are packaged under res/assets/bellwake/ponder. Run python3 ponder.py from source/ to regenerate them using the shared NBT encoder in ships/ship.py. The English lesson text lives in res/assets/bellwake/lang/en_us.json. When captions or their order change, regenerate the bellwake.ponder entries with Ponder’s language provider and check the matching item links in the index.
+The fourteen schematic files are packaged under res/assets/bellwake/ponder. Run python3 ponder.py from source/ to regenerate them using the shared NBT encoder in ships/ship.py. The English lesson text lives in res/assets/bellwake/lang/en_us.json. When captions or their order change, regenerate the bellwake.ponder entries with Ponder’s language provider and check the matching item links in the index.

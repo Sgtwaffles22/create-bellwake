@@ -128,3 +128,45 @@ for x in (1,5):
     s.put(x,1,5,'minecraft:polished_deepslate')
     s.put(x,2,5,'minecraft:cut_copper')
 s.write('suiting_up')
+
+# A survey ledge overlooking a broken hull. The barrel is four blocks east
+# and four blocks north of the diver, two blocks below eye level.
+s=Set(7)
+for x,z in [(0,5),(1,5),(1,6),(0,6),(0,4),(2,6)]:
+    s.put(x,1,z,'minecraft:prismarine')
+for x in range(3,7):
+    s.put(x,1,3,'bellwake:rusted_plating' if x!=4 else 'bellwake:verdigris_plating')
+for z in range(3):
+    s.put(6,1,z,'bellwake:iron_plating')
+for x in (3,6):
+    s.put(x,2,3,'bellwake:iron_plating')
+s.put(3,1,2,'bellwake:ochre_plating')
+s.put(5,1,1,'minecraft:barrel',facing='up')
+s.write('sonar')
+
+# A bulkhead and a cutaway of a flooded locker beneath a copper hatch.
+s=Set()
+for x in (2,4):
+    for y in range(1,4):
+        s.put(x,y,3,'bellwake:rusted_plating' if y==1 else 'bellwake:iron_plating')
+s.put(3,3,3,'bellwake:ochre_plating')
+for y,half in [(1,'lower'),(2,'upper')]:
+    s.put(3,y,3,'minecraft:iron_door',facing='north',hinge='left',half=half,open='false')
+for z in (1,2,3):
+    s.put(0,1,z,'bellwake:verdigris_plating')
+s.put(1,1,2,'bellwake:rusted_plating')
+s.put(1,1,1,'minecraft:barrel',facing='north')
+s.put(1,2,1,'minecraft:weathered_copper_trapdoor',facing='north',half='bottom',waterlogged='true',open='false')
+s.write('claw')
+
+# Separate the relay demonstration from the four independent switch targets.
+s=Set()
+for x in range(5):
+    s.put(x,1,3,'bellwake:iron_plating')
+s.put(4,2,3,'bellwake:pressure_relay',indicator='true',lit='false')
+s.put(3,2,3,'minecraft:redstone_lamp',lit='false')
+s.put(0,2,3,'minecraft:copper_bulb',lit='false')
+s.put(4,1,1,'minecraft:lever',face='floor',facing='north')
+s.put(2,1,1,'minecraft:stone_button',face='floor',facing='north')
+s.put(0,1,1,'powered_toggle_latch',facing='south')
+s.write('fork')

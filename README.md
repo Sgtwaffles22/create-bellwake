@@ -1,6 +1,6 @@
-# Create: Bellwake 1.7.0-alpha.3 · Industrial Diving
+# Create: Bellwake 1.7.0-alpha.4 · Industrial Diving
 
-**Alpha 3** · Hover over a diving item and hold **W** to open its Create Ponder lessons. Find the full collection under **Create: Bellwake** in the Ponder Index. [Browse all 14 lessons](docs/guide.md#ponder-tutorials).
+**Alpha 4** · Hover over the Handheld Sonar, Hydraulic Claw or Repair Fork and hold **W** to see its own Ponder lesson. Advance to the next page to see how the tools work together at a flooded cargo hatch. [Browse all 17 lessons](docs/guide.md#ponder-tutorials).
 
 ![Diving suits of Bellwake](docs/banner.png)
 
@@ -94,7 +94,7 @@ Press **E** in Creative mode and choose the **Create: Bellwake** tab with the So
 
 ## First dive
 
-1. Install Create and the file `create-bellwake-1.21.1-1.7.0-alpha.3.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
+1. Install Create and the file `create-bellwake-1.21.1-1.7.0-alpha.4.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
 2. Wear all four pieces of one suit. In Survival, charge a copper or netherite backtank with Create machinery, then carry it in your inventory, hotbar, or offhand.
 3. Press **N** to toggle the headlamp. Each helmet remembers its setting. The beam follows your view and uses no air.
 4. Hold a tool and press **V**. All three keys can be rebound under **Controls → Key Binds → Create: Bellwake**.

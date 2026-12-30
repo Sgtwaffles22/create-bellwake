@@ -8,6 +8,7 @@ import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import static bellwake.WorkshopScenes.stack;
 
@@ -99,6 +100,23 @@ final class DiveScenes {
         s.markAsFinished();
     }
 
+    static ArmorStand diver(Level level, String suit,
+                            double x, double y, double z, float yaw) {
+        var stand=new ArmorStand(level,x,y,z);
+        stand.setNoGravity(true);
+        stand.setInvisible(true);
+        stand.setNoBasePlate(true);
+        stand.setShowArms(true);
+        stand.setYRot(yaw);
+        stand.yBodyRot=yaw;
+        stand.setYHeadRot(yaw);
+        stand.setItemSlot(EquipmentSlot.HEAD,stack(suit+"_helmet"));
+        stand.setItemSlot(EquipmentSlot.CHEST,stack(suit+"_chestplate"));
+        stand.setItemSlot(EquipmentSlot.LEGS,stack(suit+"_leggings"));
+        stand.setItemSlot(EquipmentSlot.FEET,stack(suit+"_boots"));
+        return stand;
+    }
+
     private static void dive(SceneBuilder builder, SceneBuildingUtil u, boolean escape) {
         var w=new WorkshopScenes(builder,u,7,escape?"escape":"depth",
             escape?"Making an emergency ascent":"Understanding depth and pressure");
@@ -107,26 +125,7 @@ final class DiveScenes {
         var bottom=new BlockPos(3,2,3);
         var surface=new BlockPos(3,5,3);
         var suit=escape?"breaker":"sounder";
-        var diver=s.world().createEntity(level -> {
-            var stand=new ArmorStand(level,3.5,escape?2:4.3,3.5);
-            stand.setNoGravity(true);
-            stand.setInvisible(true);
-            stand.setNoBasePlate(true);
-            stand.setShowArms(true);
-            stand.setYRot(155);
-            stand.yBodyRot=155;
-            stand.setYHeadRot(155);
-            for (var slot: new EquipmentSlot[]{EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET}) {
-                String piece=switch(slot){
-                    case HEAD -> "helmet";
-                    case CHEST -> "chestplate";
-                    case LEGS -> "leggings";
-                    default -> "boots";
-                };
-                stand.setItemSlot(slot,stack(suit+"_"+piece));
-            }
-            return stand;
-        });
+        var diver=s.world().createEntity(level -> diver(level,suit,3.5,escape?2:4.3,3.5,155));
         if (escape) {
             w.note(bottom,"Carry a fully charged Emergency Ascent Module with a complete suit.",92);
             s.idle(94);
