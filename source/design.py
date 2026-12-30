@@ -179,7 +179,7 @@ def finish(x,goal):
  return y
 names=['sounder','breaker','lineman']
 def render():
- events={}
+ events={k:v for k,v in json.loads((bank/"sounds.json").read_text()).items() if k.endswith(".land")}
  labels=json.loads((bank/'lang/en_us.json').read_text())
  def add(key,caption,takes,level):
   subtitle='subtitles.bellwake.'+key
@@ -192,7 +192,7 @@ def render():
  for s,name in enumerate(names):
   add(name+'.breath',['Sounder regulator hisses','Breaker bellows breathe','Lineman valves cycle'][s],[breath(s,i) for i in range(2)],.122)
   add(name+'.step',['Sounder fins scuff','Breaker boots thud','Lineman boots clink'][s],[foot(s,i) for i in range(3)],.155)
-  add(name+'.tool',['Sounder sonar pings','Breaker hydraulics pry','Lineman fork arcs'][s],[tool(s)],.133)
+  add(name+'.tool',['Sonar pings','Hydraulic claw pries','Repair fork arcs'][s],[tool(s)],.133)
  add('oxygen.low','Low suit oxygen',[alarm(False)],.133)
  add('oxygen.empty','No suit oxygen',[alarm(True)],.146)
  for path,obj in [(bank/'sounds.json',events),(bank/'lang/en_us.json',labels)]:

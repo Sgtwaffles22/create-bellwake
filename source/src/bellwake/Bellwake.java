@@ -36,6 +36,10 @@ public final class Bellwake {
     private static final DeferredRegister<CreativeModeTab> TABS =
         DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "bellwake");
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("bellwake");
+    static final List<DeferredItem<DiveTool>> TOOLS=List.of(
+        ITEMS.register("sonar",()->new DiveTool(Diving.Suit.SOUNDER,"Sonar",2,120)),
+        ITEMS.register("hydraulic_claw",()->new DiveTool(Diving.Suit.BREAKER,"Pry",4,30)),
+        ITEMS.register("repair_fork",()->new DiveTool(Diving.Suit.LINEMAN,"Power",3,25)));
     static final List<DeferredItem<Piece>> PIECES = new ArrayList<>();
 
     static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("bellwake");
@@ -70,6 +74,7 @@ public final class Bellwake {
                     output.accept(stack, CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
                 }
                 for (var plating : PLATING) output.accept(plating.get());
+                for (var tool : TOOLS) output.accept(tool.get());
             })
             .build());
         MetalWreck.register(bus);
@@ -91,6 +96,8 @@ public final class Bellwake {
     private static void addToCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("redstone_blocks")))
             event.accept(RELAY_ITEM.get());
+        if (event.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("tools_and_utilities")))
+            for (var tool:TOOLS) event.accept(tool.get());
         if (event.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("combat")))
             for (var item : PIECES) event.accept(item.get());
     }
@@ -106,6 +113,9 @@ public final class Bellwake {
             super.appendHoverText(stack,ctx,lines,flag);
             if(getEquipmentSlot()==EquipmentSlot.HEAD)lines.add(Component.translatable(
                 Headlamps.enabled(stack)?"bellwake.lamp.on":"bellwake.lamp.off").withStyle(ChatFormatting.YELLOW));
+            var model=Diving.Suit.of(suit);
+            lines.add(Component.translatable("bellwake.depth",Pressure.limit(model,-64),
+                Pressure.limit(model,-512)).withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable("bellwake.seal").withStyle(ChatFormatting.AQUA));
             lines.add(Component.translatable("bellwake.hint."+suit).withStyle(ChatFormatting.GOLD));
         }

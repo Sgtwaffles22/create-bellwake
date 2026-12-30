@@ -14,7 +14,7 @@ public class LampMeshTest {
         pose.head.xRot=-.5f;
         for(String suit:new String[]{"sounder","breaker","lineman"}){
             var model=SuitRenderer.read(suit);
-            var helmet=new SuitRenderer.Worn(model,pose,EquipmentSlot.HEAD,true,true);
+            var helmet=new SuitRenderer.Worn(model,pose,EquipmentSlot.HEAD);
             var stack=new PoseStack();
             var off=new MeshTest.Record();
             helmet.renderToBuffer(stack,off,0,0,-1);

@@ -4,7 +4,7 @@ import com.simibubi.create.content.equipment.armor.BacktankItem;
 import com.simibubi.create.content.equipment.armor.BacktankUtil;
 import java.util.*;
 import net.minecraft.core.Holder;
-import net.minecraft.world.InteractionHand;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
@@ -19,21 +19,13 @@ public final class Diving {
     private static final EquipmentSlot[] REST = {EquipmentSlot.HEAD,EquipmentSlot.LEGS,EquipmentSlot.FEET};
     private static final ResourceLocation BONUS=Bellwake.id("dive");
     public enum Suit {
-        SOUNDER(2,120,.72,.35), BREAKER(4,30,.08,.80), LINEMAN(3,25,.35,.55);
-        final int cost,cooldown;
+        SOUNDER(.72,.35), BREAKER(.08,.80), LINEMAN(.35,.55);
         final double swim,mining;
-        Suit(int cost,int cooldown,double swim,double mining) {
-            this.cost=cost;this.cooldown=cooldown;this.swim=swim;this.mining=mining;
+        Suit(double swim,double mining) {
+            this.swim=swim;this.mining=mining;
         }
         static Suit of(String id) {
             return switch (id) {case "sounder" -> SOUNDER; case "breaker" -> BREAKER; default -> LINEMAN;};
-        }
-        InteractionHand hand(Player p) {
-            return handFor(p.getMainArm());
-        }
-        InteractionHand handFor(HumanoidArm mainArm) {
-            HumanoidArm mount=this==LINEMAN?HumanoidArm.LEFT:HumanoidArm.RIGHT;
-            return mainArm==mount ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
         }
     }
     public static Suit suit(Player p) {
@@ -102,6 +94,7 @@ public final class Diving {
     }
     public static void tick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        Pressure.tick(p);
         Suit current=p.isInWater() && !p.isSpectator() && !p.isPassenger()?suit(p):null;
         apply(p,NeoForgeMod.SWIM_SPEED,current==null?0:current.swim);
         apply(p,Attributes.SUBMERGED_MINING_SPEED,current==null?0:current.mining);

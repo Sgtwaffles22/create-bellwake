@@ -1,0 +1,679 @@
+Bellwake 1.5.4  /  Minecraft Java 1.21.1, NeoForge 21.1.269, Create 6.0.10, Java 21
+SHA256 bb518a1f89705d5949b405498e3c925fe84e1d19fe22abfa0888aac0758592c3
+
+Isolated server and headless tests. Graphical gameplay, full modpack and live multiplayer untested.
+
+Ship geometry
+PASS tug has one connected hull with 5603 non-water blocks
+PASS liner has one connected hull with 15944 non-water blocks
+PASS port hull and promenade restored around a single 3 by 2 waterline opening
+PASS clear swim path through the side to the mosaic with no atrium stairs
+
+ocean seed 0
+PASS minecraft:normal natural overworld, structures enabled, seed 0
+PASS bellwake:salvage_tug located by world generator
+PASS bellwake:salvage_tug generated a valid start in chunk [-20, -65]
+PASS bellwake:salvage_tug start and pieces survive NBT round trip
+PASS bellwake:salvage_tug saved references in all 15 intersecting chunks
+PASS bellwake:salvage_tug below sea level in ocean at -312, 50, -1032 (original terrain 40, wreck Y 39 to 60)
+PASS bellwake:salvage_tug detected by sonar with nearby loot
+PASS bellwake:salvage_tug handheld sonar in Breaker finds the same center from the hull end 31 blocks away
+PASS bellwake:salvage_tug spans 63 blocks in all four headings (generated COUNTERCLOCKWISE_90, width 19, height 22)
+PASS bellwake:salvage_tug iron plates match rotated template at 1583/1583 positions
+PASS bellwake:salvage_tug rusted plates match rotated template at 1237/1237 positions
+PASS bellwake:salvage_tug ivory plates match rotated template at 48/48 positions
+PASS bellwake:salvage_tug ochre plates match rotated template at 232/232 positions
+PASS bellwake:salvage_tug verdigris plates match rotated template at 451/451 positions
+PASS bellwake:salvage_tug actual seabed contact 328/328 plates, 140/140 amidships, 56/56 cross-sections supported, longest gap 0 blocks
+PASS bellwake:salvage_tug cargo submerged chest with clear lid
+PASS bellwake:salvage_tug engine_room submerged chest with clear lid
+PASS bellwake:salvage_tug bridge submerged chest with clear lid
+PASS bellwake:salvage_tug generated 3551 hull plates and independently seeded chests [bridge, cargo, engine_room]
+PASS bellwake:salvage_tug generated unpowered relays without indicator lights
+PASS bellwake:salvage_tug as generated emits no block light
+PASS bellwake:salvage_tug engine relay powers and opens the submerged hatch
+PASS bellwake:salvage_tug with engine relay powered emits no block light
+PASS bellwake:salvage_tug engine hatch closes when power is removed
+PASS bellwake:salvage_tug after restoring controls emits no block light
+PASS bellwake:salvage_tug bridge has a flooded path and rolls actual loot
+PASS bellwake:salvage_tug recovered a readable copy of Last Watch
+PASS bellwake:salvage_tug cargo has a flooded path and rolls actual loot
+PASS bellwake:salvage_tug engine_room has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner located by world generator
+PASS bellwake:ocean_liner generated a valid start in chunk [-22, -87]
+PASS bellwake:ocean_liner start and pieces survive NBT round trip
+PASS bellwake:ocean_liner saved references in all 21 intersecting chunks
+PASS bellwake:ocean_liner below sea level in ocean at -344, 48, -1384 (original terrain 39, wreck Y 36 to 60)
+PASS bellwake:ocean_liner detected by sonar with nearby loot
+PASS bellwake:ocean_liner handheld sonar in Breaker finds the same center from the hull end 54 blocks away
+PASS bellwake:ocean_liner spans 109 blocks in all four headings (generated NONE, width 25, height 25)
+PASS Liner port waterline has one clear 3 by 2 swim passage to the centerline and 130 sealed hull blocks
+PASS bellwake:ocean_liner iron plates match rotated template at 2470/2470 positions
+PASS bellwake:ocean_liner rusted plates match rotated template at 2603/2603 positions
+PASS bellwake:ocean_liner ivory plates match rotated template at 1023/1023 positions
+PASS bellwake:ocean_liner ochre plates match rotated template at 122/122 positions
+PASS bellwake:ocean_liner verdigris plates match rotated template at 1234/1234 positions
+PASS bellwake:ocean_liner actual seabed contact 781/878 plates, 328/352 amidships, 87/92 cross-sections supported, longest gap 5 blocks
+PASS bellwake:ocean_liner engine_room submerged chest with clear lid
+PASS bellwake:ocean_liner cargo submerged chest with clear lid
+PASS bellwake:ocean_liner purser submerged chest with clear lid
+PASS bellwake:ocean_liner provisions submerged chest with clear lid
+PASS bellwake:ocean_liner bridge submerged chest with clear lid
+PASS bellwake:ocean_liner generated 7452 hull plates and independently seeded chests [bridge, cargo, engine_room, provisions, purser]
+PASS bellwake:ocean_liner generated unpowered relays without indicator lights
+PASS bellwake:ocean_liner as generated emits no block light
+PASS Purser's vault sealed before opening the hatch
+PASS Vault controls reachable from ocean
+PASS Handheld repair fork powers generated relay and opens submerged vault
+PASS bellwake:ocean_liner with vault relay powered emits no block light
+PASS Handheld hydraulic claw pries open the unpowered vault hatch
+PASS Vault hatch and relay restored
+PASS bellwake:ocean_liner engine relay powers and opens the submerged hatch
+PASS bellwake:ocean_liner with engine relay powered emits no block light
+PASS bellwake:ocean_liner engine hatch closes when power is removed
+PASS bellwake:ocean_liner after restoring controls emits no block light
+PASS bellwake:ocean_liner bridge has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner recovered a readable copy of Last Watch
+PASS bellwake:ocean_liner cargo has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner engine_room has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner provisions has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner purser has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner recovered a readable copy of Unclaimed Baggage
+OCEAN TESTS PASSED
+
+ocean seed 42
+PASS minecraft:normal natural overworld, structures enabled, seed 42
+PASS bellwake:salvage_tug located by world generator
+PASS bellwake:salvage_tug generated a valid start in chunk [-34, 73]
+PASS bellwake:salvage_tug start and pieces survive NBT round trip
+PASS bellwake:salvage_tug saved references in all 15 intersecting chunks
+PASS bellwake:salvage_tug below sea level in ocean at -536, 44, 1176 (original terrain 35, wreck Y 33 to 54)
+PASS bellwake:salvage_tug detected by sonar with nearby loot
+PASS bellwake:salvage_tug handheld sonar in Breaker finds the same center from the hull end 31 blocks away
+PASS bellwake:salvage_tug spans 63 blocks in all four headings (generated COUNTERCLOCKWISE_90, width 19, height 22)
+PASS bellwake:salvage_tug iron plates match rotated template at 1583/1583 positions
+PASS bellwake:salvage_tug rusted plates match rotated template at 1237/1237 positions
+PASS bellwake:salvage_tug ivory plates match rotated template at 48/48 positions
+PASS bellwake:salvage_tug ochre plates match rotated template at 232/232 positions
+PASS bellwake:salvage_tug verdigris plates match rotated template at 451/451 positions
+PASS bellwake:salvage_tug actual seabed contact 323/328 plates, 140/140 amidships, 56/56 cross-sections supported, longest gap 0 blocks
+PASS bellwake:salvage_tug cargo submerged chest with clear lid
+PASS bellwake:salvage_tug engine_room submerged chest with clear lid
+PASS bellwake:salvage_tug bridge submerged chest with clear lid
+PASS bellwake:salvage_tug generated 3551 hull plates and independently seeded chests [bridge, cargo, engine_room]
+PASS bellwake:salvage_tug generated unpowered relays without indicator lights
+PASS bellwake:salvage_tug as generated emits no block light
+PASS bellwake:salvage_tug engine relay powers and opens the submerged hatch
+PASS bellwake:salvage_tug with engine relay powered emits no block light
+PASS bellwake:salvage_tug engine hatch closes when power is removed
+PASS bellwake:salvage_tug after restoring controls emits no block light
+PASS bellwake:salvage_tug bridge has a flooded path and rolls actual loot
+PASS bellwake:salvage_tug recovered a readable copy of Last Watch
+PASS bellwake:salvage_tug cargo has a flooded path and rolls actual loot
+PASS bellwake:salvage_tug engine_room has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner located by world generator
+PASS bellwake:ocean_liner generated a valid start in chunk [-54, 136]
+PASS bellwake:ocean_liner start and pieces survive NBT round trip
+PASS bellwake:ocean_liner saved references in all 21 intersecting chunks
+PASS bellwake:ocean_liner below sea level in ocean at -856, 46, 2184 (original terrain 36, wreck Y 34 to 58)
+PASS bellwake:ocean_liner detected by sonar with nearby loot
+PASS bellwake:ocean_liner handheld sonar in Breaker finds the same center from the hull end 54 blocks away
+PASS bellwake:ocean_liner spans 109 blocks in all four headings (generated CLOCKWISE_90, width 25, height 25)
+PASS Liner port waterline has one clear 3 by 2 swim passage to the centerline and 130 sealed hull blocks
+PASS bellwake:ocean_liner iron plates match rotated template at 2470/2470 positions
+PASS bellwake:ocean_liner rusted plates match rotated template at 2603/2603 positions
+PASS bellwake:ocean_liner ivory plates match rotated template at 1023/1023 positions
+PASS bellwake:ocean_liner ochre plates match rotated template at 122/122 positions
+PASS bellwake:ocean_liner verdigris plates match rotated template at 1234/1234 positions
+PASS bellwake:ocean_liner actual seabed contact 786/878 plates, 352/352 amidships, 82/92 cross-sections supported, longest gap 7 blocks
+PASS bellwake:ocean_liner engine_room submerged chest with clear lid
+PASS bellwake:ocean_liner cargo submerged chest with clear lid
+PASS bellwake:ocean_liner purser submerged chest with clear lid
+PASS bellwake:ocean_liner provisions submerged chest with clear lid
+PASS bellwake:ocean_liner bridge submerged chest with clear lid
+PASS bellwake:ocean_liner generated 7452 hull plates and independently seeded chests [bridge, cargo, engine_room, provisions, purser]
+PASS bellwake:ocean_liner generated unpowered relays without indicator lights
+PASS bellwake:ocean_liner as generated emits no block light
+PASS Purser's vault sealed before opening the hatch
+PASS Vault controls reachable from ocean
+PASS Handheld repair fork powers generated relay and opens submerged vault
+PASS bellwake:ocean_liner with vault relay powered emits no block light
+PASS Handheld hydraulic claw pries open the unpowered vault hatch
+PASS Vault hatch and relay restored
+PASS bellwake:ocean_liner engine relay powers and opens the submerged hatch
+PASS bellwake:ocean_liner with engine relay powered emits no block light
+PASS bellwake:ocean_liner engine hatch closes when power is removed
+PASS bellwake:ocean_liner after restoring controls emits no block light
+PASS bellwake:ocean_liner bridge has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner recovered a readable copy of Last Watch
+PASS bellwake:ocean_liner cargo has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner engine_room has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner provisions has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner purser has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner recovered a readable copy of Unclaimed Baggage
+OCEAN TESTS PASSED
+
+ocean seed 271828
+PASS minecraft:normal natural overworld, structures enabled, seed 271828
+PASS bellwake:salvage_tug located by world generator
+PASS bellwake:salvage_tug generated a valid start in chunk [-44, -12]
+PASS bellwake:salvage_tug start and pieces survive NBT round trip
+PASS bellwake:salvage_tug saved references in all 15 intersecting chunks
+PASS bellwake:salvage_tug below sea level in ocean at -696, 42, -184 (original terrain 33, wreck Y 31 to 52)
+PASS bellwake:salvage_tug detected by sonar with nearby loot
+PASS bellwake:salvage_tug handheld sonar in Breaker finds the same center from the hull end 31 blocks away
+PASS bellwake:salvage_tug spans 63 blocks in all four headings (generated NONE, width 19, height 22)
+PASS bellwake:salvage_tug iron plates match rotated template at 1583/1583 positions
+PASS bellwake:salvage_tug rusted plates match rotated template at 1237/1237 positions
+PASS bellwake:salvage_tug ivory plates match rotated template at 48/48 positions
+PASS bellwake:salvage_tug ochre plates match rotated template at 232/232 positions
+PASS bellwake:salvage_tug verdigris plates match rotated template at 451/451 positions
+PASS bellwake:salvage_tug actual seabed contact 328/328 plates, 140/140 amidships, 56/56 cross-sections supported, longest gap 0 blocks
+PASS bellwake:salvage_tug cargo submerged chest with clear lid
+PASS bellwake:salvage_tug engine_room submerged chest with clear lid
+PASS bellwake:salvage_tug bridge submerged chest with clear lid
+PASS bellwake:salvage_tug generated 3551 hull plates and independently seeded chests [bridge, cargo, engine_room]
+PASS bellwake:salvage_tug generated unpowered relays without indicator lights
+PASS bellwake:salvage_tug as generated emits no block light
+PASS bellwake:salvage_tug engine relay powers and opens the submerged hatch
+PASS bellwake:salvage_tug with engine relay powered emits no block light
+PASS bellwake:salvage_tug engine hatch closes when power is removed
+PASS bellwake:salvage_tug after restoring controls emits no block light
+PASS bellwake:salvage_tug bridge has a flooded path and rolls actual loot
+PASS bellwake:salvage_tug recovered a readable copy of Last Watch
+PASS bellwake:salvage_tug cargo has a flooded path and rolls actual loot
+PASS bellwake:salvage_tug engine_room has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner located by world generator
+PASS bellwake:ocean_liner generated a valid start in chunk [-36, -43]
+PASS bellwake:ocean_liner start and pieces survive NBT round trip
+PASS bellwake:ocean_liner saved references in all 21 intersecting chunks
+PASS bellwake:ocean_liner below sea level in ocean at -568, 47, -680 (original terrain 38, wreck Y 35 to 59)
+PASS bellwake:ocean_liner detected by sonar with nearby loot
+PASS bellwake:ocean_liner handheld sonar in Breaker finds the same center from the hull end 54 blocks away
+PASS bellwake:ocean_liner spans 109 blocks in all four headings (generated NONE, width 25, height 25)
+PASS Liner port waterline has one clear 3 by 2 swim passage to the centerline and 130 sealed hull blocks
+PASS bellwake:ocean_liner iron plates match rotated template at 2470/2470 positions
+PASS bellwake:ocean_liner rusted plates match rotated template at 2603/2603 positions
+PASS bellwake:ocean_liner ivory plates match rotated template at 1023/1023 positions
+PASS bellwake:ocean_liner ochre plates match rotated template at 122/122 positions
+PASS bellwake:ocean_liner verdigris plates match rotated template at 1234/1234 positions
+PASS bellwake:ocean_liner actual seabed contact 809/878 plates, 289/352 amidships, 83/92 cross-sections supported, longest gap 5 blocks
+PASS bellwake:ocean_liner engine_room submerged chest with clear lid
+PASS bellwake:ocean_liner cargo submerged chest with clear lid
+PASS bellwake:ocean_liner purser submerged chest with clear lid
+PASS bellwake:ocean_liner provisions submerged chest with clear lid
+PASS bellwake:ocean_liner bridge submerged chest with clear lid
+PASS bellwake:ocean_liner generated 7452 hull plates and independently seeded chests [bridge, cargo, engine_room, provisions, purser]
+PASS bellwake:ocean_liner generated unpowered relays without indicator lights
+PASS bellwake:ocean_liner as generated emits no block light
+PASS Purser's vault sealed before opening the hatch
+PASS Vault controls reachable from ocean
+PASS Handheld repair fork powers generated relay and opens submerged vault
+PASS bellwake:ocean_liner with vault relay powered emits no block light
+PASS Handheld hydraulic claw pries open the unpowered vault hatch
+PASS Vault hatch and relay restored
+PASS bellwake:ocean_liner engine relay powers and opens the submerged hatch
+PASS bellwake:ocean_liner with engine relay powered emits no block light
+PASS bellwake:ocean_liner engine hatch closes when power is removed
+PASS bellwake:ocean_liner after restoring controls emits no block light
+PASS bellwake:ocean_liner bridge has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner recovered a readable copy of Last Watch
+PASS bellwake:ocean_liner cargo has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner engine_room has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner provisions has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner purser has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner recovered a readable copy of Unclaimed Baggage
+OCEAN TESTS PASSED
+
+hadal seed 0
+PASS descent:hadal natural overworld, structures enabled, seed 0
+PASS bellwake:salvage_tug located by world generator
+PASS bellwake:salvage_tug generated a valid start in chunk [-20, -65]
+PASS bellwake:salvage_tug start and pieces survive NBT round trip
+PASS bellwake:salvage_tug saved references in all 15 intersecting chunks
+PASS bellwake:salvage_tug below sea level in ocean at -312, 50, -1032 (original terrain 40, wreck Y 39 to 60)
+PASS bellwake:salvage_tug detected by sonar with nearby loot
+PASS bellwake:salvage_tug handheld sonar in Breaker finds the same center from the hull end 31 blocks away
+PASS bellwake:salvage_tug spans 63 blocks in all four headings (generated COUNTERCLOCKWISE_90, width 19, height 22)
+PASS bellwake:salvage_tug iron plates match rotated template at 1583/1583 positions
+PASS bellwake:salvage_tug rusted plates match rotated template at 1237/1237 positions
+PASS bellwake:salvage_tug ivory plates match rotated template at 48/48 positions
+PASS bellwake:salvage_tug ochre plates match rotated template at 232/232 positions
+PASS bellwake:salvage_tug verdigris plates match rotated template at 451/451 positions
+PASS bellwake:salvage_tug actual seabed contact 327/328 plates, 140/140 amidships, 56/56 cross-sections supported, longest gap 0 blocks
+PASS bellwake:salvage_tug cargo submerged chest with clear lid
+PASS bellwake:salvage_tug engine_room submerged chest with clear lid
+PASS bellwake:salvage_tug bridge submerged chest with clear lid
+PASS bellwake:salvage_tug generated 3551 hull plates and independently seeded chests [bridge, cargo, engine_room]
+PASS bellwake:salvage_tug generated unpowered relays without indicator lights
+PASS bellwake:salvage_tug as generated emits no block light
+PASS bellwake:salvage_tug engine relay powers and opens the submerged hatch
+PASS bellwake:salvage_tug with engine relay powered emits no block light
+PASS bellwake:salvage_tug engine hatch closes when power is removed
+PASS bellwake:salvage_tug after restoring controls emits no block light
+PASS bellwake:salvage_tug bridge has a flooded path and rolls actual loot
+PASS bellwake:salvage_tug recovered a readable copy of Last Watch
+PASS bellwake:salvage_tug cargo has a flooded path and rolls actual loot
+PASS bellwake:salvage_tug engine_room has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner located by world generator
+PASS bellwake:ocean_liner generated a valid start in chunk [97, -81]
+PASS bellwake:ocean_liner start and pieces survive NBT round trip
+PASS bellwake:ocean_liner saved references in all 21 intersecting chunks
+PASS bellwake:ocean_liner below sea level in ocean at 1560, -1017, -1288 (original terrain 33, wreck Y -1029 to -1005)
+PASS bellwake:ocean_liner detected by sonar with nearby loot
+PASS bellwake:ocean_liner handheld sonar in Breaker finds the same center from the hull end 54 blocks away
+PASS bellwake:ocean_liner spans 109 blocks in all four headings (generated CLOCKWISE_90, width 25, height 25)
+PASS Liner port waterline has one clear 3 by 2 swim passage to the centerline and 130 sealed hull blocks
+PASS bellwake:ocean_liner iron plates match rotated template at 2470/2470 positions
+PASS bellwake:ocean_liner rusted plates match rotated template at 2603/2603 positions
+PASS bellwake:ocean_liner ivory plates match rotated template at 1023/1023 positions
+PASS bellwake:ocean_liner ochre plates match rotated template at 122/122 positions
+PASS bellwake:ocean_liner verdigris plates match rotated template at 1234/1234 positions
+PASS bellwake:ocean_liner actual seabed contact 878/878 plates, 352/352 amidships, 92/92 cross-sections supported, longest gap 0 blocks
+PASS sounder tested over abyssal liner at 1063 m, limit 600 m, pressure hits 1
+PASS breaker tested over abyssal liner at 1063 m, limit 1800 m, pressure hits 0
+PASS lineman tested over abyssal liner at 1063 m, limit 1200 m, pressure hits 0
+PASS bellwake:ocean_liner engine_room submerged chest with clear lid
+PASS bellwake:ocean_liner cargo submerged chest with clear lid
+PASS bellwake:ocean_liner purser submerged chest with clear lid
+PASS bellwake:ocean_liner provisions submerged chest with clear lid
+PASS bellwake:ocean_liner bridge submerged chest with clear lid
+PASS bellwake:ocean_liner generated 7452 hull plates and independently seeded chests [bridge, cargo, engine_room, provisions, purser]
+PASS bellwake:ocean_liner generated unpowered relays without indicator lights
+PASS bellwake:ocean_liner as generated emits no block light
+PASS Purser's vault sealed before opening the hatch
+PASS Vault controls reachable from ocean
+PASS Handheld repair fork powers generated relay and opens submerged vault
+PASS bellwake:ocean_liner with vault relay powered emits no block light
+PASS Handheld hydraulic claw pries open the unpowered vault hatch
+PASS Vault hatch and relay restored
+PASS bellwake:ocean_liner engine relay powers and opens the submerged hatch
+PASS bellwake:ocean_liner with engine relay powered emits no block light
+PASS bellwake:ocean_liner engine hatch closes when power is removed
+PASS bellwake:ocean_liner after restoring controls emits no block light
+PASS bellwake:ocean_liner bridge has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner recovered a readable copy of Last Watch
+PASS bellwake:ocean_liner cargo has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner engine_room has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner provisions has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner purser has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner recovered a readable copy of Unclaimed Baggage
+OCEAN TESTS PASSED
+
+large_oceans seed 42
+PASS descent:large_oceans natural overworld, structures enabled, seed 42
+PASS bellwake:salvage_tug located by world generator
+PASS bellwake:salvage_tug generated a valid start in chunk [99, -13]
+PASS bellwake:salvage_tug start and pieces survive NBT round trip
+PASS bellwake:salvage_tug saved references in all 15 intersecting chunks
+PASS bellwake:salvage_tug below sea level in ocean at 1592, -1018, -200 (original terrain 36, wreck Y -1029 to -1008)
+PASS bellwake:salvage_tug detected by sonar with nearby loot
+PASS bellwake:salvage_tug handheld sonar in Breaker finds the same center from the hull end 31 blocks away
+PASS bellwake:salvage_tug spans 63 blocks in all four headings (generated COUNTERCLOCKWISE_90, width 19, height 22)
+PASS bellwake:salvage_tug iron plates match rotated template at 1583/1583 positions
+PASS bellwake:salvage_tug rusted plates match rotated template at 1237/1237 positions
+PASS bellwake:salvage_tug ivory plates match rotated template at 48/48 positions
+PASS bellwake:salvage_tug ochre plates match rotated template at 232/232 positions
+PASS bellwake:salvage_tug verdigris plates match rotated template at 451/451 positions
+PASS bellwake:salvage_tug actual seabed contact 328/328 plates, 140/140 amidships, 56/56 cross-sections supported, longest gap 0 blocks
+PASS bellwake:salvage_tug cargo submerged chest with clear lid
+PASS bellwake:salvage_tug engine_room submerged chest with clear lid
+PASS bellwake:salvage_tug bridge submerged chest with clear lid
+PASS bellwake:salvage_tug generated 3551 hull plates and independently seeded chests [bridge, cargo, engine_room]
+PASS bellwake:salvage_tug generated unpowered relays without indicator lights
+PASS bellwake:salvage_tug as generated emits no block light
+PASS bellwake:salvage_tug engine relay powers and opens the submerged hatch
+PASS bellwake:salvage_tug with engine relay powered emits no block light
+PASS bellwake:salvage_tug engine hatch closes when power is removed
+PASS bellwake:salvage_tug after restoring controls emits no block light
+PASS bellwake:salvage_tug bridge has a flooded path and rolls actual loot
+PASS bellwake:salvage_tug recovered a readable copy of Last Watch
+PASS bellwake:salvage_tug cargo has a flooded path and rolls actual loot
+PASS bellwake:salvage_tug engine_room has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner located by world generator
+PASS bellwake:ocean_liner generated a valid start in chunk [119, 320]
+PASS bellwake:ocean_liner start and pieces survive NBT round trip
+PASS bellwake:ocean_liner saved references in all 21 intersecting chunks
+PASS bellwake:ocean_liner below sea level in ocean at 1912, -1017, 5128 (original terrain 36, wreck Y -1029 to -1005)
+PASS bellwake:ocean_liner detected by sonar with nearby loot
+PASS bellwake:ocean_liner handheld sonar in Breaker finds the same center from the hull end 54 blocks away
+PASS bellwake:ocean_liner spans 109 blocks in all four headings (generated NONE, width 25, height 25)
+PASS Liner port waterline has one clear 3 by 2 swim passage to the centerline and 130 sealed hull blocks
+PASS bellwake:ocean_liner iron plates match rotated template at 2470/2470 positions
+PASS bellwake:ocean_liner rusted plates match rotated template at 2603/2603 positions
+PASS bellwake:ocean_liner ivory plates match rotated template at 1023/1023 positions
+PASS bellwake:ocean_liner ochre plates match rotated template at 122/122 positions
+PASS bellwake:ocean_liner verdigris plates match rotated template at 1234/1234 positions
+PASS bellwake:ocean_liner actual seabed contact 878/878 plates, 352/352 amidships, 92/92 cross-sections supported, longest gap 0 blocks
+PASS sounder tested over abyssal liner at 1063 m, limit 600 m, pressure hits 1
+PASS breaker tested over abyssal liner at 1063 m, limit 1800 m, pressure hits 0
+PASS lineman tested over abyssal liner at 1063 m, limit 1200 m, pressure hits 0
+PASS bellwake:ocean_liner engine_room submerged chest with clear lid
+PASS bellwake:ocean_liner cargo submerged chest with clear lid
+PASS bellwake:ocean_liner purser submerged chest with clear lid
+PASS bellwake:ocean_liner provisions submerged chest with clear lid
+PASS bellwake:ocean_liner bridge submerged chest with clear lid
+PASS bellwake:ocean_liner generated 7452 hull plates and independently seeded chests [bridge, cargo, engine_room, provisions, purser]
+PASS bellwake:ocean_liner generated unpowered relays without indicator lights
+PASS bellwake:ocean_liner as generated emits no block light
+PASS Purser's vault sealed before opening the hatch
+PASS Vault controls reachable from ocean
+PASS Handheld repair fork powers generated relay and opens submerged vault
+PASS bellwake:ocean_liner with vault relay powered emits no block light
+PASS Handheld hydraulic claw pries open the unpowered vault hatch
+PASS Vault hatch and relay restored
+PASS bellwake:ocean_liner engine relay powers and opens the submerged hatch
+PASS bellwake:ocean_liner with engine relay powered emits no block light
+PASS bellwake:ocean_liner engine hatch closes when power is removed
+PASS bellwake:ocean_liner after restoring controls emits no block light
+PASS bellwake:ocean_liner bridge has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner recovered a readable copy of Last Watch
+PASS bellwake:ocean_liner cargo has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner engine_room has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner provisions has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner purser has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner recovered a readable copy of Unclaimed Baggage
+OCEAN TESTS PASSED
+
+hadal seed 271828
+PASS descent:hadal natural overworld, structures enabled, seed 271828
+PASS bellwake:salvage_tug located by world generator
+PASS bellwake:salvage_tug generated a valid start in chunk [-98, 78]
+PASS bellwake:salvage_tug start and pieces survive NBT round trip
+PASS bellwake:salvage_tug saved references in all 15 intersecting chunks
+PASS bellwake:salvage_tug below sea level in ocean at -1560, -1018, 1256 (original terrain 38, wreck Y -1029 to -1008)
+PASS bellwake:salvage_tug detected by sonar with nearby loot
+PASS bellwake:salvage_tug handheld sonar in Breaker finds the same center from the hull end 31 blocks away
+PASS bellwake:salvage_tug spans 63 blocks in all four headings (generated NONE, width 19, height 22)
+PASS bellwake:salvage_tug iron plates match rotated template at 1583/1583 positions
+PASS bellwake:salvage_tug rusted plates match rotated template at 1237/1237 positions
+PASS bellwake:salvage_tug ivory plates match rotated template at 48/48 positions
+PASS bellwake:salvage_tug ochre plates match rotated template at 232/232 positions
+PASS bellwake:salvage_tug verdigris plates match rotated template at 451/451 positions
+PASS bellwake:salvage_tug actual seabed contact 328/328 plates, 140/140 amidships, 56/56 cross-sections supported, longest gap 0 blocks
+PASS bellwake:salvage_tug cargo submerged chest with clear lid
+PASS bellwake:salvage_tug engine_room submerged chest with clear lid
+PASS bellwake:salvage_tug bridge submerged chest with clear lid
+PASS bellwake:salvage_tug generated 3551 hull plates and independently seeded chests [bridge, cargo, engine_room]
+PASS bellwake:salvage_tug generated unpowered relays without indicator lights
+PASS bellwake:salvage_tug as generated emits no block light
+PASS bellwake:salvage_tug engine relay powers and opens the submerged hatch
+PASS bellwake:salvage_tug with engine relay powered emits no block light
+PASS bellwake:salvage_tug engine hatch closes when power is removed
+PASS bellwake:salvage_tug after restoring controls emits no block light
+PASS bellwake:salvage_tug bridge has a flooded path and rolls actual loot
+PASS bellwake:salvage_tug recovered a readable copy of Last Watch
+PASS bellwake:salvage_tug cargo has a flooded path and rolls actual loot
+PASS bellwake:salvage_tug engine_room has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner located by world generator
+PASS bellwake:ocean_liner generated a valid start in chunk [44, -127]
+PASS bellwake:ocean_liner start and pieces survive NBT round trip
+PASS bellwake:ocean_liner saved references in all 21 intersecting chunks
+PASS bellwake:ocean_liner below sea level in ocean at 712, -1017, -2024 (original terrain 36, wreck Y -1029 to -1005)
+PASS bellwake:ocean_liner detected by sonar with nearby loot
+PASS bellwake:ocean_liner handheld sonar in Breaker finds the same center from the hull end 54 blocks away
+PASS bellwake:ocean_liner spans 109 blocks in all four headings (generated NONE, width 25, height 25)
+PASS Liner port waterline has one clear 3 by 2 swim passage to the centerline and 130 sealed hull blocks
+PASS bellwake:ocean_liner iron plates match rotated template at 2470/2470 positions
+PASS bellwake:ocean_liner rusted plates match rotated template at 2603/2603 positions
+PASS bellwake:ocean_liner ivory plates match rotated template at 1023/1023 positions
+PASS bellwake:ocean_liner ochre plates match rotated template at 122/122 positions
+PASS bellwake:ocean_liner verdigris plates match rotated template at 1234/1234 positions
+PASS bellwake:ocean_liner actual seabed contact 878/878 plates, 352/352 amidships, 92/92 cross-sections supported, longest gap 0 blocks
+PASS sounder tested over abyssal liner at 1063 m, limit 600 m, pressure hits 1
+PASS breaker tested over abyssal liner at 1063 m, limit 1800 m, pressure hits 0
+PASS lineman tested over abyssal liner at 1063 m, limit 1200 m, pressure hits 0
+PASS bellwake:ocean_liner engine_room submerged chest with clear lid
+PASS bellwake:ocean_liner cargo submerged chest with clear lid
+PASS bellwake:ocean_liner purser submerged chest with clear lid
+PASS bellwake:ocean_liner provisions submerged chest with clear lid
+PASS bellwake:ocean_liner bridge submerged chest with clear lid
+PASS bellwake:ocean_liner generated 7452 hull plates and independently seeded chests [bridge, cargo, engine_room, provisions, purser]
+PASS bellwake:ocean_liner generated unpowered relays without indicator lights
+PASS bellwake:ocean_liner as generated emits no block light
+PASS Purser's vault sealed before opening the hatch
+PASS Vault controls reachable from ocean
+PASS Handheld repair fork powers generated relay and opens submerged vault
+PASS bellwake:ocean_liner with vault relay powered emits no block light
+PASS Handheld hydraulic claw pries open the unpowered vault hatch
+PASS Vault hatch and relay restored
+PASS bellwake:ocean_liner engine relay powers and opens the submerged hatch
+PASS bellwake:ocean_liner with engine relay powered emits no block light
+PASS bellwake:ocean_liner engine hatch closes when power is removed
+PASS bellwake:ocean_liner after restoring controls emits no block light
+PASS bellwake:ocean_liner bridge has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner recovered a readable copy of Last Watch
+PASS bellwake:ocean_liner cargo has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner engine_room has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner provisions has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner purser has a flooded path and rolls actual loot
+PASS bellwake:ocean_liner recovered a readable copy of Unclaimed Baggage
+OCEAN TESTS PASSED
+
+Isolated equipment server
+PASS Bellwake Creative tab registered with translatable title
+PASS Creative tab visible with Sounder helmet icon
+PASS Creative tab contains 23 single items in suit, relay, tank, plating and tool order
+PASS bellwake:iron_plating can be salvaged intact with an iron pickaxe
+PASS bellwake:rusted_plating can be salvaged intact with an iron pickaxe
+PASS bellwake:ivory_plating can be salvaged intact with an iron pickaxe
+PASS bellwake:ochre_plating can be salvaged intact with an iron pickaxe
+PASS bellwake:verdigris_plating can be salvaged intact with an iron pickaxe
+PASS create:copper_backtank fully charged from Creative tab
+PASS create:netherite_backtank fully charged from Creative tab
+PASS bellwake:sounder_helmet Creative equipment seals and draws air from a copied tank
+PASS bellwake:breaker_helmet Creative equipment seals and draws air from a copied tank
+PASS bellwake:lineman_helmet Creative equipment seals and draws air from a copied tank
+PASS Creative Combat and Redstone Blocks retain all previous Bellwake entries
+PASS no switch without a diving helmet
+PASS vanilla helmet unaffected
+PASS sounder lamp defaults off and switches on underwater
+PASS sounder duplicate packet suppressed
+PASS sounder removed lamp ceases to illuminate
+PASS sounder lamp survives item network round trip
+PASS sounder dry compartment and switch off
+PASS sounder other item data and durability preserved
+PASS breaker lamp defaults off and switches on underwater
+PASS breaker duplicate packet suppressed
+PASS breaker removed lamp ceases to illuminate
+PASS breaker lamp survives item network round trip
+PASS breaker dry compartment and switch off
+PASS breaker other item data and durability preserved
+PASS lineman lamp defaults off and switches on underwater
+PASS lineman duplicate packet suppressed
+PASS lineman removed lamp ceases to illuminate
+PASS lineman lamp survives item network round trip
+PASS lineman dry compartment and switch off
+PASS lineman other item data and durability preserved
+PASS switching uses no Create air
+PASS helmet works independently without a tank
+PASS sounder pressure limits 48 normal and 600 extended starting at minimum Y -512
+PASS sounder pressure safe at rated eye depth
+PASS sounder pressure grace lasts through tick 19
+PASS sounder first armor-bypassing pressure hit costs 2 HP on tick 20
+PASS sounder pressure damage does not repeat before tick 40
+PASS sounder pressure repeats on tick 40 without consuming tank air
+PASS lineman pressure limits 80 normal and 1200 extended starting at minimum Y -512
+PASS lineman pressure safe at rated eye depth
+PASS lineman pressure grace lasts through tick 19
+PASS lineman first armor-bypassing pressure hit costs 2 HP on tick 20
+PASS lineman pressure damage does not repeat before tick 40
+PASS lineman pressure repeats on tick 40 without consuming tank air
+PASS breaker pressure limits 120 normal and 1800 extended starting at minimum Y -512
+PASS breaker pressure safe at rated eye depth
+PASS breaker pressure grace lasts through tick 19
+PASS breaker first armor-bypassing pressure hit costs 2 HP on tick 20
+PASS breaker pressure damage does not repeat before tick 40
+PASS breaker pressure repeats on tick 40 without consuming tank air
+PASS Returning to safe depth resets pressure exposure
+PASS No pressure damage in a dry compartment or with only boots submerged
+PASS Dry eyes clear previous pressure exposure
+PASS Pressure damage applies without a tank
+PASS Changing to a higher-rated diving suit clears unsafe pressure exposure
+PASS Mismatched and incomplete suits do not trigger pressure damage
+PASS Creative and spectator players receive no pressure damage
+PASS Server tick applies pressure tiers at 10% and 25% over the suit limit
+PASS 14 registered sound events
+PASS 12 armor recipes, relay and three handheld tools (16)
+PASS bellwake:sonar shaped crafting grid produces the correct tool
+PASS bellwake:hydraulic_claw shaped crafting grid produces the correct tool
+PASS bellwake:repair_fork shaped crafting grid produces the correct tool
+PASS recipe discovery
+PASS Create supplier sees both backtanks
+PASS gauge recognizes absent tank
+PASS sounder gauge counts inventory and Capacity II offhand tank
+PASS breaker gauge counts inventory and Capacity II offhand tank
+PASS lineman gauge counts inventory and Capacity II offhand tank
+PASS unplugging tank updates current and maximum
+PASS 19 submerged ticks supply oxygen
+PASS first tank drained at 20 ticks
+PASS gauge follows breathing
+PASS automatic switch to netherite tank
+PASS gauge recognizes empty tanks
+PASS normal breath loss after tanks run out
+PASS dry air preserved
+PASS mixed gear disconnects tanks
+PASS mixed suit reports broken seal
+PASS sounder swim 1.72 and mining
+PASS breaker swim 1.08 and mining
+PASS ballast
+PASS lineman swim 1.35 and mining
+PASS land reset
+PASS Create kinetic tank recharge
+PASS charged backtank retains air on pickup
+PASS suit draws from mechanically recharged tank
+PASS wreck and chest detected
+PASS sounder one underwater step
+PASS sounder no steps off ground
+PASS sounder one heavy underwater landing event
+PASS breaker one underwater step
+PASS breaker no steps off ground
+PASS breaker one heavy underwater landing event
+PASS lineman one underwater step
+PASS lineman no steps off ground
+PASS lineman one heavy underwater landing event
+PASS exhale particle registered
+PASS silt particle registered
+PASS sounder sends two sand plumes of 6 via the vanilla packet codec
+PASS sounder sand tint and height
+PASS sounder alternating boot offsets
+PASS sounder no sediment while stopped, off ground or swimming
+PASS sounder sneaking halves sediment
+PASS sounder no sediment when unsealed
+PASS breaker sends two sand plumes of 12 via the vanilla packet codec
+PASS breaker sand tint and height
+PASS breaker alternating boot offsets
+PASS breaker no sediment while stopped, off ground or swimming
+PASS breaker sneaking halves sediment
+PASS breaker no sediment when unsealed
+PASS lineman sends two sand plumes of 8 via the vanilla packet codec
+PASS lineman sand tint and height
+PASS lineman alternating boot offsets
+PASS lineman no sediment while stopped, off ground or swimming
+PASS lineman sneaking halves sediment
+PASS lineman no sediment when unsealed
+PASS rock releases a lighter cloud than sand
+PASS red sand sends a different color
+PASS no sediment over a drop even with the ground flag set
+PASS no sediment on land
+PASS sounder has no built-in tool and ignores a stowed sonar
+PASS breaker has no built-in tool and ignores a stowed sonar
+PASS lineman has no built-in tool and ignores a stowed sonar
+PASS Handheld sonar rejects a mismatched suit
+PASS Incomplete suits cannot use tools and failed attempts stay silent
+PASS Breaker uses a main-hand sonar before a valid offhand fork
+PASS Explicit offhand selection uses the repair fork while sonar is cooling down
+PASS Sounder can switch to the claw without waiting for the other two tools
+PASS All three tool cooldowns persist independently across a suit change
+PASS Explicit use never substitutes the other hand
+PASS Left-handed player can use an offhand sonar with stone in the main hand
+PASS Using the sonar without targeting a block triggers a pulse
+PASS Sonar lets chests open normally without another pulse
+PASS Repair fork lets chests open normally without using air
+PASS Right-clicking a copper bulb with a repair fork in Sounder lights it once
+PASS tool payment across tanks
+PASS gauge follows tool cost across two tanks
+PASS sonar cooldown enforced on another copy in the opposite hand
+PASS sonar cooldown belongs to the tool and remains active through tick 119
+PASS sonar ready at tick 120
+PASS sonar plays once on success and stays silent on cooldown
+PASS sonar pulse costs 2
+PASS claw pries iron hatch
+PASS claw plays its own sound
+PASS claw costs 4
+PASS hydraulic_claw cooldown belongs to the tool and remains active through tick 29
+PASS hydraulic_claw ready at tick 30
+PASS both door halves open
+PASS relay powers neighboring lamp
+PASS ordinary relay indicator still lights when powered
+PASS relay switches off
+PASS ordinary relay indicator dark when unpowered
+PASS repair fork lights bulb for 3
+PASS repair_fork cooldown belongs to the tool and remains active through tick 24
+PASS repair_fork ready at tick 25
+PASS ordinary item is not a diving tool
+PASS insufficient air rejected
+PASS build restriction respected
+PASS Create powered toggle latch
+PASS fork plays once per valid action
+PASS invalid target free
+PASS cancelled block interaction costs no air
+PASS invalid and cancelled tool interactions stay silent
+SUIT TESTS PASSED
+
+Headless client logic and mesh checks
+PASS ascent, descent, ballast, depth hold and impulse handling
+PASS sonar packet round trip at depth
+PASS sounder left and right handheld tools, swing and equip
+PASS sounder cycle, stroke packet and reset (64 distinct first person, 56 held poses)
+sounder armor only, relaxed pose=true vertices=5544 OK
+sounder armor only, relaxed pose=false vertices=5544 OK
+PASS breaker left and right handheld tools, swing and equip
+PASS breaker cycle, stroke packet and reset (48 distinct first person, 42 held poses)
+breaker armor only, relaxed pose=true vertices=6792 OK
+breaker armor only, relaxed pose=false vertices=6792 OK
+PASS lineman left and right handheld tools, swing and equip
+PASS lineman cycle, stroke packet and reset (40 distinct first person, 25 held poses)
+lineman armor only, relaxed pose=true vertices=6168 OK
+lineman armor only, relaxed pose=false vertices=6168 OK
+PASS SOUNDER depth and pressure atlas, limit and ascend text, negative Y, dry reset and custom sea levels
+PASS SOUNDER gauge levels 0-100, warning colors, texture bounds, clear center and 6 aspect ratios
+PASS BREAKER depth and pressure atlas, limit and ascend text, negative Y, dry reset and custom sea levels
+PASS BREAKER gauge levels 0-100, warning colors, texture bounds, clear center and 6 aspect ratios
+PASS LINEMAN depth and pressure atlas, limit and ascend text, negative Y, dry reset and custom sea levels
+PASS LINEMAN gauge levels 0-100, warning colors, texture bounds, clear center and 6 aspect ratios
+PASS oxygen display time, unsealed, Creative, near-empty and near-full rounding
+PASS Minecraft JOrbis decoded 23 distinct mono effects, checked levels, tool lengths and 14 captions
+PASS 10% and 5% transitions, empty and disconnected tanks, alarm intervals, refill and Creative
+PASS SOUNDER underwater landing once per descent, volume scales with speed, no impacts on equip, bobbing or teleport
+PASS SOUNDER footsteps average 17.04 ticks at 0.06 blocks/tick, minimum 8 ticks
+PASS BREAKER underwater landing once per descent, volume scales with speed, no impacts on equip, bobbing or teleport
+PASS BREAKER footsteps average 14.84 ticks at 0.06 blocks/tick, minimum 10 ticks
+PASS LINEMAN underwater landing once per descent, volume scales with speed, no impacts on equip, bobbing or teleport
+PASS LINEMAN footsteps average 16.03 ticks at 0.06 blocks/tick, minimum 8 ticks
+PASS breathing intervals, no stationary steps or teleport impacts and capped step rate
+PASS SOUNDER 13 bubbles per exhale, audio sync, observer packet round trips, empty, resupply, removal and Creative
+PASS SOUNDER vent positions in first and third person, straight up/down, turning and swimming
+PASS BREAKER 36 bubbles per exhale, audio sync, observer packet round trips, empty, resupply, removal and Creative
+PASS BREAKER vent positions in first and third person, straight up/down, turning and swimming
+PASS LINEMAN 16 bubbles per exhale, audio sync, observer packet round trips, empty, resupply, removal and Creative
+PASS LINEMAN vent positions in first and third person, straight up/down, turning and swimming
+PASS two bubble rims and three silt sprites in particle manifests
+PASS sounder toggled 12 lamp faces with visor light unchanged
+PASS breaker toggled 12 lamp faces with visor light unchanged
+PASS lineman toggled 12 lamp faces with visor light unchanged
+
+Offscreen light projection
+OpenGL 4.6 (Core Profile) Mesa 26.3.2 llvmpipe (LLVM 23.1.6, 256 bits)
+PASS Minecraft ShaderInstance compiled and linked the packaged shader and uniforms
+PASS SOUNDER visible detail, tint, off-axis and distance cutoff (center red 99, blue 90)
+PASS BREAKER visible detail, tint, off-axis and distance cutoff (center red 96, blue 80)
+PASS LINEMAN visible detail, tint, off-axis and distance cutoff (center red 93, blue 103)
+PASS rotating the view rotates the beam
+PASS multiple lights, intervening wall, unobstructed path, framebuffer and texture sampling
+PASS SOUNDER underwater at 5 blocks, black surface RGB 27/26/24 (dry red 6), shadow contrast, range, edges, sky and highlights
+PASS BREAKER underwater at 5 blocks, black surface RGB 26/23/20 (dry red 6), shadow contrast, range, edges, sky and highlights
+PASS LINEMAN underwater at 5 blocks, black surface RGB 25/26/28 (dry red 5), shadow contrast, range, edges, sky and highlights
+PASS SOUNDER close red, teal, blue and ochre stay distinct, shadow hue and midtone contrast survive 1 and 4 beams above and below water
+PASS BREAKER close red, teal, blue and ochre stay distinct, shadow hue and midtone contrast survive 1 and 4 beams above and below water
+PASS LINEMAN close red, teal, blue and ochre stay distinct, shadow hue and midtone contrast survive 1 and 4 beams above and below water

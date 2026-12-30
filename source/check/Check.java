@@ -3,7 +3,15 @@ package suitcheckmod;
 import java.util.*;
 import java.nio.file.*;
 import net.minecraft.gametest.framework.*;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.*;
@@ -17,6 +25,8 @@ import net.minecraft.server.*;
 import net.minecraft.server.level.*;
 import net.minecraft.server.packs.repository.ServerPacksSource;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.tags.*;
@@ -82,6 +92,99 @@ public class Check {
  static void ticks(Diver p,int n){for(int j=0;j<n;j++)CommonHooks.onLivingBreathe(p,1,4);}
  static Diver ready(ServerLevel l,String suit){
   var p=new Diver(l);wear(p,suit);tank(p,8,"copper",55);return p;
+ }
+ static final List<String> TOOLS=List.of("bellwake:sonar","bellwake:hydraulic_claw","bellwake:repair_fork");
+ static Diver equipped(ServerLevel l,String suit,String tool){
+  var p=ready(l,suit);
+  p.setItemInHand(InteractionHand.MAIN_HAND,item("bellwake:"+tool));
+  return p;
+ }
+ // FakePlayer is permanently invulnerable. Capture the server's actual hurt calls
+ // before that check, preserving the damage source and amounts for assertions.
+ static final class PressureDiver extends Diver {
+  final List<Float> hits=new ArrayList<>();
+  boolean creative,spectator;
+  PressureDiver(ServerLevel l,String suit){super(l);wear(this,suit);}
+  @Override public boolean isCreative(){return creative;}
+  @Override public boolean isSpectator(){return spectator;}
+  @Override public boolean hurt(DamageSource source,float amount){
+   if(!source.is(ResourceKey.create(Registries.DAMAGE_TYPE,ResourceLocation.parse("bellwake:pressure"))) ||
+      !source.is(DamageTypeTags.BYPASSES_ARMOR))
+    throw new AssertionError("Expected armor-bypassing Bellwake pressure damage, got "+source);
+   hits.add(amount);
+   return true;
+  }
+  void depth(int blocks,boolean underwater){
+   // A fractional eye depth distinguishes floor from rounding or measuring at the boots.
+   moveTo(46.5,level().getSeaLevel()-blocks-.75-getEyeHeight(),46.5,0,0);
+   submerge(underwater);submerge(underwater);
+   if((getEyeInFluidType()==NeoForgeMod.WATER_TYPE.value())!=underwater ||
+      (int)Math.floor(level().getSeaLevel()-getEyeY())!=blocks)
+    throw new AssertionError("Failed to set up pressure test at "+blocks+" blocks, eye Y "+getEyeY());
+  }
+  void expose(int ticks){
+   for(int i=0;i<ticks;i++){tickCount++;Pressure.tick(this);}
+  }
+ }
+ static void pressureTests(ServerLevel l){
+  record Rating(Diving.Suit suit,int normal,int extended){}
+  for(var rating:List.of(new Rating(Diving.Suit.SOUNDER,48,600),new Rating(Diving.Suit.LINEMAN,80,1200),
+                        new Rating(Diving.Suit.BREAKER,120,1800))){
+   var suit=rating.suit();
+   String name=suit.name().toLowerCase(Locale.ROOT);
+   int limit=rating.normal();
+   ok(Pressure.limit(suit,l.getMinBuildHeight())==limit && Pressure.limit(suit,-511)==limit &&
+      Pressure.limit(suit,-512)==rating.extended() && Pressure.limit(suit,-2048)==rating.extended(),
+      name+" pressure limits "+limit+" normal and "+rating.extended()+" extended starting at minimum Y -512");
+   var p=new PressureDiver(l,name);
+   var supply=tank(p,8,"copper",55);
+   p.depth(limit,true);p.expose(40);
+   ok(p.hits.isEmpty(),name+" pressure safe at rated eye depth");
+   p.depth(limit+1,true);p.expose(19);
+   ok(p.hits.isEmpty(),name+" pressure grace lasts through tick 19");
+   p.expose(1);
+   ok(p.hits.equals(List.of(2f)),name+" first armor-bypassing pressure hit costs 2 HP on tick 20");
+   p.expose(19);
+   ok(p.hits.size()==1,name+" pressure damage does not repeat before tick 40");
+   p.expose(1);
+   ok(p.hits.equals(List.of(2f,2f)) && BacktankUtil.getAir(supply)==55,
+      name+" pressure repeats on tick 40 without consuming tank air");
+  }
+  var reset=new PressureDiver(l,"sounder");
+  reset.depth(49,true);reset.expose(19);
+  reset.depth(48,true);reset.expose(1);
+  reset.depth(49,true);reset.expose(19);
+  ok(reset.hits.isEmpty(),"Returning to safe depth resets pressure exposure");
+  reset.depth(49,false);reset.expose(40);
+  l.setBlockAndUpdate(reset.blockPosition(),Blocks.WATER.defaultBlockState());
+  reset.baseTick();reset.baseTick();reset.expose(20);
+  ok(reset.hits.isEmpty() && reset.isInWater() && reset.getEyeInFluidType()!=NeoForgeMod.WATER_TYPE.value(),
+     "No pressure damage in a dry compartment or with only boots submerged");
+  reset.depth(49,true);reset.expose(19);
+  ok(reset.hits.isEmpty(),"Dry eyes clear previous pressure exposure");
+  reset.expose(1);
+  ok(reset.hits.equals(List.of(2f)) && Oxygen.read(reset).air()==0,"Pressure damage applies without a tank");
+
+  var gear=new PressureDiver(l,"sounder");
+  gear.depth(60,true);gear.expose(19);
+  wear(gear,"breaker");gear.expose(40);
+  wear(gear,"sounder");gear.expose(19);
+  ok(gear.hits.isEmpty(),"Changing to a higher-rated diving suit clears unsafe pressure exposure");
+  gear.setItemSlot(EquipmentSlot.FEET,item("bellwake:breaker_boots"));gear.expose(40);
+  gear.setItemSlot(EquipmentSlot.HEAD,ItemStack.EMPTY);gear.expose(40);
+  ok(gear.hits.isEmpty(),"Mismatched and incomplete suits do not trigger pressure damage");
+
+  var immune=new PressureDiver(l,"sounder");
+  immune.depth(60,true);immune.creative=true;immune.expose(40);
+  immune.creative=false;immune.spectator=true;immune.expose(40);
+  ok(immune.hits.isEmpty(),"Creative and spectator players receive no pressure damage");
+
+  var deep=new PressureDiver(l,"lineman");
+  for(int depth:List.of(87,88,99,100)){
+   deep.depth(depth,true);
+   for(int i=0;i<20;i++){deep.tickCount++;NeoForge.EVENT_BUS.post(new PlayerTickEvent.Post(deep));}
+  }
+  ok(deep.hits.equals(List.of(2f,4f,4f,6f)),"Server tick applies pressure tiers at 10% and 25% over the suit limit");
  }
  static final class Observer extends ServerGamePacketListenerImpl {
   final List<ClientboundLevelParticlesPacket> clouds=new ArrayList<>();
@@ -213,8 +316,9 @@ public class Check {
   expected.addAll(List.of("bellwake:pressure_relay","create:copper_backtank","create:netherite_backtank"));
   for(String finish:List.of("iron","rusted","ivory","ochre","verdigris"))
    expected.add("bellwake:"+finish+"_plating");
+  expected.addAll(TOOLS);
   ok(gear.stream().map(s->BuiltInRegistries.ITEM.getKey(s.getItem()).toString()).toList().equals(expected)
-   && gear.stream().allMatch(s->s.getCount()==1),"Creative tab contains 20 single items in suit, relay, tank and plating order");
+   && gear.stream().allMatch(s->s.getCount()==1),"Creative tab contains 23 single items in suit, relay, tank, plating and tool order");
   for(var stack:gear.subList(15,20)){
    var state=((BlockItem)stack.getItem()).getBlock().defaultBlockState();
    var pick=new ItemStack(Items.IRON_PICKAXE);
@@ -244,19 +348,109 @@ public class Check {
    && redstone.getDisplayItems().stream().anyMatch(v->ItemStack.matches(gear.get(12),v)),
    "Creative Combat and Redstone Blocks retain all previous Bellwake entries");
  }
+ static void toolRecipes(ServerLevel level){
+  var manager=level.getRecipeManager();
+  for(String tool:TOOLS){
+   var id=ResourceLocation.parse(tool);
+   if(!(manager.byKey(id).orElseThrow().value() instanceof ShapedRecipe recipe))
+    throw new AssertionError("Missing shaped recipe for "+id);
+   var grid=recipe.getIngredients().stream().map(ingredient ->
+    ingredient.isEmpty()?ItemStack.EMPTY:ingredient.getItems()[0].copy()).toList();
+   var input=CraftingInput.of(recipe.getWidth(),recipe.getHeight(),grid);
+   var selected=manager.getRecipeFor(RecipeType.CRAFTING,input,level).orElseThrow();
+   ok(input.width()<=3 && input.height()<=3 && selected.id().equals(id) &&
+      ItemStack.matches(selected.value().assemble(input,level.registryAccess()),item(tool)),
+      tool+" shaped crafting grid produces the correct tool");
+  }
+ }
+ static void toolCooldown(Diver p,String tool,int duration){
+  var key=item("bellwake:"+tool).getItem();
+  var cooldowns=p.getCooldowns();
+  for(int i=1;i<duration;i++)cooldowns.tick();
+  ok(cooldowns.isOnCooldown(key) && !cooldowns.isOnCooldown(p.getItemBySlot(EquipmentSlot.CHEST).getItem()),
+     tool+" cooldown belongs to the tool and remains active through tick "+(duration-1));
+  cooldowns.tick();
+  ok(!cooldowns.isOnCooldown(key),tool+" ready at tick "+duration);
+ }
+ static void handheldTests(ServerLevel level,BlockPos target,List<String> heard){
+  for(String suit:List.of("sounder","breaker","lineman")){
+   var empty=ready(level,suit);
+   empty.getInventory().setItem(2,item("bellwake:sonar"));
+   ok(!Tools.activate(empty) && Oxygen.read(empty).air()==55,suit+" has no built-in tool and ignores a stowed sonar");
+  }
+  var mixed=equipped(level,"breaker","sonar");
+  mixed.setItemSlot(EquipmentSlot.HEAD,item("bellwake:sounder_helmet"));
+  ok(!Tools.activate(mixed) && BacktankUtil.getAir(mixed.getInventory().getItem(8))==55,
+     "Handheld sonar rejects a mismatched suit");
+  mixed.tickCount+=5;
+  mixed.setItemSlot(EquipmentSlot.HEAD,ItemStack.EMPTY);
+  ok(!Tools.activate(mixed) && heard.isEmpty(),"Incomplete suits cannot use tools and failed attempts stay silent");
+
+  level.setBlockAndUpdate(target,Blocks.COPPER_BULB.defaultBlockState());
+  var swap=equipped(level,"breaker","sonar");
+  swap.setItemInHand(InteractionHand.OFF_HAND,item("bellwake:repair_fork"));
+  ok(Tools.activate(swap) && !level.getBlockState(target).getValue(CopperBulbBlock.LIT) &&
+     Oxygen.read(swap).air()==53 && heard.equals(List.of("sounder.tool")),
+     "Breaker uses a main-hand sonar before a valid offhand fork");
+  swap.tickCount+=5;
+  ok(Tools.activate(swap,InteractionHand.OFF_HAND) && level.getBlockState(target).getValue(CopperBulbBlock.LIT) &&
+     Oxygen.read(swap).air()==50 && heard.getLast().equals("lineman.tool"),
+     "Explicit offhand selection uses the repair fork while sonar is cooling down");
+  swap.tickCount+=5;
+  wear(swap,"sounder");
+  swap.setItemInHand(InteractionHand.MAIN_HAND,item("bellwake:hydraulic_claw"));
+  swap.setXRot(-4);
+  level.setBlockAndUpdate(target,Blocks.IRON_TRAPDOOR.defaultBlockState()
+   .setValue(TrapDoorBlock.HALF,net.minecraft.world.level.block.state.properties.Half.TOP));
+  ok(Tools.activate(swap,InteractionHand.MAIN_HAND) && level.getBlockState(target).getValue(TrapDoorBlock.OPEN) &&
+     Oxygen.read(swap).air()==46 && heard.getLast().equals("breaker.tool"),
+     "Sounder can switch to the claw without waiting for the other two tools");
+  ok(TOOLS.stream().allMatch(id->swap.getCooldowns().isOnCooldown(item(id).getItem())) &&
+     !swap.getCooldowns().isOnCooldown(item("bellwake:breaker_chestplate").getItem()) &&
+     !swap.getCooldowns().isOnCooldown(item("bellwake:sounder_chestplate").getItem()),
+     "All three tool cooldowns persist independently across a suit change");
+  var left=ready(level,"lineman");
+  left.setMainArm(HumanoidArm.LEFT);
+  left.setItemInHand(InteractionHand.MAIN_HAND,item("minecraft:stone"));
+  left.setItemInHand(InteractionHand.OFF_HAND,item("bellwake:sonar"));
+  ok(!Tools.activate(left,InteractionHand.MAIN_HAND) && Oxygen.read(left).air()==55,
+     "Explicit use never substitutes the other hand");
+  left.tickCount+=5;
+  ok(Tools.activate(left) && Oxygen.read(left).air()==53 && heard.getLast().equals("sounder.tool"),
+     "Left-handed player can use an offhand sonar with stone in the main hand");
+
+  // Exercise item-use callbacks as well as the key binding.
+  var pulse=equipped(level,"lineman","sonar");
+  var use=pulse.getMainHandItem().use(level,pulse,InteractionHand.MAIN_HAND);
+  ok(use.getResult().consumesAction() && Oxygen.read(pulse).air()==53,
+     "Using the sonar without targeting a block triggers a pulse");
+  var probe=equipped(level,"sounder","repair_fork");
+  var hit=new BlockHitResult(Vec3.atCenterOf(target),Direction.NORTH,target,false);
+  level.setBlockAndUpdate(target,Blocks.CHEST.defaultBlockState());
+  ok(pulse.getMainHandItem().onItemUseFirst(new UseOnContext(pulse,InteractionHand.MAIN_HAND,hit))==InteractionResult.PASS
+     && Oxygen.read(pulse).air()==53,"Sonar lets chests open normally without another pulse");
+  ok(probe.getMainHandItem().onItemUseFirst(new UseOnContext(probe,InteractionHand.MAIN_HAND,hit))==InteractionResult.PASS
+     && Oxygen.read(probe).air()==55,"Repair fork lets chests open normally without using air");
+  level.setBlockAndUpdate(target,Blocks.COPPER_BULB.defaultBlockState());
+  ok(probe.getMainHandItem().onItemUseFirst(new UseOnContext(probe,InteractionHand.MAIN_HAND,hit)).consumesAction()
+     && level.getBlockState(target).getValue(CopperBulbBlock.LIT) && Oxygen.read(probe).air()==52,
+     "Right-clicking a copper bulb with a repair fork in Sounder lights it once");
+ }
  static void tests(ServerLevel l) throws Exception {
   creativeTabTests(l);
   lampTests(l);
+  pressureTests(l);
   var heard=new ArrayList<String>();
   NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.PlayLevelSoundEvent.AtPosition event)->{
     var id=event.getSound().value().getLocation();
     if(id.getNamespace().equals("bellwake"))heard.add(id.getPath());
   });
-  ok(BuiltInRegistries.SOUND_EVENT.keySet().stream().filter(id->id.getNamespace().equals("bellwake")).count()==11,"11 registered sound events");
+  ok(BuiltInRegistries.SOUND_EVENT.keySet().stream().filter(id->id.getNamespace().equals("bellwake")).count()==14,"14 registered sound events");
   var pos=new BlockPos(32,91,35);
   l.getChunkAt(pos);
   var count=l.getRecipeManager().getRecipes().stream().filter(r->r.id().getNamespace().equals("bellwake")).count();
-  ok(count==13,"12 armor recipes and relay ("+count+")");
+  ok(count==16,"12 armor recipes, relay and three handheld tools ("+count+")");
+  toolRecipes(l);
   ok(l.getServer().getAdvancements().get(ResourceLocation.parse("bellwake:recipes/breaker_helmet"))!=null,"recipe discovery");
   var p=new Diver(l);
   p.submerge(true);
@@ -329,59 +523,70 @@ public class Check {
     walker.setOnGround(false);
     for(int i=0;i<20;i++){walker.setPos(32.95-i*.06,90,32.5);NeoForge.EVENT_BUS.post(new PlayerTickEvent.Post(walker));}
     ok(heard.size()==beforeSteps+1,suit+" no steps off ground");
+    for(int i=0;i<=5;i++){
+      walker.setPos(32.5,90-i*.12,32.5);
+      walker.setOnGround(i==5);
+      NeoForge.EVENT_BUS.post(new PlayerTickEvent.Post(walker));
+    }
+    for(int i=0;i<24;i++)NeoForge.EVENT_BUS.post(new PlayerTickEvent.Post(walker));
+    ok(heard.size()==beforeSteps+2 && heard.getLast().equals(suit+".land"),suit+" one heavy underwater landing event");
   }
   particles(l);
   heard.clear();
-  var split=ready(l,"sounder");
+  handheldTests(l,pos,heard);
+  heard.clear();
+  var split=equipped(l,"sounder","sonar");
   var first=tank(split,8,"copper",1);var second=tank(split,9,"netherite",3);
   ok(Tools.activate(split)&&BacktankUtil.getAir(first)==0&&BacktankUtil.getAir(second)==2,"tool payment across tanks");
   ok(Oxygen.read(split).display().equals("0:02"),"gauge follows tool cost across two tanks");
   split.tickCount+=5;
-  ok(!Tools.activate(split)&&BacktankUtil.getAir(second)==2,"sonar cooldown enforced");
+  split.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+  split.setItemInHand(InteractionHand.OFF_HAND,item("bellwake:sonar"));
+  ok(!Tools.activate(split)&&BacktankUtil.getAir(second)==2,"sonar cooldown enforced on another copy in the opposite hand");
+  toolCooldown(split,"sonar",120);
   ok(heard.equals(List.of("sounder.tool")),"sonar plays once on success and stays silent on cooldown");
-  var a=ready(l,"sounder");
+  var a=equipped(l,"sounder","sonar");
   ok(Tools.activate(a)&&BacktankUtil.getAir(a.getInventory().getItem(8))==53,"sonar pulse costs 2");
   l.setBlockAndUpdate(pos,Blocks.IRON_TRAPDOOR.defaultBlockState().setValue(TrapDoorBlock.HALF,net.minecraft.world.level.block.state.properties.Half.TOP));
-  var b=ready(l,"breaker");b.setXRot(-4);
+  var b=equipped(l,"breaker","hydraulic_claw");b.setXRot(-4);
   ok(Tools.activate(b)&&l.getBlockState(pos).getValue(TrapDoorBlock.OPEN),"claw pries iron hatch");
   ok(heard.getLast().equals("breaker.tool"),"claw plays its own sound");
   ok(BacktankUtil.getAir(b.getInventory().getItem(8))==51,"claw costs 4");
+  toolCooldown(b,"hydraulic_claw",30);
   l.setBlockAndUpdate(pos.below(),Blocks.STONE.defaultBlockState());
   var door=Blocks.IRON_DOOR.defaultBlockState();
   l.setBlock(pos,door,2);l.setBlock(pos.above(),door.setValue(DoorBlock.HALF,net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER),3);
-  var d=ready(l,"breaker");
+  var d=equipped(l,"breaker","hydraulic_claw");
   ok(Tools.activate(d)&&l.getBlockState(pos.above()).getValue(DoorBlock.OPEN),"both door halves open");
   var relay=BuiltInRegistries.BLOCK.get(ResourceLocation.parse("bellwake:pressure_relay"));
   l.setBlockAndUpdate(pos,relay.defaultBlockState());
   l.setBlockAndUpdate(pos.east(),Blocks.REDSTONE_LAMP.defaultBlockState());
-  ok(Tools.activate(ready(l,"lineman"))&&l.hasNeighborSignal(pos.east())&&l.getBlockState(pos.east()).getValue(RedstoneLampBlock.LIT),"relay powers neighboring lamp");
+  ok(Tools.activate(equipped(l,"lineman","repair_fork"))&&l.hasNeighborSignal(pos.east())&&l.getBlockState(pos.east()).getValue(RedstoneLampBlock.LIT),"relay powers neighboring lamp");
   ok(l.getBlockState(pos).getLightEmission(l,pos)==13,"ordinary relay indicator still lights when powered");
-  ok(Tools.activate(ready(l,"lineman"))&&!l.hasNeighborSignal(pos.east()),"relay switches off");
+  ok(Tools.activate(equipped(l,"lineman","repair_fork"))&&!l.hasNeighborSignal(pos.east()),"relay switches off");
   ok(l.getBlockState(pos).getLightEmission(l,pos)==0,"ordinary relay indicator dark when unpowered");
   l.setBlockAndUpdate(pos,Blocks.COPPER_BULB.defaultBlockState());
-  var tech=ready(l,"lineman");
+  var tech=equipped(l,"lineman","repair_fork");
   ok(Tools.activate(tech)&&l.getBlockState(pos).getValue(CopperBulbBlock.LIT)&&BacktankUtil.getAir(tech.getInventory().getItem(8))==52,"repair fork lights bulb for 3");
+  toolCooldown(tech,"repair_fork",25);
   var busy=ready(l,"lineman");busy.setItemSlot(EquipmentSlot.OFFHAND,item("minecraft:stone"));
-  ok(!Tools.activate(busy)&&BacktankUtil.getAir(busy.getInventory().getItem(8))==55,"occupied tool hand rejected without charge");
-  var low=ready(l,"lineman");tank(low,8,"copper",2);
+  ok(!Tools.activate(busy)&&BacktankUtil.getAir(busy.getInventory().getItem(8))==55,"ordinary item is not a diving tool");
+  var low=equipped(l,"lineman","repair_fork");tank(low,8,"copper",2);
   ok(!Tools.activate(low)&&BacktankUtil.getAir(low.getInventory().getItem(8))==2,"insufficient air rejected");
-  var blocked=ready(l,"lineman");blocked.getAbilities().mayBuild=false;
+  var blocked=equipped(l,"lineman","repair_fork");blocked.getAbilities().mayBuild=false;
   ok(!Tools.activate(blocked)&&BacktankUtil.getAir(blocked.getInventory().getItem(8))==55,"build restriction respected");
   var latch=BuiltInRegistries.BLOCK.get(ResourceLocation.parse("create:powered_toggle_latch"));
   l.setBlockAndUpdate(pos,latch.defaultBlockState());
-  var lineman=ready(l,"lineman");lineman.setXRot(9);
+  var lineman=equipped(l,"lineman","repair_fork");lineman.setXRot(9);
   ok(Tools.activate(lineman)&&l.getBlockState(pos).getValue(com.simibubi.create.content.redstone.diodes.ToggleLatchBlock.POWERING),"Create powered toggle latch");
   ok(heard.getLast().equals("lineman.tool") && Collections.frequency(heard,"lineman.tool")==4,"fork plays once per valid action");
   heard.clear();
-  var noTarget=ready(l,"breaker");
+  var noTarget=equipped(l,"breaker","hydraulic_claw");
   ok(!Tools.activate(noTarget)&&BacktankUtil.getAir(noTarget.getInventory().getItem(8))==55,"invalid target free");
-  var alt=ready(l,"lineman");alt.setMainArm(HumanoidArm.LEFT);
-  alt.setItemSlot(EquipmentSlot.MAINHAND,item("minecraft:stone"));
-  ok(!Tools.activate(alt),"left-handed player uses main hand for fork");
-  var xp=ready(l,"lineman");
+  var xp=equipped(l,"lineman","repair_fork");
   l.setBlockAndUpdate(pos,Blocks.COPPER_BULB.defaultBlockState());
   NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e)->{if(e.getEntity()==xp)e.setCanceled(true);});
   ok(!Tools.activate(xp)&&BacktankUtil.getAir(xp.getInventory().getItem(8))==55,"cancelled block interaction costs no air");
-  ok(heard.isEmpty(),"invalid, occupied and cancelled tools silent");
+  ok(heard.isEmpty(),"invalid and cancelled tool interactions stay silent");
  }
 }

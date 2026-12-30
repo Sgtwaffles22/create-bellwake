@@ -31,7 +31,7 @@ class AudioTest {
     public static void main(String[] args)throws Exception{
         JsonObject events=load("sounds.json"), lang=load("lang/en_us.json");
         Set<Integer> seen=new HashSet<>();
-        test(events.size()==11,"sound count");
+        test(events.size()==14,"sound count");
         for(var entry:events.entrySet()){
             String key=entry.getKey();
             var event=entry.getValue().getAsJsonObject();
@@ -60,8 +60,8 @@ class AudioTest {
                 }
             }
         }
-        test(seen.size()==20,"file count");
-        System.out.println("PASS Minecraft JOrbis decoded 20 distinct mono effects, checked levels, tool lengths and 11 captions");
+        test(seen.size()==23,"file count");
+        System.out.println("PASS Minecraft JOrbis decoded 23 distinct mono effects, checked levels, tool lengths and 14 captions");
         var r=new Regulator();
         var normal=new Oxygen(201,2000,true,false);
         test(r.tick(Suit.SOUNDER,normal).warning()==Warning.NONE,"normal");
@@ -79,6 +79,20 @@ class AudioTest {
         test(!r.tick(Suit.SOUNDER,new Oxygen(0,0,true,true)).ring(),"creative");
         System.out.println("PASS 10% and 5% transitions, empty and disconnected tanks, alarm intervals, refill and Creative");
         for(Suit s:Suit.values()){
+            var landing=new DiveAudio.Landing();
+            test(landing.update(s,1,10,0,true)==0,"equip");
+            for(int t=0;t<20;t++)test(landing.update(s,1,10-t*.04,0,false)==0,"sinking");
+            float gentle=landing.update(s,1,9.2,0,true);
+            test(gentle>.65f,"contact");
+            for(int t=0;t<20;t++)test(landing.update(s,1,9.2,0,true)==0,"resting");
+            landing.update(s,1,9.1,0,false);
+            test(landing.update(s,1,9.08,0,true)==0,"bobbing");
+            landing.update(s,1,8.8,0,false);
+            landing.update(s,1,8.5,0,false);
+            test(landing.update(s,1,8.25,0,true)>gentle,"descent volume");
+            landing.update(s,1,8,0,false);
+            test(landing.update(s,1,-1100,0,true)==0,"landing teleport");
+            System.out.println("PASS "+s+" underwater landing once per descent, volume scales with speed, no impacts on equip, bobbing or teleport");
             var cadence=new Regulator();
             int duration=new int[]{82,100,90}[s.ordinal()];
             for(int i=0;i<=duration*2;i++)test(cadence.tick(s,normal).inhale()==(i%duration==0),"breath "+s);

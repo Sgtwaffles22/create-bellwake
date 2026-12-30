@@ -109,7 +109,7 @@ public class ProjectorTest {
    underwater=true;
    var wet=draw(0,light);
    int core=center(wet);
-   check(red(wet)>=55 && red(wet)>red(dry)*5,"dark-surface floor "+suit);
+   check(red(wet)>=16 && red(wet)<=34 && red(wet)>red(dry)*2,"dark-surface floor "+suit);
    check(suit==Suit.LINEMAN?(core&255)>red(wet):red(wet)>(core&255),"underwater tint "+suit);
    int last=-1;
    for(int i=0;i<8;i++){
@@ -117,11 +117,51 @@ public class ProjectorTest {
     check(r>last,"shadow contrast "+suit+" value "+ramp[i]);
     last=r;
    }
-   for(int i=7;i<=10;i++)check(wet.getRGB(W/2+i,H/2)==dry.getRGB(W/2+i,H/2),"midtones and sky "+suit);
+   for(int i=8;i<=10;i++)check(wet.getRGB(W/2+i,H/2)==dry.getRGB(W/2+i,H/2),"highlights and sky "+suit);
    check(wet.getRGB(0,0)==off.getRGB(0,0),"dark water off-axis "+suit);
    check(red(draw(0,beam.uniforms(new Vec3(0,0,16),look,clear)))==0,"dark water range "+suit);
    System.out.println("PASS "+suit+" underwater at 5 blocks, black surface RGB "+
-      red(wet)+"/"+((core>>8)&255)+"/"+(core&255)+" (original red "+red(dry)+"), shadow contrast, range, edges, sky and highlights");
+      red(wet)+"/"+((core>>8)&255)+"/"+(core&255)+" (dry red "+red(dry)+"), shadow contrast, range, edges, sky and highlights");
+  }
+  underwater=false;
+ }
+ // A close wall with colored swatches, a midtone ramp and two very dark
+ // pixels. Measure actual shader output, including four superimposed beams.
+ static void colors(){
+  int[] samples={0x240804,0x061e20,0x040a32,0x482d0b,0x120509,0x05040f,0x600909,
+                 0x020101,0x010102,0x181818,0x303030,0x484848,0x606060,0x787878,0x909090,0xb0b0b0,0xec8011};
+  rgb.clear();depth.clear();
+  for(int y=0;y<H;y++)for(int x=0;x<W;x++){
+   int i=x-W/2+samples.length/2;
+   int c=i>=0&&i<samples.length?samples[i]:0;
+   rgb.putInt((c<<8)|255);
+   depth.put(FAR*(2-NEAR)/(2*(FAR-NEAR)));
+  }
+  rgb.flip();depth.flip();
+  for(var s:Suit.values()){
+   var beam=Beam.of(s).uniforms(Vec3.ZERO,look,clear);
+   for(boolean wet:new boolean[]{true,false}){
+    underwater=wet;
+    for(int n:new int[]{1,4}){
+     var img=n==1?draw(0,beam):draw(0,beam,beam,beam,beam);
+     int last=0;
+     for(int i=0;i<samples.length;i++){
+      int result=img.getRGB(W/2+i-samples.length/2,H/2)&0xffffff;
+      int r=result>>16,g=result>>8&255,b=result&255;
+      int hi=Math.max(r,Math.max(g,b)),lo=Math.min(r,Math.min(g,b));
+      if(i<7){
+       check(hi-lo>=hi*0.53 && hi<190,"retained saturation "+i+" "+s+" "+Integer.toHexString(result));
+       check(i==1 ? Math.min(g,b)>r*2 : i==2||i==5 ? b>r&&b>g : r>g&&r>b,"material hue "+s);
+      }else if(i<9){
+       check(i==7?r>b:b>r,"faint color "+s);
+      }else if(i<16){
+       check(hi>last+3 && hi<190,"midtone contrast "+s+" "+hi+" after "+last);
+       last=hi;
+      }else check(result==samples[i],"bright colors unchanged");
+     }
+    }
+   }
+   System.out.println("PASS "+s+" close red, teal, blue and ochre stay distinct, shadow hue and midtone contrast survive 1 and 4 beams above and below water");
   }
   underwater=false;
  }
@@ -143,14 +183,14 @@ public class ProjectorTest {
   }
   var original=PROJ;
   PROJ=new Matrix4f(original).rotateY((float)Math.PI/2);
-  check(red(draw(0,Beam.of(Suit.SOUNDER).uniforms(Vec3.ZERO,new Vec3(1,0,0),clear)))>100,"rotated view");
+  check(red(draw(0,Beam.of(Suit.SOUNDER).uniforms(Vec3.ZERO,new Vec3(1,0,0),clear)))>80,"rotated view");
   check(red(draw(0,Beam.of(Suit.SOUNDER).uniforms(Vec3.ZERO,look,clear)))==25,"old direction");
   PROJ=original;
   System.out.println("PASS rotating the view rotates the beam");
   var map=new net.minecraft.client.renderer.texture.DynamicTexture(1600,160,true);
   var other=Beam.of(Suit.SOUNDER).uniforms(new Vec3(1,0,0),new Vec3(-1,0,-5),new Vector4f(20.5f,20.5f,20.5f,40));
   map.upload();
-  check(red(draw(map.getId(),other))>100,"side lamp reaches center");
+  check(red(draw(map.getId(),other))>80,"side lamp reaches center");
   for(int x=0;x<40;x++)for(int y=0;y<40;y++)map.getPixels().setPixelRGBA(18*40+x,40+y,0xffffffff);
   map.upload();
   check(red(draw(map.getId(),other))==25,"solid wall shadows distant point");
@@ -164,7 +204,7 @@ public class ProjectorTest {
   System.out.println("PASS multiple lights, intervening wall, unobstructed path, framebuffer and texture sampling");
  }
  public static void main(String[] args)throws Exception{
-  init();test();darkness();
+  init();test();darkness();colors();
   if(args.length>0){
    rgb.clear();depth.clear();scene(Path.of(args[0]));
    ImageIO.write(draw(0),"png",new File("off.png"));

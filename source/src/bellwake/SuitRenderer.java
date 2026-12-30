@@ -9,7 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.InteractionHand;
 import bellwake.Diving.Suit;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelPart;
@@ -70,23 +70,27 @@ public final class SuitRenderer {
         var mc=Minecraft.getInstance();
         var p=mc.player;
         if (p==null || mc.getCameraEntity()!=p || !mc.options.getCameraType().isFirstPerson() ||
-            p.isSpectator() || p.isInvisible() || !p.isAlive() || p.isScoping() || !event.getItemStack().isEmpty())return;
-        ItemStack chest=p.getItemBySlot(EquipmentSlot.CHEST);
-        if (!(chest.getItem() instanceof Bellwake.Piece piece))return;
-        Suit s=Suit.of(piece.suit);
-        if (event.getHand()!=s.hand(p) || !p.getItemInHand(event.getHand()).isEmpty()
-            || p.getMainHandItem().has(DataComponents.MAP_ID))return;
+            p.isSpectator() || p.isInvisible() || !p.isAlive() || p.isScoping() ||
+            !(event.getItemStack().getItem() instanceof DiveTool tool))return;
+        Suit s=tool.model;
+        var arm=event.getHand()==InteractionHand.MAIN_HAND?p.getMainArm():p.getMainArm().getOpposite();
         var model=VIEWS.get(s);
         if (model==null)return;
-        var cycle=Mechanism.sample(s,Signals.elapsed(p,s,event.getPartialTick()));
-        var consumer=event.getMultiBufferSource().getBuffer(RenderType.entityCutoutNoCull(piece.texture));
+        var cycle=Mechanism.sample(s,Signals.elapsed(p,s,event.getHand(),event.getPartialTick()));
+        var consumer=event.getMultiBufferSource().getBuffer(RenderType.entityCutoutNoCull(tool.texture));
         float bob=(float)Math.sin((p.tickCount+event.getPartialTick())*.105)*.004f;
-        firstPerson(model,cycle,event.getPoseStack(),consumer,event.getPackedLight(),event.getSwingProgress(),event.getEquipProgress(),bob);
+        firstPerson(model,cycle,event.getPoseStack(),consumer,event.getPackedLight(),event.getSwingProgress(),event.getEquipProgress(),bob,arm);
         event.setCanceled(true);
     }
     static void firstPerson(List<List<Face>> model,Mechanism cycle,PoseStack m,VertexConsumer out,int light,
                              float swing,float equip,float bob) {
+        firstPerson(model,cycle,m,out,light,swing,equip,bob,
+            cycle.suit()==Suit.LINEMAN?HumanoidArm.LEFT:HumanoidArm.RIGHT);
+    }
+    static void firstPerson(List<List<Face>> model,Mechanism cycle,PoseStack m,VertexConsumer out,int light,
+                             float swing,float equip,float bob,HumanoidArm arm) {
         m.pushPose();
+        if ((arm==HumanoidArm.LEFT)!=(cycle.suit()==Suit.LINEMAN)) m.scale(-1,1,1);
         cycle.view(m,swing,equip,bob);
         for(int i=0;i<model.size();i++){
             if(model.get(i).isEmpty() || !cycle.show(i))continue;
@@ -108,14 +112,9 @@ public final class SuitRenderer {
             event.registerItem(new IClientItemExtensions() {
                 @Override public Model getGenericArmorModel(LivingEntity wearer, ItemStack stack,
                           EquipmentSlot slot, HumanoidModel<?> pose) {
-                    boolean right = wearer.getMainArm()==HumanoidArm.RIGHT;
-                    boolean main = wearer.getMainHandItem().isEmpty(), off=wearer.getOffhandItem().isEmpty();
-                    Worn worn=new Worn(mesh, pose, slot, right?main:off, right?off:main);
+                    // Historical tool bones belong to the held item layer only.
+                    Worn worn=new Worn(mesh,pose,slot);
                     if(slot==EquipmentSlot.HEAD && wearer instanceof Player p)worn.lampOn=Headlamps.lit(p);
-                    if(slot==EquipmentSlot.CHEST && wearer instanceof Player p) {
-                        float partial=Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
-                        worn.cycle=Mechanism.sample(suit,Signals.elapsed(p,suit,partial));
-                    }
                     return worn;
                 }
             }, item);
@@ -123,14 +122,12 @@ public final class SuitRenderer {
     }
     static final class Worn extends Model {
         final List<List<Face>> mesh;
-        Mechanism cycle;
         boolean lampOn;
         final HumanoidModel<?> pose;
         final EquipmentSlot slot;
-        final boolean rightFree, leftFree;
-        Worn(List<List<Face>> mesh,HumanoidModel<?> pose,EquipmentSlot slot,boolean right,boolean left) {
+        Worn(List<List<Face>> mesh,HumanoidModel<?> pose,EquipmentSlot slot) {
             super(RenderType::armorCutoutNoCull);
-            this.mesh=mesh; this.pose=pose; this.slot=slot; rightFree=right; leftFree=left;
+            this.mesh=mesh; this.pose=pose; this.slot=slot;
         }
         ModelPart part(int i) {
             return switch(i) {
@@ -144,22 +141,10 @@ public final class SuitRenderer {
         }
         @Override public void renderToBuffer(PoseStack matrices, VertexConsumer buffer, int light, int overlay, int tint) {
             for (int i=0; i<SLOTS.length; i++) {
-                if (slot!=SLOTS[i] || (i==4&&!rightFree) || (i==8&&!leftFree) || mesh.get(i).isEmpty()) continue;
+                if (slot!=SLOTS[i] || i==4 || i==8 || mesh.get(i).isEmpty()) continue;
                 matrices.pushPose();
                 part(i).translateAndRotate(matrices);
-                int joint=0;
-                for (Face face : mesh.get(i)) {
-                    if (cycle!=null && joint!=face.joint()) {
-                        if (joint!=0)matrices.popPose();
-                        joint=face.joint();
-                        if (joint!=0) {
-                            matrices.pushPose();
-                            cycle.worn(matrices,joint);
-                        }
-                    }
-                    face.draw(matrices.last(),buffer,light,overlay,tint,lampOn);
-                }
-                if(joint!=0)matrices.popPose();
+                for (Face face : mesh.get(i)) face.draw(matrices.last(),buffer,light,overlay,tint,lampOn);
                 matrices.popPose();
             }
         }

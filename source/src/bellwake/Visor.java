@@ -38,7 +38,7 @@ public final class Visor {
         if(p==null || p.isSpectator() || mc.isPaused() || !p.isAlive())return;
         if(light && mc.screen==null && Headlamps.helmet(p)!=null)
             PacketDistributor.sendToServer(Signals.SwitchLamp.PRESS);
-        if(press && mc.screen==null && p.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof Bellwake.Piece)
+        if(press && mc.screen==null && p.getItemInHand(Tools.hand(p)).getItem() instanceof DiveTool)
             PacketDistributor.sendToServer(Signals.Activate.PRESS);
         if(!p.isInWater() || p.getAbilities().flying || p.isPassenger() || p.isFallFlying())return;
         Suit suit=Diving.suit(p);
@@ -81,19 +81,23 @@ public final class Visor {
         Suit suit=Suit.of(helm.suit);
         GuiGraphics g=event.getGuiGraphics();
         Oxygen oxygen=Oxygen.read(p);
+        Pressure pressure=Pressure.read(p,suit);
+        Helmet design=Helmet.DESIGNS[suit.ordinal()];
         int air=oxygen.air(),cap=oxygen.capacity();
         int aqua=0xff81e7d3,gold=0xffffca76,red=0xffff8264;
         boolean creative=oxygen.creative();
         int shade=oxygen.level()>10?aqua:red;
         String time=oxygen.display();
         String name=switch(suit){case SOUNDER->"SOUNDER";case BREAKER->"BREAKER";case LINEMAN->"LINEMAN";};
-        String tool=switch(suit){case SOUNDER->"Sonar";case BREAKER->"Pry";case LINEMAN->"Power";};
-        var item=p.getItemBySlot(EquipmentSlot.CHEST).getItem();
-        float cd=p.getCooldowns().getCooldownPercent(item,0);
-        String state=!oxygen.sealed()?"Match armor":!p.getItemInHand(suit.hand(p)).isEmpty()?(suit==Suit.LINEMAN?"Free left hand":"Free right hand")
-            :cd>0?tool+"  "+Mth.ceil(cd*suit.cooldown/20f)+"s"
-            :air<suit.cost&&!creative?"Low air":"["+KEY.getTranslatedKeyMessage().getString()+"] "+tool+(creative?"":"  -"+suit.cost+"s");
-        int y=45,left=6;
+        String state;
+        if(!oxygen.sealed())state="Match armor";
+        else if(!(p.getItemInHand(Tools.hand(p)).getItem() instanceof DiveTool tool))state="Hold a tool";
+        else {
+            float cd=p.getCooldowns().getCooldownPercent(tool,0);
+            state=cd>0?tool.action+"  "+Mth.ceil(cd*tool.cooldown/20f)+"s"
+                :air<tool.cost&&!creative?"Low air":"["+KEY.getTranslatedKeyMessage().getString()+"] "+tool.action+(creative?"":"  -"+tool.cost+"s");
+        }
+        int y=58,left=6;
         if(mc.options.getCameraType().isFirstPerson()){
             int width=Helmet.width(g.guiWidth(),g.guiHeight()),height=Helmet.height(g.guiWidth(),g.guiHeight());
             float sx=g.guiWidth()/(float)width,sy=g.guiHeight()/(float)height;
@@ -103,7 +107,8 @@ public final class Visor {
                 RenderSystem.enableBlend();
                 RenderSystem.defaultBlendFunc();
                 var surface=new Surface(g,mc.font);
-                Helmet.DESIGNS[suit.ordinal()].draw(surface,width,height,oxygen,state);
+                design.draw(surface,width,height,oxygen,state);
+                design.depth(surface,pressure,oxygen.sealed());
                 boolean lit=Headlamps.lit(p);
                 surface.sprite(lit?ON:OFF,32,79,62,26,0,0,62,26,62,26);
                 String key=LAMP.getTranslatedKeyMessage().getString();
@@ -114,21 +119,24 @@ public final class Visor {
                 RenderSystem.disableBlend();
             }
             if(!oxygen.sealed())return;
-            y=Math.round(110*sy);
+            y=Math.round(126*sy);
             left=Math.round(20*sx);
         }else{
             if(!oxygen.sealed())return;
             int w=Math.max(137,Math.max(mc.font.width(state)+14,mc.font.width(name)+mc.font.width(time)+28));
-            g.fill(6,6,w+6,42,0xcf071b23);
-            g.fill(6,6,8,42,gold);
+            String depth=(pressure.over()?"ASCEND ":pressure.near()?"LIMIT ":"Depth ")+pressure.meters()+"  "+pressure.atmosphere();
+            w=Math.max(w,mc.font.width(depth)+14);
+            g.fill(6,6,w+6,54,0xcf071b23);
+            g.fill(6,6,8,54,gold);
             g.drawString(mc.font,name,13,10,gold);
             g.drawString(mc.font,time,w-mc.font.width(time),10,shade);
             g.fill(13,22,w,25,0xff42575d);
             g.fill(13,22,13+(creative?w-13:(int)((w-13)*(double)air/Math.max(1,cap))),25,shade);
             g.drawString(mc.font,state,13,29,0xffefebd5);
+            g.drawString(mc.font,depth,13,42,design.statusColor(pressure));
         }
         var scan=Signals.READINGS.get(p);
-        if(suit!=Suit.SOUNDER || scan==null || scan.until()<p.level().getGameTime())return;
+        if(scan==null || scan.until()<p.level().getGameTime())return;
         var marks=scan.echo().marks();
         if(marks.isEmpty())g.drawString(mc.font,"No echoes within 48 m",left+4,y,aqua);
         for(var hit:marks) {

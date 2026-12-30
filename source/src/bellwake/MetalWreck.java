@@ -21,7 +21,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.levelgen.Heightmap;
+import java.lang.reflect.Method;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
@@ -72,12 +72,23 @@ public final class MetalWreck extends Structure {
         var column = generator.getBaseColumn(center.getX(), center.getZ(), ctx.heightAccessor(), ctx.randomState());
         if (!column.getBlock(center.getY()).getFluidState().is(FluidTags.WATER)) return Optional.empty();
 
+        try {
+            return locate(ctx, center, template.get(), Seabed.sampler(ctx));
+        } catch (ReflectiveOperationException e) {
+            Seabed.unsupported(e);
+            return Optional.empty();
+        }
+    }
+
+    private Optional<GenerationStub> locate(GenerationContext ctx, BlockPos center, StructureTemplate template,
+                                             Method sampler) throws ReflectiveOperationException {
+        var size = template.getSize();
         // Try the other axis if the first heading straddles a shelf or a trench.
         Rotation heading = Rotation.getRandom(ctx.random());
         for (int attempt = 0; attempt < 2; attempt++) {
             Rotation turn = attempt == 0 ? heading : heading.getRotated(Rotation.CLOCKWISE_90);
-            if (nearSeaStructure(ctx, template.get().getSize(turn))) continue;
-            int keel = fit(ctx, center, size, turn);
+            if (nearSeaStructure(ctx, template.getSize(turn))) continue;
+            int keel = fit(ctx, center, size, turn, sampler);
             if (keel == Integer.MIN_VALUE) continue;
             var midpoint = new BlockPos(center.getX(), keel, center.getZ());
             var origin = midpoint.subtract(new BlockPos(size.getX()/2, 0, size.getZ()/2).rotate(turn));
@@ -109,7 +120,8 @@ public final class MetalWreck extends Structure {
         return false;
     }
 
-    private static int fit(GenerationContext ctx, BlockPos center, Vec3i size, Rotation rotation) {
+    private static int fit(GenerationContext ctx, BlockPos center, Vec3i size, Rotation rotation,
+                           Method sampler) throws ReflectiveOperationException {
         int length = size.getZ()/2 - 3, beam = size.getX()/2 - 2;
         // Sample along the keel about every 7–8 blocks, plus both sides at
         // alternating stations. Use an even half count to keep the tips narrow.
@@ -120,13 +132,13 @@ public final class MetalWreck extends Structure {
             int span = (step & 1) == 0 ? 0 : beam;
             for (int x = -span; x <= span; x += Math.max(1, span)) {
                 BlockPos sample = center.offset(new BlockPos(x, 0, length*step/half).rotate(rotation));
-                depths[count++] = ctx.chunkGenerator().getBaseHeight(sample.getX(), sample.getZ(),
-                    Heightmap.Types.OCEAN_FLOOR_WG, ctx.heightAccessor(), ctx.randomState());
+                depths[count++] = Seabed.height(ctx, sampler, sample.getX(), sample.getZ());
             }
         }
+        int amidships = depths[count/2];
         Arrays.sort(depths);
         // Bed the keel in sediment. Reject exposed funnels, deep overhangs and buried entrances.
-        int keel = Math.min(depths[count/2] - 2, depths[count/5] - 1);
+        int keel = Math.min(amidships - 1, Math.min(depths[count/2] - 2, depths[count/5] - 1));
         // Settle up to one block farther into the bed to keep the funnel submerged.
         keel = Math.max(keel - 1, Math.min(keel, ctx.chunkGenerator().getSeaLevel() - 2 - size.getY()));
         if (keel < ctx.heightAccessor().getMinBuildHeight() + 4 ||

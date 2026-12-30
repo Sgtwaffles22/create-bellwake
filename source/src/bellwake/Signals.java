@@ -2,6 +2,7 @@ package bellwake;
 
 import java.util.*;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -21,11 +22,11 @@ final class Signals {
         static final Activate PRESS=new Activate();
         public Type<Activate> type(){return ID;}
     }
-    record Stroke(int wearer, Diving.Suit suit) implements CustomPacketPayload {
+    record Stroke(int wearer, Diving.Suit suit, InteractionHand hand) implements CustomPacketPayload {
         static final Type<Stroke> ID=new Type<>(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("bellwake","stroke"));
         static final StreamCodec<FriendlyByteBuf,Stroke> CODEC=StreamCodec.of((buf,stroke)->{
-            buf.writeVarInt(stroke.wearer);buf.writeEnum(stroke.suit);
-        },buf->new Stroke(buf.readVarInt(),buf.readEnum(Diving.Suit.class)));
+            buf.writeVarInt(stroke.wearer);buf.writeEnum(stroke.suit);buf.writeEnum(stroke.hand);
+        },buf->new Stroke(buf.readVarInt(),buf.readEnum(Diving.Suit.class),buf.readEnum(InteractionHand.class)));
         public Type<Stroke> type(){return ID;}
     }
     record Vent(int wearer,Diving.Suit suit,boolean begin) implements CustomPacketPayload {
@@ -37,9 +38,10 @@ final class Signals {
     }
     static final Map<Player,Start> VENTS=new WeakHashMap<>();
     record Start(Diving.Suit suit,int tick){}
-    private static final Map<Player,Start> CYCLES=new WeakHashMap<>();
-    static float elapsed(Player p,Diving.Suit suit,float partial) {
-        Start start=CYCLES.get(p);
+    private static final Map<Player,EnumMap<InteractionHand,Start>> CYCLES=new WeakHashMap<>();
+    static float elapsed(Player p,Diving.Suit suit,InteractionHand hand,float partial) {
+        var hands=CYCLES.get(p);
+        Start start=hands==null?null:hands.get(hand);
         if(start==null || start.suit!=suit)return -1;
         return p.tickCount-start.tick+partial;
     }
@@ -62,7 +64,7 @@ final class Signals {
     static final Map<Player,Reading> READINGS=new WeakHashMap<>();
     record Reading(long until,Echo echo){}
     static void register(RegisterPayloadHandlersEvent event) {
-        var channel=event.registrar("4").executesOn(HandlerThread.MAIN);
+        var channel=event.registrar("5").executesOn(HandlerThread.MAIN);
         channel.playToServer(SwitchLamp.ID,StreamCodec.unit(SwitchLamp.PRESS),(request,ctx)->{
             if(ctx.player() instanceof ServerPlayer p)Headlamps.toggle(p);
         });
@@ -71,7 +73,8 @@ final class Signals {
         });
         channel.playToClient(Stroke.ID,Stroke.CODEC,(stroke,ctx)->{
             if(ctx.player().level().getEntity(stroke.wearer) instanceof Player diver)
-                CYCLES.put(diver,new Start(stroke.suit,diver.tickCount));
+                CYCLES.computeIfAbsent(diver,k->new EnumMap<>(InteractionHand.class))
+                        .put(stroke.hand,new Start(stroke.suit,diver.tickCount));
         });
         channel.playToClient(Vent.ID,Vent.CODEC,(v,ctx)->{
             if(ctx.player().level().getEntity(v.wearer) instanceof Player diver && diver!=ctx.player()){

@@ -10,7 +10,7 @@ import net.minecraft.server.level.*;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
@@ -35,21 +35,29 @@ public final class Tools {
         p.displayClientMessage(Component.translatable("bellwake."+key),true);
         return false;
     }
+    static InteractionHand hand(Player p) {
+        return p.getMainHandItem().getItem() instanceof DiveTool ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
+    }
     public static boolean activate(ServerPlayer p) {
+        return activate(p,hand(p));
+    }
+    public static boolean activate(ServerPlayer p,InteractionHand hand) {
+        return useOn(p,hand,null);
+    }
+    static boolean useOn(ServerPlayer p,InteractionHand hand,BlockPos clicked) {
         if (!p.isAlive() || p.isSpectator()) return false;
+        if (!(p.getItemInHand(hand).getItem() instanceof DiveTool item)) return fail(p,"hold_tool");
+        Suit worn=Diving.suit(p);
+        if (worn==null) return fail(p,"incomplete");
+        if (p.getCooldowns().isOnCooldown(item))return false;
         long now=p.tickCount;
         if (now-lastAttempt.getOrDefault(p,-100L)<4) return false;
         lastAttempt.put(p,now);
-        Suit suit=Diving.suit(p);
-        if (suit==null) return fail(p,"incomplete");
-        var item=p.getItemBySlot(EquipmentSlot.CHEST).getItem();
-        if(p.getCooldowns().isOnCooldown(item))return false;
-        InteractionHand hand=suit.hand(p);
-        if (!p.getItemInHand(hand).isEmpty()) return fail(p,suit==Suit.LINEMAN?"left":"right");
-        if (!p.isCreative() && Diving.air(Diving.suppliedTanks(p))<suit.cost) return fail(p,"low");
+        Suit suit=item.model;
+        if (!p.isCreative() && Diving.air(Diving.suppliedTanks(p))<item.cost) return fail(p,"low");
         ServerLevel level=p.serverLevel();
         if(suit==Suit.SOUNDER) {
-            if(!Diving.spend(p,suit.cost)) return false;
+            if(!Diving.spend(p,item.cost)) return false;
             List<Contact> hits=scan(level,p.blockPosition());
             PacketDistributor.sendToPlayer(p,new Signals.Echo(hits));
             for(int i=0;i<32;i++) {
@@ -68,20 +76,26 @@ public final class Tools {
                     || !level.mayInteract(p,pos) || !level.getWorldBorder().isWithinBounds(pos))return fail(p,"denied");
             BlockState state=level.getBlockState(pos);
             if (!valid(suit,state)) return fail(p,suit==Suit.BREAKER?"aim_claw":"aim_fork");
-            var event=CommonHooks.onRightClickBlock(p,hand,pos,trace);
-            if (event.isCanceled() || event.getUseBlock()==TriState.FALSE || event.getUseItem()==TriState.FALSE
-                    || level.getBlockState(pos)!=state || Diving.suit(p)!=suit) return fail(p,"denied");
-            if (!Diving.spend(p,suit.cost))return fail(p,"low");
+            // Vanilla has already dispatched RightClickBlock for onItemUseFirst.
+            // The key binding and air-use path must run those protection checks here.
+            if (clicked==null) {
+                var event=CommonHooks.onRightClickBlock(p,hand,pos,trace);
+                if (event.isCanceled() || event.getUseBlock()==TriState.FALSE || event.getUseItem()==TriState.FALSE)
+                    return fail(p,"denied");
+            } else if (!clicked.equals(pos)) return fail(p,"denied");
+            if (level.getBlockState(pos)!=state || Diving.suit(p)!=worn || !p.getItemInHand(hand).is(item))
+                return fail(p,"denied");
+            if (!Diving.spend(p,item.cost))return fail(p,"low");
             operate(level,p,pos,state,suit);
         }
-        p.getCooldowns().addCooldown(item,suit.cooldown);
+        p.getCooldowns().addCooldown(item,item.cooldown);
         p.swing(hand,true);
         DiveAudio.tool(p,suit);
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new Signals.Stroke(p.getId(),suit));
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p,new Signals.Stroke(p.getId(),suit,hand));
         return true;
     }
 
-    private static boolean valid(Suit suit,BlockState s) {
+    static boolean valid(Suit suit,BlockState s) {
         if(suit==Suit.BREAKER)return s.is(HATCHES)&&s.hasProperty(BlockStateProperties.OPEN)
             && !s.getValue(BlockStateProperties.OPEN);
         Block b=s.getBlock();

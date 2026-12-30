@@ -6,6 +6,7 @@ import bellwake.Diving.Suit;
 
 final class Helmet {
     static final int W=640,H=360,PW=208,PH=76,COLS=9;
+    static final ResourceLocation DEPTH=ResourceLocation.fromNamespaceAndPath("bellwake","textures/gui/helmet/depth.png");
     final ResourceLocation frame, gauge;
     final Suit suit;
     Helmet(Suit suit){
@@ -48,5 +49,23 @@ final class Helmet {
                 g.text(tool,81,58,107,13,0xffe7f4ff);
             }
         }
+    }
+
+    int statusColor(Pressure pressure){
+        if(pressure.over())return 0xffff7154;
+        if(pressure.near())return 0xffffb13d;
+        return switch(suit){
+            case SOUNDER->0xff99ffe0;case BREAKER->0xffffd583;case LINEMAN->0xff9aefff;
+        };
+    }
+    void depth(Canvas g,Pressure pressure,boolean sealed){
+        int q=pressure.mark(),x=96,y=80;
+        int tone=statusColor(pressure);
+        g.sprite(DEPTH,x,y,128,43,(q%11)*128,(2*suit.ordinal()+q/11)*43,128,43,128*11,43*6);
+        g.text("DEPTH",x+9,y+8,30,9,0xffebdbb8);
+        g.text(pressure.meters(),x+43,y+7,77,11,tone);
+        g.text(pressure.atmosphere(),x+9,y+26,62,10,0xffdaeced);
+        String label=!sealed?"OPEN":pressure.over()?"ASCEND":pressure.near()?"LIMIT":"SAFE";
+        g.text(label,x+76,y+26,43,10,tone);
     }
 }

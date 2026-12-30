@@ -31,20 +31,22 @@ public class MeshTest {
  }
  static void testCycle(String name,HumanoidModel<?> pose) throws Exception {
   var suit=Diving.Suit.of(name);var model=SuitRenderer.read(name+"_fp");
-  var body=SuitRenderer.read(name);
-  for(var main:net.minecraft.world.entity.HumanoidArm.values()) {
-   var arm=suit.handFor(main)==net.minecraft.world.InteractionHand.MAIN_HAND?main:main.getOpposite();
-   if((arm==net.minecraft.world.entity.HumanoidArm.LEFT)!=name.equals("lineman"))throw new AssertionError("hand");
+  for(var arm:net.minecraft.world.entity.HumanoidArm.values()) {
+   var drawn=new Capture();
+   var testStack=new PoseStack();
+   SuitRenderer.firstPerson(model,Mechanism.sample(suit,-1),testStack,drawn,44,.4f,.75f,.003f,arm);
+   if(!testStack.clear()||drawn.count==0)throw new AssertionError("equip and swing");
+   var held=new Capture();
+   HeldTools.draw(testStack,held,44,arm,Mechanism.sample(suit,4));
+   if(!testStack.clear()||held.count==0)throw new AssertionError("held layer");
   }
-  var drawn=new Capture();
-  var testStack=new PoseStack();
-  SuitRenderer.firstPerson(model,Mechanism.sample(suit,-1),testStack,drawn,44,.4f,.75f,.003f);
-  if(!testStack.clear()||drawn.count==0)throw new AssertionError("equip and swing");
-  System.out.println("PASS "+name+" left and right hand preferences, swing and equip");
-  var buf=new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
-  var stroke=new Signals.Stroke(248,suit);Signals.Stroke.CODEC.encode(buf,stroke);
-  if(!stroke.equals(Signals.Stroke.CODEC.decode(buf)))throw new AssertionError("feedback packet");
-  buf.release();
+  System.out.println("PASS "+name+" left and right handheld tools, swing and equip");
+  for(var hand:net.minecraft.world.InteractionHand.values()){
+   var buf=new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+   var stroke=new Signals.Stroke(248,suit,hand);Signals.Stroke.CODEC.encode(buf,stroke);
+   if(!stroke.equals(Signals.Stroke.CODEC.decode(buf)))throw new AssertionError("feedback packet");
+   buf.release();
+  }
   Set<Integer> frames=new HashSet<>(),wornFrames=new HashSet<>();
   byte[] idle=null; int end=Mechanism.duration(suit)*2;
   for(int i=-1;i<=end;i++) {
@@ -56,15 +58,13 @@ public class MeshTest {
    if(i==end&&!Arrays.equals(idle,data))throw new AssertionError("cycle didn't reset");
    frames.add(Arrays.hashCode(data));
    if(System.getenv("CAPTURE")!=null)Files.write(Path.of("renders",name+i+".mesh"),data);
-   var worn=new SuitRenderer.Worn(body,pose,EquipmentSlot.CHEST,true,true);
-   worn.cycle=motion;
    var world=new Capture();
-   worn.renderToBuffer(stack,world,0,0,-1);
+   HeldTools.draw(stack,world,0,net.minecraft.world.entity.HumanoidArm.RIGHT,motion);
    if (!stack.clear())throw new AssertionError("unbalanced worn pose");
    wornFrames.add(Arrays.hashCode(world.finish()));
   }
   if(frames.size()<20||wornFrames.size()<10)throw new AssertionError("static model");
-  System.out.println("PASS "+name+" cycle, stroke packet and reset ("+frames.size()+" distinct first person, "+wornFrames.size()+" worn poses)");
+  System.out.println("PASS "+name+" cycle, stroke packet and reset ("+frames.size()+" distinct first person, "+wornFrames.size()+" held poses)");
  }
  public static void main(String[] args) throws Exception {
   if (Visor.trim(Diving.Suit.BREAKER,.0,false,false,false,false)>=0
@@ -90,14 +90,14 @@ public class MeshTest {
     int sum=0;
     for(var s:List.of(EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET)){
       var r=new Record();var stack=new PoseStack();
-      new SuitRenderer.Worn(mesh,pose,s,free,free).renderToBuffer(stack,r,0,0,-1);
+      new SuitRenderer.Worn(mesh,pose,s).renderToBuffer(stack,r,0,0,-1);
       if(r.count==0||!stack.clear()||(s==EquipmentSlot.HEAD&&r.lit==0))throw new AssertionError(s);
       sum+=r.count;
     }
     int total=0;
-    for(int j=0;j<mesh.size();j++)if(free||(j!=4&&j!=8))total+=mesh.get(j).size()*4;
+    for(int j=0;j<mesh.size();j++)if(j!=4&&j!=8)total+=mesh.get(j).size()*4;
     if(sum!=total)throw new AssertionError(sum+" != "+total);
-    System.out.println(name+" attachments="+free+" vertices="+sum+" OK");
+    System.out.println(name+" armor only, relaxed pose="+free+" vertices="+sum+" OK");
    }
   }
  }

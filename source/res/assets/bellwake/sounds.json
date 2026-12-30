@@ -73,5 +73,23 @@
     "sounds": [
       "bellwake:gear/oxygen_empty"
     ]
+  },
+  "sounder.land": {
+    "subtitle": "subtitles.bellwake.sounder.land",
+    "sounds": [
+      "bellwake:gear/sounder_land"
+    ]
+  },
+  "breaker.land": {
+    "subtitle": "subtitles.bellwake.breaker.land",
+    "sounds": [
+      "bellwake:gear/breaker_land"
+    ]
+  },
+  "lineman.land": {
+    "subtitle": "subtitles.bellwake.lineman.land",
+    "sounds": [
+      "bellwake:gear/lineman_land"
+    ]
   }
 }

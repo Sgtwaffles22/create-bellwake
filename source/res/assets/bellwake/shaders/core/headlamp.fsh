@@ -64,17 +64,20 @@ void main(){
     if(Count>1)gain+=lamp(Beam1,p);
     if(Count>2)gain+=lamp(Beam2,p);
     if(Count>3)gain+=lamp(Beam3,p);
-    if(max(gain.r,max(gain.g,gain.b))<0.0001)return;
-    // Lift existing material detail. Limit the effect on daylight and emissive blocks.
-    float brightness=dot(source.rgb,vec3(0.213,0.715,0.072));
-    gain=min(gain,vec3(1.65))*(1.0-smoothstep(0.20,0.72,brightness));
-    vec3 material=source.rgb*4.9+0.037;
+    float power=max(gain.r,max(gain.g,gain.b));
+    if(power<0.0001)return;
+    // Scale all three channels together. Per-channel compression turned
+    // saturated surfaces pale and hid grain and patina close to the lens.
+    float peak=max(source.r,max(source.g,source.b));
+    float headroom=max(0.0,1.0-peak/0.73);
+    float intensity=min(1.12,1.42*power/(1.0+0.70*power));
+    vec3 tint=mix(vec3(1.0),gain/power,0.36);
+    vec3 detail=source.rgb*(0.55/(0.060+peak))+vec3(0.025);
     if(Underwater!=0){
-        // The scene already includes the loss of skylight at depth. Illuminate dark
-        // surfaces independently of that loss, retaining low-end texture contrast.
-        vec3 lowLight=vec3(0.11+0.20*incidence)+14.0*source.rgb/(1.0+18.0*source.rgb);
-        material=max(material,lowLight);
+        // A small neutral floor reveals the shape of surfaces when the
+        // incoming scene is black. Fade it rapidly as real color returns.
+        float floorLight=(0.045+0.070*incidence)/(1.0+50.0*peak);
+        detail=source.rgb*(0.57/(0.045+peak))+vec3(floorLight);
     }
-    vec3 response=material*gain;
-    fragColor.rgb=source.rgb+(1.0-source.rgb)*(1.0-exp(-response));
+    fragColor.rgb=source.rgb+tint*detail*(headroom*intensity);
 }

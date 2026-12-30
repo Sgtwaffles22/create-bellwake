@@ -12,7 +12,7 @@ import bellwake.Diving.Suit;
 /** Common registration and positional sounds. No client classes on a dedicated server. */
 final class DiveAudio {
     static final DeferredRegister<SoundEvent> EVENTS=DeferredRegister.create(Registries.SOUND_EVENT,"bellwake");
-    record Set(Supplier<SoundEvent> breath,Supplier<SoundEvent> step,Supplier<SoundEvent> tool){}
+    record Set(Supplier<SoundEvent> breath,Supplier<SoundEvent> step,Supplier<SoundEvent> tool,Supplier<SoundEvent> land){}
     private static Supplier<SoundEvent> sound(String id){
         return EVENTS.register(id,SoundEvent::createVariableRangeEvent);
     }
@@ -21,20 +21,58 @@ final class DiveAudio {
     static {
         for(Suit suit:Suit.values()){
             String key=suit.name().toLowerCase(Locale.ROOT)+".";
-            SETS.put(suit,new Set(sound(key+"breath"),sound(key+"step"),sound(key+"tool")));
+            SETS.put(suit,new Set(sound(key+"breath"),sound(key+"step"),sound(key+"tool"),sound(key+"land")));
         }
     }
     static void tool(ServerPlayer p,Suit suit){
         if(!p.isSilent())p.serverLevel().playSound(null,p.getX(),p.getEyeY()-.45,p.getZ(),
                 SETS.get(suit).tool.get(),SoundSource.PLAYERS,.83f,1);
     }
+    private static final Map<ServerPlayer,Landing> LANDINGS=new WeakHashMap<>();
+    // Measure changes in feet height: vertical velocity has often been zeroed
+    // by collision resolution when the server receives the grounded update.
+    static final class Landing {
+        private Suit worn;
+        private double x,y,z,drop,speed;
+        private int cooldown,still;
+        private boolean grounded;
+        float update(Suit suit,double x,double y,double z,boolean onFloor){
+            double down=this.y-y;
+            boolean reset=worn!=suit || Math.abs(down)>1.5 || Math.hypot(x-this.x,z-this.z)>2.0;
+            boolean wasGrounded=grounded;
+            worn=suit;this.x=x;this.y=y;this.z=z;grounded=onFloor;
+            if(cooldown>0)cooldown--;
+            if(reset || wasGrounded || down<-.02 || (Math.abs(down)<.001 && ++still>5)){
+                drop=speed=0;
+                return 0;
+            }
+            if(down>.001){
+                still=0;
+                drop+=down;
+                speed=Math.max(speed,down);
+            }
+            if(!onFloor)return 0;
+            boolean impact=drop>=.28 && cooldown==0;
+            float volume=(float)Math.min(1.0,.67+speed*1.2);
+            drop=speed=0;
+            if(!impact)return 0;
+            cooldown=14;
+            return volume;
+        }
+    }
     private static final Map<ServerPlayer,Stride> WALK=new WeakHashMap<>();
     static void tick(PlayerTickEvent.Post event){
         if(!(event.getEntity() instanceof ServerPlayer p))return;
         Suit suit=p.isAlive() && !p.isSpectator() && p.isUnderWater()?Diving.suit(p):null;
         Respiration.tick(p,suit);
-        if(suit==null || !p.onGround()
-                || p.isSwimming() || p.isPassenger() || p.getAbilities().flying || p.isFallFlying()){
+        if(suit==null || p.isPassenger() || p.getAbilities().flying || p.isFallFlying()){
+            LANDINGS.remove(p);WALK.remove(p);return;
+        }
+        float impact=LANDINGS.computeIfAbsent(p,k->new Landing()).update(suit,p.getX(),p.getY(),p.getZ(),p.onGround());
+        if(impact>0 && !p.isSilent())
+            p.serverLevel().playSound(null,p.getX(),p.getY()+.14,p.getZ(),SETS.get(suit).land.get(),
+                SoundSource.PLAYERS,impact,.97f+p.getRandom().nextFloat()*.06f);
+        if(!p.onGround() || p.isSwimming()){
             WALK.remove(p);return;
         }
         var walk=WALK.computeIfAbsent(p,k->new Stride());

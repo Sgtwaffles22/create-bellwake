@@ -168,8 +168,31 @@ class HelmetArt {
    for(int i=0;i<4;i++)box(150+i*7,18-i*2,4,2+i*2,i*25<level?hot:0x304b66);stud(187,17,3);stud(190,57,2);
   }
  }
+ // 20 scale divisions, a separate over-limit face, and the three suit trims.
+ static void depth(File dest)throws Exception {
+  int w=128,h=43;
+  var sheet=new BufferedImage(w*11,h*6,2);
+  for(int s=0;s<3;s++)for(int q=0;q<=21;q++){
+   var tile=new BufferedImage(w,h,2);g=tile.createGraphics();
+   int trim=new int[]{green,copper,indigo}[s], accent=new int[]{0x72ecc9,0xffc169,0x6adfff}[s];
+   int bright=q>20?0xff5a3e:q>=18?0xffad41:accent;
+   metal(0,0,w,h,s==1?3:6,trim);
+   cut(4,4,w-8,h-9,3,tint(trim,.32));cut(5,5,w-10,h-11,3,0x07171e);
+   for(int i=0;i<20;i++){
+    int x=9+i*5+(i/5)*3;
+    int c=i<q?bright:i>=18?0x69241a:tint(accent,.25);
+    box(x,19,4,4,c);box(x,19,4,1,tint(c,1.5));
+   }
+   for(int i=0;i<2;i++)stud(4+119*i,21,1);
+   g.dispose();wear(tile);
+   g=sheet.createGraphics();g.drawImage(tile,q%11*w,(2*s+q/11)*h,null);g.dispose();
+  }
+  ImageIO.write(sheet,"png",new File(dest,"depth.png"));
+ }
  public static void main(String[] args)throws Exception {
   File dest=new File("res/assets/bellwake/textures/gui/helmet");dest.mkdirs();
+  depth(dest);
+  if(args.length>0 && args[0].equals("depth"))return;
   int suit=0;
   for(String name:new String[]{"sounder","breaker","lineman"}){
    frame(suit,new File(dest,name+".png"));

@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.chunk.storage.ChunkSerializer;
 import net.minecraft.world.level.levelgen.*;
-import net.minecraft.world.level.levelgen.presets.WorldPresets;
+
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -39,6 +39,8 @@ import bellwake.Tools;
 
 /** A local server with normal world generation, no network sockets and no players. */
 public class OceanCheck {
+    static final String PRESET = System.getProperty("belltest.preset", "minecraft:normal");
+
     public static void run() throws Exception {
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();
@@ -56,7 +58,7 @@ public class OceanCheck {
                                              rules, context.dataConfiguration());
             var options = new WorldOptions(Long.getLong("belltest.seed", 0L), true, false);
             var dimensions = context.datapackWorldgen().registryOrThrow(Registries.WORLD_PRESET)
-                .getOrThrow(WorldPresets.NORMAL).createWorldDimensions()
+                .getOrThrow(ResourceKey.create(Registries.WORLD_PRESET, ResourceLocation.parse(PRESET))).createWorldDimensions()
                 .bake(context.datapackDimensions().registryOrThrow(Registries.LEVEL_STEM));
             var data = new PrimaryLevelData(settings, options, dimensions.specialWorldProperty(), dimensions.lifecycle());
             return new WorldLoader.DataLoadOutput<>(data, dimensions.dimensionsRegistryAccess());
@@ -103,7 +105,7 @@ public class OceanCheck {
             var level = event.getServer().overworld();
             check(level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator &&
                   event.getServer().getWorldData().worldGenOptions().generateStructures(),
-                  "Natural overworld, structures enabled, seed " + level.getSeed());
+                  PRESET + " natural overworld, structures enabled, seed " + level.getSeed());
             inspect(level, "bellwake:salvage_tug", 63, Set.of("cargo", "engine_room", "bridge"));
             inspect(level, "bellwake:ocean_liner", 109, Set.of("cargo", "engine_room", "bridge", "provisions", "purser"));
             System.out.println("OCEAN TESTS PASSED");
@@ -138,17 +140,23 @@ public class OceanCheck {
         var generator = level.getChunkSource().getGenerator();
         int floor = generator.getBaseHeight(center.getX(), center.getZ(), Heightmap.Types.OCEAN_FLOOR_WG,
                                             level, level.getChunkSource().randomState());
+        // A deep-ocean carver may lower the bed after the noise column is sampled.
+        // Measure contact separately, using the final generated blocks.
         check(level.getBiome(center).is(BiomeTags.IS_OCEAN) && box.maxY() < level.getSeaLevel() &&
-              Math.abs(floor - box.minY()) <= 5, name + " below sea level on an ocean floor at " + center.toShortString()
-              + " (floor " + floor + ", wreck Y " + box.minY() + " to " + box.maxY() + ")");
+              (PRESET.startsWith("descent:") || Math.abs(floor - box.minY()) <= 5),
+              name + " below sea level in ocean at " + center.toShortString()
+              + " (original terrain " + floor + ", wreck Y " + box.minY() + " to " + box.maxY() + ")");
         List<?> echoes = Tools.scan(level, center);
         check(echoes.size() > 1 && echoes.getFirst().toString().contains("position=" + center + ", wreck=true"),
-              name + " detected by Sounder with nearby loot");
+              name + " detected by sonar with nearby loot");
         BlockPos end = box.getXSpan() > box.getZSpan() ? new BlockPos(box.minX(), center.getY(), center.getZ())
                                                        : new BlockPos(center.getX(), center.getY(), box.minZ());
         List<?> endEchoes = Tools.scan(level, end);
-        check(!endEchoes.isEmpty() && echoes.getFirst().equals(endEchoes.getFirst()),
-              name + " Sounder returns the same center from the hull end " + end.distManhattan(center) + " blocks away");
+        var scout = Check.equipped(level, "breaker", "sonar");
+        scout.moveTo(end.getX()+0.5, end.getY(), end.getZ()+0.5, 0, 0);
+        check(Tools.activate(scout) && bellwake.Oxygen.read(scout).air() == 53 &&
+              !endEchoes.isEmpty() && echoes.getFirst().equals(endEchoes.getFirst()),
+              name + " handheld sonar in Breaker finds the same center from the hull end " + end.distManhattan(center) + " blocks away");
 
         var hull = (TemplateStructurePiece) restored.getPieces().getFirst();
         // Check the generated box in its actual orientation and the other three possible headings.
@@ -176,6 +184,7 @@ public class OceanCheck {
                 plating.merge(state.getBlock(), 1, Integer::sum);
         }
         int steel = 0;
+        List<BlockPos> keel = new ArrayList<>();
         for (String finish : List.of("iron", "rusted", "ivory", "ochre", "verdigris")) {
             var id = ResourceLocation.parse("bellwake:" + finish + "_plating");
             var plate = BuiltInRegistries.BLOCK.getOptional(id).orElseThrow();
@@ -184,11 +193,26 @@ public class OceanCheck {
                 var actual = level.getBlockState(entry.pos());
                 if (!box.isInside(entry.pos()) || !actual.is(plate))
                     throw new AssertionError(name + " expected " + id + " at " + entry.pos() + ", found " + actual);
+                if (entry.pos().getY() == box.minY()) keel.add(entry.pos());
             }
             int count = plating.getOrDefault(plate, 0);
             check(count == plan.size(), name + " " + finish + " plates match rotated template at "
                   + count + "/" + plan.size() + " positions");
             steel += count;
+        }
+        checkSeabed(level, name, box, keel);
+        if (PRESET.startsWith("descent:") && box.minY() < -900 && name.equals("bellwake:ocean_liner")) {
+            // Submerge simulated players in the actual water above the ship.
+            for (String suit : List.of("sounder","breaker","lineman")) {
+                var p = new Check.PressureDiver(level, suit);
+                p.moveTo(center.getX()+.5,box.maxY()+3,center.getZ()+.5,0,0);
+                p.baseTick();p.baseTick();
+                int meters=(int)Math.floor(level.getSeaLevel()-p.getEyeY());
+                int limit=bellwake.Pressure.limit(bellwake.Diving.suit(p), level.getMinBuildHeight());
+                p.expose(20);
+                check(p.isUnderWater() && p.hits.size()==(meters>limit?1:0),
+                    suit + " tested over abyssal liner at " + meters + " m, limit " + limit + " m, pressure hits " + p.hits.size());
+            }
         }
         for (var expectedChest : hull.template().filterBlocks(hull.templatePosition(), hull.placeSettings(), Blocks.CHEST)) {
             var p = expectedChest.pos();
@@ -219,12 +243,12 @@ public class OceanCheck {
             var closed = level.getBlockState(hatch);
             check(reachable.contains(relay.above()) && reachable.contains(hatch.above()) &&
                   !closed.getValue(TrapDoorBlock.OPEN), "Vault controls reachable from ocean");
-            check(operate(level, "lineman", relay) && poweredHatch(level, hatch),
-                  "Lineman powers generated relay and opens submerged vault");
+            check(operate(level, "repair_fork", relay) && poweredHatch(level, hatch),
+                  "Handheld repair fork powers generated relay and opens submerged vault");
             checkDark(level, hull, name + " with vault relay powered");
-            check(operate(level, "lineman", relay) && level.getBlockState(hatch) == closed &&
-                  operate(level, "breaker", hatch) && level.getBlockState(hatch).getValue(TrapDoorBlock.OPEN),
-                  "Breaker can pry open the unpowered vault hatch");
+            check(operate(level, "repair_fork", relay) && level.getBlockState(hatch) == closed &&
+                  operate(level, "hydraulic_claw", hatch) && level.getBlockState(hatch).getValue(TrapDoorBlock.OPEN),
+                  "Handheld hydraulic claw pries open the unpowered vault hatch");
             reachable = waterRoutes(level, box);
             check(level.setBlockAndUpdate(hatch, closed) && !level.getBlockState(relay).getValue(Relay.LIT),
                   "Vault hatch and relay restored");
@@ -255,6 +279,48 @@ public class OceanCheck {
                 check(log, name + " recovered a readable copy of " + title);
             }
         }
+    }
+
+    static void checkSeabed(ServerLevel level, String name, BoundingBox box, List<BlockPos> keel) {
+        // Use the rotated bottom plates only. Empty corners of the bounding box and
+        // the overhanging bow should not count either for or against seabed contact.
+        boolean alongX = box.getXSpan() > box.getZSpan();
+        int length = alongX ? box.getXSpan() : box.getZSpan();
+        int[] width = new int[length], grounded = new int[length];
+        int first = length, last = -1, contacts = 0;
+        for (var p : keel) {
+            int i = alongX ? p.getX() - box.minX() : p.getZ() - box.minZ();
+            first = Math.min(first, i);
+            last = Math.max(last, i);
+            width[i]++;
+            var below = p.below();
+            var bed = level.getBlockState(below);
+            if (bed.getFluidState().isEmpty() && bed.isCollisionShapeFullBlock(level, below)) {
+                grounded[i]++;
+                contacts++;
+            }
+        }
+        int span = last - first + 1;
+        if (span < length / 2) throw new AssertionError(name + " has no continuous keel footprint");
+        int mid = 0, midContacts = 0, supported = 0, gap = 0, longest = 0;
+        for (int i = first; i <= last; i++) {
+            if (i >= first + span / 3 && i <= last - span / 3) {
+                mid += width[i];
+                midContacts += grounded[i];
+            }
+            // A single rock under one edge cannot support an entire cross-section.
+            if (width[i] > 0 && 2 * grounded[i] >= width[i]) {
+                supported++;
+                gap = 0;
+            } else {
+                longest = Math.max(longest, ++gap);
+            }
+        }
+        check(4 * contacts >= 3 * keel.size() && mid > 0 && 5 * midContacts >= 4 * mid &&
+              5 * supported >= 4 * span && longest <= (span + 7) / 8,
+              name + " actual seabed contact " + contacts + "/" + keel.size() + " plates, "
+              + midContacts + "/" + mid + " amidships, " + supported + "/" + span
+              + " cross-sections supported, longest gap " + longest + " blocks");
     }
 
     static void checkWaterline(ServerLevel level, TemplateStructurePiece hull) {
@@ -317,15 +383,15 @@ public class OceanCheck {
         check(sources.isEmpty(), stage + " emits no block light" + (sources.isEmpty() ? "" : " — " + sources));
     }
 
-    static boolean operate(ServerLevel level, String suit, BlockPos target) {
-        var diver = Check.ready(level, suit);
+    static boolean operate(ServerLevel level, String tool, BlockPos target) {
+        var diver = Check.equipped(level, "breaker", tool);
         diver.moveTo(target.getX()+0.5, target.getY()+1.0, target.getZ()+0.5, 0, 90);
         boolean ok = Tools.activate(diver);
         if (!ok) {
             var eye = diver.getEyePosition();
             var hit = level.clip(new ClipContext(eye, eye.add(diver.getLookAngle().scale(4)),
                 ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, diver));
-            throw new AssertionError(suit+" could not operate "+level.getBlockState(target)+" at "+target+
+            throw new AssertionError(tool+" could not operate "+level.getBlockState(target)+" at "+target+
                 ", ray hit "+level.getBlockState(hit.getBlockPos())+" at "+hit.getBlockPos());
         }
         return true;
