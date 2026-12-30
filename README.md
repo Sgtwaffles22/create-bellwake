@@ -2,7 +2,7 @@
 
 # Create: Bellwake
 
-[Local 1.8.0 prototype · Dredgeback and Pneumatic Drill](docs/guide.md#dredgeback-and-pneumatic-drill)
+[Local 1.7.1 build · Dredgeback and Pneumatic Drill](docs/guide.md#dredgeback-and-pneumatic-drill)
 
 **[1.7.0 · Industrial Diving](https://github.com/Sgtwaffles22/bellwake/releases/tag/v1.7.0)**
 
@@ -69,8 +69,8 @@ Follow the lower row of portholes on the port side below the bridge. A short cha
 | Suit | Standard depth | Deep worlds | Underwater movement |
 |---|---:|---:|---|
 | Sounder | 105 m | 600 m | Fastest swimmer |
-| Lineman | 115 m | 1,200 m | Holds depth when you stop swimming |
-| Breaker | 125 m | 1,800 m | Settles to the bottom for salvage work |
+| Lineman | 115 m | 1,200 m | Agile swimmer with depth hold |
+| Breaker | 125 m | 1,800 m | Weighted for rapid descent and seabed salvage |
 
 **Without a complete matching suit, the limit is 100 m in every world.** Mixed armor, a missing piece and Water Breathing give no extra pressure protection. In Survival and Adventure an amber warning appears at 90 m. At 101 m it turns red. Stay beyond the limit for 20 consecutive ticks and you take damage. Creative and Spectator are exempt.
 

@@ -111,7 +111,8 @@ public final class Dredgeback extends PathfinderMob {
         goalSelector.addGoal(1,new MeleeAttackGoal(this,1.12,true){
             @Override protected int getAttackInterval(){return 32;}
         });
-        goalSelector.addGoal(3,new RandomStrollGoal(this,.72,38){
+        // Keep patrolling after the vanilla idle timer passes 100 ticks.
+        goalSelector.addGoal(3,new RandomStrollGoal(this,.72,38,false){
             @Override protected Vec3 getPosition(){
                 var level=mob.level();
                 var pos=mob.blockPosition();

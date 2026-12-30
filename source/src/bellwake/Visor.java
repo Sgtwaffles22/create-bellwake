@@ -54,12 +54,18 @@ public final class Visor {
     }
     // Apply only to the local player, like vanilla swimming input. Do not cancel external impulses.
     static double trim(Suit s,double y,boolean up,boolean down,boolean swim,boolean grounded){
-        if(Math.abs(y)>.32)return y;
-        if(up && !down)return Math.min(.32,y+(s==Suit.BREAKER?.012:.019));
-        if(down && !up)return Math.max(-.32,y-.028);
-        if(swim || grounded)return y;
-        if(s==Suit.BREAKER && y<=.02)return Math.max(-.32,y-.032);
-        if(s==Suit.LINEMAN && Math.abs(y)<.08)return 0;
+        // Keep launch velocity and other large impulses intact. Jump also brakes a weighted dive.
+        if(y>.42 || y<-.72)return y;
+        if(s==Suit.BREAKER){
+            if(up)return y<0?Math.min(0,y+.16):Math.min(.32,y+.012);
+            if(grounded)return y;
+            // The weight still acts during a level sprint-swim, including while looking up.
+            return Math.max(-.72,y-(down?.20:.16));
+        }
+        double limit=s==Suit.SOUNDER?.42:.38;
+        if(up && !down)return y>=limit?y:Math.min(limit,y+.041);
+        if(down && !up)return y<=-limit?y:Math.max(-limit,y-.055);
+        if(!swim && !grounded && s==Suit.LINEMAN && Math.abs(y)<.08)return 0;
         return y;
     }
     private record Surface(GuiGraphics g,Font font) implements Helmet.Canvas {

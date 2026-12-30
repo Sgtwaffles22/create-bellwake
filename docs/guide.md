@@ -1,10 +1,10 @@
-# Create: Bellwake 1.8.0-prototype.1 · Dredgeback prototype
+# Create: Bellwake 1.7.1 · Dredgeback and weighted diving
 
 Minecraft Java 1.21.1 · NeoForge 21.1.269 · Create 6.0.10 · Java 21
 
 ## Dredgeback and Pneumatic Drill
 
-Use a separate test world or a backup. This local prototype adds a 4.5-block-tall seabed diver. Look for the **Dredgeback Spawn Egg** and **Pneumatic Drill** near the end of the Create: Bellwake tab.
+Use a separate test world or a backup. This local build adds a 4.5-block-tall seabed diver. Look for the **Dredgeback Spawn Egg** and **Pneumatic Drill** near the end of the Create: Bellwake tab.
 
 1. Use the egg on a flat, open ocean floor with five blocks of water above it. You can also stand on the bottom and run `/summon bellwake:dredgeback ~ ~ ~`, then move clear.
 2. Equip a complete matching suit and keep a filled Create backtank in your inventory. Take the drill or run `/give @s bellwake:pneumatic_drill`. Switch to Survival on Easy or harder.
@@ -75,7 +75,7 @@ The installation is permanent. A second pair cannot be installed. The Deployer b
 
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.8.0-prototype.1.jar**. Keep just one Bellwake JAR. Install 1.8.0-prototype.1 and Create on both client and server. Existing Bellwake armor retains its item IDs.
+1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-1.7.1.jar**. Keep just one Bellwake JAR. Install 1.7.1 and Create on both client and server. Existing Bellwake armor retains its item IDs.
 2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Create: Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
 3. In Creative, take a fully charged copper or netherite backtank from the **Create: Bellwake** tab. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. The smaller frame puts depth beside oxygen and the lamp switch beneath depth. The display shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
@@ -154,7 +154,7 @@ Charge a Create Copper or Netherite Backtank by placing it on dry ground and pow
 1. Place the empty module on dry ground. Drive the top shaft until full. Right-click with an empty hand to pick it up. The **Create: Bellwake** Creative tab supplies a charged one.
 2. Carry it loose like a backtank. With a sealed suit underwater, press **K** to launch. Rebind the key in Controls under **Create: Bellwake**. In Survival it also launches when the last connected breathing tank runs dry. Removing a tank does not trigger it.
 3. Keep an open water column above you. A ceiling blocks launch and preserves the charge. Move clear and press K again for a manual attempt. An automatic attempt retries while the empty tank stays connected. At the first open air, the pack gives you a final upward kick. You burst out of open water and fall back under normal gravity. If an air pocket has less than four blocks of clearance above your standing body, the pack stops at the waterline. Pressure damage still applies beyond the suit rating.
-4. Other players can see the orange cylinders and bubble trail during ascent. The module stays in your inventory after the launch. Refill it to full before the next dive.
+4. Other players can see the orange cylinders and bubble trail during ascent. The pack follows the diver’s local lighting. Its thrust overrides Breaker’s ballast. The module stays in your inventory after launch. Refill it to full before the next dive.
 
 A latch snaps and compressed air fills the pack on both manual and automatic launches. The rush of water follows you until the lift ends, and a splash signals that you reached the waterline. Nearby players can hear all three sounds. An interrupted ascent stops the jet sound without a splash. Adjust **Music & Sounds → Players** or enable **Show Subtitles**.
 
@@ -181,8 +181,8 @@ In new terrain, vanilla kelp and seagrass stop generating deeper than 100 m. Roo
 | Suit | Standard depth | Deep worlds | Underwater movement |
 |---|---:|---:|---|
 | Sounder | 105 m | 600 m | Fastest swimmer |
-| Lineman | 115 m | 1,200 m | Holds depth when you stop swimming |
-| Breaker | 125 m | 1,800 m | Settles to the bottom for salvage work |
+| Lineman | 115 m | 1,200 m | Agile swimmer with depth hold |
+| Breaker | 125 m | 1,800 m | Weighted for rapid descent and seabed salvage |
 
 **Without a complete matching suit, the limit is 100 m in every world.** Mixed armor, a missing piece and Water Breathing give no extra pressure protection. In Survival and Adventure an amber warning appears at 90 m. At 101 m it turns red. Stay beyond the limit for 20 consecutive ticks and you take damage. Creative and Spectator are exempt.
 
@@ -404,9 +404,9 @@ Use the usual swim and sprint controls. Hold Jump to rise and Sneak to descend. 
 
 | Suit | Swim | Submerged mining | Other effects |
 |---|---:|---:|---|
-| Sounder | +72% | +0.35 | Fast transit |
-| Breaker | +8% | +0.80 | +0.80 knockback resistance. Release Jump and stop sprint-swimming to settle to the bottom. |
-| Lineman | +35% | +0.55 | Release vertical controls and stop sprint-swimming to hold depth once your speed settles. |
+| Sounder (green) | +90% | +0.35 | Fastest swim speed and quick changes of depth. |
+| Breaker (orange) | +8% | +0.80 | +0.80 knockback resistance. Release Jump to drop quickly even during a sprint-swim. Sneak speeds up the dive. Hold Jump to brake and rise. |
+| Lineman (blue) | +75% | +0.55 | Release vertical controls and stop sprint-swimming to hold depth once your speed settles. |
 
 ## Using the tools
 

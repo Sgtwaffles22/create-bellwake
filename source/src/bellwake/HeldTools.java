@@ -54,17 +54,14 @@ public final class HeldTools {
                 float yaw, float pitch) {
             if (player.isSpectator()) return;
             if(Signals.lifting(player) && !player.isInvisible()){
-                // Back-mounted rescue pack. The outer red cylinders and reflective
-                // bands stay legible below the reach of ambient skylight.
+                // Sample the same packed block and sky light as the suit on every frame.
                 matrices.pushPose();
                 getParentModel().body.translateAndRotate(matrices);
                 matrices.translate(0,.315,.725);
                 matrices.mulPose(com.mojang.math.Axis.XP.rotationDegrees(180));
-                float pulse=.5f+.5f*(float)Math.sin(age*.65f);
                 matrices.scale(1.14f,1.05f,1.04f);
-                int beacon=net.minecraft.client.renderer.LightTexture.pack(11+(int)(pulse*4),15);
                 net.minecraft.client.Minecraft.getInstance().getItemRenderer().renderStatic(
-                    Bellwake.ASCENT.toStack(),net.minecraft.world.item.ItemDisplayContext.FIXED,beacon,
+                    Bellwake.ASCENT.toStack(),net.minecraft.world.item.ItemDisplayContext.FIXED,light,
                     OverlayTexture.NO_OVERLAY,matrices,buffers,player.level(),player.getId());
                 matrices.popPose();
             }
