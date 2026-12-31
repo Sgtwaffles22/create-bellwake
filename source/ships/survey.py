@@ -1,5 +1,5 @@
 """Petrel • 71-block oceanographic submarine with a split port hull."""
-from math import sqrt
+import lines
 from yard import (IRON, RUST, GOLD, WHITE, GREEN, DARK, SEA, BAR, GLASS, BRASS, W,
                   GRATE, SIDES, locker, coral)
 
@@ -7,19 +7,15 @@ from yard import (IRON, RUST, GOLD, WHITE, GREEN, DARK, SEA, BAR, GLASS, BRASS, 
 def build(s):
     b,f=s.set,s.fill
     # Rounded pressure vessel narrowing to a single screw.
-    def radius(z):
-        return 5.7*sqrt(max(0,1-max(0,(10-z)/11,(z-46)/21)**2))
     def width(y,z):
-        rad=radius(z)
-        if z<0 or z>66 or abs(y-5)>rad:return -1
-        return int(sqrt(rad*rad-(y-5)**2))
+        return lines.width('survey',y,z)
     for z in range(67):
         for y in range(11):
             w=width(y,z)
             inside=min(w-1,width(y-1,z),width(y+1,z),width(y,z-1),width(y,z+1))
-            if z < 5 or inside < w-1: inside -= 1
+            if not lines.straight('survey',y,z) or inside < w-1: inside -= 1
             for x in range(-w,w+1):
-                if abs(x)>inside or y<4:
+                if abs(x)>inside or y<4 or lines.section('survey',y,z)[abs(x)]:
                     t=IRON if y<5 else GOLD
                     if y==5:t=WHITE
                     if y==6:t=DARK
@@ -28,11 +24,11 @@ def build(s):
                 elif y==4:t='polished_deepslate' if z%5 else GRATE
                 else:t=W
                 b(x,y,z,t)
-        if 6<z<56 and z%5==1:
+        if 6<z<56 and z%5==1 and lines.straight('survey',7,z):
             for side in SIDES:
                 x=width(7,z)*side
-                b(x,7,z,'cyan_stained_glass')
-                b(x,8,z,WHITE)
+                b(x,6,z,'cyan_stained_glass')
+                b(x,7,z,WHITE)
     # Survey planes, a ventral rudder and a battered bronze propeller.
     for side in SIDES:
         for dz in range(5):
@@ -41,6 +37,7 @@ def build(s):
                 b(side*x,5,59+dz,GREEN if dz!=0 else WHITE)
     for z in range(57,66):
         for y in range(2,11):
+            if y==10 and z<63:continue
             if abs(y-5)<=(z-55)*.75:b(0,y,z,IRON if y<9 else GOLD)
     f(0,5,65,0,5,70,IRON)
     for i,j in [(1,0),(-1,0),(0,1),(0,-1)]:
@@ -90,8 +87,9 @@ def build(s):
     f(-6,5,38,-2,7,42,W)
     f(-5,8,39,-3,8,41,W)
     f(-2,8,52,0,10,54,W)
-    for x,z in ((-3,38),(-4,41),(-2,40),(2,29),(-1,17),(1,47),(-1,13)):
-        coral(s,x,5 if 38<=z<=41 else 11,z)
+    # Only patch damaged pressure plates. The crown has no coral sockets.
+    for x,z in ((-3,38),(-4,41),(-2,40)):
+        coral(s,x,5,z)
     # The specimen hatch sits above the keel. Its chest is reachable through the seal.
     locker(s,0,4,20,'cargo')
     s.chest(2,5,24,'listening_post','west')

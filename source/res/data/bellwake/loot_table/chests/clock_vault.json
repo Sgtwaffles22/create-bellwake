@@ -1,0 +1,47 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": "Harbor Ledger",
+                  "author": "A. Finch, harbor master",
+                  "pages": [
+                    "{\"text\": \"06:21  East drive engaged. The orchard tank took its first bucket. Eli left the gallery hatch open and we passed the children down to him one by one.\"}",
+                    "{\"text\": \"06:28  Three lights in the flats. Three bells from the platform. I rang back once to say the south passage was clear.\"}",
+                    "{\"text\": \"Last departure\\n\\nPassengers aboard: 47\\nCrew aboard: 6\\nLeft on watch: 1\\n\\nTake my clock. Swim south past the broken tube. Wait until you clear the arch to ascend.\"}"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "create:cuckoo_clock",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_name": "{\"text\": \"Brass Harbor Clock\", \"italic\": false, \"color\": \"gold\"}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

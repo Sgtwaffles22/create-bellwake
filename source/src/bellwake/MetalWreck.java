@@ -44,6 +44,11 @@ public final class MetalWreck extends Structure {
     private static final Supplier<StructurePieceType> HULL =
         PIECES.register("hull", () -> (StructurePieceType.StructureTemplateType) Hull::new);
 
+    static final Supplier<StructureType<SunkenCity>> CITY =
+        TYPES.register("city", () -> () -> SunkenCity.CODEC);
+    static final Supplier<StructurePieceType> BASIN =
+        PIECES.register("city_basin", () -> SunkenCity.Basin::new);
+
     static void register(IEventBus bus) {
         TYPES.register(bus);
         PIECES.register(bus);
@@ -100,7 +105,7 @@ public final class MetalWreck extends Structure {
 
     // Query the seeded placement grids, not chunks. Reading neighboring chunks here
     // could recursively trigger generation. Account for each rotated hull's footprint.
-    private static boolean nearSeaStructure(GenerationContext ctx, Vec3i span) {
+    static boolean nearSeaStructure(GenerationContext ctx, Vec3i span) {
         var sets = ctx.registryAccess().registryOrThrow(Registries.STRUCTURE_SET);
         for (var key : List.of(BuiltinStructureSets.SHIPWRECKS, BuiltinStructureSets.OCEAN_RUINS,
                 BuiltinStructureSets.OCEAN_MONUMENTS, BuiltinStructureSets.RUINED_PORTALS)) {
@@ -109,12 +114,17 @@ public final class MetalWreck extends Structure {
             // A ruin can have satellite buildings. Other sites fit inside a two-chunk margin.
             int pad = key.equals(BuiltinStructureSets.OCEAN_RUINS) ? 3 : 2;
             int dx = pad + (span.getX()/2 + 8) / 16, dz = pad + (span.getZ()/2 + 8) / 16;
-            int cx = ctx.chunkPos().x, cz = ctx.chunkPos().z, step = grid.spacing();
-            for (int x = Math.floorDiv(cx-dx, step) * step; x <= cx+dx; x += step) {
-                for (int z = Math.floorDiv(cz-dz, step) * step; z <= cz+dz; z += step) {
-                    var candidate = grid.getPotentialStructureChunk(ctx.seed(), x, z);
-                    if (Math.abs(candidate.x - cx) <= dx && Math.abs(candidate.z - cz) <= dz) return true;
-                }
+            if (nearGrid(ctx, grid, dx, dz)) return true;
+        }
+        return false;
+    }
+
+    static boolean nearGrid(GenerationContext ctx, RandomSpreadStructurePlacement grid, int dx, int dz) {
+        int cx = ctx.chunkPos().x, cz = ctx.chunkPos().z, step = grid.spacing();
+        for (int x = Math.floorDiv(cx-dx, step) * step; x <= cx+dx; x += step) {
+            for (int z = Math.floorDiv(cz-dz, step) * step; z <= cz+dz; z += step) {
+                var candidate = grid.getPotentialStructureChunk(ctx.seed(), x, z);
+                if (Math.abs(candidate.x - cx) <= dx && Math.abs(candidate.z - cz) <= dz) return true;
             }
         }
         return false;

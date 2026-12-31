@@ -1,4 +1,4 @@
-"""Spindle • an 89-block cable ship with twin drums and a bent stern gantry."""
+"""Spindle • an 89-block cable ship with twin drums and a inclined stern gantry."""
 from yard import (hull,room,stack,locker,boilers,coral,IRON,RUST,WHITE,GOLD,GREEN,
                   BRASS,BAR,GRATE,GLASS,SEA,WOOD,TEAK,DARK,W,SIDES)
 
@@ -28,42 +28,6 @@ def build(s):
         f(x,9,6,x,9,14,'chain[axis=z]')
         f(x,9,11,x,10,11,IRON)
         b(x,11,11,'chiseled_copper')
-    # Twin flanged storage drums. Broken cheek on the aft drum.
-    for zc in (51,66):
-        for x in range(-6,7):
-            for y in range(-5,6):
-                for z in range(-5,6):
-                    d=y*y+z*z
-                    if d>30: continue
-                    if abs(x)==5:
-                        if zc==66 and x<0 and y>1 and z>=1: continue
-                        if d<19 and min(abs(y),abs(z)) and abs(y)!=abs(z): continue
-                        t=GOLD if d>=19 else RUST
-                    elif abs(x)==6:
-                        if d>2:continue
-                        t=BRASS
-                    else:
-                        if d>13:continue
-                        t=IRON if x%3==0 else DARK
-                    b(x,14+y,zc+z,t)
-        for k in SIDES:
-            f(6*k,9,zc,6*k,14,zc,IRON)
-            f(6*k,9,zc-2,6*k,9,zc+2,GOLD)
-            b(7*k,14,zc,'chiseled_copper')
-    # Inclined A-frame. Cables run over the roller and hang down the transom.
-    for side in SIDES:
-        for h in range(14):
-            x=side*(6-h//5)
-            z=76+h//2
-            f(x,9+h,z-1,x,9+h,z+1,GOLD if h%5 else IRON)
-            b(x-side,9+h,z,GOLD)
-            b(x+side,9+h,z,'chain')
-        f(2*side,10,82,2*side,20,82,'chain')
-        f(2*side,10,76,2*side,10,82,'chain[axis=z]')
-    f(-5,21,81,5,22,83,GOLD)
-    f(-4,21,82,4,21,82,DARK)
-    f(-1,20,82,1,21,82,IRON)
-    f(-2,9,77,2,10,78,SEA)
     # Engine room, ceramic insulators and a cable sorting floor.
     boilers(s,29,14,4)
     for z in (14,26,44,59,74):
@@ -89,3 +53,56 @@ def build(s):
     s.chest(3,14,25,'cable_office','north')
     s.chest(-2,3,35,'engine_room','east')
     s.chest(3,3,69,'provisions','west')
+
+
+def machinery(s):
+    """Spindle's reels and stern fairlead. All dimensions are deck coordinates."""
+    from profiles import Panel
+    from hybrid import spoke_cell, outward
+    from sections import place
+    # Remove the former coral footings on this section of the working deck.
+    for x,z in ((6,46),(6,57),(-7,63),(-5,75),(3,79)):
+        if s.get(x,9,z)==GREEN:s.set(x,9,z,W)
+    for center in (51,66):
+        # The flanges on older saves use these same spoke profiles.
+        for side in SIDES:
+            for dz in range(-5,6):
+                for dy in range(-5,6):
+                    part=spoke_cell(False,side*dz,dy)
+                    place(s,(5*side,14+dy,center+dz),part,outward(side))
+            support=Panel()
+            for dz in SIDES:
+                support.beam('verdigris',(center+.5+dz*2,9.4),(center+.5,14.5),.63,.25,.75)
+            support.beam('iron',(center-2,9.4),(center+3,9.4),.8,.08,.92)
+            support.disk('iron',center+.5,14.5,.99,0,.8)
+            support.disk('brass',center+.5,14.5,.7,.8,.9)
+            support.disk('ochre',center+.5,14.5,.41,.9,1)
+            support.install(s,'winch',lambda z,y:(6*side,y,z),side)
+        for x in range(-4,5):
+            drum=Panel()
+            drum.disk('iron' if x%3==0 else 'black',center+.5,14.5,3.88,0,1,32)
+            if center==66 and abs(x)==2:
+                drum.beam('black',(65.5,18.25),(82.5,22.47),.20,.4,.6)
+                drum.disk('iron',82.5,21.5,.99,0,1)
+                drum.beam('black',(83.46,21.5),(83.46,10),.2,.4,.6)
+                s.set(x,9,83,GREEN)
+            drum.install(s,'winch',lambda z,y:(x,y,z),1)
+    # Twin raked legs on flush deck shoes. Continuous steel roller
+    # between the bearings, with collars to retain both cable runs.
+    for side in SIDES:
+        leg=Panel()
+        for z in (75.5,79.5):
+            leg.beam('ochre',(z,9.5),(82.5,21.5),.73,.14 if z<76 else .2,.86 if z<76 else .8)
+        leg.beam('iron',(74.5,9.5),(80.5,9.5),1,.05,.95)
+        for h in (3,6,9):
+            leg.beam('iron',(75.5+7*h/12,9.5+h),(79.5+3*h/12,9.5+h),.4,.3,.7)
+        leg.disk('ochre',82.5,21.5,1.45,0,.92)
+        leg.disk('iron',82.5,21.5,.95,.92,.98)
+        leg.disk('brass',82.5,21.5,.47,.98,1)
+        leg.install(s,'winch',lambda z,y:(side*5,y,z),side)
+    for x in range(-4,5):
+        if abs(x)==2:continue
+        roller=Panel()
+        collar=abs(x) in (1,3)
+        roller.disk('ochre' if collar else 'iron',82.5,21.5,1.22 if collar else .99,0,1)
+        roller.install(s,'winch',lambda z,y:(x,y,z),1)

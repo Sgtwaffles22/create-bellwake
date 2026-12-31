@@ -21,7 +21,7 @@ public final class Diving {
     private static final EquipmentSlot[] REST = {EquipmentSlot.HEAD,EquipmentSlot.LEGS,EquipmentSlot.FEET};
     private static final ResourceLocation BONUS=Bellwake.id("dive");
     public enum Suit {
-        SOUNDER(.72,.35), BREAKER(.08,.80), LINEMAN(.35,.55);
+        SOUNDER(.90,.35), BREAKER(.08,.80), LINEMAN(.75,.55);
         final double swim,mining;
         Suit(double swim,double mining) {
             this.swim=swim;this.mining=mining;

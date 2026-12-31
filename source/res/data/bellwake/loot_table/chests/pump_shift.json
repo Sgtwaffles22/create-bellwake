@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [{
+        "type": "minecraft:item", "name": "minecraft:written_book",
+        "functions": [{
+          "function": "minecraft:set_components",
+          "components": {
+            "minecraft:written_book_content": {
+              "title": "Last Shift", "author": "Iona, east pumps",
+              "pages": [
+                "{\"text\":\"06:10\\nThe gauge jumped when the southern glass went. I pulled the red handle. Two knocks came back along the pipe. Someone was still at the station.\"}",
+                "{\"text\":\"06:17\\nI left the service hatch on the fork circuit. The brass line runs west between the flywheels. Follow it to the clock. If you find Eli, tell him the white petals made it through.\"}"
+              ]
+            }
+          }
+        }]
+      }]
+    },
+    {"rolls": 3, "entries": [
+      {"type": "minecraft:item", "name": "create:copper_sheet"},
+      {"type": "minecraft:item", "name": "minecraft:iron_ingot"},
+      {"type": "minecraft:item", "name": "minecraft:chain"}
+    ]}
+  ]
+}

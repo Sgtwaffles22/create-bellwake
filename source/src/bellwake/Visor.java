@@ -19,7 +19,7 @@ import bellwake.Diving.Suit;
 
 @EventBusSubscriber(modid="bellwake",value=Dist.CLIENT)
 public final class Visor {
-    private static KeyMapping KEY,LAMP,RESCUE;
+    private static KeyMapping KEY,LAMP,RESCUE,RADAR;
     private static final ResourceLocation ON=ResourceLocation.fromNamespaceAndPath("bellwake","textures/gui/helmet/lamp_on.png");
     private static final ResourceLocation OFF=ResourceLocation.fromNamespaceAndPath("bellwake","textures/gui/helmet/lamp_off.png");
     @SubscribeEvent public static void keys(RegisterKeyMappingsEvent e){
@@ -29,11 +29,15 @@ public final class Visor {
         e.register(LAMP);
         RESCUE=new KeyMapping("key.bellwake.rescue",GLFW.GLFW_KEY_K,"key.categories.bellwake");
         e.register(RESCUE);
+        RADAR=new KeyMapping("key.bellwake.radar",GLFW.GLFW_KEY_I,"key.categories.bellwake");
+        e.register(RADAR);
     }
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
         Minecraft mc=Minecraft.getInstance();
         LocalPlayer p=mc.player;
         if(KEY==null || LAMP==null || RESCUE==null)return;
+        RadarDisplay.tick(p);
+        while(RADAR.consumeClick())RadarScreen.open();
         boolean press=false,light=false,rescue=false;
         while(RESCUE.consumeClick())rescue=true;
         while(LAMP.consumeClick())light=true;
@@ -54,15 +58,21 @@ public final class Visor {
     }
     // Apply only to the local player, like vanilla swimming input. Do not cancel external impulses.
     static double trim(Suit s,double y,boolean up,boolean down,boolean swim,boolean grounded){
-        if(Math.abs(y)>.32)return y;
-        if(up && !down)return Math.min(.32,y+(s==Suit.BREAKER?.012:.019));
-        if(down && !up)return Math.max(-.32,y-.028);
-        if(swim || grounded)return y;
-        if(s==Suit.BREAKER && y<=.02)return Math.max(-.32,y-.032);
-        if(s==Suit.LINEMAN && Math.abs(y)<.08)return 0;
+        // Keep launch velocity and other large impulses intact. Jump also brakes a weighted dive.
+        if(y>.42 || y<-.72)return y;
+        if(s==Suit.BREAKER){
+            if(up)return y<0?Math.min(0,y+.16):Math.min(.32,y+.012);
+            if(grounded)return y;
+            // The weight still acts during a level sprint-swim, including while looking up.
+            return Math.max(-.72,y-(down?.20:.16));
+        }
+        double limit=s==Suit.SOUNDER?.42:.38;
+        if(up && !down)return y>=limit?y:Math.min(limit,y+.041);
+        if(down && !up)return y<=-limit?y:Math.max(-limit,y-.055);
+        if(!swim && !grounded && s==Suit.LINEMAN && Math.abs(y)<.08)return 0;
         return y;
     }
-    private record Surface(GuiGraphics g,Font font) implements Helmet.Canvas {
+    record Surface(GuiGraphics g,Font font) implements Helmet.Canvas {
         public void sprite(ResourceLocation sheet,int x,int y,int w,int h,int u,int v,int sw,int sh,int tw,int th){
             g.blit(sheet,x,y,w,h,(float)u,(float)v,sw,sh,tw,th);
         }
@@ -111,6 +121,8 @@ public final class Visor {
         String name=switch(suit){case SOUNDER->"SOUNDER";case BREAKER->"BREAKER";case LINEMAN->"LINEMAN";};
         String state;
         if(!oxygen.sealed())state="Match armor";
+        else if(p.getMainHandItem().getItem() instanceof PneumaticDrill)
+            state=!PneumaticDrill.submerged(p)?"Submerge drill":air==0&&!creative?"Low air":creative?"Drill":"Drill  -1s";
         else if(!(p.getItemInHand(Tools.hand(p)).getItem() instanceof DiveTool tool))state="Hold a tool";
         else {
             float cd=p.getCooldowns().getCooldownPercent(tool,0);
@@ -132,6 +144,7 @@ public final class Visor {
                 design.draw(surface,width,height,oxygen,state);
                 design.depth(surface,pressure,oxygen.sealed());
                 if(leaking)VisorLeak.warning(surface);
+                if(oxygen.sealed())RadarDisplay.draw(g.pose(),surface,p,height,event.getPartialTick().getGameTimeDeltaPartialTick(false));
                 boolean lit=Headlamps.lit(p);
                 surface.sprite(lit?ON:OFF,Helmet.LAMP_X,Helmet.LAMP_Y,62,26,0,0,62,26,62,26);
                 String key=LAMP.getTranslatedKeyMessage().getString();

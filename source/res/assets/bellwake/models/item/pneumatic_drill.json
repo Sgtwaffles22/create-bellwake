@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "bellwake:item/pneumatic_drill"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "bellwake:player": 1
+      },
+      "model": "bellwake:item/pneumatic_drill_player"
+    }
+  ]
+}

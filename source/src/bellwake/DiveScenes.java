@@ -149,7 +149,7 @@ final class DiveScenes {
         } else {
             w.note(surface,"Seal the suit with four matching pieces. Mixed armor leaves you with a 100 m limit.",100);
             s.idle(103);
-            w.note(new BlockPos(5,5,3),"Depth measures how far your eyes are below sea level. Watch the limit on your visor.",100);
+            w.note(new BlockPos(5,5,3),"Depth follows the water surface above your eyes. A flooded wreck open to the ocean keeps ocean pressure.",100);
             s.idle(102);
         }
         int duration=escape?16:70;

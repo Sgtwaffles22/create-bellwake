@@ -1,0 +1,17 @@
+Create: Bellwake 1.7.1-beta.11
+Minecraft 1.21.1, NeoForge 21.1.269, Create 6.0.10, Java 21
+
+Disposable servers generated the same sunken city in the Large Oceans preset with Terra Profunda 4.1.3. The north bank survey covered 1,943 columns at the city centered on X 3784, Y −1028, Z 3752.
+
+                                     Beta 10      Beta 11
+Columns with elevated stone or tuff       720            0
+Elevated stone or tuff blocks           2,153            0
+Sand columns at the original bed        1,943        1,943
+Ice blocks in the survey               12,228       12,228
+
+Ice position and state checksums matched. The seabed state checksums also matched.
+In both the Large Oceans and standard ocean Beta 11 tests, the city start survived serialization. All 64 tiles passed template checks across 124,807 block positions, allowing water replaced by aquatic vegetation or glow lichen. All 50 signs retained text. The district and vault probes completed.
+
+The standard world also passed deliberate tests for a supported 16-block fill, a 17-block drop, detached rock, normal slopes, flat sand, packed and blue ice, a chest, bedrock and an enclosed lava pocket. The first synthetic test exposed the lava to water. The rerun enclosed it in stone and verified all protected blocks before and after placement.
+
+Only the two SunkenCity classes and version metadata changed in the JAR relative to the Beta 10 district build. Tests used temporary worlds. Existing chunks are not repaired by this version.

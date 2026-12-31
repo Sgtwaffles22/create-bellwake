@@ -238,6 +238,61 @@ final class WorkshopScenes {
             :"Move the frame to a Depot to begin the Emergency Ascent Module.");
     }
 
+    // Facing north, the left column has the highest world X. Missing corners need no crafter.
+    enum ToolPlan {
+        DRILL("pneumatic_drill","Building a Pneumatic Drill",
+            "Set a Mechanical Drill between two Brass Sheets.",
+            "Put a Reinforced Plate below the drill and a Shaft on its right.",
+            "create:brass_sheet","create:mechanical_drill",null,"reinforced_plate","create:shaft"),
+        SONAR("sonar","Building a Handheld Sonar",
+            "Set a Compass between two Brass Ingots.",
+            "Place Prismarine Crystals below the compass and a Shaft on their right.",
+            "create:brass_ingot","minecraft:compass",null,"minecraft:prismarine_crystals","create:shaft"),
+        CLAW("hydraulic_claw","Building a Hydraulic Claw",
+            "Set a Piston between two Iron Ingots.",
+            "Place a Shaft below the piston with an Andesite Alloy on either side.",
+            "minecraft:iron_ingot","minecraft:piston","create:andesite_alloy","create:shaft","create:andesite_alloy"),
+        FORK("repair_fork","Building a Repair Fork",
+            "Set an Electron Tube between two Copper Sheets.",
+            "Place the Shaft directly under the tube. Leave both bottom corners open.",
+            "create:copper_sheet","create:electron_tube",null,"create:shaft",null);
+
+        final String id,title,upper,lower,side,head,left,center,right;
+        ToolPlan(String id,String title,String upper,String lower,String side,String head,String left,String center,String right){
+            this.id=id;this.title=title;this.upper=upper;this.lower=lower;
+            this.side=side;this.head=head;this.left=left;this.center=center;this.right=right;
+        }
+    }
+
+    static void machine(SceneBuilder b,SceneBuildingUtil u,ToolPlan tool){
+        var w=new WorkshopScenes(b,u,5,"mechanical_"+tool.id,tool.title);
+        var s=w.scene;
+        var end=BASE.above();
+        w.reveal(1,3);
+        w.drive();
+        for(int x=1;x<=3;x++)for(int y=2;y<=3;y++)
+            if((x+y)%2==0)s.world().setKineticSpeed(u.select().position(x,y,2),-64);
+        s.world().setCraftingResult(end,stack(tool.id));
+        w.note(end.above(),"Power the Mechanical Crafters from the side. Point each outer crafter toward the middle.",102);
+        s.idle(106);
+        w.note(end,"Aim both middle arrows down. Put a Depot below the bottom crafter to catch the tool.",96);
+        s.idle(100);
+        w.note(end.above(),tool.upper,85);
+        w.load(3,3,tool.side);
+        w.load(2,3,tool.head);
+        w.load(1,3,tool.side);
+        s.idle(24);
+        w.note(end,tool.lower,95);
+        if(tool.left!=null)w.load(3,2,tool.left);
+        if(tool.right!=null)w.load(1,2,tool.right);
+        s.idle(48);
+        w.load(2,2,tool.center);
+        s.world().modifyBlockEntity(end,MechanicalCrafterBlockEntity.class,be->be.checkCompletedRecipe(true));
+        s.idle(88);
+        w.depot(BASE,stack(tool.id));
+        w.finish(BASE,tool.id,"Collect the finished tool. The crafting table uses the same parts in a different layout.");
+    }
+
     static void lamp(SceneBuilder b, SceneBuildingUtil u) {
         new WorkshopScenes(b,u,5,"lamp","Assembling helmet lamps").craft(true);
     }

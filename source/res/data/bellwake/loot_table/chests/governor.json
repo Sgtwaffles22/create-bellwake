@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": "Reverse Watch",
+                  "author": "Iona, east pumps",
+                  "pages": [
+                    "{\"text\": \"The foreman painted over the arrows. I put rust under the wheels that turn backwards and green under the one that runs true. Nobody reads a dial in the dark.\"}",
+                    "{\"text\": \"Eli moved the nursery to the south side of the Glasshouse. Fill the first tank from the little glass well. Then send it all to the second.\"}"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "create:precision_mechanism"
+        }
+      ]
+    },
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "create:cogwheel"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create:electron_tube"
+        }
+      ]
+    }
+  ]
+}

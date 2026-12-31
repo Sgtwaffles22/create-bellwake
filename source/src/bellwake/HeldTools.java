@@ -33,6 +33,7 @@ public final class HeldTools {
             // Only player models have this layer. Keep the handheld item for mobs and stands.
             ItemPropertyFunction player = (stack, level, wearer, seed) ->
                 wearer instanceof AbstractClientPlayer ? 1f : 0f;
+            ItemProperties.register(Bellwake.DRILL.get(), Bellwake.id("player"), player);
             for (var handle : Bellwake.TOOLS)
                 ItemProperties.register(handle.get(), Bellwake.id("player"), player);
         });
@@ -53,24 +54,33 @@ public final class HeldTools {
                 float yaw, float pitch) {
             if (player.isSpectator()) return;
             if(Signals.lifting(player) && !player.isInvisible()){
-                // Back-mounted rescue pack. The outer red cylinders and reflective
-                // bands stay legible below the reach of ambient skylight.
+                // Sample the same packed block and sky light as the suit on every frame.
                 matrices.pushPose();
                 getParentModel().body.translateAndRotate(matrices);
                 matrices.translate(0,.315,.725);
                 matrices.mulPose(com.mojang.math.Axis.XP.rotationDegrees(180));
-                float pulse=.5f+.5f*(float)Math.sin(age*.65f);
                 matrices.scale(1.14f,1.05f,1.04f);
-                int beacon=net.minecraft.client.renderer.LightTexture.pack(11+(int)(pulse*4),15);
                 net.minecraft.client.Minecraft.getInstance().getItemRenderer().renderStatic(
-                    Bellwake.ASCENT.toStack(),net.minecraft.world.item.ItemDisplayContext.FIXED,beacon,
+                    Bellwake.ASCENT.toStack(),net.minecraft.world.item.ItemDisplayContext.FIXED,light,
                     OverlayTexture.NO_OVERLAY,matrices,buffers,player.level(),player.getId());
                 matrices.popPose();
             }
             for (InteractionHand hand : InteractionHand.values()) {
-                if (!(player.getItemInHand(hand).getItem() instanceof DiveTool tool)) continue;
+                var held=player.getItemInHand(hand);
+                if(!(held.getItem() instanceof PneumaticDrill || held.getItem() instanceof DiveTool))continue;
                 HumanoidArm arm = hand == InteractionHand.MAIN_HAND
                     ? player.getMainArm() : player.getMainArm().getOpposite();
+                if(held.getItem() instanceof PneumaticDrill){
+                    matrices.pushPose();
+                    getParentModel().translateToHand(arm,matrices);
+                    boolean main=hand==InteractionHand.MAIN_HAND;
+                    DredgeRenderer.wornDrill(matrices,buffers.getBuffer(RenderType.entityCutoutNoCull(DredgeRenderer.TEXTURE)),
+                        light,arm,pitch,main?DrillDrive.load(player,partial):0,
+                        main?DrillDrive.rotation(player,partial):age*.065f);
+                    matrices.popPose();
+                    continue;
+                }
+                var tool=(DiveTool)held.getItem();
                 var cycle = Mechanism.sample(tool.model, Signals.elapsed(player, tool.model, hand, partial));
                 var out = buffers.getBuffer(RenderType.entityCutoutNoCull(tool.texture));
                 matrices.pushPose();

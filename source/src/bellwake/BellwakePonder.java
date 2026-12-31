@@ -32,6 +32,7 @@ public final class BellwakePonder implements PonderPlugin {
         for (var piece : Bellwake.PIECES) index.add(piece.getId());
         for (var tool : Bellwake.TOOLS) index.add(tool.getId());
         for (var part : Bellwake.COMPONENTS) index.add(part.getId());
+        index.add(Bellwake.ORE_RADAR.getId()).add(Bellwake.MOB_RADAR.getId()).add(Bellwake.DRILL.getId());
         index.add(Bellwake.REINFORCED.getId()).add(Bellwake.ABYSSAL.getId())
             .add(Bellwake.ASCENT.getId()).add(Bellwake.RELAY_ITEM.getId());
     }
@@ -63,9 +64,14 @@ public final class BellwakePonder implements PonderPlugin {
             lesson(helper, "depth", DiveScenes::depth,
                 suit+"_helmet", suit+"_chestplate", suit+"_leggings", suit+"_boots");
         lesson(helper, "depth", DiveScenes::escape, "emergency_ascent");
+        lesson(helper, "ore_radar", SurveyScenes::ore, "ore_radar");
+        lesson(helper, "mob_radar", SurveyScenes::mobs, "mob_radar");
+        lesson(helper, "pneumatic_drill", SurveyScenes::drill, "pneumatic_drill");
         lesson(helper, "sonar", ToolScenes::sonar, "sonar");
         lesson(helper, "claw", ToolScenes::claw, "hydraulic_claw");
         lesson(helper, "fork", ToolScenes::fork, "repair_fork");
+        for (var tool : WorkshopScenes.ToolPlan.values())
+            lesson(helper, "mechanical_"+tool.id, (b,u)->WorkshopScenes.machine(b,u,tool), tool.id);
         lesson(helper, "relay", RelayScene::show, "pressure_relay");
         lesson(helper, "hatch", DiveScenes::hatch,
             "sonar", "hydraulic_claw", "repair_fork", "pressure_relay");

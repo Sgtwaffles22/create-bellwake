@@ -1,4 +1,5 @@
 """Three-funnel passenger liner. Local bow points north, port side faces west."""
+import lines
 
 IRON = "bellwake:iron_plating"
 RUST = "bellwake:rusted_plating"
@@ -22,16 +23,8 @@ FAN = ("fire_coral_fan", "horn_coral_fan", "brain_coral", "tube_coral_fan", "bub
 HATCH = "iron_trapdoor[facing=east,half=top]"
 
 
-def beam(y, z):
-    """Waterlines of a fine raked bow, tumblehome and a round counter stern."""
-    bow = z - (12,9,7,6,5,5,4,4,3,3,2,1,0,0)[y]
-    aft = 108 - z - (12,10,9,7,6,5,4,3,2,1,1,0,0,0)[y]
-    if min(bow, aft) < 0:
-        return -1
-    mid = (5,7,8,9,10,10,10,11,11,11,11,11,11,11)[y]
-    stem = sum(bow >= i for i in (2,4,6,8,10,12,14,16,19,23,28))
-    transom = (2,4,6,7,8,8,9,9,10,10,10,11)[min(11, aft)]
-    return min(mid, stem, transom)
+def beam(y,z):
+    return lines.width('liner',y,z)
 
 
 def sheer(z):
@@ -44,15 +37,16 @@ def hull(s):
         for y in range(top+1):
             w = beam(y,z)
             # Keep overlapping seams in the sharp curves, and closed ends.
-            inner = min(w-1, beam(y,z-1), beam(y,z+1), beam(y-1,z)-1 if y else -1)
+            inner = min(w-1, beam(y,z-1)-1, beam(y,z+1)-1, beam(y-1,z)-1 if y else -1)
+            if 28<=z<=32 and y>=7:inner=min(inner,9)
             for x in range(-w,w+1):
-                if abs(x) > inner or y < 2:
+                if abs(x)>inner or y<2 or lines.section('liner',y,z)[abs(x)]:
                     metal = IVORY if y == top else IRON
                     if y <= 2 or (y <= 5 and (z//7+x)%6 == 0):
                         metal = RUST
                     if s.rng.random() < (.22 if y < 5 else .055):
                         metal = PATINA if (z//4+x)%3 else RUST
-                    if y in (5,9) and z % 3 == 0 and w >= 5 and z < 104 and abs(x)==w:
+                    if y in (5,9) and z % 3 == 0 and w >= 5 and lines.straight('liner',y,z) and abs(x)==w:
                         metal = "cyan_stained_glass" if (z+y+x)%3 else "gray_stained_glass"
                     s.set(x,y,z,metal)
                 elif y in DECKS or y == top:
@@ -67,8 +61,8 @@ def hull(s):
             if z%8==0:
                 s.set(x,top+1,z,IVORY)
                 s.set(x,top+2,z,"polished_diorite_slab")
-            s.set(x+d,top,z,LIP)
-            if z%11 and 12 < z < 104:
+            if lines.straight('liner',top,z):s.set(x+d,top,z,LIP)
+            if z%11 and lines.straight('liner',7,z):
                 s.set(d*(beam(7,z)+1),7,z,EDGE)
             # A gilt feather motif traces the rising bulwark to the prow.
             for gap, length in ((1,15),(2,10),(3,7),(4,5)):
@@ -82,12 +76,11 @@ def hull(s):
             s.fill(-2,13,z,2,13,z,RAIL)
     # Anchor chains hang clear of the flared bow below square hawseholes.
     for d in SIDES:
-        x = 7*d
-        s.set(6*d,9,16,DARK)
-        s.set(x,9,16,DARK)
+        x = (beam(9,17)+1)*d
+        s.set(d*beam(9,16),9,16,IRON)
+        for i in range(beam(9,16)+1,abs(x)+1):s.set(i*d,9,16,DARK)
         s.fill(x,4,16,x,8,16,CHAIN)
         s.set(x,3,16,DARK)
-        s.fill(x,5,15,x,5,17,"chain[axis=z]")
         for a, face in ((-1,"north"), (1,"south")):
             s.set(x,3,16+a,"polished_blackstone_stairs[facing="+face+"]")
             s.set(x,4,16+a,"polished_blackstone_slab")
@@ -420,7 +413,8 @@ def waterline(s):
     for z,y,metal in ((34,6,RUST),(34,5,PATINA),(35,4,RUST),(36,4,PATINA),
                       (37,4,PATINA),(38,5,RUST),(38,6,RUST),(38,7,PATINA)):
         s.set(-beam(y,z),y,z,metal)
-    s.fill(-11,5,34,-11,6,34,CHAIN)
+    s.fill(-12,5,34,-12,6,34,CHAIN)
+    s.set(-12,7,34,EDGE)
     s.set(-11,4,37,"dark_prismarine_slab[type=top]")
     s.set(-11,4,38,PATINA)
     s.set(-11,5,38,"fire_coral_fan")
@@ -443,16 +437,16 @@ def damage(s):
 
     for z in (28,43,46):
         s.fill(-6,11,z,-6,14,z,CHAIN)
-    # Fallen plates extend from the keel and support coral in uneven clusters.
+    # Keep fallen plates outside the curved hull, low against the seabed.
     for d,centers in ((-1,(18,24,45,50,79,91)),(1,(26,61,71,88))):
         for center in centers:
             for z in range(center-3,center+4):
                 width = 12 - s.rng.randint(0,2)
                 for dx in range(min(beam(2,z),6),width+1):
                     x=d*dx
-                    high = max(1,6-abs(center-z)-abs(dx-10)+s.rng.randint(-1,1))
+                    high = max(1,3-abs(center-z)-abs(dx-10)+s.rng.randint(-1,1))
                     for y in range(1,high+1):
-                        if s.get(x,y,z) in (None,W,IRON,RUST):
+                        if dx>beam(y,z) and s.get(x,y,z) in (None,W):
                             s.set(x,y,z,s.rng.choice((PATINA,"dark_prismarine",RUST,PATINA)))
                     if s.get(x,high+1,z) in (None,W) and s.get(x,high,z) in (RUST,PATINA,"dark_prismarine"):
                         if s.rng.random()<.48:

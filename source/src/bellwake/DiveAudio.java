@@ -16,6 +16,18 @@ final class DiveAudio {
     private static Supplier<SoundEvent> sound(String id){
         return EVENTS.register(id,SoundEvent::createVariableRangeEvent);
     }
+    // Match the client attenuation distances in sounds.json so far-off calls reach listeners.
+    private static Supplier<SoundEvent> dredgeback(String cue,float distance){
+        return EVENTS.register("dredgeback."+cue,id->SoundEvent.createFixedRangeEvent(id,distance));
+    }
+    static final Supplier<SoundEvent> DIVER_BREATH=dredgeback("breath",16),
+        DIVER_STEP=dredgeback("step",24), DIVER_GROAN=dredgeback("groan",56),
+        DIVER_DRILL=dredgeback("drill",24);
+    static final Supplier<SoundEvent> DRILL_LOCK=sound("auger.lock"), DRILL_START=sound("auger.start"),
+        DRILL_RUN=sound("auger.run"), DRILL_CHIP=sound("auger.chip"), DRILL_BRAKE=sound("auger.brake");
+    static final Supplier<SoundEvent> DRILL_ORE=sound("auger.ore"), DRILL_STALL=sound("auger.stall");
+    static final Supplier<SoundEvent> SELECT=sound("radar.switch"), SWEEP=sound("radar.sweep"),
+        ORE=sound("radar.ore"), LIFE=sound("radar.life"), THREAT=sound("radar.threat");
     static final Supplier<SoundEvent> LOW=sound("oxygen.low"),EMPTY=sound("oxygen.empty");
     static final Supplier<SoundEvent> LIMIT=sound("pressure.limit"), ASCEND=sound("pressure.ascend");
     static final Supplier<SoundEvent> CREAK=sound("pressure.creak");
@@ -84,9 +96,11 @@ final class DiveAudio {
             LANDINGS.remove(p);WALK.remove(p);return;
         }
         float impact=LANDINGS.computeIfAbsent(p,k->new Landing()).update(suit,p.getX(),p.getY(),p.getZ(),p.onGround());
-        if(impact>0 && !p.isSilent())
-            p.serverLevel().playSound(null,p.getX(),p.getY()+.14,p.getZ(),SETS.get(suit).land.get(),
+        if(impact>0){
+            Sediment.land(p,suit,impact);
+            if(!p.isSilent())p.serverLevel().playSound(null,p.getX(),p.getY()+.14,p.getZ(),SETS.get(suit).land.get(),
                 SoundSource.PLAYERS,impact,.97f+p.getRandom().nextFloat()*.06f);
+        }
         if(!p.onGround() || p.isSwimming()){
             WALK.remove(p);return;
         }

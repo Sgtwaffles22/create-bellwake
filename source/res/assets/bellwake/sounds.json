@@ -219,5 +219,126 @@
       "bellwake:pressure/spray_2",
       "bellwake:pressure/spray_3"
     ]
+  },
+  "dredgeback.breath": {
+    "subtitle": "subtitles.bellwake.dredgeback.breath",
+    "sounds": [
+      {
+        "name": "bellwake:dredgeback/breath_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "bellwake:dredgeback/breath_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "dredgeback.step": {
+    "subtitle": "subtitles.bellwake.dredgeback.step",
+    "sounds": [
+      {
+        "name": "bellwake:dredgeback/step_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "bellwake:dredgeback/step_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "bellwake:dredgeback/step_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "dredgeback.groan": {
+    "subtitle": "subtitles.bellwake.dredgeback.groan",
+    "sounds": [
+      {
+        "name": "bellwake:dredgeback/groan",
+        "attenuation_distance": 56
+      }
+    ]
+  },
+  "dredgeback.drill": {
+    "subtitle": "subtitles.bellwake.dredgeback.drill",
+    "sounds": [
+      {
+        "name": "bellwake:dredgeback/drill",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "auger.lock": {
+    "subtitle": "subtitles.bellwake.auger.lock",
+    "sounds": [
+      "bellwake:auger/lock"
+    ]
+  },
+  "auger.start": {
+    "subtitle": "subtitles.bellwake.auger.start",
+    "sounds": [
+      "bellwake:auger/start"
+    ]
+  },
+  "auger.run": {
+    "subtitle": "subtitles.bellwake.auger.run",
+    "sounds": [
+      "bellwake:auger/run"
+    ]
+  },
+  "auger.chip": {
+    "subtitle": "subtitles.bellwake.auger.chip",
+    "sounds": [
+      "bellwake:auger/chip_1",
+      "bellwake:auger/chip_2"
+    ]
+  },
+  "auger.brake": {
+    "subtitle": "subtitles.bellwake.auger.brake",
+    "sounds": [
+      "bellwake:auger/brake"
+    ]
+  },
+  "radar.switch": {
+    "subtitle": "subtitles.bellwake.radar.switch",
+    "sounds": [
+      "bellwake:radar/switch"
+    ]
+  },
+  "radar.sweep": {
+    "subtitle": "subtitles.bellwake.radar.sweep",
+    "sounds": [
+      "bellwake:radar/sweep"
+    ]
+  },
+  "radar.ore": {
+    "subtitle": "subtitles.bellwake.radar.ore",
+    "sounds": [
+      "bellwake:radar/ore"
+    ]
+  },
+  "radar.life": {
+    "subtitle": "subtitles.bellwake.radar.life",
+    "sounds": [
+      "bellwake:radar/life"
+    ]
+  },
+  "radar.threat": {
+    "subtitle": "subtitles.bellwake.radar.threat",
+    "sounds": [
+      "bellwake:radar/threat"
+    ]
+  },
+  "auger.ore": {
+    "subtitle": "subtitles.bellwake.auger.ore",
+    "sounds": [
+      "bellwake:auger/ore"
+    ]
+  },
+  "auger.stall": {
+    "subtitle": "subtitles.bellwake.auger.stall",
+    "sounds": [
+      "bellwake:auger/stall"
+    ]
   }
 }

@@ -1,5 +1,5 @@
 """Shared fittings for the three harbor wrecks. −X port, +Z aft, Y=0 keel."""
-from math import sqrt
+import lines
 
 IRON, RUST, GOLD, WHITE, GREEN = ['bellwake:'+color+'_plating' for color in
                                  ('iron','rusted','ochre','ivory','verdigris')]
@@ -12,25 +12,20 @@ BEAM = 'stripped_dark_oak_log[axis=x]'
 
 def hull(s, length, beam, paint):
     """Flared bows, flat midships keel, round counter, flooded lower deck."""
+    kind='cable' if length==89 else 'paddle'
+    assert lines.PLANS[kind].length==length and lines.PLANS[kind].beam==beam
     def width(y,z):
-        if z<0 or z>=length or y<0 or y>8: return -1
-        end = length-z-1
-        t = min(1, (z+1)/(.29*length))
-        bow = 1-(1-t)**2
-        t = min(1,(end+1)/15)
-        stern = sqrt(1-(1-t)**2)
-        r = min(bow,stern)
-        return round(beam*r - (4,3,2,1,.6,.3,0,0,0)[y] - max(0,(5-y)*(.92-r)))
+        return lines.width(kind,y,z)
     for z in range(length):
         for y in range(9):
             w = width(y,z)
             limit = min(w-1,width(y-1,z),width(y+1,z),width(y,z+1),width(y,z-1))
             if z < 15 or z >= length-11 or limit < w-1: limit -= 1  # lap the stepped steel plates
             for x in range(-w,w+1):
-                edge=abs(x)>limit
-                if y==8 and abs(x)<w:
+                edge=abs(x)>limit or lines.section(kind,y,z)[abs(x)]
+                if y==8 and abs(x)<w and not lines.section(kind,y,z)[abs(x)]:
                     b=BEAM if z%7==0 else TEAK
-                elif y<=2 and abs(x)<w:
+                elif y<=2 and abs(x)<w and not lines.section(kind,y,z)[abs(x)]:
                     b=IRON if y<2 else 'polished_deepslate'
                 elif edge:
                     b=paint[y]
@@ -40,7 +35,7 @@ def hull(s, length, beam, paint):
         w=width(8,z)
         for k in SIDES:
             if z%13 not in (6,7): s.set(k*w,9,z, BAR if z%5 else IRON)
-            if z%5==2 and w>=4:
+            if z%5==2 and w>=4 and lines.straight(kind,5,z):
                 s.set(k*width(5,z),5,z,'cyan_stained_glass')
                 s.set(k*(width(5,z)+1),5,z,'iron_trapdoor[open=true,facing='+('west' if k<0 else 'east')+']')
         if z%7==0 and 10<z<length-8:

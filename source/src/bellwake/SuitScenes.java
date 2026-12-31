@@ -127,7 +127,7 @@ final class SuitScenes {
 
     private void lineman() {
         var relay=new BlockPos(1,5,4);
-        explain(relay,"Hold Jump to rise to the relay. Sneak to descend if you overshoot.",87);
+        explain(relay,"Lineman swims quickly and holds depth. Hold Jump to rise to the relay or Sneak to dive.",87);
         move(2.5,3.4,37,false);
         face(34);
         s.overlay().showBigLine(PonderPalette.BLUE,new Vec3(.6,5,2.5),new Vec3(4.2,5,2.5),119);
@@ -157,8 +157,9 @@ final class SuitScenes {
 
     private void breaker() {
         var ore=new BlockPos(1,2,2);
-        explain(eyes(),"Release Jump and stop sprint-swimming. Breaker's ballast pulls you down as your ascent slows.",105);
-        move(3.5,1,32,false);
+        explain(eyes(),"Release Jump to sink quickly, even while sprint-swimming. Hold Sneak for a faster drop.",105);
+        move(3.5,1,12,false);
+        s.idle(20);
         face(90);
         s.overlay().showBigLine(PonderPalette.RED,new Vec3(1.9,2,2.5),new Vec3(3.1,2,2.5),58);
         move(3.7,1,6,false);
@@ -177,7 +178,7 @@ final class SuitScenes {
         s.idle(23);
         stow();
         explain(eyes(),bonuses(),72);
-        explain(eyes(),"Hold Jump to lift off. Leave extra air for the slow swim back up.",88);
+        explain(eyes(),"Hold Jump to brake and rise. Emergency ascent overrides the ballast.",88);
         move(3.5,3.2,46,false);
     }
 

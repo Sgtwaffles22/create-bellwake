@@ -1,9 +1,9 @@
-"""Rebuild the Bellwake structure templates with stock Python 3."""
+"""Rebuild the Bellwake structure templates with Python 3, NumPy and Pillow."""
 from pathlib import Path
 from random import Random
 from struct import pack
 import gzip
-import importlib
+
 
 ROOT = Path(__file__).resolve().parents[1] / 'res/data/bellwake/structure/large'
 SHIPS = {'tug': ('salvage_tug', 74041, 3), 'liner': ('ocean_liner_waterline', 85281, 5),
@@ -16,6 +16,7 @@ class Ship:
     def __init__(self, seed=0):
         self.blocks = {}
         self.loot = {}
+        self.signs = {}
         self.rng = Random(seed)
 
     def get(self, x, y, z):
@@ -89,7 +90,15 @@ def nbt(value):
 
 def make(kind):
     s = Ship(SHIPS[kind][1])
+    import importlib, angles
     importlib.import_module(kind).build(s)
+    angles.finish(s,kind)
+    import topsides
+    topsides.BUILDERS[kind](s)
+    import curved
+    curved.BUILDERS[kind](s)
+    import cabins
+    cabins.BUILDERS[kind](s)
     return s
 
 
@@ -97,26 +106,94 @@ def export(kind):
     name, _, count = SHIPS[kind]
     s = make(kind)
     assert len(s.loot) == count, s.loot
-    axes = list(zip(*s.blocks))
-    start = list(map(min, axes))
+    write_template(s,ROOT,name)
+
+
+def write_template(s,folder,name,origin=None,positions=None):
+    selected = s.blocks if positions is None else positions
+    axes = list(zip(*selected))
+    start = list(map(min, axes)) if positions is None else list(origin)
     size = [max(axis)-lo+1 for axis,lo in zip(axes,start)]
-    assert start[1:] == [0,0] and max(size) <= 121
+    if origin is None:
+        assert start[1:] == [0,0] and max(size) <= 121
+    elif positions is None:
+        assert start == list(origin),start
+    else:
+        assert all(min(axis)>=lo for axis,lo in zip(axes,start)) and max(size[::2])<=16
     palette, blocks = {}, []
-    for pos in sorted(s.blocks, key=lambda p:(p[1],p[2],p[0])):
+    for pos in sorted(selected, key=lambda p:(p[1],p[2],p[0])):
         key = s.palette_entry(pos)
         entry = {'pos':[v-lo for v,lo in zip(pos,start)], 'state':palette.setdefault(key,len(palette))}
         if pos in s.loot:
             entry['nbt'] = {'id':'minecraft:chest','LootTable':s.loot[pos]}
+        if pos in s.signs:
+            assert 'wall_sign' in key[0]
+            entry['nbt'] = {'id':'minecraft:sign','front_text':{'messages':s.signs[pos],'color':'black'}}
         blocks.append(entry)
     states = [{'Name':k, **({'Properties':dict(p)} if p else {})} for k,p in palette]
     tag, data = nbt({'DataVersion':3955, 'size':size, 'entities':[], 'palette':states, 'blocks':blocks})
-    ROOT.mkdir(parents=True, exist_ok=True)
-    with (ROOT / (name+'.nbt')).open('wb') as f:
+    folder.mkdir(parents=True, exist_ok=True)
+    with (folder / (name+'.nbt')).open('wb') as f:
         with gzip.GzipFile(filename='',fileobj=f,mode='wb',mtime=0) as output:
             output.write(bytes([tag])+string('')+data)
-    print(name,size,len(blocks),'blocks',len(states),'states',s.loot)
+    if positions is None: print(name,size,len(blocks),'blocks',len(states),'states',s.loot)
 
 
 if __name__ == '__main__':
+    import angles
     for key in SHIPS:
         export(key)
+    import city, north_line
+    folder=ROOT.parent/'city'
+    south=city.build(Ship())
+    write_template(south,folder,'south_gate',(-24,1,-20))
+    north=north_line.build(Ship())
+    write_template(north,folder,'north_line',(-86,1,-74))
+    south.blocks.update(north.blocks)
+    south.loot.update(north.loot)
+    south.signs.update(north.signs)
+    import vault
+    works=vault.build(Ship())
+    write_template(works,folder,"clockworks",(-72,2,-16))
+    south.blocks.update(works.blocks)
+    south.loot.update(works.loot)
+    import railway
+    rail=railway.build(Ship())
+    import stations
+    halls=stations.build(Ship())
+    write_template(halls,folder,'stations',(-44,12,-45))
+    assert not halls.blocks.keys() & rail.signs.keys()
+    rail.blocks.update(halls.blocks)
+    rail.signs.update(halls.signs)
+    rail.loot.update(halls.loot)
+    write_template(rail,folder,'railway',(-44,1,-45))
+    assert not rail.blocks.keys() & (south.loot.keys() | south.signs.keys() | works.blocks.keys())
+    south.blocks.update(rail.blocks)
+    south.signs.update(rail.signs)
+    south.loot.update(rail.loot)
+    import freight
+    goods=freight.build(Ship())
+    assert not any(south.get(*p) not in (None,'water') for p in goods.blocks)
+    write_template(goods,folder,'freight',(-44,11,-45))
+    south.blocks.update(goods.blocks)
+    south.signs.update(goods.signs)
+    south.loot.update(goods.loot)
+    write_template(south,folder,'bellwake',(-86,1,-74))
+    # Worldgen centers the station at chunk (8,8). Resolve connected states
+    # against the complete city, including neighbours across a tile boundary.
+    tiles={}
+    for pos in south.blocks:
+        x,y,z=pos
+        tiles.setdefault(((x+8)//16,(z+8)//16),[]).append(pos)
+    for (dx,dz),positions in tiles.items():
+        write_template(south,folder/'tiles',f'{dx}_{dz}',(16*dx-8,1,16*dz-8),positions)
+    # Targeted upgrade for earlier cities. Leave the original pump circuit,
+    # vault and loot intact, including previously opened containers.
+    import districts
+    rooms=Ship()
+    districts.south(rooms)
+    districts.north(rooms)
+    assert not rooms.blocks.keys() & works.blocks.keys()
+    assert all(south.get(*p)==state for p,state in rooms.blocks.items())
+    write_template(rooms,folder,'rooms',(-77,5,-70))
+    angles.write()

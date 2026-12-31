@@ -22,13 +22,18 @@ public final class HelmetAudio {
     private static SuitStrain strain;
     private static LeakAudio leak;
     private static SoundInstance breath,alarm,depthTone,creak,water;
-    private static SoundInstance play(SoundManager manager,SoundEvent event,float volume,float pitch){
+    private static final RadarAudio radar=new RadarAudio();
+    private static SoundInstance ping;
+    static SoundInstance play(SoundManager manager,SoundEvent event,float volume,float pitch){
         var sound=new SimpleSoundInstance(event.getLocation(),SoundSource.PLAYERS,volume,pitch,
             SoundInstance.createUnseededRandom(),false,0,SoundInstance.Attenuation.NONE,0,0,0,true);
         manager.play(sound);
         return sound;
     }
     private static void reset(SoundManager manager){
+        radar.reset();
+        if(ping!=null)manager.stop(ping);
+        ping=null;
         if(breath!=null)manager.stop(breath);
         if(alarm!=null)manager.stop(alarm);
         if(depthTone!=null)manager.stop(depthTone);
@@ -59,6 +64,7 @@ public final class HelmetAudio {
         var manager=mc.getSoundManager();
         if(player!=owner && owner!=null)reset(manager);
         if(player==null || !mc.isPaused())AscentSound.update(manager,player);
+        if(player==null || !mc.isPaused())DrillDrive.update(mc);
         if(player==null){ocean.reset(manager);Signals.VENTS.clear();return;}
         if(mc.isPaused())return;
         otherDivers(player);
@@ -85,6 +91,16 @@ public final class HelmetAudio {
             };
         }
         boolean alarmStarts=cue.ring() || depthCue==DepthAlarm.Cue.LIMIT || depthCue==DepthAlarm.Cue.ASCEND;
+        boolean quiet=alarmStarts || cue.warning()!=Regulator.Warning.NONE || pressure.near()
+            || pressure.over() || player.isSilent() || !mc.options.getCameraType().isFirstPerson()
+            || mc.screen instanceof net.createmod.ponder.foundation.ui.PonderUI;
+        int channels=RadarDisplay.channels();
+        int signal=radar.tick(channels,RadarDisplay.contacts(player),quiet);
+        if(ping!=null && (channels==0 || quiet || signal!=0)){
+            manager.stop(ping);
+            ping=null;
+        }
+        if(signal!=0)ping=play(manager,RadarAudio.event(signal),signal==RadarAudio.DANGER?.35f:.24f,1);
         var drip=leak.tick(oxygen.cracks(),alarmStarts);
         if(water!=null && (oxygen.cracks()==0 || alarmStarts || drip!=null)){
             manager.stop(water);

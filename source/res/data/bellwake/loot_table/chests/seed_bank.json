@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": "The Last Graft",
+                  "author": "Eli, orchard keeper",
+                  "pages": [
+                    "{\"text\": \"The white petals came down the pump line this morning. I pressed three in the ledger and sent the rest up to the flats. Iona will know I got her message.\"}",
+                    "{\"text\": \"Follow the green tiles north under the fallen tree. Turn east at the round house. Look up at the first tower. Renn still puts a light in our window.\"}"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:apple"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mangrove_propagule"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glow_berries"
+        }
+      ]
+    }
+  ]
+}

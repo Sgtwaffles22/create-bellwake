@@ -15,6 +15,7 @@ import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 public final class SiltParticle extends TextureSheetParticle {
     @SubscribeEvent public static void register(RegisterParticleProvidersEvent event){
         event.registerSprite(Bellwake.SILT.get(),SiltParticle::new);
+        event.registerSprite(Bellwake.LANDING_SILT.get(),SiltParticle::new);
     }
     private final float opacity,spin;
     private SiltParticle(ColorParticleOption color,ClientLevel level,double x,double y,double z,double vx,double vy,double vz){
@@ -25,8 +26,19 @@ public final class SiltParticle extends TextureSheetParticle {
         friction=coarse?.875f:.897f;
         gravity=coarse?.089f:.035f;
         setSize(.032f,.032f);
-        setParticleSpeed(Math.clamp(vx,-.095,.095),.024+Math.min(.05,Math.abs(vy)),Math.clamp(vz,-.095,.095));
+        boolean landing=color.getType()==Bellwake.LANDING_SILT.get();
+        if(landing){
+            // Use the packet's random horizontal heading, spreading a low skirt of grit
+            // around the boot while the slower fine dust rises above it.
+            double radius=Math.hypot(vx,vz);
+            double scale=Math.min(1,.19/Math.max(.001,radius));
+            double lift=(coarse?.032:.062)+Math.min(.045,Math.abs(vy)*.4);
+            setParticleSpeed(vx*scale,lift,vz*scale);
+        }else{
+            setParticleSpeed(Math.clamp(vx,-.095,.095),.024+Math.min(.05,Math.abs(vy)),Math.clamp(vz,-.095,.095));
+        }
         quadSize=coarse?.028f+random.nextFloat()*.032f:.098f+random.nextFloat()*.106f;
+        if(landing)quadSize*=1.35f;
         float tint=.79f+random.nextFloat()*.26f;
         setColor(color.getRed()*tint,color.getGreen()*tint,color.getBlue()*tint);
         opacity=color.getAlpha()*(coarse?.93f:.61f);

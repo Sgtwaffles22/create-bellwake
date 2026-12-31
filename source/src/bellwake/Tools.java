@@ -69,7 +69,15 @@ public final class Tools {
             // The request carries no coordinates. Resolve distance, line of sight and claims on the server.
             Vec3 eye=p.getEyePosition();
             var trace=level.clip(new ClipContext(eye,eye.add(p.getLookAngle().scale(Math.min(6,p.blockInteractionRange()))),
-                ClipContext.Block.OUTLINE,ClipContext.Fluid.NONE,p));
+                ClipContext.Block.OUTLINE,ClipContext.Fluid.NONE,p) {
+                @Override public net.minecraft.world.phys.shapes.VoxelShape getBlockShape(
+                        BlockState state,net.minecraft.world.level.BlockGetter world,BlockPos at) {
+                    // Seagrass can grow over a submerged relay after the wreck generates.
+                    if (state.is(Blocks.SEAGRASS) || state.is(Blocks.TALL_SEAGRASS))
+                        return net.minecraft.world.phys.shapes.Shapes.empty();
+                    return super.getBlockShape(state,world,at);
+                }
+            });
             if (trace.getType()!=HitResult.Type.BLOCK) return fail(p,suit==Suit.BREAKER?"aim_claw":"aim_fork");
             BlockPos pos=trace.getBlockPos();
             if (!p.mayBuild() || level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4)==null || !p.canInteractWithBlock(pos,0)
@@ -118,6 +126,22 @@ public final class Tools {
             pos.getX()+.5,pos.getY()+.6,pos.getZ()+.5,18,.43,.43,.43,.12);
     }
 
+    static void collectStarts(ServerLevel level,net.minecraft.world.level.chunk.LevelChunk chunk,
+                              Set<StructureStart> starts) {
+        starts.addAll(chunk.getAllStarts().values());
+        // The bow may be in range even when the start chunk is not.
+        // Follow only references to loaded pieces and deduplicate by start.
+        for(var ref:chunk.getAllReferences().entrySet()) {
+            if(!(ref.getKey() instanceof MetalWreck))continue;
+            for(long id:ref.getValue()){
+                var owner=level.getChunkSource().getChunkNow(ChunkPos.getX(id),ChunkPos.getZ(id));
+                if(owner==null)continue;
+                var start=owner.getStartForStructure(ref.getKey());
+                if(start!=null)starts.add(start);
+            }
+        }
+    }
+
     public static List<Contact> scan(ServerLevel level,BlockPos center) {
         var nearest=new TreeSet<Contact>(Comparator.comparingDouble((Contact c)->center.distSqr(c.position()))
             .thenComparing(Contact::position));
@@ -134,18 +158,7 @@ public final class Tools {
                         if(nearest.size()>4)nearest.pollLast();
                     }
                 }
-                starts.addAll(chunk.getAllStarts().values());
-                // The bow may be in range even when the start chunk is not.
-                // Follow only references to loaded pieces and deduplicate by start.
-                for(var ref:chunk.getAllReferences().entrySet()) {
-                    if(!(ref.getKey() instanceof MetalWreck))continue;
-                    for(long id:ref.getValue()){
-                        var owner=level.getChunkSource().getChunkNow(ChunkPos.getX(id),ChunkPos.getZ(id));
-                        if(owner==null)continue;
-                        var start=owner.getStartForStructure(ref.getKey());
-                        if(start!=null)starts.add(start);
-                    }
-                }
+                collectStarts(level,chunk,starts);
             }
         Contact wreck=null;
         double best=Double.POSITIVE_INFINITY;

@@ -1,5 +1,5 @@
 """63-block salvage tug. Negative X is port. Negative Z is forward."""
-from math import sqrt
+import lines
 
 HULL = 'bellwake:rusted_plating'
 PATINA = 'bellwake:verdigris_plating'
@@ -20,18 +20,8 @@ RIM = 'polished_blackstone_slab'
 STEEL = 'polished_deepslate_slab[type=top]'
 
 
-def width(z, y):
-    # Each waterline has its own stem and counter. A quadratic entrance
-    # eases into the parallel midbody, with an elliptical run aft.
-    offset = (6,5,4,4,3,3,2,2,1,1,0)[y]
-    radius = (3,5,6,7,8,8,8,8,8,8,8)[y]
-    length = z-offset
-    stern = 62-(4,3,3,2,1,1,0,0,0,0,0)[y]
-    if length < 0 or z > stern:
-        return -1
-    t = min(1, length/17)
-    u = max(0, 1-(stern-z+.5)/9)
-    return round(radius * min(t*(2-t), sqrt(1-u*u)))
+def width(z,y):
+    return lines.width('tug',y,z)
 
 
 def height(z):
@@ -48,12 +38,12 @@ def hull(s):
             edge = max(0,min(w,width(z-1,y),width(z+1,y),
                              width(z,y-1) if y else w))
             for x in range(-w,w+1):
-                if abs(x) >= edge:
+                if abs(x) >= edge or lines.section('tug',y,z)[abs(x)]:
                     salt = (x//3 + z//6 + y//2) % 5 == 0
                     metal = PATINA if rng.random() < (.23 if salt or y<4 else .035) else HULL
                     if y in (0,3,deck):
                         metal = IRON
-                    elif y==6 and z%3==0 and w>=6 and z<59:
+                    elif y==6 and z%3==0 and w>=6 and lines.straight('tug',y,z):
                         metal = 'gray_stained_glass' if z%2 else 'cyan_stained_glass'
                     state = metal
                 elif y <= 2:
@@ -69,11 +59,13 @@ def hull(s):
             # Heavy raised bulwark forward and rolled rubbing strip at the waterline.
             b(x,deck+1,z,HULL if z<13 or z>58 else RAIL)
             if z<13 or z>58:
-                b(x,deck+2,z,RIM)
+                # Back the curved gunwale and set the cap one plate inboard.
+                b(x-d,deck+1,z,HULL)
+                b(x-d,deck+2,z,RIM)
             if z in (13,18,35,42,53,57):
                 b(x,deck+1,z,IRON)
                 b(x,deck+2,z,RIM)
-            if 6<=z<=60 and z not in (23,24,31,32):
+            if lines.straight('tug',deck,z) and z not in (23,24,31,32):
                 b(x+d,deck,z,STEEL)
             if z in (16,37,51):
                 # Black rubber fenders suspended from short chains.
@@ -84,9 +76,12 @@ def hull(s):
                     for j,half in ((-1,'top'),(1,'bottom')):
                         b(fx,6+j,z+i,f'{HOOK}[facing={face},half={half}]')
                     b(fx,6+i,z,DARK)
+        if z==0:
+            b(0,deck+1,z,HULL)
+            b(0,deck+2,z,RIM)
         if z==62:
             f(-w,10,z,w,10,z,HULL)
-            f(-w,11,z,w,11,z,RIM)
+            f(-w+2,11,z,w-2,11,z,RIM)
     # The raised foredeck and afterdeck close against the main deck with
     # stairs across the centre and flush steel shoulders on either side.
     for z,y,face in ((9,10,'north'),(16,9,'north'),(57,9,'south')):
@@ -95,7 +90,9 @@ def hull(s):
         f(-2,y,z,2,y,z,'dark_oak_stairs[facing='+face+']')
     for d in SIDES:
         # Anchor shank and curved flukes just below the hawse pipe.
-        x=d*6
+        x=d*(width(9,9)+1)
+        b(d*width(8,9),9,8,IRON)
+        b(x-d,9,8,DARK)
         b(x,9,8,DARK)
         f(x,5,8,x,8,8,CHAIN)
         b(x,4,8,DARK)
@@ -277,8 +274,7 @@ def fittings(s):
         for z in (42,45,49):
             b(d*5,9,z,IRON)
             b(d*5,10,z,GRATE)
-    # The lattice boom rises over the stern. Broken wire rope, pulley
-    # block and paired curved jaws hang over the flooded after hatch.
+    # Stern crane turntable and support mast.
     f(-3,9,42,3,10,46,IRON)
     f(-2,11,43,2,11,45,PATINA)
     for d in SIDES:
@@ -287,29 +283,61 @@ def fittings(s):
         b(3*d,10,44,GRATE)
     f(-2,16,43,2,16,43,PATINA)
     f(0,16,43,0,19,43,IRON)
-    f(0,20,43,0,20,59,'chain[axis=z]')
-    for z in (43,59):
-        b(0,20,z,PATINA)
-    for i in range(15):
-        y=11+i//2
-        z=45+i
-        for d in SIDES:
-            b(d,y,z,IRON if i%4 else YELLOW)
-            if i%2:
-                b(d,y+1,z,IRON)
-            else:
-                b(d,y+1,z,'polished_blackstone_stairs[facing=south]')
-            b(d,y+2,z,PATINA)
-        b(0,y,z,GRATE)
-        if i%2: b(0,y+1,z,IRON)
-        if i%4==0: b(0,y+2,z,IRON)
-    f(-1,19,59,1,19,59,IRON)
-    f(0,14,59,0,18,59,CHAIN)
-    f(-1,14,59,1,14,59,DARK)
-    b(0,15,59,PATINA)
-    for x,face in ((-1,'west'),(1,'east')):
-        b(x,13,59,f'{HOOK}[facing={face},half=top]')
-        b(x,12,59,f'{HOOK}[facing={face}]')
+    f(0,20,44,0,20,58,'chain[axis=z]')
+    b(0,20,43,PATINA)
+    crane(s)
+
+
+def crane(s):
+    from profiles import Panel
+    # Two matching side trusses with open triangular bays. The cross
+    # pins bridge the gap between the two cheeks at the actual nodes.
+    web = Panel()
+    def node(i, upper):
+        return 45.5+2*i,11.55+i+2*upper
+    for h,metal in enumerate(('iron','verdigris')):
+        web.beam(metal,node(0,h),node(7,h),.56,.15,.85)
+    for i in range(7):
+        web.beam('brass',node(i,i%2),node(i+1,1-i%2),.27,.33,.67)
+    for i in (0,7):
+        web.beam('iron',node(i,0),node(i,1),.52,.19,.81)
+    for i in range(8):
+        for h in (0,1):
+            if h!=i%2 and i not in (0,7):
+                continue
+            z,y=node(i,h)
+            web.disk('ochre',z,y,.38,0,.94)
+            web.disk('black',z,y,.18,.94,.99,8)
+    web.beam('black',(45.5,11),(45.5,11.55),.88,.10,.90)
+    web.disk('black',59.5,19.55,.85,0,.88)
+    web.disk('ochre',59.5,19.55,.61,.88,.96)
+    web.disk('iron',59.5,19.55,.31,.96,1)
+    for side in SIDES:
+        web.install(s,'crane',lambda z,y:(side,y,z),side)
+    pins=Panel()
+    for i in range(7):
+        z,y=node(i,i%2)
+        pins.disk('iron',z,y,.22,0,1,8)
+    pins.disk('black',59.5,19.55,.96,0,1)
+    # Include both line ends in the sheave cells so neither can
+    # replace part of the wheel when the template is written.
+    pins.beam('black',(59,20.5),(59.5,20.5),.21,.39,.61)
+    pins.beam('black',(59.5,18),(59.5,18.7),.2,.4,.6)
+    pins.install(s,'crane',lambda z,y:(0,y,z),1)
+    s.fill(0,16,59,0,17,59,CHAIN)
+    grab=Panel()
+    grab.beam('black',(.5,14.85),(.5,16),.2,.4,.6)
+    grab.disk('verdigris',.5,14.48,.5,.15,.85)
+    grab.disk('ochre',.5,14.48,.29,.09,.91)
+    grab.disk('black',.5,14.48,.14,.04,.96,8)
+    for side in SIDES:
+        points=[(.5+side*u,v) for u,v in ((0,14.48),(.87,13.85),(1.15,13.12),(.83,12.53))]
+        for j,(a,b) in enumerate(zip(points,points[1:])):
+            grab.beam('iron' if j==0 else 'black',a,b,.31,.24+j*.02+side*.005,.76-j*.02-side*.005)
+            grab.disk('iron',*b,.2,.22,.78,8)
+        grab.disk('ochre',*points[1],.135,.18,.82,8)
+        grab.beam('iron',points[-1],(.5+side*.15,12.24),.19,.33,.67)
+    grab.install(s,'crane',lambda x,y:(x,y,59))
 
 
 def breach(s):

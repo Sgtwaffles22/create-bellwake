@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": "One Last Bucket",
+                  "author": "Eli, orchard keeper",
+                  "pages": [
+                    "{\"text\": \"One bucket left in the well. Enough to keep a cutting alive on the journey to the surface. I sent the first shoot north in a brass sample box.\"}",
+                    "{\"text\": \"The children in the east flats took it to the music school. Play the five colors on the back wall from left to right.\"}"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "create:mechanical_pump"
+        }
+      ]
+    },
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glow_berries"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mangrove_propagule"
+        }
+      ]
+    }
+  ]
+}

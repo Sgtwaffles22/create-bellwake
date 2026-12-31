@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": "The Last Pupil",
+                  "author": "Renn, night caretaker",
+                  "pages": [
+                    "{\"text\": \"One child stayed behind to play the bells. I stitched the exercise in wool above the piano. By the fifth stroke the whole street had gone still.\"}",
+                    "{\"text\": \"Mara cut us three tickets in the east gallery of Bell Station. Stand south of the levers and count the ivory punches in each strip of floor.\"}"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "create:desk_bell"
+        }
+      ]
+    },
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_nugget"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create:rose_quartz"
+        }
+      ]
+    }
+  ]
+}

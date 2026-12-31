@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "lit=false": { "model": "create:block/brass_casing" },
+    "lit=true": { "model": "create:block/rose_quartz_lamp_powered" }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": "Three Singles",
+                  "author": "Mara, east gallery",
+                  "pages": [
+                    "{\"text\": \"Three tickets came back in the brass tube. Two punches for a fitter, four for a gardener, one for a child. I kept the gate open until the water reached my desk.\"}",
+                    "{\"text\": \"Iona took a fork to the south wall of Pump Works. She said reversing an early shaft turned every wheel after it.\"}"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "create:brass_hand"
+        }
+      ]
+    },
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "create:golden_sheet"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create:brass_nugget"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": "Three Windows",
+                  "author": "Renn, caretaker",
+                  "pages": [
+                    "{\"text\": \"The lift quit at six. We carried the children across the lower bridge. Mae took her fiddle. She played on the stairs until we heard the station answer.\"}",
+                    "{\"text\": \"Touch the fork to the socket on the left. Our windows light in order. One for the orchard, two for the pumps, three for home. Count the white tiles if the lamps go.\"}"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "create:copper_sheet"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_nugget"
+        }
+      ]
+    }
+  ]
+}
