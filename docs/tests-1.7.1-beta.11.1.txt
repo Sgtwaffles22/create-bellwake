@@ -1,0 +1,9 @@
+Create: Bellwake 1.7.1-beta.11.1 — Reduced break particles
+Minecraft Java 1.21.1, NeoForge 21.1.269, Create 6.0.10, Java 21 (test runtime).
+
+The mod was rebuilt from the completed reduced-debris Beta 11 development snapshot. Version metadata is now 1.7.1-beta.11.1. All 4,048 packaged file payloads are identical to the tested reduced-debris candidate except the version field in META-INF/neoforge.mods.toml. Relative to the published Beta 11 city-pause JAR, only that version field changes and bellwake/BreakDebris.class is added. Natural city generation stays paused.
+
+Exact rebuilt JAR SHA-256: 006f1a144eb8ee7c414126ac15f9cdbd7b9d0006f9e491704381fa9b44f8e88c
+
+Isolated headless client and server tests were rerun using the exact rebuilt JAR. The server harness's hardcoded expected version was updated to 1.7.1-beta.11.1, and the loaded version passed the assertion. It completed 983 checks; all 29 Ponder scenes completed in the client check. Tests used disposable worlds; no player saves were opened, and graphical gameplay was not tested. Debris tests check registration/scope, suppression, source block and position, sampled points inside the voxel shape, and number of particle requests before rendering or graphical settings.
+DEBRIS PASS 1828 blocks 127869 states 8715 unique shapes, limits 3-12 worst bellwake:wreck_angle_iron_inner_tri_corner boxes=496 before=6544 after=11

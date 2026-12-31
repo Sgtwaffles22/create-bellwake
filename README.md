@@ -2,7 +2,9 @@
 
 # Create: Bellwake
 
-**[1.7.1 Beta 11](https://github.com/Sgtwaffles22/create-bellwake/releases/tag/v1.7.1-beta.11)** · [Download JAR](https://github.com/Sgtwaffles22/create-bellwake/releases/download/v1.7.1-beta.11/create-bellwake-1.21.1-1.7.1-beta.11.jar)
+**[1.7.1 Beta 11.1](https://github.com/Sgtwaffles22/create-bellwake/releases/tag/v1.7.1-beta.11.1)** · [Download JAR](https://github.com/Sgtwaffles22/create-bellwake/releases/download/v1.7.1-beta.11.1/create-bellwake-1.21.1-1.7.1-beta.11.1.jar) · [Test report](docs/tests-1.7.1-beta.11.1.txt)
+
+Beta 11.1 caps break-particle bursts to 3–12 fragments per occupied block shape, reducing excessive debris from complex curved wreck blocks. Natural city generation remains paused.
 
 Explore five [shipwrecks](docs/guide.md#finding-a-wreck) in normal and Hadal oceans. City generation is on hold. This build keeps support for cities and trains already in your world.
 
@@ -146,7 +148,7 @@ Creative mode gives you unlimited air. To test oxygen use in Survival, search fo
 
 ## First dive
 
-1. Install Create and the file `create-bellwake-1.21.1-1.7.1-beta.11.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
+1. Install Create and the file `create-bellwake-1.21.1-1.7.1-beta.11.1.jar` in the `mods` folder on the client and server. Remove any older Bellwake JAR first.
 2. Wear all four pieces of one suit. In Survival, charge a copper or netherite backtank with Create machinery, then carry it in your inventory, hotbar, or offhand.
 3. Press **N** to toggle the headlamp. Each helmet remembers its setting. The lamp follows your view and uses no air.
 4. Hold a tool and press **V**. All three keys can be rebound under **Controls → Key Binds → Create: Bellwake**.

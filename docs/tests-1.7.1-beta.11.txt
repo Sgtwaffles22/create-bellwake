@@ -1,17 +1,37 @@
-Create: Bellwake 1.7.1-beta.11
+Create: Bellwake 1.7.1-beta.11 • City generation paused
 Minecraft 1.21.1, NeoForge 21.1.269, Create 6.0.10, Java 21
 
-Disposable servers generated the same sunken city in the Large Oceans preset with Terra Profunda 4.1.3. The north bank survey covered 1,943 columns at the city centered on X 3784, Y −1028, Z 3752.
+Compared with the Goods Line release, the city structure set was removed and three wreck journal tables changed. The archived placement and original tables match that release byte for byte. The structure definition, block and entity registrations, templates and Java classes are unchanged.
+The source archive reproduced all 4,047 packaged file contents.
 
-                                     Beta 10      Beta 11
-Columns with elevated stone or tuff       720            0
-Elevated stone or tuff blocks           2,153            0
-Sand columns at the original bed        1,943        1,943
-Ice blocks in the survey               12,228       12,228
+Tests used disposable worlds. No player saves were opened. Existing player worlds and graphical gameplay were not tested.
 
-Ice position and state checksums matched. The seabed state checksums also matched.
-In both the Large Oceans and standard ocean Beta 11 tests, the city start survived serialization. All 64 tiles passed template checks across 124,807 block positions, allowing water replaced by aquatic vegetation or glow lichen. All 50 signs retained text. The district and vault probes completed.
+normal passed all five wreck entry and 20 loot path checks.
+PASS minecraft:normal natural overworld, structures enabled, seed 0
+PASS no natural placement set for the city
+PASS old seed zero site has no new city
+PASS city absent from locate
+PASS legacy city tile retained
+PASS bellwake:ocean_liner recovered a readable copy of Last Watch
+PASS bellwake:ocean_liner recovered a readable copy of Unclaimed Baggage
+PASS bellwake:survey_submarine recovered a readable copy of The Fourth Chime
+PASS bellwake:cable_layer recovered a readable copy of Last Circuit
+PASS bellwake:paddle_steamer recovered a readable copy of Last Watch
+PASS bellwake:paddle_steamer recovered a readable copy of One Way Only
+PASS bellwake:salvage_tug recovered a readable copy of Last Watch
 
-The standard world also passed deliberate tests for a supported 16-block fill, a 17-block drop, detached rock, normal slopes, flat sand, packed and blue ice, a chest, bedrock and an enclosed lava pocket. The first synthetic test exposed the lava to water. The rerun enclosed it in stone and verified all protected blocks before and after placement.
+hadal passed all five wreck entry and 20 loot path checks.
+PASS descent:hadal natural overworld, structures enabled, seed 0
+PASS no natural placement set for the city
+PASS old seed zero site has no new city
+PASS city absent from locate
+PASS legacy city tile retained
+PASS bellwake:ocean_liner recovered a readable copy of Last Watch
+PASS bellwake:ocean_liner recovered a readable copy of Unclaimed Baggage
+PASS bellwake:survey_submarine recovered a readable copy of The Fourth Chime
+PASS bellwake:cable_layer recovered a readable copy of Last Circuit
+PASS bellwake:paddle_steamer recovered a readable copy of Last Watch
+PASS bellwake:paddle_steamer recovered a readable copy of One Way Only
+PASS bellwake:salvage_tug recovered a readable copy of Last Watch
 
-Only the two SunkenCity classes and version metadata changed in the JAR relative to the Beta 10 district build. Tests used temporary worlds. Existing chunks are not repaired by this version.
+983 server checks passed. All 29 Ponder scenes completed.
