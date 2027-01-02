@@ -18,8 +18,8 @@ import static bellwake.WorkshopScenes.stack;
 final class ToolScenes {
     private static void use(WorkshopScenes w, BlockPos pos, String tool) {
         w.highlight(pos,46);
-        w.scene.overlay().showControls(w.util.vector().topOf(pos),Pointing.DOWN,42)
-            .rightClick().withItem(stack(tool));
+        var click=w.scene.overlay().showControls(w.util.vector().topOf(pos),Pointing.DOWN,42).rightClick();
+        if(!tool.equals("sonar"))click.withItem(stack(tool));
         w.scene.idle(44);
     }
 
@@ -66,7 +66,7 @@ final class ToolScenes {
         s.overlay().showBigLine(PonderPalette.BLUE,origin,origin.add(4,0,-4),100);
         explain(w,cache,"Cache 6m  R45°  Y-2 means turn 45 degrees right. L means turn left.",94);
         for(int i=1;i<=30;i++){
-            float yaw=180+1.5f*i;
+            float yaw=180+45*(float)WorkshopScenes.ease(i,30);
             s.world().modifyEntity(diver,entity -> {
                 ArmorStand stand=(ArmorStand)entity;
                 stand.setYRot(yaw);

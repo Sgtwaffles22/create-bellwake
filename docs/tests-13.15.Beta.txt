@@ -1,0 +1,88 @@
+Create: Bellwake 13.15.Beta
+Minecraft Java 1.21.1 | NeoForge 21.1.269 | Create 6.0.10 | Java 21
+File    create-bellwake-1.21.1-13.15.Beta.jar
+SHA-256 ad492908da7d9595841d045d62ca50c133c768e31db9115db02ea842d1bd22b6
+
+This release uses 13.15.Beta in the filename and NeoForge metadata. The mod ID
+remains bellwake. Compared with the final sound-slider build, all 4,920 JAR
+entries match except for the version field in META-INF/neoforge.mods.toml.
+
+Dedicated server and world generation
+
+  1,564 checks passed on an isolated server.
+    345 checks passed in the ordinary overworld without Terra Profunda.
+    644 checks passed in Terra Profunda 7.1.1.
+    644 checks passed in Terra Profunda 7.3.1.
+    644 checks passed in Terra Profunda 7.4.1.
+
+The generation runs used seed 0 with structures enabled. They checked the
+coast and cliff outposts, suit stands, docking and recovery, pressure gates,
+bilges and crew logs aboard five wrecks. The deep runs also checked Bathyal's
+water wheels, chart coordinates, Create-driven Trench Sonar and vault rewards.
+
+Upgrade and restart
+
+Three independent server launches shared one disposable test world. The first
+generated a laboratory on Beta 13.14. The second upgraded it to 13.15.Beta,
+repaired and commissioned it, and tested the new equipment. The third checked
+the saved keeper, air, reserve charge, hull band, recording and Hydrophone
+contact after a full restart.
+
+Client and audio
+
+All 233 Bellwake Ponder scenes played and replayed. Lessons cover 189 items.
+The first headless run stopped when Create's ambient saw sound requested a
+camera. The completed run used the project's headless setting with Create
+machine ambience off. Normal in-game sound tests used separate clients.
+
+Two disposable Minecraft clients ran the sound checks on a virtual display
+with OpenAL output recorded to disk. One used Create and Bellwake. The other
+also loaded a modpack including Terra Profunda 7.4.1, Distant Horizons 3.5.0,
+Iris 1.8.14-beta.1 and Sodium 0.8.15. Both passed 3,528 gain and playback checks
+and 179 muted starts each. The tests covered 82 Bellwake events, 12 groups,
+the master slider, independent Minecraft and Create sounds, and reset to 100%.
+
+Limits
+
+Server probes used simulated divers. Remote multiplayer, player-owned saves,
+performance benchmarks and general shader compatibility remain unverified.
+
+Geometry and resource checks
+
+restoration_assets
+PASS inertia sweep and clearance, parked inventory model and all 8 shaft states
+PASS reel sweep and clearance, parked inventory model and all 8 shaft states
+PASS five braced hull finishes, all 30 surfaces covered once at original UVs
+PASS 16 reinforced window joins, matching inner and outer straps with clear centres
+drive_mesh
+PASS single drum, complete inventory model and separate frame and shaft hitboxes
+PASS drive drum rotational clearance
+PASS drive race rotational clearance
+PASS drive dog rotational clearance
+PASS drive collar rotational clearance
+PASS drive sweep rotational clearance
+PASS drive spindle rotational clearance
+bell_uv
+UV PASS 8262 panels at 32 px/block. Maximum error 3.2e-05 px
+UV PASS 228 winch faces at 32 px/block
+UV PASS nine 512 x 512 atlases
+door_mesh
+PASS deck_hatch • 174 UV rectangles, 74 padded tiles, 32 pixels per block
+PASS closed hatch perimeter and porthole corners
+PASS deck_hatch • 58 parts, no overlapping outward faces, 1 clear panes
+PASS pressure_gate • 339 UV rectangles, 95 padded tiles, 32 pixels per block
+PASS pressure_gate • 113 parts, no overlapping outward faces, 2 clear panes
+PASS hadal_vault • 918 UV rectangles, 200 padded tiles, 32 pixels per block
+PASS hadal_vault • 306 parts, no overlapping outward faces, 0 clear panes
+PASS cargo_gate • 801 UV rectangles, 215 padded tiles, 32 pixels per block
+PASS cargo_gate • 267 parts, no overlapping outward faces, 0 clear panes
+cargo_mesh
+PASS Cargo Gate • 267 parts, solid leaves, gear sweep, lock seam and parked clearance
+PASS cargo_gate • 801 UV rectangles, 215 padded tiles, 32 pixels per block
+floodlight_mesh
+PASS flush rear, sealed front rim and four complete sides in all rotations, block/industrial_floodlight
+PASS flush rear, sealed front rim and four complete sides in all rotations, block/industrial_floodlight_on
+PASS flush rear, sealed front rim and four complete sides in all rotations, block/docking_control_panel
+yard
+PASS all six yard blockstates, 34 models, textures, recipes and drops
+PASS telescopic sheave position and rail overlap at 81 extension settings

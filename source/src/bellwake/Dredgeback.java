@@ -51,6 +51,7 @@ public final class Dredgeback extends PathfinderMob {
         SynchedEntityData.defineId(Dredgeback.class,EntityDataSerializers.LONG);
     private int calmAt;
     private WreckPatrol patrol;
+    private ListenGoal listen;
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder data){
         super.defineSynchedData(data);
@@ -177,9 +178,11 @@ public final class Dredgeback extends PathfinderMob {
     @Override protected void registerGoals(){
         goalSelector.addGoal(1,new DrillGoal());
         patrol=new WreckPatrol(this);
-        goalSelector.addGoal(2,patrol);
+        listen=new ListenGoal();
+        goalSelector.addGoal(2,listen);
+        goalSelector.addGoal(3,patrol);
         // Existing free-roaming divers and manual spawns away from ships.
-        goalSelector.addGoal(3,new RandomStrollGoal(this,.72,38,false){
+        goalSelector.addGoal(4,new RandomStrollGoal(this,.72,38,false){
             @Override protected Vec3 getPosition(){
                 if(patrol.assigned())return null;
                 var level=mob.level();
@@ -200,6 +203,40 @@ public final class Dredgeback extends PathfinderMob {
             }
         });
         goalSelector.addGoal(5,new RandomLookAroundGoal(this));
+    }
+
+    boolean investigate(BlockPos bed){
+        if(!isAlive() || isNoAi() || !isInWater() || getTarget()!=null || !patrol.inRange(bed))return false;
+        listen.bed=bed.immutable();
+        listen.until=tickCount+DredgebackCall.SECONDS*20;
+        listen.retryAt=0;
+        return true;
+    }
+
+    /** Combat takes priority. Once the signal fades the usual patrol rejoins its nearest segment. */
+    private final class ListenGoal extends Goal {
+        private BlockPos bed;
+        private int until,retryAt;
+        ListenGoal(){setFlags(java.util.EnumSet.of(Flag.MOVE,Flag.LOOK));}
+        @Override public boolean canUse(){
+            return bed!=null && tickCount<until && getTarget()==null && isInWater()
+                && level().hasChunkAt(bed) && patrol.inRange(bed);
+        }
+        @Override public void stop(){
+            getNavigation().stop();
+            bed=null;
+        }
+        @Override public void tick(){
+            var point=Vec3.atBottomCenterOf(bed);
+            getLookControl().setLookAt(point.x,point.y+1.5,point.z);
+            var nav=getNavigation();
+            if(distanceToSqr(point)<=6.25){
+                nav.stop();
+            }else if(tickCount>=retryAt && (retryAt==0 || nav.isDone())){
+                retryAt=tickCount+30;
+                nav.moveTo(nav.createPath(bed,1),1.05);
+            }
+        }
     }
 
     private static void mined(BlockDropsEvent event){

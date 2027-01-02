@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "create:brass_sheet"
+    },
+    "B": {
+      "item": "minecraft:dried_kelp"
+    },
+    "C": {
+      "item": "bellwake:reinforced_seal"
+    },
+    "D": {
+      "item": "minecraft:leather"
+    },
+    "E": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "bellwake:emergency_repair_kit",
+    "count": 2
+  },
+  "accept_mirrored": false
+}

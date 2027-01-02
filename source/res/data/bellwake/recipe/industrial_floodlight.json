@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "bellwake:pressure_glass"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "bellwake:helmet_lamp"
+    },
+    "D": {
+      "item": "create:brass_sheet"
+    },
+    "E": {
+      "item": "minecraft:glowstone"
+    }
+  },
+  "result": {
+    "id": "bellwake:industrial_floodlight",
+    "count": 1
+  },
+  "accept_mirrored": false
+}

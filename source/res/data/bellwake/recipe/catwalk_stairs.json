@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "create:brass_sheet"
+    },
+    "B": {
+      "item": "bellwake:industrial_catwalk"
+    },
+    "C": {
+      "item": "create:metal_girder"
+    },
+    "D": {
+      "item": "bellwake:industrial_catwalk"
+    },
+    "E": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "result": {
+    "id": "bellwake:catwalk_stairs",
+    "count": 4
+  },
+  "accept_mirrored": false
+}

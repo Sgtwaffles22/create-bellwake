@@ -1,0 +1,34 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    "BAC",
+    "DEF"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:iron_chestplate"
+    },
+    "B": {
+      "item": "bellwake:reinforced_plate"
+    },
+    "C": {
+      "item": "create:andesite_alloy"
+    },
+    "D": {
+      "item": "create:electron_tube"
+    },
+    "E": {
+      "item": "create:brass_ingot"
+    },
+    "F": {
+      "item": "bellwake:reinforced_seal"
+    }
+  },
+  "result": {
+    "id": "bellwake:lineman_chestplate",
+    "count": 1
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

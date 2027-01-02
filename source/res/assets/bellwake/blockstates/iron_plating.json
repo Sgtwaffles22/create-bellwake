@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "braced=false": {
       "model": "bellwake:block/iron_plating"
+    },
+    "braced=true": {
+      "model": "bellwake:block/iron_plating_braced"
     }
   }
 }

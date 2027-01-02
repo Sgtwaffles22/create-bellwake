@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "create:cogwheel"
+    },
+    "B": {
+      "item": "bellwake:pressure_gate"
+    },
+    "C": {
+      "item": "create:precision_mechanism"
+    },
+    "D": {
+      "item": "bellwake:pressure_gate"
+    },
+    "E": {
+      "item": "bellwake:abyssal_plate"
+    }
+  },
+  "result": {
+    "id": "bellwake:cargo_gate",
+    "count": 1
+  },
+  "accept_mirrored": false
+}

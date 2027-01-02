@@ -1,0 +1,12 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [" G ", "SCS", " G "],
+  "key": {
+    "G": {"item": "create:metal_girder"},
+    "C": {"item": "minecraft:chain"},
+    "S": {"item": "create:shaft"}
+  },
+  "result": {"id": "bellwake:crane_girder", "count": 2},
+  "accept_mirrored": true
+}

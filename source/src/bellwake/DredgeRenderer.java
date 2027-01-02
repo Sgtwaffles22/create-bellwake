@@ -1,5 +1,6 @@
 package bellwake;
 
+import bellwake.internal.terracore.Curves;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -50,8 +51,7 @@ public final class DredgeRenderer extends MobRenderer<Dredgeback,DredgeRenderer.
         private float phase,stride,spin,brace,look,windup,thrust,heat;
 
         private static float ease(float t){
-            t=Mth.clamp(t,0,1);
-            return t*t*(3-2*t);
+          return Curves.smooth(t);
         }
         @Override public void setupAnim(Dredgeback mob,float walk,float amount,float age,float yaw,float pitch){
             phase=walk*Dredgeback.GAIT;
@@ -149,12 +149,15 @@ public final class DredgeRenderer extends MobRenderer<Dredgeback,DredgeRenderer.
         pose.popPose();
     }
     static void wornDrill(PoseStack pose,VertexConsumer out,int light,HumanoidArm arm,
-                          float pitch,float power,float spin){
+                          float power,float spin){
         pose.pushPose();
         float pull=Mth.sin(Mth.PI*power);
         float thrust=Mechanism.smooth(power,.36f,1);
-        pose.translate(0,.41f-.04f*pull,-.045f-.08f*thrust);
-        pose.mulPose(Axis.XP.rotationDegrees(Mth.lerp(power,47,60+.34f*Mth.clamp(pitch,-75,75))-10*pull));
+        // Align local -Z with the arm's +Y. The cuff slides along the same
+        // axis on spin-up. Fit the long mob bit to a player's shorter reach.
+        pose.translate(0,.405f-.035f*pull+.025f*thrust,0);
+        pose.mulPose(Axis.XP.rotationDegrees(90));
+        pose.scale(.9f,.9f,.69f);
         pose.mulPose(Axis.ZP.rotationDegrees((arm==HumanoidArm.LEFT?-1:1)*(7+6*pull-31*thrust)));
         drill(pose,out,light,OverlayTexture.NO_OVERLAY,-1,spin,true);
         pose.popPose();

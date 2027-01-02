@@ -20,7 +20,7 @@ public record Pressure(int depth, int limit) {
     private static final Map<ServerPlayer,Integer> EXPOSURE = new WeakHashMap<>();
 
     public static int limit(Suit suit, int minBuildHeight) {
-        // Extended-height dimensions include the Long Descent's 1090 m abyssal plains.
+        // Extended-height dimensions include Terra's 1090 m abyssal plains.
         if (suit == null) return 100;
         boolean deep = minBuildHeight <= -512;
         return switch (suit) {
@@ -31,10 +31,12 @@ public record Pressure(int depth, int limit) {
     }
 
     static Pressure read(Player p, Suit suit) {
-        int depth = p.getEyeInFluidType() == NeoForgeMod.WATER_TYPE.value() ? WaterColumn.depth(p) : 0;
-        return new Pressure(depth, limit(suit, p.level().getMinBuildHeight()));
+        int depth = p.getEyeInFluidType() == NeoForgeMod.WATER_TYPE.value() ? WaterColumn.depth(p) :
+            p.isInWater() ? WaterColumn.contactDepth(p) : 0;
+        return new Pressure(depth, limit(p.getVehicle() instanceof DivingBell ? Suit.BREAKER : suit, p.level().getMinBuildHeight()));
     }
 
+    static String atm(int value){return value<0?"—":value/10+"."+value%10;}
     boolean over() { return depth > limit; }
     boolean near() { return depth * 10 >= limit * 9; }
     int mark() { return over() ? 21 : depth * 20 / limit; }
@@ -47,14 +49,19 @@ public record Pressure(int depth, int limit) {
 
     public static void tick(ServerPlayer p) {
         if (!p.isAlive() || p.isSpectator() ||
-                p.getEyeInFluidType() != NeoForgeMod.WATER_TYPE.value()) {
+                (!p.isInWater() && p.getEyeInFluidType() != NeoForgeMod.WATER_TYPE.value())) {
             EXPOSURE.remove(p);
             return;
         }
         var suit = Diving.suit(p);
         var gauge = read(p,suit);
+        // Keep the hull rating independent of the air the passengers are breathing.
+        if(p.getVehicle() instanceof DivingBell bell && bell.cabinAtm()>BellAirlock.DRY){
+            var inside=new Pressure(bell.cabinAtm()-BellAirlock.DRY,limit(suit,p.level().getMinBuildHeight()));
+            if(inside.damage()>gauge.damage())gauge=inside;
+        }
         // The glass can crack in Creative for testing. Only sealed suits build strain.
-        if (suit != null) {
+        if (suit != null && !(p.getVehicle() instanceof DivingBell)) {
             int stage = HelmetWorkshop.strain(p.getItemBySlot(EquipmentSlot.HEAD), gauge);
             if (stage > 0) {
                 p.getInventory().setChanged();

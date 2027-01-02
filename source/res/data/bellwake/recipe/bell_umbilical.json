@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "SMS",
+    " B "
+  ],
+  "key": {
+    "T": {
+      "item": "create:fluid_pipe"
+    },
+    "S": {
+      "item": "bellwake:reinforced_seal"
+    },
+    "M": {
+      "item": "create:hose_pulley"
+    },
+    "B": {
+      "item": "create:mechanical_pump"
+    }
+  },
+  "result": {
+    "id": "bellwake:bell_umbilical",
+    "count": 1
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "bellwake:verdigris_plating"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "bellwake:wreck_angle_verdigris_inverted_shallow_heel",
+      "count": 1
+    }
+  ]
+}

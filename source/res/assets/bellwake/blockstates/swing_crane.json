@@ -1,0 +1,148 @@
+{
+  "variants": {
+    "facing=north,finish=black": {
+      "model": "bellwake:block/bell_winch",
+      "y": 0
+    },
+    "facing=east,finish=black": {
+      "model": "bellwake:block/bell_winch",
+      "y": 90
+    },
+    "facing=south,finish=black": {
+      "model": "bellwake:block/bell_winch",
+      "y": 180
+    },
+    "facing=west,finish=black": {
+      "model": "bellwake:block/bell_winch",
+      "y": 270
+    },
+    "facing=north,finish=white": {
+      "model": "bellwake:block/bell_winch_white",
+      "y": 0
+    },
+    "facing=east,finish=white": {
+      "model": "bellwake:block/bell_winch_white",
+      "y": 90
+    },
+    "facing=south,finish=white": {
+      "model": "bellwake:block/bell_winch_white",
+      "y": 180
+    },
+    "facing=west,finish=white": {
+      "model": "bellwake:block/bell_winch_white",
+      "y": 270
+    },
+    "facing=north,finish=yellow": {
+      "model": "bellwake:block/bell_winch_yellow",
+      "y": 0
+    },
+    "facing=east,finish=yellow": {
+      "model": "bellwake:block/bell_winch_yellow",
+      "y": 90
+    },
+    "facing=south,finish=yellow": {
+      "model": "bellwake:block/bell_winch_yellow",
+      "y": 180
+    },
+    "facing=west,finish=yellow": {
+      "model": "bellwake:block/bell_winch_yellow",
+      "y": 270
+    },
+    "facing=north,finish=blue": {
+      "model": "bellwake:block/bell_winch_blue",
+      "y": 0
+    },
+    "facing=east,finish=blue": {
+      "model": "bellwake:block/bell_winch_blue",
+      "y": 90
+    },
+    "facing=south,finish=blue": {
+      "model": "bellwake:block/bell_winch_blue",
+      "y": 180
+    },
+    "facing=west,finish=blue": {
+      "model": "bellwake:block/bell_winch_blue",
+      "y": 270
+    },
+    "facing=north,finish=red": {
+      "model": "bellwake:block/bell_winch_red",
+      "y": 0
+    },
+    "facing=east,finish=red": {
+      "model": "bellwake:block/bell_winch_red",
+      "y": 90
+    },
+    "facing=south,finish=red": {
+      "model": "bellwake:block/bell_winch_red",
+      "y": 180
+    },
+    "facing=west,finish=red": {
+      "model": "bellwake:block/bell_winch_red",
+      "y": 270
+    },
+    "facing=north,finish=orange": {
+      "model": "bellwake:block/bell_winch_orange",
+      "y": 0
+    },
+    "facing=east,finish=orange": {
+      "model": "bellwake:block/bell_winch_orange",
+      "y": 90
+    },
+    "facing=south,finish=orange": {
+      "model": "bellwake:block/bell_winch_orange",
+      "y": 180
+    },
+    "facing=west,finish=orange": {
+      "model": "bellwake:block/bell_winch_orange",
+      "y": 270
+    },
+    "facing=north,finish=cyan": {
+      "model": "bellwake:block/bell_winch_cyan",
+      "y": 0
+    },
+    "facing=east,finish=cyan": {
+      "model": "bellwake:block/bell_winch_cyan",
+      "y": 90
+    },
+    "facing=south,finish=cyan": {
+      "model": "bellwake:block/bell_winch_cyan",
+      "y": 180
+    },
+    "facing=west,finish=cyan": {
+      "model": "bellwake:block/bell_winch_cyan",
+      "y": 270
+    },
+    "facing=north,finish=purple": {
+      "model": "bellwake:block/bell_winch_purple",
+      "y": 0
+    },
+    "facing=east,finish=purple": {
+      "model": "bellwake:block/bell_winch_purple",
+      "y": 90
+    },
+    "facing=south,finish=purple": {
+      "model": "bellwake:block/bell_winch_purple",
+      "y": 180
+    },
+    "facing=west,finish=purple": {
+      "model": "bellwake:block/bell_winch_purple",
+      "y": 270
+    },
+    "facing=north,finish=brown": {
+      "model": "bellwake:block/bell_winch_brown",
+      "y": 0
+    },
+    "facing=east,finish=brown": {
+      "model": "bellwake:block/bell_winch_brown",
+      "y": 90
+    },
+    "facing=south,finish=brown": {
+      "model": "bellwake:block/bell_winch_brown",
+      "y": 180
+    },
+    "facing=west,finish=brown": {
+      "model": "bellwake:block/bell_winch_brown",
+      "y": 270
+    }
+  }
+}

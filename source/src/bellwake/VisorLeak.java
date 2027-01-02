@@ -39,7 +39,7 @@ final class VisorLeak {
         }
     }
     static void warning(Helmet.Canvas g){
-        int x=Helmet.LAMP_X+65,y=Helmet.LAMP_Y;
+        int x=Helmet.X+Helmet.PW-63,y=Helmet.SONAR_Y;
         g.sprite(WATER,x,y,63,26,80,96,63,26,512,256);
         g.text("LEAK",x+20,y+7,36,12,0xffffbf77);
     }

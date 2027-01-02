@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "facing=east,run=diagonal": {
+      "model": "bellwake:block/crane_girder",
+      "y": 0
+    },
+    "facing=south,run=diagonal": {
+      "model": "bellwake:block/crane_girder",
+      "y": 90
+    },
+    "facing=west,run=diagonal": {
+      "model": "bellwake:block/crane_girder",
+      "y": 180
+    },
+    "facing=north,run=diagonal": {
+      "model": "bellwake:block/crane_girder",
+      "y": 270
+    },
+    "facing=east,run=straight": {
+      "model": "bellwake:block/crane_girder_straight",
+      "y": 0
+    },
+    "facing=south,run=straight": {
+      "model": "bellwake:block/crane_girder_straight",
+      "y": 90
+    },
+    "facing=west,run=straight": {
+      "model": "bellwake:block/crane_girder_straight",
+      "y": 180
+    },
+    "facing=north,run=straight": {
+      "model": "bellwake:block/crane_girder_straight",
+      "y": 270
+    },
+    "facing=east,run=vertical": {
+      "model": "bellwake:block/crane_girder_vertical",
+      "y": 0
+    },
+    "facing=south,run=vertical": {
+      "model": "bellwake:block/crane_girder_vertical",
+      "y": 90
+    },
+    "facing=west,run=vertical": {
+      "model": "bellwake:block/crane_girder_vertical",
+      "y": 180
+    },
+    "facing=north,run=vertical": {
+      "model": "bellwake:block/crane_girder_vertical",
+      "y": 270
+    }
+  }
+}

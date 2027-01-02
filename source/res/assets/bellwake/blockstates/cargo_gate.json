@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "bellwake:block/cargo_gate"
+    }
+  }
+}

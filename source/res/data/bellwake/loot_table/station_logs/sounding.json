@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": "Two Knocks",
+                  "author": "E. Venn",
+                  "generation": 0,
+                  "resolved": true,
+                  "pages": [
+                    "{\"text\":\"\",\"extra\":[{\"text\":\"SOUNDING\\n\",\"color\":\"dark_red\",\"bold\":true},{\"text\":\"Two Knocks\\n\\n\",\"color\":\"dark_gray\",\"italic\":true},{\"text\":\"Found the blue suit by the moon pool. One loose stitch at the cuff.\\n\\nI was trying it on when somebody knocked twice on the glass.\",\"color\":\"black\"}]}",
+                    "{\"text\":\"\",\"extra\":[{\"text\":\"SOUNDING\\n\",\"color\":\"dark_red\",\"bold\":true},{\"text\":\"Two Knocks\\n\\n\",\"color\":\"dark_gray\",\"italic\":true},{\"text\":\"We found a crate marked BATHYAL, its lid bent out from inside.\\n\\nTess swears they keep a Breaker suit down there. Rated for 1,800 m.\",\"color\":\"black\"}]}",
+                    "{\"text\":\"\",\"extra\":[{\"text\":\"SOUNDING\\n\",\"color\":\"dark_red\",\"bold\":true},{\"text\":\"Two Knocks\\n\\n\",\"color\":\"dark_gray\",\"italic\":true},{\"text\":\"The blue suit holds to 1,200 m in the deep seas. Find the floating platform. Its bell line leads straight to Bathyal, about a kilometre down.\",\"color\":\"black\"}]}"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

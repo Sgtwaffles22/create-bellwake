@@ -1,5 +1,6 @@
 package bellwake;
 
+import bellwake.internal.terracore.Curves;
 import bellwake.Diving.Suit;
 import it.unimi.dsi.fastutil.longs.Long2IntMap;
 import net.minecraft.core.BlockPos;
@@ -31,8 +32,7 @@ enum Beam {
         return switch(suit){case SOUNDER->SEARCH;case LINEMAN->WORK;case BREAKER->FLOOD;};
     }
     private static double smooth(double lo,double hi,double value){
-        double t=Math.clamp((value-lo)/(hi-lo),0,1);
-        return t*t*(3-2*t);
+      return Curves.smooth((value-lo)/(hi-lo));
     }
 
     void cast(Level level,Vec3 eye,Vec3 forward,Long2IntMap lights){

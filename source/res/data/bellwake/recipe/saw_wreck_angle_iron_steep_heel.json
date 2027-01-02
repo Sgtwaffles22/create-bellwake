@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "bellwake:iron_plating"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "bellwake:wreck_angle_iron_steep_heel",
+      "count": 1
+    }
+  ]
+}

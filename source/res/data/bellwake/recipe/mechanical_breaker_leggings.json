@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "CAD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:iron_leggings"
+    },
+    "B": {
+      "item": "bellwake:abyssal_plate"
+    },
+    "C": {
+      "item": "create:andesite_alloy"
+    },
+    "D": {
+      "item": "minecraft:piston"
+    },
+    "E": {
+      "item": "bellwake:reinforced_seal"
+    }
+  },
+  "result": {
+    "id": "bellwake:breaker_leggings",
+    "count": 1
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

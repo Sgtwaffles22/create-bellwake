@@ -1,0 +1,34 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    "BAC",
+    "DEF"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:iron_chestplate"
+    },
+    "B": {
+      "item": "bellwake:abyssal_plate"
+    },
+    "C": {
+      "item": "create:andesite_alloy"
+    },
+    "D": {
+      "item": "minecraft:piston"
+    },
+    "E": {
+      "item": "create:brass_ingot"
+    },
+    "F": {
+      "item": "bellwake:reinforced_seal"
+    }
+  },
+  "result": {
+    "id": "bellwake:breaker_chestplate",
+    "count": 1
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

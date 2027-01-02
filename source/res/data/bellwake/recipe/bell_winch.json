@@ -1,0 +1,14 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [" W ", "GTG", " P "],
+  "key": {
+    "W": {"item": "create:rope_pulley"},
+    "G": {"item": "bellwake:pressure_glass"},
+    "T": {"item": "create:copper_backtank"},
+    "P": {"item": "bellwake:reinforced_plate"}
+  },
+  "result": {"id": "bellwake:bell_winch", "count": 1},
+  "accept_mirrored": false,
+  "show_notification": false
+}

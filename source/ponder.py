@@ -265,3 +265,74 @@ for tool in ('pneumatic_drill','sonar','hydraulic_claw','repair_fork'):
     s.put(0,2,4,'minecraft:cut_copper')
     s.put(0,1,4,'minecraft:polished_deepslate')
     s.write('mechanical_'+tool)
+
+# Smallest routed crafter wall for the relay. A single side drive feeds all three.
+s=Set()
+for x in (1,2,3):
+    s.put(x,2,2,'mechanical_crafter',facing='north',pointing=('left','down','right')[x-1])
+s.put(2,1,2,'depot')
+s.put(0,2,2,'cogwheel',axis='z')
+s.put(0,2,3,'shaft',axis='z')
+s.put(0,2,4,'creative_motor',facing='north')
+s.put(0,1,4,'minecraft:cut_copper')
+s.write('relay_wall')
+
+s=Set(7)
+s.put(3,1,3,'mechanical_saw',facing='up',axis_along_first='false')
+s.put(3,1,4,'shaft',axis='z')
+s.put(3,1,5,'creative_motor',facing='north')
+for x in (1,5):s.put(x,1,3,'depot')
+for x in (0,6):
+    s.put(x,1,5,'bellwake:iron_plating')
+    s.put(x,2,5,'minecraft:lantern')
+s.write('shipyard')
+
+# Winch over a clear shaft, exposed intake, short service platform and a salvage bed.
+s=Set(9)
+for x in (1,7):
+    for y in range(1,8):
+        s.put(x,y,4,'bellwake:'+('ochre' if y in (2,6) else 'iron')+'_plating')
+    s.put(x,9,4,'minecraft:lantern')
+for x in range(1,8):
+    s.put(x,8,4,'bellwake:bell_winch' if x==4 else 'creative_motor' if x==7 else 'shaft',
+          **({'facing':'north','finish':'black'} if x==4 else {'facing':'west'} if x==7 else {'axis':'x'}))
+    for z in (6,7):
+        s.put(x,5,z,'minecraft:dark_oak_planks')
+    s.put(x,6,7,'minecraft:iron_bars',east=str(x<7).lower(),west=str(x>1).lower())
+for x in (1,7):
+    s.put(x,5,5,'bellwake:ochre_plating')
+for x,z in ((1,2),(7,2),(2,7),(6,7)):
+    s.put(x,1,z,'minecraft:prismarine_bricks')
+s.put(5,1,2,'minecraft:barrel',facing='up')
+s.write('bell_dock')
+
+def door(s,x,y,z,door_id,facing):
+    s.put(x,y,z,'bellwake:'+door_id,facing=facing,open='false')
+    if door_id!='deck_hatch':
+        s.put(x,y-2,z,'creative_motor',facing='up')
+        s.put(x,y-1,z,'shaft',axis='y')
+
+for door_id in ('deck_hatch','pressure_gate','hadal_vault','cargo_gate'):
+    s=Set(9)
+    door(s,4,1 if door_id=='deck_hatch' else 3,4,door_id,'north')
+    s.write(door_id+'_demo')
+
+s=Set(9)
+for z,facing in ((2,'north'),(6,'south')):
+    door(s,4,4,z,'pressure_gate',facing)
+for z in range(3,6):
+    for x in range(3,6):
+        s.put(x,3,z,'bellwake:airlock_drain' if x==z==4 else 'bellwake:iron_plating')
+        s.put(x,7,z,'minecraft:glass')
+    for x in (2,6):
+        for y in range(4,7):
+            s.put(x,y,z,'minecraft:glass')
+s.put(4,2,4,'mechanical_pump',facing='down')
+s.put(4,1,4,'fluid_pipe',up='true',west='true')
+s.put(3,1,4,'fluid_pipe',east='true',west='true')
+s.put(2,1,4,'fluid_pipe',east='true',west='true')
+s.put(5,2,4,'cogwheel',axis='y')
+s.put(5,1,4,'creative_motor',facing='up')
+for y in range(1,5):
+    s.put(1,y,4,'fluid_tank')
+s.write('airlock_drain_demo')

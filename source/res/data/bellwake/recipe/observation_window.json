@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "create:brass_sheet"
+    },
+    "B": {
+      "item": "bellwake:reinforced_seal"
+    },
+    "C": {
+      "item": "bellwake:pressure_glass"
+    },
+    "D": {
+      "item": "bellwake:reinforced_seal"
+    },
+    "E": {
+      "item": "minecraft:iron_bars"
+    }
+  },
+  "result": {
+    "id": "bellwake:observation_window",
+    "count": 1
+  },
+  "accept_mirrored": false
+}

@@ -1,5 +1,6 @@
 package bellwake;
 
+import bellwake.internal.terracore.LoadedChunks;
 import java.util.*;
 import com.simibubi.create.content.redstone.diodes.ToggleLatchBlock;
 import net.minecraft.core.*;
@@ -80,7 +81,7 @@ public final class Tools {
             });
             if (trace.getType()!=HitResult.Type.BLOCK) return fail(p,suit==Suit.BREAKER?"aim_claw":"aim_fork");
             BlockPos pos=trace.getBlockPos();
-            if (!p.mayBuild() || level.getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4)==null || !p.canInteractWithBlock(pos,0)
+            if (!p.mayBuild() || LoadedChunks.at(level, pos)==null || !p.canInteractWithBlock(pos,0)
                     || !level.mayInteract(p,pos) || !level.getWorldBorder().isWithinBounds(pos))return fail(p,"denied");
             BlockState state=level.getBlockState(pos);
             if (!valid(suit,state)) return fail(p,suit==Suit.BREAKER?"aim_claw":"aim_fork");
@@ -143,6 +144,7 @@ public final class Tools {
     }
 
     public static List<Contact> scan(ServerLevel level,BlockPos center) {
+        DeepSounds.ping(level,center);
         var nearest=new TreeSet<Contact>(Comparator.comparingDouble((Contact c)->center.distSqr(c.position()))
             .thenComparing(Contact::position));
         var starts=new HashSet<StructureStart>();

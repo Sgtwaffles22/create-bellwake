@@ -30,7 +30,7 @@ final class WorkshopScenes {
         scene.title(id,title);
         scene.configureBasePlate(0,0,size);
         scene.showBasePlate();
-        scene.idle(8);
+        scene.idle(16);
     }
 
     static ItemStack stack(String id) {
@@ -39,11 +39,13 @@ final class WorkshopScenes {
     }
 
     void reveal(int bottom, int top) {
-        for (int y=bottom; y<=top; y++) {
-            scene.world().showSection(util.select().layer(y),Direction.DOWN);
-            scene.idle(6);
-        }
-        scene.idle(6);
+        // A multi-block machine must move as one section, including its renderer.
+        scene.world().showSection(util.select().layers(bottom,top-bottom+1),Direction.DOWN);
+        scene.idle(20);
+    }
+
+    static double ease(int frame, int ticks) {
+        return bellwake.internal.terracore.Curves.smooth((double)frame/ticks);
     }
 
     void drive() {
@@ -72,16 +74,16 @@ final class WorkshopScenes {
         scene.idle(15);
     }
 
-    private void finish(BlockPos pos, String item, String caption) {
+    void finish(BlockPos pos, String caption) {
+        // The machine already holds the result. A second item overlay obscures it.
         highlight(pos,72);
-        icon(pos,stack(item),38);
-        scene.idle(40);
+        scene.idle(12);
         note(pos,caption,90);
         scene.idle(92);
         scene.markAsFinished();
     }
 
-    private void basin(boolean mix, String result, int amount, String caption, String... inputs) {
+    void basin(boolean mix, String result, String caption, String... inputs) {
         reveal(1,3);
         drive();
         if (mix) scene.world().setKineticSpeed(util.select().position(2,3,3),-64);
@@ -91,7 +93,7 @@ final class WorkshopScenes {
         for (int i=0; i<inputs.length; i++) {
             int slot=i;
             var input=stack(inputs[i]);
-            icon(BASE,input,23);
+            highlight(BASE,20);
             scene.world().modifyBlockEntity(BASE,BasinBlockEntity.class,
                 be -> be.getInputInventory().setStackInSlot(slot,input.copy()));
             scene.idle(26);
@@ -105,23 +107,23 @@ final class WorkshopScenes {
         } else press(BASE,PressingBehaviour.Mode.BASIN);
         scene.world().modifyBlockEntity(BASE,BasinBlockEntity.class,be -> {
             for(int i=0; i<inputs.length; i++) be.getInputInventory().setStackInSlot(i,ItemStack.EMPTY);
-            be.getOutputInventory().setStackInSlot(0,stack(result).copyWithCount(amount));
+            be.getOutputInventory().setStackInSlot(0,stack(result));
         });
         scene.idle(20);
     }
 
     static void plates(SceneBuilder b, SceneBuildingUtil u) {
         var w=new WorkshopScenes(b,u,5,"reinforced_plate","Pressing Reinforced Plates");
-        w.basin(false,"reinforced_plate",1,"Place two Iron Sheets and one Brass Sheet in a Basin under a powered press.",
+        w.basin(false,"reinforced_plate","Place two Iron Sheets and one Brass Sheet in a Basin under a powered press.",
             "create:iron_sheet","create:iron_sheet","create:brass_sheet");
-        w.finish(BASE,"reinforced_plate","Each cycle makes one Reinforced Plate. Make four for a Lineman suit.");
+        w.finish(BASE,"Each cycle makes one Reinforced Plate. Make four for a Lineman suit.");
     }
 
     static void seals(SceneBuilder b, SceneBuildingUtil u) {
         var w=new WorkshopScenes(b,u,5,"seals","Mixing Reinforced Seals");
-        w.basin(true,"reinforced_seal",4,"Mix Dried Kelp, a Slimeball and an Iron Sheet in an unheated Basin.",
+        w.basin(true,"reinforced_seal","Mix Dried Kelp, a Slimeball and an Iron Sheet in an unheated Basin.",
             "minecraft:dried_kelp","minecraft:slime_ball","create:iron_sheet");
-        w.finish(BASE,"reinforced_seal","One batch makes four seals. Fit one to each piece of a Lineman or Breaker suit.");
+        w.finish(BASE,"One batch makes four seals. Fit one to each piece of a Lineman or Breaker suit.");
     }
 
     static void glass(SceneBuilder b, SceneBuildingUtil u) {
@@ -134,7 +136,7 @@ final class WorkshopScenes {
         w.press(BASE,PressingBehaviour.Mode.BELT);
         w.depot(BASE,stack("pressure_glass"));
         w.scene.idle(18);
-        w.finish(BASE,"pressure_glass","Use this lens in the center of the Helmet Lamp Assembly.");
+        w.finish(BASE,"Use this lens in the center of the Helmet Lamp Assembly.");
     }
 
     private void apply(BlockPos pos, String item, ItemStack result, String caption) {
@@ -144,7 +146,6 @@ final class WorkshopScenes {
             tag -> tag.put("HeldItem",held.save(scene.world().getHolderLookupProvider())));
         note(hand,caption,80);
         scene.idle(82);
-        icon(hand,held,24);
         scene.world().moveDeployer(hand,1,12);
         scene.idle(13);
         depot(pos,result);
@@ -161,7 +162,7 @@ final class WorkshopScenes {
         w.depot(BASE,stack("reinforced_plate"));
         w.apply(BASE,"create:sturdy_sheet",stack("abyssal_plate"),
             "Have a downward Deployer apply a Sturdy Sheet to a Reinforced Plate.");
-        w.finish(BASE,"abyssal_plate","One Abyssal Plate protects one Breaker piece. Your Lineman suit stays intact.");
+        w.finish(BASE,"One Abyssal Plate protects one Breaker piece. Your Lineman suit stays intact.");
     }
 
     static void reglaze(SceneBuilder b, SceneBuildingUtil u) {
@@ -175,7 +176,7 @@ final class WorkshopScenes {
         w.scene.idle(103);
         w.apply(BASE,"pressure_glass",HelmetWorkshop.reglaze(helmet),
             "Give the powered Deployer one Pressure-Resistant Glass. Select Use mode.");
-        w.finish(BASE,"breaker_helmet","The new lens clears every crack. Goggles, enchantments and armor wear stay the same.");
+        w.finish(BASE,"The new lens clears every crack. Goggles, enchantments and armor wear stay the same.");
     }
 
     static void goggles(SceneBuilder b, SceneBuildingUtil u) {
@@ -188,10 +189,10 @@ final class WorkshopScenes {
         w.scene.idle(103);
         var fitted=HelmetWorkshop.fitGoggles(helmet);
         w.apply(BASE,"create:goggles",fitted,"Give the Deployer Engineer’s Goggles and select Use mode.");
-        w.finish(BASE,"sounder_helmet","Wear the upgraded helmet to read machinery. Its lamp and enchantments still work.");
+        w.finish(BASE,"Wear the upgraded helmet to read machinery. Its lamp and enchantments still work.");
     }
 
-    private void load(int x, int y, String item) {
+    void load(int x, int y, String item) {
         var pos=new BlockPos(x,y,2);
         highlight(pos,21);
         scene.world().modifyBlockEntity(pos,MechanicalCrafterBlockEntity.class,
@@ -234,7 +235,7 @@ final class WorkshopScenes {
         scene.world().modifyBlockEntity(end,MechanicalCrafterBlockEntity.class,be -> be.checkCompletedRecipe(true));
         scene.idle(85);
         depot(BASE,stack(item));
-        finish(BASE,item,lamp?"Use the lamp in a Lineman helmet or the final Deployer step for Breaker."
+        finish(BASE,lamp?"Use the lamp in a Lineman helmet or the final Deployer step for Breaker."
             :"Move the frame to a Depot to begin the Emergency Ascent Module.");
     }
 
@@ -290,7 +291,7 @@ final class WorkshopScenes {
         s.world().modifyBlockEntity(end,MechanicalCrafterBlockEntity.class,be->be.checkCompletedRecipe(true));
         s.idle(88);
         w.depot(BASE,stack(tool.id));
-        w.finish(BASE,tool.id,"Collect the finished tool. The crafting table uses the same parts in a different layout.");
+        w.finish(BASE,"Collect the finished tool. The crafting table uses the same parts in a different layout.");
     }
 
     static void lamp(SceneBuilder b, SceneBuildingUtil u) {
@@ -330,7 +331,7 @@ final class WorkshopScenes {
         press(right,PressingBehaviour.Mode.BELT);
         depot(right,stack(result));
         scene.idle(17);
-        finish(right,result,helmet?"The helmet is ready. Wear it with the other three Breaker pieces for a pressure seal."
+        finish(right,helmet?"The helmet is ready. Wear it with the other three Breaker pieces for a pressure seal."
             :"The reusable module starts empty. Drive its top shaft on dry land until full.");
     }
 

@@ -88,6 +88,15 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "bellwake:black_box_survey"
+        }
+      ]
     }
   ],
   "random_sequence": "bellwake:chests/bridge"

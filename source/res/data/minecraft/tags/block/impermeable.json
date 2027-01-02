@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "bellwake:iron_plating",
+    "bellwake:ochre_plating",
+    "bellwake:verdigris_plating",
+    "bellwake:rusted_plating",
+    "bellwake:ivory_plating",
+    "bellwake:observation_window",
+    "bellwake:docking_collar",
+    "bellwake:lock_shutter",
+    "bellwake:industrial_floodlight"
+  ]
+}

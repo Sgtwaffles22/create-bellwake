@@ -108,6 +108,15 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "bellwake:black_box_cable"
+        }
+      ]
     }
   ],
   "random_sequence": "bellwake:chests/bridge"

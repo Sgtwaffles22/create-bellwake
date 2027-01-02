@@ -1,5 +1,7 @@
 package bellwake;
 
+import bellwake.internal.terracore.WaterColumns;
+import bellwake.internal.terracore.LoadedChunks;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import java.util.ArrayDeque;
 import java.util.Map;
@@ -23,14 +25,31 @@ final class WaterColumn {
     private static final Map<Player,Sample> CLIENT=new WeakHashMap<>();
 
     static int depth(Player p){
+        return depth(p,BlockPos.containing(p.getEyePosition()),p.getEyeY());
+    }
+
+    // Test actual contact, including a single boot over the edge of a moon pool.
+    // An isolated puddle at the same Y still reads its own shallow surface.
+    static int contactDepth(Player p){
+        var box=p.getBoundingBox().deflate(.001);
+        int deepest=0;
+        for(var pos:BlockPos.betweenClosed(BlockPos.containing(box.minX,box.minY,box.minZ),BlockPos.containing(box.maxX,box.maxY,box.maxZ))){
+            if(!p.level().hasChunkAt(pos))continue;
+            var fluid=p.level().getFluidState(pos);
+            if(fluid.is(FluidTags.WATER) && pos.getY()+fluid.getHeight(p.level(),pos)>box.minY)
+                deepest=Math.max(deepest,depth(p,pos,Math.max(box.minY,pos.getY())));
+        }
+        return deepest;
+    }
+
+    private static int depth(Player p,BlockPos pos,double eyeY){
         var level=p.level();
-        double eyeY=p.getEyeY();
-        int x=Mth.floor(p.getX()),y=Mth.floor(eyeY),z=Mth.floor(p.getZ());
+        int x=pos.getX(),y=pos.getY(),z=pos.getZ();
         if(level.isOutsideBuildHeight(y))return 0;
         long eye=BlockPos.asLong(x,y,z);
         Sample sample=level.isClientSide?CLIENT.get(p):null;
         if(sample==null || sample.eye!=eye || sample.tick!=p.tickCount){
-            var chunk=level.getChunkSource().getChunkNow(x>>4,z>>4);
+            var chunk=LoadedChunks.at(level, x, z);
             if(chunk==null || !water(chunk,x,y,z))return 0;
             int top=rise(chunk,x,y,z);
             double surface=height(chunk,x,top,z);
@@ -39,7 +58,9 @@ final class WaterColumn {
             sample=new Sample(eye,p.tickCount,surface);
             if(level.isClientSide)CLIENT.put(p,sample);
         }
-        return Math.max(0,Mth.floor(sample.surface-eyeY));
+        // A repaired compartment can still contain pressurized water disconnected from the sea.
+        int trapped=BilgePump.Drive.roomPressure(level,pos)-BellAirlock.DRY;
+        return Math.max(trapped,Mth.floor(sample.surface-eyeY));
     }
 
     private static boolean water(LevelChunk chunk,int x,int y,int z){
@@ -57,17 +78,7 @@ final class WaterColumn {
     }
 
     private static int rise(LevelChunk chunk,int x,int y,int z){
-        // Skip entire water-filled sections on deep dives. No height cap on the actual column.
-        for(int i=y+1;i<chunk.getMaxBuildHeight();i++){
-            var section=chunk.getSection(chunk.getSectionIndex(i));
-            if(section.hasOnlyAir())return i-1;
-            if((i&15)==0 && !section.maybeHas(s->!s.getFluidState().is(FluidTags.WATER))){
-                i+=15;
-                continue;
-            }
-            if(!section.getFluidState(x&15,i&15,z&15).is(FluidTags.WATER))return i-1;
-        }
-        return chunk.getMaxBuildHeight()-1;
+      return WaterColumns.firstObstruction(chunk, x, z, y + 1, chunk.getMaxBuildHeight(), false) - 1;
     }
 
     // A run is an unbroken vertical interval. Multiple decks can occupy the same x,z.
@@ -92,7 +103,7 @@ final class WaterColumn {
             Run from=queue.removeFirst();
             for(var side:Direction.Plane.HORIZONTAL){
                 int nx=from.x+side.getStepX(),nz=from.z+side.getStepZ();
-                var chunk=level.getChunkSource().getChunkNow(nx>>4,nz>>4);
+                var chunk=LoadedChunks.at(level, nx, nz);
                 if(chunk==null)continue;
                 long key=ChunkPos.asLong(nx,nz);
                 Run prior=seen.get(key);

@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "bellwake:pressure_glass"
+    },
+    "B": {
+      "item": "bellwake:reinforced_seal"
+    },
+    "C": {
+      "item": "minecraft:iron_door"
+    },
+    "D": {
+      "item": "create:cogwheel"
+    },
+    "E": {
+      "item": "bellwake:reinforced_plate"
+    }
+  },
+  "result": {
+    "id": "bellwake:deck_hatch",
+    "count": 1
+  },
+  "accept_mirrored": false
+}

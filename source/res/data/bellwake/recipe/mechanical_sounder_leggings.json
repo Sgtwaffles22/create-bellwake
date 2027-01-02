@@ -1,0 +1,28 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    "BAC",
+    " D "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:iron_leggings"
+    },
+    "B": {
+      "item": "create:copper_sheet"
+    },
+    "C": {
+      "item": "create:andesite_alloy"
+    },
+    "D": {
+      "item": "minecraft:prismarine_crystals"
+    }
+  },
+  "result": {
+    "id": "bellwake:sounder_leggings",
+    "count": 1
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

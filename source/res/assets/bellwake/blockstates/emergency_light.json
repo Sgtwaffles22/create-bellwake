@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "alarm=false": {
+      "model": "bellwake:block/emergency_light_amber"
+    },
+    "alarm=true,pulse=false": {
+      "model": "bellwake:block/emergency_light_dim"
+    },
+    "alarm=true,pulse=true": {
+      "model": "bellwake:block/emergency_light_red"
+    }
+  }
+}

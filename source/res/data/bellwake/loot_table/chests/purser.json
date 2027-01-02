@@ -146,6 +146,15 @@
           "weight": 3
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "bellwake:black_box_liner"
+        }
+      ]
     }
   ],
   "random_sequence": "bellwake:chests/purser"

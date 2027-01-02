@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:echo_shard"
+    },
+    "B": {
+      "item": "bellwake:hadal_alloy"
+    },
+    "C": {
+      "item": "create:precision_mechanism"
+    },
+    "D": {
+      "item": "bellwake:hadal_alloy"
+    },
+    "E": {
+      "item": "bellwake:reinforced_seal"
+    }
+  },
+  "result": {
+    "id": "bellwake:hush_coil",
+    "count": 1
+  },
+  "accept_mirrored": false
+}

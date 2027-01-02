@@ -88,6 +88,15 @@
           "weight": 2
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "bellwake:black_box_paddle"
+        }
+      ]
     }
   ],
   "random_sequence": "bellwake:chests/bridge"

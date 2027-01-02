@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="bellwake"
-version="1.7.1-beta.11.1"
+version="13.15.Beta"
 displayName="Create: Bellwake"
 description="Sounder, Breaker and Lineman. Create-powered diving equipment, sonar, hydraulic claws, electrical repairs, and sunken metal ships with flooded compartments and salvage."
 [[dependencies.bellwake]]
@@ -27,7 +27,6 @@ side="BOTH"
 
 [[mixins]]
 config="bellwake.mixins.json"
-requiredMods=["descent"]
 
 [[mixins]]
 config="bellwake.inspection.json"

@@ -152,6 +152,23 @@
           "name": "minecraft:nautilus_shell"
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "bellwake:black_box_tug"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:location_check",
+          "predicate": {
+            "structures": "bellwake:salvage_tug"
+          }
+        }
+      ]
     }
   ],
   "random_sequence": "bellwake:chests/bridge"

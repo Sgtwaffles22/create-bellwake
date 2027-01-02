@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "bellwake.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["DeepPlantsMixin"],
-  "client": ["InspectionLightMixin", "LampEmissionMixin", "LampSectionMixin", "DrillArmMixin"]
+  "mixins": ["DeepPlantsMixin", "BellCollisionMixin"],
+  "client": ["InspectionLightMixin", "LampEmissionMixin", "LampSectionMixin", "DrillArmMixin", "BellSoundMixin", "SoundEngineMixin", "RoofLampMixin", "SuitTooltipMixin"]
 }

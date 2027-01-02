@@ -77,12 +77,20 @@ final class SuitScenes {
         s.world().modifyEntity(diver,e -> action.accept((ArmorStand)e));
     }
 
+    private float bearing=145;
     private void face(float yaw) {
-        pose(stand -> {
-            stand.setYRot(yaw);
-            stand.yBodyRot=yaw;
-            stand.setYHeadRot(yaw);
-        });
+        float turn=net.minecraft.util.Mth.wrapDegrees(yaw-bearing);
+        int ticks=Math.max(8,(int)Math.ceil(Math.abs(turn)/9));
+        for(int i=1;i<=ticks;i++){
+            float heading=bearing+turn*(float)WorkshopScenes.ease(i,ticks);
+            pose(stand -> {
+                stand.setYRot(heading);
+                stand.yBodyRot=heading;
+                stand.setYHeadRot(heading);
+            });
+            s.idle(1);
+        }
+        bearing+=turn;
     }
 
     private void move(double x, double y, int ticks, boolean kicking) {
@@ -137,7 +145,7 @@ final class SuitScenes {
             stand.setItemSlot(EquipmentSlot.MAINHAND,stack("repair_fork"));
             stand.setRightArmPose(new Rotations(-85,0,0));
         });
-        w.icon(relay,stack("repair_fork"),40);
+        w.highlight(relay,40);
         s.idle(42);
         s.world().cycleBlockProperty(relay,Relay.LIT);
         s.world().cycleBlockProperty(relay.east(),BlockStateProperties.LIT);
@@ -168,11 +176,14 @@ final class SuitScenes {
         explain(ore,"Set your boots on the seabed and mine with a pickaxe. Breaker has the strongest underwater mining bonus.",113);
         pose(stand -> stand.setItemSlot(EquipmentSlot.MAINHAND,stack("minecraft:iron_pickaxe")));
         w.highlight(ore,48);
-        for(int i=0;i<3;i++){
-            pose(stand -> stand.setRightArmPose(new Rotations(-130,0,0)));
-            s.idle(7);
-            pose(stand -> stand.setRightArmPose(new Rotations(-53,0,0)));
-            s.idle(7);
+        for(int i=1;i<=42;i++){
+            int frame=(i-1)%14+1;
+            float start=i<=7?0:-53;
+            float angle=frame<=7?start+(-130-start)*(float)WorkshopScenes.ease(frame,7)
+                :-130+77*(float)WorkshopScenes.ease(frame-7,7);
+            pose(stand -> stand.setRightArmPose(new Rotations(angle,0,0)));
+            if(frame==14)s.world().incrementBlockBreakingProgress(ore);
+            s.idle(1);
         }
         s.world().setBlock(ore,Blocks.AIR.defaultBlockState(),false);
         s.idle(23);
@@ -203,7 +214,7 @@ final class SuitScenes {
         move(3.5,2,37,false);
         s.overlay().showLine(PonderPalette.WHITE,feet.add(0,1.6,0),Vec3.atCenterOf(warning),107);
         s.overlay().showOutline(PonderPalette.WHITE,warning,w.util.select().position(warning),107);
-        explain(warning,"The Long Descent • "+rating(suit,-512),105);
+        explain(warning,"Terra • "+rating(suit,-512),105);
         explain(warning,"Check your visor for the active rating. The amber LIMIT warning starts at 90% of that depth.",104);
         explain(danger,"ASCEND means you are too deep. Rise immediately. Each full second over the limit hurts in Survival.",114);
         s.overlay().showOutline(PonderPalette.RED,danger,w.util.select().position(danger),27);

@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "bellwake:trench_station",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 11,
+    "separation": 5,
+    "salt": 24690222,
+    "locate_offset": [
+      8,
+      0,
+      8
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "textures": {
+    "particle": "bellwake:block/cargo_navy",
+    "n": "bellwake:block/cargo_navy",
+    "d": "bellwake:block/cargo_black",
+    "b": "bellwake:block/cargo_brass",
+    "s": "bellwake:block/cargo_steel",
+    "o": "bellwake:block/cargo_ochre",
+    "r": "bellwake:block/cargo_red",
+    "v": "minecraft:block/red_concrete"
+  }
+}

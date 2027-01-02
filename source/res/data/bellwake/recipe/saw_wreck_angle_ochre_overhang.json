@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "bellwake:ochre_plating"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "bellwake:wreck_angle_ochre_overhang",
+      "count": 1
+    }
+  ]
+}

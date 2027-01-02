@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "braced=false": {
       "model": "bellwake:block/rusted_plating"
+    },
+    "braced=true": {
+      "model": "bellwake:block/rusted_plating_braced"
     }
   }
 }

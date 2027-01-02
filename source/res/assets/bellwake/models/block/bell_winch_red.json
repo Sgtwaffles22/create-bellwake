@@ -1,0 +1,10 @@
+{
+  "parent": "bellwake:block/bell_winch",
+  "textures": {
+    "iron": "bellwake:block/winch_iron_red",
+    "gold": "bellwake:block/winch_gold_red",
+    "black": "bellwake:block/winch_black_red",
+    "brass": "bellwake:block/winch_brass_red",
+    "particle": "bellwake:block/winch_black_red"
+  }
+}

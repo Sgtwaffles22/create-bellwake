@@ -1,0 +1,6 @@
+{
+  "type": "bellwake:shelf_outpost",
+  "biomes": "#minecraft:is_ocean",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

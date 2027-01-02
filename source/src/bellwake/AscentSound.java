@@ -2,19 +2,17 @@ package bellwake;
 
 import java.util.IdentityHashMap;
 import java.util.Map;
-import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
-import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 
 /** Follow the flotation gear. Repeated Lift packets refresh the same loop. */
-final class AscentSound extends AbstractTickableSoundInstance {
+final class AscentSound extends ContinuousSound {
     private static final Map<Player,AscentSound> active=new IdentityHashMap<>();
     private final Player diver;
 
     private AscentSound(Player diver){
-        super(DiveAudio.RISE.get(),SoundSource.PLAYERS,SoundInstance.createUnseededRandom());
+        super(DiveAudio.RISE.get(),SoundSource.PLAYERS);
         this.diver=diver;
         looping=true;
         volume=.025f;

@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "create:electron_tube"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "minecraft:redstone_lamp"
+    },
+    "D": {
+      "item": "minecraft:red_stained_glass"
+    },
+    "E": {
+      "item": "bellwake:helmet_lamp"
+    }
+  },
+  "result": {
+    "id": "bellwake:emergency_light",
+    "count": 1
+  },
+  "accept_mirrored": false
+}

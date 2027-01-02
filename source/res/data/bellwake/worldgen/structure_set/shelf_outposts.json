@@ -1,0 +1,4 @@
+{
+  "structures": [{"structure": "bellwake:shelf_outpost", "weight": 1}],
+  "placement": {"type": "minecraft:random_spread", "spacing": 8, "separation": 4, "frequency": 0.5, "salt": 24690219}
+}

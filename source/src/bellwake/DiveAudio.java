@@ -22,7 +22,7 @@ final class DiveAudio {
     }
     static final Supplier<SoundEvent> DIVER_BREATH=dredgeback("breath",16),
         DIVER_STEP=dredgeback("step",24), DIVER_GROAN=dredgeback("groan",56),
-        DIVER_DRILL=dredgeback("drill",24);
+        DIVER_DRILL=dredgeback("drill",24), CALL=dredgeback("call",DredgebackCall.RANGE);
     static final Supplier<SoundEvent> DRILL_LOCK=sound("auger.lock"), DRILL_START=sound("auger.start"),
         DRILL_RUN=sound("auger.run"), DRILL_CHIP=sound("auger.chip"), DRILL_BRAKE=sound("auger.brake");
     static final Supplier<SoundEvent> DRILL_ORE=sound("auger.ore"), DRILL_STALL=sound("auger.stall");
@@ -30,11 +30,24 @@ final class DiveAudio {
         ORE=sound("radar.ore"), LIFE=sound("radar.life"), THREAT=sound("radar.threat");
     static final Supplier<SoundEvent> LOW=sound("oxygen.low"),EMPTY=sound("oxygen.empty");
     static final Supplier<SoundEvent> LIMIT=sound("pressure.limit"), ASCEND=sound("pressure.ascend");
+    static final Supplier<SoundEvent> STEEL_STRAIN=sound("station.hull"), PANES=sound("station.glass"),
+        PIPE_SHAKE=sound("station.pipes"), PRESSURE_POP=sound("station.pop");
+    static final Supplier<SoundEvent> PRESSURE_KLAXON=sound("station.pressure"),
+        BREACH_KLAXON=sound("station.breach");
     static final Supplier<SoundEvent> CREAK=sound("pressure.creak");
+    static final Supplier<SoundEvent> TAP=sound("deep.knock"),RETURN=sound("radar.return"),
+        HAUL=sound("bell.haul"),RAY=EVENTS.register("deep.hollowray",id->SoundEvent.createFixedRangeEvent(id,80));
     private static final List<Supplier<SoundEvent>> GLASS=java.util.stream.IntStream
         .rangeClosed(1,HelmetWorkshop.STAGES).mapToObj(i -> sound("pressure.glass_"+i)).toList();
     static final List<Supplier<SoundEvent>> LEAK=List.of(
         sound("pressure.drip"),sound("pressure.trickle"),sound("pressure.spray"));
+    static final Supplier<SoundEvent> SWITCH=sound("bell.switch"), BOARD=sound("bell.board"),
+        ENGAGE=sound("bell.engage"), DRIVE=sound("bell.drive"), BRAKE=sound("bell.brake"),
+        IMPACT=sound("bell.impact"), DOCK=sound("bell.dock"), PURGE=sound("bell.vent"),
+        BUBBLES=sound("bell.bubbles"), WARNING=sound("bell.warning"), KNOCK=sound("bell.knock");
+    static final Supplier<SoundEvent> WATER=sound("deep.water"), DISTANT=sound("deep.call"),
+        CLICKS=sound("deep.clicks"), PLUME=sound("deep.plume"), RUMBLE=sound("deep.rumble");
+    static final List<Supplier<SoundEvent>> RECORDS=BlackBoxReader.TRACKS.stream().map(k->sound("black_box."+k)).toList();
     static final Supplier<SoundEvent> CURRENT=sound("ambient.current"),HULL=sound("ambient.hull"),
         CHAIN=sound("ambient.chain"),VENT=sound("ambient.vent");
     static final Supplier<SoundEvent> DEPLOY=sound("rescue.deploy"), RISE=sound("rescue.rise"),

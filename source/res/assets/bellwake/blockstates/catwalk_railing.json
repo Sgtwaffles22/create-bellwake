@@ -1,0 +1,46 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "bellwake:block/catwalk_railing",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "bellwake:block/catwalk_railing_side",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "bellwake:block/catwalk_railing_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "bellwake:block/catwalk_railing_side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "bellwake:block/catwalk_railing_side",
+        "y": 270
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "SMS",
+    " B "
+  ],
+  "key": {
+    "T": {
+      "item": "create:speedometer"
+    },
+    "S": {
+      "item": "create:electron_tube"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "B": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "id": "bellwake:bell_instruments",
+    "count": 1
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

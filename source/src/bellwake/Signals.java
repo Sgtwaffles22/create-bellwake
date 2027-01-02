@@ -12,6 +12,44 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.HandlerThread;
 
 final class Signals {
+    record Replay(BlockPos pos,int track) implements CustomPacketPayload {
+        static final Type<Replay> ID=new Type<>(Bellwake.id("replay"));
+        static final StreamCodec<FriendlyByteBuf,Replay> CODEC=StreamCodec.of((b,v)->{
+            b.writeBlockPos(v.pos);b.writeByte(v.track);
+        },b->new Replay(b.readBlockPos(),b.readByte()));
+        public Type<Replay> type(){return ID;}
+    }
+    record Equipment(BlockPos pos,BellEquipment.Action action,int slot) implements CustomPacketPayload {
+        static final Type<Equipment> ID=new Type<>(Bellwake.id("bell_equipment"));
+        static final StreamCodec<FriendlyByteBuf,Equipment> CODEC=StreamCodec.of((buf,v)->{
+            buf.writeBlockPos(v.pos);buf.writeEnum(v.action);buf.writeByte(v.slot);
+        },buf->new Equipment(buf.readBlockPos(),buf.readEnum(BellEquipment.Action.class),buf.readUnsignedByte()));
+        public Type<Equipment> type(){return ID;}
+    }
+    record Panel(BlockPos pos,DockingPanel.Action action) implements CustomPacketPayload {
+        static final Type<Panel> ID=new Type<>(Bellwake.id("panel"));
+        static final StreamCodec<FriendlyByteBuf,Panel> CODEC=StreamCodec.of((b,v)->{
+            b.writeBlockPos(v.pos);b.writeEnum(v.action);
+        },b->new Panel(b.readBlockPos(),b.readEnum(DockingPanel.Action.class)));
+        public Type<Panel> type(){return ID;}
+    }
+    record Station(BlockPos pos,int state,int flags,int depth,int line,int total,int rpm,int air,int cabin,int chamber,int room) implements CustomPacketPayload {
+        static final Type<Station> ID=new Type<>(Bellwake.id("station"));
+        static final StreamCodec<FriendlyByteBuf,Station> CODEC=StreamCodec.of((b,v)->{
+            b.writeBlockPos(v.pos);b.writeByte(v.state);b.writeByte(v.flags);b.writeVarInt(v.depth);
+            b.writeVarInt(v.line);b.writeVarInt(v.total);b.writeVarInt(v.rpm);b.writeVarInt(v.air);
+            b.writeVarInt(v.cabin);b.writeVarInt(v.chamber);b.writeVarInt(v.room);
+        },b->new Station(b.readBlockPos(),b.readByte(),b.readByte(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt(),b.readVarInt()));
+        public Type<Station> type(){return ID;}
+    }
+    record Winch(BlockPos pos,int choice) implements CustomPacketPayload {
+        static final int CONTROL=-1;
+        static final Type<Winch> ID=new Type<>(Bellwake.id("winch"));
+        static final StreamCodec<FriendlyByteBuf,Winch> CODEC=StreamCodec.of((buf,v)->{
+            buf.writeBlockPos(v.pos);buf.writeByte(v.choice);
+        },buf->new Winch(buf.readBlockPos(),buf.readByte()));
+        public Type<Winch> type(){return ID;}
+    }
     record RadarMode(int mask) implements CustomPacketPayload {
         static final Type<RadarMode> ID=new Type<>(Bellwake.id("radar_mode"));
         static final StreamCodec<FriendlyByteBuf,RadarMode> CODEC=StreamCodec.of(
@@ -87,7 +125,30 @@ final class Signals {
     static final Map<Player,Reading> READINGS=new WeakHashMap<>();
     record Reading(long until,Echo echo){}
     static void register(RegisterPayloadHandlersEvent event) {
-        var channel=event.registrar("7").executesOn(HandlerThread.MAIN);
+        var channel=event.registrar("13").executesOn(HandlerThread.MAIN);
+        channel.playToServer(Replay.ID,Replay.CODEC,(v,ctx)->{
+            if(ctx.player() instanceof ServerPlayer p)BlackBoxReader.control(p,v.pos,v.track);
+        });
+        channel.playToServer(PressureConsole.Request.ID,PressureConsole.Request.CODEC,(v,ctx)->{
+            if(ctx.player() instanceof ServerPlayer p){
+                var reading=PressureConsole.operate(p,v);
+                if(reading!=null)net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p,reading);
+            }
+        });
+        channel.playToClient(PressureConsole.Snapshot.ID,PressureConsole.Snapshot.CODEC,(v,ctx)->PressureScreen.receive(v));
+        channel.playToServer(Panel.ID,Panel.CODEC,(v,ctx)->{
+            if(ctx.player() instanceof ServerPlayer p){
+                var reading=DockingPanel.operate(p,v.pos,v.action);
+                if(reading!=null)net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p,reading);
+            }
+        });
+        channel.playToClient(Station.ID,Station.CODEC,(v,ctx)->DockingScreen.receive(v));
+        channel.playToServer(Equipment.ID,Equipment.CODEC,(v,ctx)->{
+            if(ctx.player() instanceof ServerPlayer p)BellEquipment.request(p,v.pos,v.action,v.slot);
+        });
+        channel.playToServer(Winch.ID,Winch.CODEC,(request,ctx)->{
+            if(ctx.player() instanceof ServerPlayer p)BellWinch.configure(p,request.pos,request.choice);
+        });
         channel.playToServer(RadarMode.ID,RadarMode.CODEC,(request,ctx)->{
             if(ctx.player() instanceof ServerPlayer p)RadarModule.select(p,request.mask);
         });
@@ -106,7 +167,10 @@ final class Signals {
             if(ctx.player() instanceof ServerPlayer p)Headlamps.toggle(p);
         });
         channel.playToServer(Activate.ID,StreamCodec.unit(Activate.PRESS),(request,ctx)->{
-            if(ctx.player() instanceof ServerPlayer p) Tools.activate(p);
+            if(ctx.player() instanceof ServerPlayer p){
+                if(p.getVehicle() instanceof DivingBell bell)bell.shift(p);
+                else Tools.activate(p);
+            }
         });
         channel.playToClient(Stroke.ID,Stroke.CODEC,(stroke,ctx)->{
             if(ctx.player().level().getEntity(stroke.wearer) instanceof Player diver)

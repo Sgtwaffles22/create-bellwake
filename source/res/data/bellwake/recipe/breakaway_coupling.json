@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:chain"
+    },
+    "B": {
+      "item": "create:sturdy_sheet"
+    },
+    "C": {
+      "item": "create:clutch"
+    },
+    "D": {
+      "item": "bellwake:reinforced_seal"
+    },
+    "E": {
+      "item": "create:brass_sheet"
+    }
+  },
+  "result": {
+    "id": "bellwake:breakaway_coupling",
+    "count": 1
+  },
+  "accept_mirrored": false
+}

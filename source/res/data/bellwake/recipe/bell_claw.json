@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "SMS",
+    " B "
+  ],
+  "key": {
+    "T": {
+      "item": "create:rope_pulley"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "M": {
+      "item": "create:deployer"
+    },
+    "B": {
+      "item": "create:brass_hand"
+    }
+  },
+  "result": {
+    "id": "bellwake:bell_claw",
+    "count": 1
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

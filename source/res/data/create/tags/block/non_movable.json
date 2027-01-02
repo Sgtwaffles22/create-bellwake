@@ -1,0 +1,28 @@
+{
+  "values": [
+    "bellwake:bell_winch",
+    "bellwake:swing_crane",
+    "bellwake:docking_collar",
+    "bellwake:industrial_floodlight",
+    "bellwake:deck_hatch",
+    "bellwake:pressure_gate",
+    "bellwake:hadal_vault",
+    "bellwake:cargo_gate",
+    "bellwake:airlock_drain",
+    "bellwake:bulkhead_section",
+    "bellwake:telescopic_crane_boom",
+    "bellwake:bilge_pump",
+    "bellwake:pressure_gauge",
+    "bellwake:emergency_beacon",
+    "bellwake:emergency_light",
+    "bellwake:emergency_shutter",
+    "bellwake:pressure_console",
+    "bellwake:hull_patch",
+    "bellwake:hydrophone",
+    "bellwake:recovery_winch",
+    "bellwake:sunken_freight",
+    "bellwake:research_archive",
+    "bellwake:reserve_flywheel",
+    "bellwake:black_box_reader"
+  ]
+}

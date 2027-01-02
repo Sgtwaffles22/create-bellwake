@@ -130,13 +130,12 @@ final class DiveScenes {
             w.note(bottom,"Carry a fully charged Emergency Ascent Module with a complete suit.",92);
             s.idle(94);
             s.world().setBlock(surface,net.minecraft.world.level.block.Blocks.IRON_BLOCK.defaultBlockState(),false);
-            s.world().showSection(u.select().position(surface),net.minecraft.core.Direction.DOWN);
             s.idle(12);
             s.overlay().showOutline(PonderPalette.RED,surface,u.select().position(surface),95);
             w.note(surface,"A ceiling blocks launch. Swim clear of the wreck first. The charge is safe.",96);
             s.idle(99);
             for(int i=1;i<=24;i++){
-                double x=3.5-1.4*i/24;
+                double x=3.5-1.4*WorkshopScenes.ease(i,24);
                 s.world().modifyEntity(diver,entity -> entity.setPos(x,2,3.5));
                 s.idle(1);
             }
@@ -154,7 +153,7 @@ final class DiveScenes {
         }
         int duration=escape?16:70;
         for(int i=1;i<=duration;i++){
-            double t=i/(double)duration;
+            double t=escape?i/(double)duration:WorkshopScenes.ease(i,duration);
             double y=escape?2+2.3*t:4.3-2.3*t;
             s.world().modifyEntity(diver,entity -> entity.setPos(escape?2.1:3.5,y,3.5));
             s.idle(1);
@@ -175,7 +174,7 @@ final class DiveScenes {
             w.note(new BlockPos(5,1,3),"ASCEND means you are too deep. Rise immediately to avoid pressure damage.",92);
             s.idle(95);
             for(int i=1;i<=30;i++){
-                double y=2+2.3*i/30;
+                double y=2+2.3*WorkshopScenes.ease(i,30);
                 s.world().modifyEntity(diver,entity -> entity.setPos(3.5,y,3.5));
                 s.idle(1);
             }

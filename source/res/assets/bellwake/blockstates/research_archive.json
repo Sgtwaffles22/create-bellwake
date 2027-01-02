@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "open=false,restored=false": {
+      "model": "bellwake:block/research_archive",
+      "y": 270
+    },
+    "open=false,restored=true": {
+      "model": "bellwake:block/research_archive_restored",
+      "y": 270
+    },
+    "open=true,restored=false": {
+      "model": "bellwake:block/research_archive_open",
+      "y": 270
+    },
+    "open=true,restored=true": {
+      "model": "bellwake:block/research_archive_restored",
+      "y": 270
+    }
+  }
+}

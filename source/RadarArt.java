@@ -40,20 +40,24 @@ public class RadarArt {
             double dx=x-55.5,dy=y-55.5,r=Math.hypot(dx,dy);
             double angle=Math.atan2(dx,-dy);
             if(r>55.5)continue;
-            int c=r>54?0x170f14:r>53?(dy<0?0xe8ad62:0x743619):r>50?0x5b321e:
-                r>49?0xc57638:r>46?0x112128:r>45?0x447469:0x061e23;
-            if(r>=47 && r<53 && Math.abs(Math.sin(angle*16))<.21)c=0xe8c27a;
+            // A knurled brass ring surrounds a smoked, graduated phosphor screen.
+            boolean shine=dx+dy<0;
+            int c=r>54?0x100f16:r>53?0xf2b465:r>51?0x783d24:r>49?(shine?0xffdc83:0xc2813b):
+                r>48?0x69351d:r>46?0x09191c:r>45?0x4c9685:0x06242a;
+            if(r>51 && r<54 && Math.abs(Math.sin(angle*32))<.4)c=0xe6a755;
             if(r<45){
-                if(Math.abs(dx)<1 || Math.abs(dy)<1 || Math.abs(dx-dy)<.5 || Math.abs(dx+dy)<.5)c=0x133f40;
-                if(Math.abs(r-21)<.60 || Math.abs(r-42)<.6)c=0x246359;
-                if(Math.abs(r-31.5)<.5 || Math.abs(r-10.5)<.5)c=0x103536;
+                if((y%3)==0)c=0x082b30;
+                if(Math.abs(dx)<1 || Math.abs(dy)<1 || Math.abs(Math.abs(dx)-Math.abs(dy))<.5)c=0x18464a;
+                if(Math.abs(r-21)<.6 || Math.abs(r-42)<.6)c=0x37786c;
+                if(Math.abs(r-31.5)<.5 || Math.abs(r-10.5)<.5)c=0x20534f;
+                if(r>39 && Math.abs(Math.sin(angle*16))<.24)c=0x85cbb3;
                 if(r<2.5)c=0xfff1c8;
-                if(angle>=-1.15 && angle<0 && r<43 && r>3){
-                    int alpha=angle>-.045?210:(int)(75*(1+angle/1.15));
-                    a.setRGB(x+112,y,(alpha<<24)|0x48ffd2);
+                if(angle>=-1.38 && angle<0 && r<43 && r>3){
+                    int alpha=angle>-.04?225:(int)(104*Math.pow(1+angle/1.38,2));
+                    if(alpha>0)a.setRGB(x+112,y,(alpha<<24)|0x44ffd1);
                 }
             }
-            if(y>=1 && y<=9 && Math.abs(dx)<(10-y)*.6)c=0xffd683;
+            if(y>=1 && y<=10 && Math.abs(dx)<(11-y)*.62)c=0xffdf88;
             pixel(a,x,y,c);
         }
         for(int i=0;i<3;i++)for(int x=-4;x<=4;x++)for(int y=-4;y<=4;y++){
@@ -68,7 +72,7 @@ public class RadarArt {
             if((Math.abs(x-7)==7 && Math.abs(y-7)>=4)||(Math.abs(y-7)==7 && Math.abs(x-7)>=4))
                 pixel(a,144+x,112+y,0xf1f6cd);
         for(int x=0;x<136;x++)for(int y=0;y<15;y++)
-            if(Math.min(x,135-x)+Math.min(y,14-y)>1)a.setRGB(x,128+y,y==0?0xff935628:0xee04191f);
+            if(Math.min(x,135-x)+Math.min(y,14-y)>1)a.setRGB(x,128+y,y==0?0xffedb25e:y==1||y==14?0xff774226:x<2||x>=134?0xffd59549:0xff071b21);
         ImageIO.write(a,"png",new File(ROOT+"gui/helmet/radar.png"));
     }
 }

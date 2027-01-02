@@ -62,7 +62,7 @@ class Ship:
         return (name if ':' in name else 'minecraft:'+name), tuple(sorted(props.items()))
 
 
-# The templates use only TAG_Int, TAG_String, TAG_List and TAG_Compound.
+# Structure entities also use TAG_Byte flags and TAG_Double positions.
 # A Minecraft structure's keys and registry IDs are all ASCII.
 def string(value):
     raw = value.encode('ascii')
@@ -70,6 +70,10 @@ def string(value):
 
 
 def nbt(value):
+    if type(value) is bool:
+        return 1, pack('>b', value)
+    if type(value) is float:
+        return 6, pack('>d', value)
     if type(value) is int:
         return 3, pack('>i', value)
     if type(value) is str:

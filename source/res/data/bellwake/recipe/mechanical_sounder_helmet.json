@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "CAD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:iron_helmet"
+    },
+    "B": {
+      "item": "create:copper_sheet"
+    },
+    "C": {
+      "item": "create:andesite_alloy"
+    },
+    "D": {
+      "item": "minecraft:prismarine_crystals"
+    },
+    "E": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "id": "bellwake:sounder_helmet",
+    "count": 1
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

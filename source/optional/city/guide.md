@@ -4,7 +4,7 @@ This guide describes the previous Beta 11 build. Natural city generation and the
 
 ### Find the sunken city
 
-With structures enabled, Bellwake can appear in **new deep-ocean chunks**. In a normal world, look for a wide basin with the top of the clock tower just below the surface. In The Long Descent’s Hadal preset, descend to the deep seafloor. The city needs room across the whole site, so only some stretches of ocean can host it. Existing chunks and hand-placed previews stay as they are.
+With structures enabled, Bellwake can appear in **new deep-ocean chunks**. In a normal world, look for a wide basin with the top of the clock tower just below the surface. In Terra’s Hadal preset, descend to the deep seafloor. The city needs room across the whole site, so only some stretches of ocean can host it. Existing chunks and hand-placed previews stay as they are.
 
 With commands enabled, run `/locate structure bellwake:city`. Use the X and Z coordinates to approach Bell Station from above. Check your depth rating, take charged Create backtanks and pack a Repair Fork. Look for the bell landing on the south face of the clock.
 

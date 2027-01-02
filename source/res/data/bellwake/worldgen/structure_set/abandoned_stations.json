@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "bellwake:abandoned_station",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 35,
+    "separation": 17,
+    "salt": 24690231,
+    "locate_offset": [
+      8,
+      0,
+      8
+    ]
+  }
+}

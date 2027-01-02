@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "create:iron_sheet"
+    },
+    "B": {
+      "item": "create:metal_girder"
+    },
+    "C": {
+      "item": "create:gearbox"
+    },
+    "D": {
+      "item": "create:metal_girder"
+    },
+    "E": {
+      "item": "create:brass_sheet"
+    }
+  },
+  "result": {
+    "id": "bellwake:girder_corner",
+    "count": 1
+  },
+  "accept_mirrored": false
+}

@@ -1,0 +1,14 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [" W ", "BSB", " P "],
+  "key": {
+    "W": {"item": "create:steam_whistle"},
+    "B": {"item": "create:brass_sheet"},
+    "S": {"item": "bellwake:reinforced_seal"},
+    "P": {"item": "create:fluid_pipe"}
+  },
+  "result": {"id": "bellwake:dredgeback_call", "count": 1},
+  "accept_mirrored": false,
+  "show_notification": false
+}

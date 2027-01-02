@@ -75,7 +75,7 @@ public final class HeldTools {
                     getParentModel().translateToHand(arm,matrices);
                     boolean main=hand==InteractionHand.MAIN_HAND;
                     DredgeRenderer.wornDrill(matrices,buffers.getBuffer(RenderType.entityCutoutNoCull(DredgeRenderer.TEXTURE)),
-                        light,arm,pitch,main?DrillDrive.load(player,partial):0,
+                        light,arm,main?DrillDrive.load(player,partial):0,
                         main?DrillDrive.rotation(player,partial):age*.065f);
                     matrices.popPose();
                     continue;

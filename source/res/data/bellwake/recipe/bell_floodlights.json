@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "SMS",
+    " B "
+  ],
+  "key": {
+    "T": {
+      "item": "bellwake:pressure_glass"
+    },
+    "S": {
+      "item": "bellwake:helmet_lamp"
+    },
+    "M": {
+      "item": "create:brass_sheet"
+    },
+    "B": {
+      "item": "create:electron_tube"
+    }
+  },
+  "result": {
+    "id": "bellwake:bell_floodlights",
+    "count": 1
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "bellwake:reinforced_plate"
+    },
+    "B": {
+      "item": "bellwake:reinforced_seal"
+    },
+    "C": {
+      "item": "create:gearbox"
+    },
+    "D": {
+      "item": "bellwake:reinforced_seal"
+    },
+    "E": {
+      "item": "bellwake:airlock_drain"
+    }
+  },
+  "result": {
+    "id": "bellwake:docking_collar",
+    "count": 1
+  },
+  "accept_mirrored": false
+}

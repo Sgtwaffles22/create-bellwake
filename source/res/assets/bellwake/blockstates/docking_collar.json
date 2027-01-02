@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,lit=false": {
+      "model": "bellwake:block/docking_collar",
+      "y": 0
+    },
+    "facing=south,lit=false": {
+      "model": "bellwake:block/docking_collar",
+      "y": 0
+    },
+    "facing=east,lit=false": {
+      "model": "bellwake:block/docking_collar",
+      "y": 90
+    },
+    "facing=west,lit=false": {
+      "model": "bellwake:block/docking_collar",
+      "y": 90
+    },
+    "facing=north,lit=true": {
+      "model": "bellwake:block/docking_collar_ready",
+      "y": 0
+    },
+    "facing=south,lit=true": {
+      "model": "bellwake:block/docking_collar_ready",
+      "y": 0
+    },
+    "facing=east,lit=true": {
+      "model": "bellwake:block/docking_collar_ready",
+      "y": 90
+    },
+    "facing=west,lit=true": {
+      "model": "bellwake:block/docking_collar_ready",
+      "y": 90
+    }
+  }
+}

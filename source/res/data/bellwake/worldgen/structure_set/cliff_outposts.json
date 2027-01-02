@@ -1,0 +1,4 @@
+{
+  "structures": [{"structure": "bellwake:cliff_outpost", "weight": 1}],
+  "placement": {"type": "minecraft:random_spread", "spacing": 14, "separation": 7, "salt": 9627825}
+}

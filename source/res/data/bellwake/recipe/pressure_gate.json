@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "create:cogwheel"
+    },
+    "B": {
+      "item": "bellwake:deck_hatch"
+    },
+    "C": {
+      "item": "create:precision_mechanism"
+    },
+    "D": {
+      "item": "bellwake:deck_hatch"
+    },
+    "E": {
+      "item": "bellwake:reinforced_seal"
+    }
+  },
+  "result": {
+    "id": "bellwake:pressure_gate",
+    "count": 1
+  },
+  "accept_mirrored": false
+}

@@ -68,6 +68,12 @@ public final class HelmetAudio {
         if(player==null){ocean.reset(manager);Signals.VENTS.clear();return;}
         if(mc.isPaused())return;
         otherDivers(player);
+        if(player.getVehicle() instanceof DivingBell bell && bell.air()>0){
+            // A supplied passenger isn't drawing from the suit. Keep cabin warnings audible.
+            if(worn!=null)reset(manager);
+            ocean.tick(mc,bell.air()<=20 || Pressure.read(player,null).near());
+            return;
+        }
         Suit suit=player.isAlive() && !player.isSpectator() && player.isUnderWater()?Diving.suit(player):null;
         if(suit!=worn)reset(manager);
         if(suit==null){ocean.tick(mc,false);return;}

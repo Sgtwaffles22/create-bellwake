@@ -1,0 +1,22 @@
+{
+  "parent": "bellwake:block/crane_girder",
+  "display": {
+    "gui": {
+      "rotation": [
+        20,
+        25,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.69,
+        0.69,
+        0.69
+      ]
+    }
+  }
+}

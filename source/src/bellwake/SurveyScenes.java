@@ -179,27 +179,30 @@ final class SurveyScenes {
         explain(w,head,"Put the drill in your main hand. Aim at a block you would mine with a diamond pickaxe.",98);
         w.highlight(ore,100);
         explain(w,ore,"Hold Attack to brace the drill and spin up the bit. Keep aiming at the same block.",96);
-        s.overlay().showControls(u.vector().topOf(ore),Pointing.DOWN,52).leftClick().withItem(stack("pneumatic_drill"));
+        s.overlay().showControls(u.vector().topOf(ore),Pointing.DOWN,52).leftClick();
         sample(w,DiveAudio.DRILL_START);
-        for(int i=1;i<=8;i++){
-            int angle=-10*i;
+        for(int i=1;i<=12;i++){
+            float angle=-80*(float)WorkshopScenes.ease(i,12);
             s.world().modifyEntity(diver,e->((ArmorStand)e).setRightArmPose(new Rotations(angle,0,0)));
             s.idle(1);
         }
         sample(w,DiveAudio.DRILL_RUN);
-        for(int i=0;i<9;i++){
-            int angle=i%2==0?-83:-78;
+        for(int i=0;i<36;i++){
+            float angle=-80+(float)Math.sin(i*Math.PI/4)*1.5f;
             s.world().modifyEntity(diver,e->((ArmorStand)e).setRightArmPose(new Rotations(angle,0,0)));
-            s.world().incrementBlockBreakingProgress(ore);
-            s.idle(4);
+            if(i%4==0)s.world().incrementBlockBreakingProgress(ore);
+            s.idle(1);
         }
         sample(w,DiveAudio.DRILL_ORE);
         s.world().setBlock(ore,Blocks.AIR.defaultBlockState(),false);
         s.world().createItemEntity(ore.getCenter(),new Vec3(.07,.1,0),stack("minecraft:raw_iron"));
         s.idle(10);
         sample(w,DiveAudio.DRILL_BRAKE);
-        s.world().modifyEntity(diver,e->((ArmorStand)e).setRightArmPose(new Rotations(0,0,0)));
-        s.idle(12);
+        for(int i=1;i<=12;i++){
+            float angle=-80*(float)WorkshopScenes.ease(12-i,12);
+            s.world().modifyEntity(diver,e->((ArmorStand)e).setRightArmPose(new Rotations(angle,0,0)));
+            s.idle(1);
+        }
         explain(w,ore,"A metallic strike means ore broke. Each normal Survival break costs one unit of air plus tool wear.",108);
         sample(w,DiveAudio.DRILL_STALL);
         explain(w,head,"A sputter means no air. Release Attack and switch to a charged tank. The ascent pack is separate.",108);

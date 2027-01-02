@@ -21,7 +21,6 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import java.lang.reflect.Method;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
@@ -44,6 +43,18 @@ public final class MetalWreck extends Structure {
     private static final Supplier<StructurePieceType> HULL =
         PIECES.register("hull", () -> (StructurePieceType.StructureTemplateType) Hull::new);
 
+    static final Supplier<StructureType<CliffOutpost>> OUTPOST =
+        TYPES.register("cliff_outpost", () -> () -> CliffOutpost.CODEC);
+    static final Supplier<StructureType<ShelfOutpost>> SHELF =
+        TYPES.register("shelf_outpost", () -> () -> ShelfOutpost.CODEC);
+    static final Supplier<StructureType<DeepStation>> BATHYAL =
+        TYPES.register("bathyal_station", () -> () -> DeepStation.BATHYAL);
+    static final Supplier<StructureType<DeepStation>> TRENCH =
+        TYPES.register("trench_station", () -> () -> DeepStation.TRENCH);
+    static final Supplier<StructureType<AbyssalSite>> LAB =
+        TYPES.register("abandoned_station", () -> () -> AbyssalSite.LAB);
+    static final Supplier<StructureType<AbyssalSite>> SALVAGE =
+        TYPES.register("sunken_cargo", () -> () -> AbyssalSite.CARGO);
     static final Supplier<StructureType<SunkenCity>> CITY =
         TYPES.register("city", () -> () -> SunkenCity.CODEC);
     static final Supplier<StructurePieceType> BASIN =
@@ -86,7 +97,7 @@ public final class MetalWreck extends Structure {
     }
 
     private Optional<GenerationStub> locate(GenerationContext ctx, BlockPos center, StructureTemplate template,
-                                             Method sampler) throws ReflectiveOperationException {
+                                             Seabed.Sampler sampler) throws ReflectiveOperationException {
         var size = template.getSize();
         // Try the other axis if the first heading straddles a shelf or a trench.
         Rotation heading = Rotation.getRandom(ctx.random());
@@ -131,7 +142,7 @@ public final class MetalWreck extends Structure {
     }
 
     private static int fit(GenerationContext ctx, BlockPos center, Vec3i size, Rotation rotation,
-                           Method sampler) throws ReflectiveOperationException {
+                           Seabed.Sampler sampler) throws ReflectiveOperationException {
         int length = size.getZ()/2 - 3, beam = size.getX()/2 - 2;
         // Sample along the keel about every 7–8 blocks, plus both sides at
         // alternating stations. Use an even half count to keep the tips narrow.
@@ -160,7 +171,7 @@ public final class MetalWreck extends Structure {
         return keel;
     }
 
-    private static final class Hull extends TemplateStructurePiece {
+    static final class Hull extends TemplateStructurePiece {
         private static StructurePlaceSettings placement(Rotation rotation) {
             // Both source water and waterloggable states are explicit in the template.
             return new StructurePlaceSettings().setRotation(rotation).setIgnoreEntities(true)
@@ -184,6 +195,11 @@ public final class MetalWreck extends Structure {
                                           RandomSource random, BoundingBox chunkBounds, ChunkPos chunk, BlockPos pivot) {
             // A shared piece can be visited by multiple generation workers. Never mutate its clip box.
             var local = placeSettings.copy().setBoundingBox(chunkBounds);
+            // Only the four staffed outposts carry equipment stands. Vanilla clips each entity
+            // to the chunk containing its transformed foot position.
+            if (templateName.equals("bellwake:cliff_outpost") || templateName.equals("bellwake:shelf_outpost")
+                    || templateName.equals("bellwake:bathyal_station")
+                    || templateName.equals("bellwake:trench_station")) local.setIgnoreEntities(false);
             template.placeInWorld(world, templatePosition, pivot, local, random, Block.UPDATE_CLIENTS);
         }
 

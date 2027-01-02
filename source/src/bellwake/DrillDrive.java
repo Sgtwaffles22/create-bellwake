@@ -4,8 +4,6 @@ import java.util.IdentityHashMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
-import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
-import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -109,10 +107,10 @@ public final class DrillDrive {
         }
     }
 
-    private static final class Motor extends AbstractTickableSoundInstance {
+    private static final class Motor extends ContinuousSound {
         private final Player diver;
         Motor(Player p){
-            super(DiveAudio.DRILL_RUN.get(),SoundSource.PLAYERS,SoundInstance.createUnseededRandom());
+            super(DiveAudio.DRILL_RUN.get(),SoundSource.PLAYERS);
             diver=p;
             looping=true;
             volume=.36f;
@@ -136,8 +134,13 @@ public final class DrillDrive {
             float power=hand==InteractionHand.MAIN_HAND?load(p,Mth.clamp(age-p.tickCount,0,1)):0;
             float step=Mth.cos(walk*Dredgeback.GAIT)*Mth.clamp(amount*3,0,1)*(left?1:-1);
             float aim=Mth.clamp(pitch,-75,75)*Mth.DEG_TO_RAD;
-            joint.xRot=Mth.lerp(power,-.19f+.16f*step+.024f*Mth.sin(age*.13f),-1.05f+aim*.66f);
-            joint.zRot=(left?-1:1)*(.16f-.08f*power);
+            // The spindle follows the forearm. Match the Dredgeback's 79 degree
+            // carry angle, then raise the whole assembly at the shoulder to aim.
+            float carry=(-11+9*step)*Mth.DEG_TO_RAD;
+            float lift=Mth.lerp(power,carry,aim-Mth.HALF_PI);
+            // Sneaking lowers both the shoulder and the player render origin.
+            joint.xRot=model.crouching?Math.min(lift,-42*Mth.DEG_TO_RAD):lift;
+            joint.zRot=(left?-1:1)*7*Mth.DEG_TO_RAD*(1-power);
             joint.yRot=(left?1:-1)*.09f*power;
             (left?model.leftSleeve:model.rightSleeve).copyFrom(joint);
         }

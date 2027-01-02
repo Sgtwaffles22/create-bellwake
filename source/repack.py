@@ -15,7 +15,7 @@ def turn(v,angles):
   x,y,z=y*c-z*s,y*s+z*c,x
  return x,y,z
 axes={'south':(0,1,1,1,1),'north':(0,-1,1,1,-1),'east':(2,-1,1,1,1),'west':(2,1,1,1,-1),'up':(0,1,2,-1,1),'down':(0,1,2,1,-1)}
-rig=['mount','carriage','port','starboard','drive','emitter','discharge']
+rig=['mount','carriage','port','starboard','drive','emitter','discharge','glove']
 def mesh(f,fp=False):
  d=json.loads(f.read_text())
  if d['resolution']!={'width':512,'height':512}:raise ValueError('Use 512 x 512 UVs')

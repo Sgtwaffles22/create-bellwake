@@ -28,7 +28,7 @@ def bar(m,a,b,w,h):
  x,y,z=a;X,Y,Z=b
  box(m,(x+X)/2,(y+Y)/2,(z+Z)/2,w,h,dist(a,b)+.05,(-degrees(atan2(Y-y,hypot(Z-z,X-x))),degrees(atan2(X-x,Z-z)),0))
 def sleeve(base,trim):
- group(0)
+ group(7)
  box(base,0,-1,6.4,5.2,4.9,8.6,label='Sleeve')
  for z in [4.6,8.8]:
   box(trim,0,-1,z,5.57,5.29,1.09,label='Cuff')
@@ -36,6 +36,7 @@ def sleeve(base,trim):
  box('leather',0,-.98,1.59,4.59,4.52,4.08,label='Glove')
  for i in (-1,0,1):box('brown',i*1.31,-1.03,.16,1.24,4.41,1.85,label='Finger')
  box('leather',(-1 if suit!='lineman' else 1)*2.16,-.21,1.24,1.23,2.42,2.78,(20,0,0),'Thumb')
+ group(0)
 def sounder():
  sleeve('teal','ivory')
  box('graphite',0,-.85,-.55,1.5,9.2,1.52)
@@ -133,6 +134,11 @@ for suit,setup in [('sounder',sounder),('breaker',breaker),('lineman',lineman)]:
   m=e['name'].split(' / ')[-1]
   for face in e['faces'].values():
    if face['uv'] not in uvs.setdefault(m,[]):uvs[m].append(face['uv'])
+ # The repair fork uses copper swatches that are absent from the wearable mesh.
+ if suit=="lineman" and "copper" not in uvs:
+  uvs["copper"]=[[x,y,x+w,y+h] for y,w,h,xs in [
+   (151,16,16,[384,348,366]),(188,3,10,[102,107,112]),(243,16,2,[88,106,70]),
+   (233,3,3,[381,386,391]),(172,3,12,[362,367,372])] for x in xs]
  elements=[];groups={};setup()
  model.update(name=suit.title()+' • First person',elements=elements,outliner=list(groups.values()))
  path=out/(suit+'_fp.bbmodel')

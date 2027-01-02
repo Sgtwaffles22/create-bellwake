@@ -1,5 +1,6 @@
 package bellwake;
 
+import bellwake.internal.terracore.Curves;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import bellwake.Diving.Suit;
@@ -8,8 +9,7 @@ import bellwake.Diving.Suit;
 record Mechanism(Suit suit, float time, float reach, float drive, float pulse, float twist) {
     static final float TAU=6.2831853f;
     static float smooth(float t,float a,float b){
-        float x=Math.max(0,Math.min(1,(t-a)/(b-a)));
-        return x*x*(3-2*x);
+      return Curves.smooth((t-a)/(b-a));
     }
     static float window(float t,float a,float b,float c,float d){
         return smooth(t,a,b)-smooth(t,c,d);

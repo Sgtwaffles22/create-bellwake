@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "CAD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:iron_helmet"
+    },
+    "B": {
+      "item": "bellwake:reinforced_plate"
+    },
+    "C": {
+      "item": "create:electron_tube"
+    },
+    "D": {
+      "item": "bellwake:helmet_lamp"
+    },
+    "E": {
+      "item": "bellwake:reinforced_seal"
+    }
+  },
+  "result": {
+    "id": "bellwake:lineman_helmet",
+    "count": 1
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

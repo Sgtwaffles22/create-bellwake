@@ -1,0 +1,46 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "bellwake:block/industrial_catwalk",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "north": "false"
+      },
+      "apply": {
+        "model": "bellwake:block/industrial_catwalk_edge",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "east": "false"
+      },
+      "apply": {
+        "model": "bellwake:block/industrial_catwalk_edge",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "false"
+      },
+      "apply": {
+        "model": "bellwake:block/industrial_catwalk_edge",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "false"
+      },
+      "apply": {
+        "model": "bellwake:block/industrial_catwalk_edge",
+        "y": 270
+      }
+    }
+  ]
+}

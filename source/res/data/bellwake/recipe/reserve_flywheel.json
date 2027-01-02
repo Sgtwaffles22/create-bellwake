@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "create:clutch"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "create:flywheel"
+    },
+    "D": {
+      "item": "create:shaft"
+    },
+    "E": {
+      "item": "bellwake:reinforced_plate"
+    }
+  },
+  "result": {
+    "id": "bellwake:reserve_flywheel",
+    "count": 1
+  },
+  "accept_mirrored": false
+}

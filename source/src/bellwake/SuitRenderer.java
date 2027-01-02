@@ -6,6 +6,10 @@ import java.io.*;
 import java.util.*;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.Minecraft;
+import com.mojang.math.Axis;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.client.event.RenderArmEvent;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
@@ -33,6 +37,9 @@ public final class SuitRenderer {
             draw(transform,buffer,light,overlay,tint,true);
         }
         void draw(PoseStack.Pose transform,VertexConsumer buffer,int light,int overlay,int tint,boolean lit) {
+            draw(transform,buffer,light,overlay,tint,lit,1);
+        }
+        void draw(PoseStack.Pose transform,VertexConsumer buffer,int light,int overlay,int tint,boolean lit,float repeats) {
             // Head joint 4 is switchable lens glass. The visor and tool lights remain independent.
             boolean dark=joint==4 && !lit;
             int illumination=glow&&!dark?0xF000F0:light;
@@ -40,15 +47,19 @@ public final class SuitRenderer {
             float[] f=data;
             for (int v=0;v<4;v++) {
                 int j=3+3*v;
+                // Cabin panels use independent corners. Suit meshes retain rectangular UVs.
+                int u=f.length==23?15+2*v:(v==0||v==3?15:17);
+                int t=f.length==23?u+1:(v<2?18:16);
                 buffer.addVertex(transform,f[j],f[j+1],f[j+2])
-                    .setColor(tint).setUv(f[v==0||v==3?15:17], f[v<2?18:16])
+                    .setColor(tint).setUv(f[u],f[t]*repeats)
                     .setOverlay(overlay).setLight(illumination).setNormal(transform,f[0],f[1],f[2]);
             }
         }
     }
     static List<List<Face>> read(String suit) {
         var bones = new ArrayList<List<Face>>();
-        for (var slot : SLOTS) bones.add(new ArrayList<>());
+        int groups=suit.equals("diving_bell")?17:SLOTS.length;
+        for(int i=0;i<groups;i++)bones.add(new ArrayList<>());
         String file = "/assets/bellwake/models/"+suit+".bin";
         try (var in = new DataInputStream(new BufferedInputStream(
                 Objects.requireNonNull(SuitRenderer.class.getResourceAsStream(file),file)))) {
@@ -57,7 +68,7 @@ public final class SuitRenderer {
             for (int i=0; i<count; i++) {
                 int bone = in.readUnsignedByte();
                 int flags = in.readUnsignedByte();
-                float[] f = new float[19];
+                float[] f = new float[suit.equals("diving_bell")?23:19];
                 for (int j=0; j<f.length; j++) f[j]=in.readFloat();
                 bones.get(bone).add(new Face((flags&1)!=0,flags>>1,f));
             }
@@ -65,7 +76,39 @@ public final class SuitRenderer {
         } catch (IOException e) { throw new UncheckedIOException(e); }
         return bones;
     }
-    private static final Map<Suit,List<List<Face>>> VIEWS=new EnumMap<>(Suit.class);
+    private static final int GLOVE=7; // First-person group in repack.py, independent of the tool mount.
+    private record Rig(List<List<Face>> armor,List<List<Face>> view,ResourceLocation texture){
+        VertexConsumer buffer(MultiBufferSource buffers){
+            return buffers.getBuffer(RenderType.entityCutoutNoCull(texture));
+        }
+    }
+    private static final Map<Suit,Rig> RIGS=new EnumMap<>(Suit.class);
+
+    // This hook runs inside the vanilla swing, equip and map transforms, once per visible arm.
+    @SubscribeEvent public static void arm(RenderArmEvent event){
+        var player=event.getPlayer();
+        if(player.isSpectator() || player.isInvisible() || !player.isAlive())return;
+        if(drawArm(Diving.suit(player),event.getArm(),event.getPoseStack(),
+                   event.getMultiBufferSource(),event.getPackedLight()))event.setCanceled(true);
+    }
+
+    static boolean drawArm(Suit suit,HumanoidArm arm,PoseStack pose,MultiBufferSource buffers,int light){
+        var rig=RIGS.get(suit);
+        if(rig==null)return false;
+        boolean right=arm==HumanoidArm.RIGHT;
+        var faces=rig.armor.get(right?3:7);
+        if(faces.isEmpty())return false;
+        var out=rig.buffer(buffers);
+        pose.pushPose();
+        // Match the player model's resting shoulder pivot and roll. Both gauntlets
+        // already have their own knuckles, cuffs and sleeve in the wearable mesh.
+        pose.translate((right?-5f:5f)/16,2f/16,0);
+        pose.mulPose(Axis.ZP.rotation(right?.1f:-.1f));
+        for(var face:faces)face.draw(pose.last(),out,light,OverlayTexture.NO_OVERLAY,-1);
+        pose.popPose();
+        return true;
+    }
+
     @SubscribeEvent public static void hand(RenderHandEvent event) {
         var mc=Minecraft.getInstance();
         var p=mc.player;
@@ -74,41 +117,44 @@ public final class SuitRenderer {
             !(event.getItemStack().getItem() instanceof DiveTool tool))return;
         Suit s=tool.model;
         var arm=event.getHand()==InteractionHand.MAIN_HAND?p.getMainArm():p.getMainArm().getOpposite();
-        var model=VIEWS.get(s);
-        if (model==null)return;
+        if(!RIGS.containsKey(s))return;
         var cycle=Mechanism.sample(s,Signals.elapsed(p,s,event.getHand(),event.getPartialTick()));
-        var consumer=event.getMultiBufferSource().getBuffer(RenderType.entityCutoutNoCull(tool.texture));
         float bob=(float)Math.sin((p.tickCount+event.getPartialTick())*.105)*.004f;
-        firstPerson(model,cycle,event.getPoseStack(),consumer,event.getPackedLight(),event.getSwingProgress(),event.getEquipProgress(),bob,arm);
+        firstPerson(Diving.suit(p),cycle,event.getPoseStack(),event.getMultiBufferSource(),
+            event.getPackedLight(),event.getSwingProgress(),event.getEquipProgress(),bob,arm);
         event.setCanceled(true);
     }
-    static void firstPerson(List<List<Face>> model,Mechanism cycle,PoseStack m,VertexConsumer out,int light,
-                             float swing,float equip,float bob) {
-        firstPerson(model,cycle,m,out,light,swing,equip,bob,
-            cycle.suit()==Suit.LINEMAN?HumanoidArm.LEFT:HumanoidArm.RIGHT);
-    }
-    static void firstPerson(List<List<Face>> model,Mechanism cycle,PoseStack m,VertexConsumer out,int light,
-                             float swing,float equip,float bob,HumanoidArm arm) {
+    static void firstPerson(Suit worn,Mechanism cycle,PoseStack m,MultiBufferSource buffers,int light,
+                            float swing,float equip,float bob,HumanoidArm arm){
+        var tool=RIGS.get(cycle.suit());
+        var out=tool.buffer(buffers);
         m.pushPose();
-        if ((arm==HumanoidArm.LEFT)!=(cycle.suit()==Suit.LINEMAN)) m.scale(-1,1,1);
+        boolean leftMount=cycle.suit()==Suit.LINEMAN;
+        if((arm==HumanoidArm.LEFT)!=leftMount)m.scale(-1,1,1);
         cycle.view(m,swing,equip,bob);
-        for(int i=0;i<model.size();i++){
-            if(model.get(i).isEmpty() || !cycle.show(i))continue;
+        for(int i=0;i<tool.view.size();i++){
+            if(i==GLOVE || tool.view.get(i).isEmpty() || !cycle.show(i))continue;
             m.pushPose();
             cycle.first(m,i);
-            for(Face face:model.get(i))face.draw(m.last(),out,light,OverlayTexture.NO_OVERLAY,-1);
+            for(Face face:tool.view.get(i))face.draw(m.last(),out,light,OverlayTexture.NO_OVERLAY,-1);
             m.popPose();
         }
+        // Keep the tool's grip pose. The fork was authored left-handed, so reflect
+        // the thumb when borrowing a glove from an opposite-handed mount.
+        Suit glove=worn==null?cycle.suit():worn;
+        if(leftMount!=(glove==Suit.LINEMAN))m.scale(-1,1,1);
+        var sleeve=RIGS.get(glove);
+        if(sleeve!=tool)out=sleeve.buffer(buffers);
+        for(Face face:sleeve.view.get(GLOVE))face.draw(m.last(),out,light,OverlayTexture.NO_OVERLAY,-1);
         m.popPose();
     }
 
     @SubscribeEvent public static void register(RegisterClientExtensionsEvent event) {
-        var cache = new HashMap<String,List<List<Face>>>();
         for (var handle : Bellwake.PIECES) {
             var item=handle.get();
             Suit suit=Suit.of(item.suit);
-            VIEWS.computeIfAbsent(suit,key->read(item.suit+"_fp"));
-            var mesh=cache.computeIfAbsent(item.suit, SuitRenderer::read);
+            var mesh=RIGS.computeIfAbsent(suit,key->
+                new Rig(read(item.suit),read(item.suit+"_fp"),item.texture)).armor;
             event.registerItem(new IClientItemExtensions() {
                 @Override public Model getGenericArmorModel(LivingEntity wearer, ItemStack stack,
                           EquipmentSlot slot, HumanoidModel<?> pose) {

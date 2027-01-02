@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "create:piston_extension_pole"
+    },
+    "B": {
+      "item": "bellwake:crane_girder"
+    },
+    "C": {
+      "item": "bellwake:swing_crane"
+    },
+    "D": {
+      "item": "bellwake:crane_girder"
+    },
+    "E": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "id": "bellwake:telescopic_crane_boom",
+    "count": 1
+  },
+  "accept_mirrored": false
+}

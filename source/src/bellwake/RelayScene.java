@@ -71,7 +71,8 @@ final class RelayScene {
     private void demonstrate() {
         w.reveal(1,2);
         s.world().showSection(u.select().fromTo(1,3,6,5,3,6),Direction.DOWN);
-        w.icon(RELAY,stack("pressure_relay"),40);
+        s.idle(18);
+        w.highlight(RELAY,40);
         s.idle(43);
         explain(RELAY,"Place a relay between a lamp and an iron hatch. All three work underwater without redstone dust.",106);
         explain(RELAY,"Equip a full suit and carry a charged backtank. Right-click the relay with a Repair Fork or press V (default).",118);

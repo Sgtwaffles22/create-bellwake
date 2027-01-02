@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "bellwake:verdigris_plating"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "bellwake:wreck_angle_verdigris_overhang",
+      "count": 1
+    }
+  ]
+}

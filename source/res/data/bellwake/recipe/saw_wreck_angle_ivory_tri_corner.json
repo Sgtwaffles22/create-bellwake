@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "bellwake:ivory_plating"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "bellwake:wreck_angle_ivory_tri_corner",
+      "count": 1
+    }
+  ]
+}

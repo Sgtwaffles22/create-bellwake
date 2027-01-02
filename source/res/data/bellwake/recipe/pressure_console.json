@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "bellwake:pressure_gauge"
+    },
+    "B": {
+      "item": "create:electron_tube"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "D": {
+      "item": "create:display_link"
+    },
+    "E": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "result": {
+    "id": "bellwake:pressure_console",
+    "count": 1
+  },
+  "accept_mirrored": false
+}

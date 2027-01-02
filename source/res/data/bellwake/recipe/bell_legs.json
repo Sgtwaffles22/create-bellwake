@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "SMS",
+    " B "
+  ],
+  "key": {
+    "T": {
+      "item": "create:mechanical_pump"
+    },
+    "S": {
+      "item": "create:mechanical_piston"
+    },
+    "M": {
+      "item": "create:fluid_pipe"
+    },
+    "B": {
+      "item": "bellwake:reinforced_plate"
+    }
+  },
+  "result": {
+    "id": "bellwake:bell_legs",
+    "count": 1
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

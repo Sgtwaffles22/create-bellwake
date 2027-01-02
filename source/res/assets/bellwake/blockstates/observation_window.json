@@ -1,0 +1,1108 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "left": "false",
+        "right": "false",
+        "top": "false",
+        "bottom": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0000",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "false",
+        "top": "false",
+        "bottom": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0000",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "false",
+        "top": "false",
+        "bottom": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0000",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "false",
+        "top": "false",
+        "bottom": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0000",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "false",
+        "top": "false",
+        "bottom": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0001",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "false",
+        "top": "false",
+        "bottom": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0001",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "false",
+        "top": "false",
+        "bottom": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0001",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "false",
+        "top": "false",
+        "bottom": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0001",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "false",
+        "top": "true",
+        "bottom": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0010",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "false",
+        "top": "true",
+        "bottom": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0010",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "false",
+        "top": "true",
+        "bottom": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0010",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "false",
+        "top": "true",
+        "bottom": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0010",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "false",
+        "top": "true",
+        "bottom": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0011",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "false",
+        "top": "true",
+        "bottom": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0011",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "false",
+        "top": "true",
+        "bottom": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0011",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "false",
+        "top": "true",
+        "bottom": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0011",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "true",
+        "top": "false",
+        "bottom": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0100",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "true",
+        "top": "false",
+        "bottom": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0100",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "true",
+        "top": "false",
+        "bottom": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0100",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "true",
+        "top": "false",
+        "bottom": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0100",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "true",
+        "top": "false",
+        "bottom": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0101",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "true",
+        "top": "false",
+        "bottom": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0101",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "true",
+        "top": "false",
+        "bottom": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0101",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "true",
+        "top": "false",
+        "bottom": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0101",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "true",
+        "top": "true",
+        "bottom": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0110",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "true",
+        "top": "true",
+        "bottom": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0110",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "true",
+        "top": "true",
+        "bottom": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0110",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "true",
+        "top": "true",
+        "bottom": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0110",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "true",
+        "top": "true",
+        "bottom": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0111",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "true",
+        "top": "true",
+        "bottom": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0111",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "true",
+        "top": "true",
+        "bottom": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0111",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "false",
+        "right": "true",
+        "top": "true",
+        "bottom": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_0111",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "false",
+        "top": "false",
+        "bottom": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1000",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "false",
+        "top": "false",
+        "bottom": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1000",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "false",
+        "top": "false",
+        "bottom": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1000",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "false",
+        "top": "false",
+        "bottom": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1000",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "false",
+        "top": "false",
+        "bottom": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1001",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "false",
+        "top": "false",
+        "bottom": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1001",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "false",
+        "top": "false",
+        "bottom": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1001",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "false",
+        "top": "false",
+        "bottom": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1001",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "false",
+        "top": "true",
+        "bottom": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1010",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "false",
+        "top": "true",
+        "bottom": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1010",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "false",
+        "top": "true",
+        "bottom": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1010",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "false",
+        "top": "true",
+        "bottom": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1010",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "false",
+        "top": "true",
+        "bottom": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1011",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "false",
+        "top": "true",
+        "bottom": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1011",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "false",
+        "top": "true",
+        "bottom": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1011",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "false",
+        "top": "true",
+        "bottom": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1011",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "true",
+        "top": "false",
+        "bottom": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1100",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "true",
+        "top": "false",
+        "bottom": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1100",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "true",
+        "top": "false",
+        "bottom": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1100",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "true",
+        "top": "false",
+        "bottom": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1100",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "true",
+        "top": "false",
+        "bottom": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1101",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "true",
+        "top": "false",
+        "bottom": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1101",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "true",
+        "top": "false",
+        "bottom": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1101",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "true",
+        "top": "false",
+        "bottom": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1101",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "true",
+        "top": "true",
+        "bottom": "false",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1110",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "true",
+        "top": "true",
+        "bottom": "false",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1110",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "true",
+        "top": "true",
+        "bottom": "false",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1110",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "true",
+        "top": "true",
+        "bottom": "false",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1110",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "true",
+        "top": "true",
+        "bottom": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1111",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "true",
+        "top": "true",
+        "bottom": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1111",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "true",
+        "top": "true",
+        "bottom": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1111",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "left": "true",
+        "right": "true",
+        "top": "true",
+        "bottom": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_1111",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "damage": "1"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_fracture_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "damage": "1"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_fracture_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "damage": "1"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_fracture_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "damage": "1"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_fracture_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "damage": "2"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_fracture_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "damage": "2"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_fracture_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "damage": "2"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_fracture_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "damage": "2"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_fracture_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "braced": "true",
+        "left": "false",
+        "right": "false"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_brace",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "braced": "true",
+        "left": "false",
+        "right": "false"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_brace",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "braced": "true",
+        "left": "false",
+        "right": "false"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_brace",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "braced": "true",
+        "left": "false",
+        "right": "false"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_brace",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "braced": "true",
+        "left": "false",
+        "right": "true"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_brace_01",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "braced": "true",
+        "left": "false",
+        "right": "true"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_brace_01",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "braced": "true",
+        "left": "false",
+        "right": "true"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_brace_01",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "braced": "true",
+        "left": "false",
+        "right": "true"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_brace_01",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "braced": "true",
+        "left": "true",
+        "right": "false"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_brace_10",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "braced": "true",
+        "left": "true",
+        "right": "false"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_brace_10",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "braced": "true",
+        "left": "true",
+        "right": "false"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_brace_10",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "braced": "true",
+        "left": "true",
+        "right": "false"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_brace_10",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "braced": "true",
+        "left": "true",
+        "right": "true"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_brace_11",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "braced": "true",
+        "left": "true",
+        "right": "true"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_brace_11",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "braced": "true",
+        "left": "true",
+        "right": "true"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_brace_11",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "braced": "true",
+        "left": "true",
+        "right": "true"
+      },
+      "apply": {
+        "model": "bellwake:block/observation_window_brace_11",
+        "y": 270
+      }
+    }
+  ]
+}

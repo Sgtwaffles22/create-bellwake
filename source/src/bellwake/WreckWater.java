@@ -1,8 +1,10 @@
 package bellwake;
 
+import bellwake.internal.terracore.WaterColumns;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
@@ -17,12 +19,48 @@ public final class WreckWater {
     private static final int RADIUS = 5; // center of the liner saloon to the nearest plated bulkhead
     private WreckWater() {}
 
+    public static boolean framedLamp(BlockGetter level, BlockPos pos) {
+        int sides = 0;
+        for (Direction dir : Direction.Plane.HORIZONTAL)
+            if (level.getBlockState(pos.relative(dir)).is(PLATE) && ++sides == 2) return true;
+        return false;
+    }
+
+    // A dry station above a swimmer can interrupt the vertical column twice
+    // (pressure shell and raft). Follow actual water out from under the deck.
+    // Stop at walls, unloaded chunks or the edge of the largest station.
+    private static boolean openBeside(LevelChunk loaded, int x, int y, int z, int sea) {
+        if (openRow(loaded, x, y, z, sea)) return true;
+        // Cross beams close off the row immediately under the deck. A swimmer
+        // can still reach open water a block below them, or above a coral head.
+        var eye = new BlockPos(x, y, z);
+        return (loaded.getFluidState(eye.below()).is(FluidTags.WATER) && openRow(loaded, x, y-1, z, sea))
+            || (y+1 < sea && loaded.getFluidState(eye.above()).is(FluidTags.WATER) && openRow(loaded, x, y+1, z, sea));
+    }
+
+    private static boolean openRow(LevelChunk loaded, int x, int y, int z, int sea) {
+        var source = loaded.getLevel().getChunkSource();
+        var cursor = new BlockPos.MutableBlockPos();
+        for (Direction dir : Direction.Plane.HORIZONTAL) {
+            cursor.set(x, y, z);
+            for (int distance = 1; distance <= 16; distance++) {
+                cursor.move(dir);
+                int a = cursor.getX(), b = cursor.getZ();
+                var next = source.getChunkNow(a >> 4, b >> 4);
+                if (next == null || !next.getFluidState(cursor).is(FluidTags.WATER)) break;
+                if (WaterColumns.firstObstruction(next, a, b, y, sea, true) == sea
+                        && WaterColumns.oceanAtSurface(next, a, b, sea)) return true;
+            }
+        }
+        return false;
+    }
+
     public static boolean covered(ChunkAccess chunk, BlockPos eye, int sea) {
         if (!(chunk instanceof LevelChunk loaded)) return false;
         int x = eye.getX(), y = eye.getY(), z = eye.getZ();
         if (y < chunk.getMinBuildHeight() || y >= sea || sea > chunk.getMaxBuildHeight()
                 || !chunk.getFluidState(eye).is(FluidTags.WATER)
-                || !chunk.getNoiseBiome(x >> 2, (sea-1) >> 2, z >> 2).is(BiomeTags.IS_OCEAN)) return false;
+                || !WaterColumns.oceanAtSurface(chunk, x, z, sea)) return false;
 
         // Only bridge a ship-height interruption in the ocean. Require real water
         // above the hull, preserving the normal ice exception and excluding caves.
@@ -31,18 +69,22 @@ public final class WreckWater {
         for (int i = y + 1; i < sea; i++) {
             var section = chunk.getSection(chunk.getSectionIndex(i));
             if (section.hasOnlyAir()) return false;
-            if ((i & 15) == 0 && !section.getStates().maybeHas(s -> !s.getFluidState().is(FluidTags.WATER))) {
+            if ((i & 15) == 0 && WaterColumns.allWater(section)) {
                 i += 15;
                 continue;
             }
             if (section.getFluidState(x & 15, i & 15, z & 15).is(FluidTags.WATER)) continue;
             var cover = section.getBlockState(x & 15, i & 15, z & 15);
             if (i >= 0 && cover.is(BlockTags.ICE)) continue;
-            if (i - y > HEIGHT || i == sea-1 || cover.is(BlockTags.BASE_STONE_OVERWORLD))
-                return false;
+            if (cover.is(BlockTags.BASE_STONE_OVERWORLD)) return false;
+            // A Bathyal pontoon displaces the top one or two water blocks.
+            if (i >= sea-2 && cover.is(PLATE) && nearHull(loaded, x, i, z) != null)
+                return openBeside(loaded, x, i-1, z, sea) || openBeside(loaded, x, y, z, sea);
+            if (i - y > HEIGHT || i == sea-1) return false;
             // A breach can have a small air gap above a submerged camera before
             // water settles. A dry camera was already rejected at the entrance.
-            if (cover.isAir() && ++airGaps > 2) return false;
+            if (cover.isAir() && ++airGaps > 2)
+                return hull && openBeside(loaded, x, y, z, sea);
             if (!hull) {
                 if (nearHull(loaded, x, i, z)==null) return false;
                 hull = true;

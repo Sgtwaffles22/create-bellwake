@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GBG",
+    " W "
+  ],
+  "key": {
+    "G": {
+      "item": "bellwake:crane_girder"
+    },
+    "B": {
+      "item": "create:mechanical_bearing"
+    },
+    "W": {
+      "item": "bellwake:bell_winch"
+    }
+  },
+  "result": {
+    "id": "bellwake:swing_crane",
+    "count": 1
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

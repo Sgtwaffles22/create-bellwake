@@ -1,7 +1,7 @@
 package bellwake;
 
-import java.util.Locale;
 import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.*;
@@ -13,15 +13,36 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 import bellwake.Diving.Suit;
 
 @EventBusSubscriber(modid="bellwake",value=Dist.CLIENT)
 public final class Visor {
-    private static KeyMapping KEY,LAMP,RESCUE,RADAR;
+    public static boolean viewingSuit(){
+        var mc=Minecraft.getInstance();
+        return mc.player!=null && !mc.player.isShiftKeyDown()
+            && mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult hit
+            && hit.getEntity() instanceof net.minecraft.world.entity.decoration.ArmorStand stand
+            && stand.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof Bellwake.Piece;
+    }
+    private static KeyMapping KEY,LAMP,RESCUE,RADAR,EQUIPMENT;
     private static final ResourceLocation ON=ResourceLocation.fromNamespaceAndPath("bellwake","textures/gui/helmet/lamp_on.png");
     private static final ResourceLocation OFF=ResourceLocation.fromNamespaceAndPath("bellwake","textures/gui/helmet/lamp_off.png");
+    // The vanilla selection cube cuts across a joined bay, including its depth edges.
+    // Keep it available when crouching, building or breaking a pane.
+    @SubscribeEvent public static void windowHighlight(RenderHighlightEvent.Block event){
+        var mc=Minecraft.getInstance();
+        var player=mc.player;
+        if(player==null || mc.level==null || player.isShiftKeyDown() || !player.getMainHandItem().isEmpty()
+                || mc.options.keyAttack.isDown())return;
+        var state=mc.level.getBlockState(event.getTarget().getBlockPos());
+        if(state.is(Bellwake.WINDOW.get()) && (state.getValue(ObservationWindow.TOP)
+                || state.getValue(ObservationWindow.BOTTOM) || state.getValue(ObservationWindow.LEFT)
+                || state.getValue(ObservationWindow.RIGHT)))event.setCanceled(true);
+    }
+
     @SubscribeEvent public static void keys(RegisterKeyMappingsEvent e){
         KEY=new KeyMapping("key.bellwake.tool",GLFW.GLFW_KEY_V,"key.categories.bellwake");
         e.register(KEY);
@@ -29,13 +50,24 @@ public final class Visor {
         e.register(LAMP);
         RESCUE=new KeyMapping("key.bellwake.rescue",GLFW.GLFW_KEY_K,"key.categories.bellwake");
         e.register(RESCUE);
+        EQUIPMENT=new KeyMapping("key.bellwake.equipment",GLFW.GLFW_KEY_PERIOD,"key.categories.bellwake");
+        e.register(EQUIPMENT);
         RADAR=new KeyMapping("key.bellwake.radar",GLFW.GLFW_KEY_I,"key.categories.bellwake");
         e.register(RADAR);
     }
+    static Component radarHint(){
+        if(RADAR==null || RADAR.isUnbound())return Component.translatable("bellwake.radar.right_click");
+        return Component.translatable("bellwake.radar.select",RADAR.getTranslatedKeyMessage());
+    }
+
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
         Minecraft mc=Minecraft.getInstance();
         LocalPlayer p=mc.player;
         if(KEY==null || LAMP==null || RESCUE==null)return;
+        while(EQUIPMENT.consumeClick()){
+            if(mc.screen==null && p!=null && p.getVehicle() instanceof DivingBell bell)
+                mc.setScreen(new EquipmentScreen(bell.anchor(),null));
+        }
         RadarDisplay.tick(p);
         while(RADAR.consumeClick())RadarScreen.open();
         boolean press=false,light=false,rescue=false;
@@ -47,7 +79,7 @@ public final class Visor {
             PacketDistributor.sendToServer(Signals.Rescue.PRESS);
         if(light && mc.screen==null && Headlamps.helmet(p)!=null)
             PacketDistributor.sendToServer(Signals.SwitchLamp.PRESS);
-        if(press && mc.screen==null && p.getItemInHand(Tools.hand(p)).getItem() instanceof DiveTool)
+        if(press && mc.screen==null && (p.getVehicle() instanceof DivingBell || p.getItemInHand(Tools.hand(p)).getItem() instanceof DiveTool))
             PacketDistributor.sendToServer(Signals.Activate.PRESS);
         if(Signals.lifting(p) || !p.isInWater() || p.getAbilities().flying || p.isPassenger() || p.isFallFlying())return;
         Suit suit=Diving.suit(p);
@@ -86,39 +118,67 @@ public final class Visor {
             pose.popPose();
         }
     }
-    @SubscribeEvent public static void draw(RenderGuiEvent.Pre event){
+    @SubscribeEvent public static void layers(RegisterGuiLayersEvent event){
+        event.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS,Bellwake.id("visor"),Visor::draw);
+    }
+    private static void draw(GuiGraphics g,DeltaTracker delta){
         Minecraft mc=Minecraft.getInstance();
         LocalPlayer p=mc.player;
         if(KEY==null || LAMP==null || p==null || mc.getCameraEntity()!=p || p.isSpectator() || !p.isAlive()
             || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen() || p.isScoping())return;
+        if(p.getVehicle() instanceof DivingBell bell){
+            var pressure=Pressure.read(p,null);
+            int x=(g.guiWidth()-146)/2;
+            RenderSystem.enableBlend();
+            var surface=new Surface(g,mc.font);
+            int state=bell.state();
+            boolean pilot=bell.getFirstPassenger()==p;
+            String control=pilot && state!=DivingBell.EMERGENCY?"["+KEY.getTranslatedKeyMessage().getString()+"] ":"";
+            String text=Component.translatable(bell.rescue.statusKey()).getString();
+            if(state>=DockingCollar.CYCLING)control=state==DockingCollar.OPEN?"["+mc.options.keyShift.getTranslatedKeyMessage().getString()+"] ":"";
+            String air=bell.air()==0?"CHECK TANK":"AIR "+bell.air()+"s";
+            surface.sprite(Helmet.CONSOLE,x,7,146,17,170,228,146,17,320,320);
+            String line=bell.cabinAtm()>BellAirlock.DRY?"Cabin "+Pressure.atm(bell.cabinAtm())+" atm":
+                bell.released()?Component.translatable("bellwake.gear.free").getString():(int)bell.cable()+" m line";
+            surface.text(pressure.depth()+" m  /  "+line,x+17,11,124,9,
+                    pressure.over() || bell.cabinAtm()>BellAirlock.DRY?0xffff745c:0xfffbd09b);
+            surface.sprite(Helmet.CONSOLE,x,24,146,17,170,pressure.over() || bell.air()<20?210:228,146,17,320,320);
+            surface.text((pressure.over()?"ASCEND":air)+"   "+control+text,x+17,28,124,9,
+                    pressure.over() || bell.air()<20?0xffff8166:0xff8fe6da);
+            surface.sprite(Helmet.CONSOLE,x,41,146,17,170,228,146,17,320,320);
+            if(bell.rescue.canCatch() && pilot && !KEY.isUnbound())
+                surface.text("["+KEY.getTranslatedKeyMessage().getString()+"] "+Component.translatable("bellwake.gear.rehook").getString(),x+17,45,124,9,0xffffce76);
+            else if(!bell.released() && state>=DockingCollar.CYCLING && pilot)
+                surface.text("["+KEY.getTranslatedKeyMessage().getString()+"] "+Component.translatable("bellwake.bell.state.1").getString(),x+17,45,124,9,0xffffce76);
+            else surface.text("["+EQUIPMENT.getTranslatedKeyMessage().getString()+"] "+Component.translatable("bellwake.bell.upgrades").getString(),
+                x+17,45,124,9,0xffffce76);
+            sonar(surface,p,63);
+            RenderSystem.disableBlend();
+            return;
+        }
         // Unsealed divers have no reliable helmet display. Show a compact warning
         // without requiring a tank, a specific armor item or a visible breath bar.
         if(!p.isCreative() && Diving.suit(p)==null){
             var bare=Pressure.read(p,null);
             if(bare.near()){
-                var gui=event.getGuiGraphics();
                 String text=(bare.over()?"ASCEND  ":"PRESSURE  ")+bare.meters();
-                int x=(gui.guiWidth()-mc.font.width(text))/2;
-                int y=gui.guiHeight()/2+22;
-                gui.fill(x-4,y-3,x+mc.font.width(text)+4,y+11,0xdd071b23);
-                gui.drawString(mc.font,text,x,y,bare.over()?0xffff7154:0xffffb13d);
+                int x=g.guiWidth()/2-70, y=g.guiHeight()/2+19;
+                RenderSystem.enableBlend();
+                g.blit(Helmet.CONSOLE,x,y,170,250,140,20,320,320);
+                RenderSystem.disableBlend();
+                new Surface(g,mc.font).text(text,x+25,y+6,108,9,bare.over()?0xffff8166:0xffffcc77);
             }
         }
         if(!(p.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof Bellwake.Piece helm)
             || helm.getEquipmentSlot()!=EquipmentSlot.HEAD)return;
         Suit suit=Suit.of(helm.suit);
-        GuiGraphics g=event.getGuiGraphics();
         Oxygen oxygen=Oxygen.read(p);
         Pressure pressure=Pressure.read(p,oxygen.sealed()?suit:null);
         Helmet design=Helmet.DESIGNS[suit.ordinal()];
-        int air=oxygen.air(),cap=oxygen.capacity();
-        int aqua=0xff81e7d3,gold=0xffffca76,red=0xffff8264;
+        int air=oxygen.air();
         boolean creative=oxygen.creative();
-        int shade=oxygen.level()>10?aqua:red;
         boolean leaking=oxygen.sealed() && oxygen.cracks()>0 &&
             p.getEyeInFluidType()==net.neoforged.neoforge.common.NeoForgeMod.WATER_TYPE.value();
-        String time=oxygen.display();
-        String name=switch(suit){case SOUNDER->"SOUNDER";case BREAKER->"BREAKER";case LINEMAN->"LINEMAN";};
         String state;
         if(!oxygen.sealed())state="Match armor";
         else if(p.getMainHandItem().getItem() instanceof PneumaticDrill)
@@ -129,61 +189,61 @@ public final class Visor {
             state=cd>0?tool.action+"  "+Mth.ceil(cd*tool.cooldown/20f)+"s"
                 :air<tool.cost&&!creative?"Low air":"["+KEY.getTranslatedKeyMessage().getString()+"] "+tool.action+(creative?"":"  -"+tool.cost+"s");
         }
-        int y=58,left=6;
-        if(mc.options.getCameraType().isFirstPerson()){
-            int width=Helmet.width(g.guiWidth(),g.guiHeight()),height=Helmet.height(g.guiWidth(),g.guiHeight());
-            float sx=g.guiWidth()/(float)width,sy=g.guiHeight()/(float)height;
-            g.pose().pushPose();
-            try{
-                g.pose().scale(sx,sy,1);
-                RenderSystem.enableBlend();
-                RenderSystem.defaultBlendFunc();
-                var surface=new Surface(g,mc.font);
+        boolean first=mc.options.getCameraType().isFirstPerson();
+        if(!first && !oxygen.sealed())return;
+        int width=Helmet.width(g.guiWidth(),g.guiHeight()),height=Helmet.height(g.guiWidth(),g.guiHeight());
+        g.pose().pushPose();
+        try{
+            g.pose().scale(g.guiWidth()/(float)width,g.guiHeight()/(float)height,1);
+            RenderSystem.enableBlend();
+            RenderSystem.defaultBlendFunc();
+            var surface=new Surface(g,mc.font);
+            if(first){
                 Helmet.glass(surface,width,height,oxygen.cracks());
                 if(leaking)VisorLeak.water(surface,width,height,oxygen.cracks(),p.tickCount);
-                design.draw(surface,width,height,oxygen,state);
-                design.depth(surface,pressure,oxygen.sealed());
-                if(leaking)VisorLeak.warning(surface);
-                if(oxygen.sealed())RadarDisplay.draw(g.pose(),surface,p,height,event.getPartialTick().getGameTimeDeltaPartialTick(false));
-                boolean lit=Headlamps.lit(p);
-                surface.sprite(lit?ON:OFF,Helmet.LAMP_X,Helmet.LAMP_Y,62,26,0,0,62,26,62,26);
-                String key=LAMP.getTranslatedKeyMessage().getString();
-                int keyWidth=Math.min(21,Math.round(mc.font.width(key)*1.5f));
-                surface.text(key,Helmet.LAMP_X+44-keyWidth/2,Helmet.LAMP_Y+5,21,12,lit?0xffffe7a8:0xffc5d2d2);
-            }finally{
-                g.pose().popPose();
-                RenderSystem.disableBlend();
+                design.rim(surface,width,height);
             }
+            design.instruments(surface,oxygen,state,pressure);
+            boolean lit=Headlamps.lit(p);
+            surface.sprite(lit?ON:OFF,Helmet.LAMP_X,Helmet.LAMP_Y,30,14,0,0,30,14,30,14);
+            String key=LAMP.getTranslatedKeyMessage().getString();
+            int keyWidth=Math.min(36,Math.round(mc.font.width(key)*1.25f));
+            surface.text(key,Helmet.LAMP_X+15-keyWidth/2,Helmet.LAMP_Y+18,36,10,lit?0xffffe7a8:0xffc5d2d2);
+            var source=BellRig.source(p);
+            if(source!=null){
+                boolean live=source.rig.feeding();
+                int meters=Mth.ceil(source.distanceTo(p));
+                surface.text((live?"HOSE ":"NO FLOW ")+meters+" / 32 m",width/2-53,52,106,9,
+                    live && meters<28?0xff73efcf:0xffff8166);
+            }
+            if(leaking)VisorLeak.warning(surface);
             if(!oxygen.sealed())return;
-            y=Math.round(Helmet.SONAR_Y*sy);
-            left=Math.round(20*sx);
-        }else{
-            if(!oxygen.sealed())return;
-            if(leaking)name+="  LEAK";
-            int w=Math.max(137,Math.max(mc.font.width(state)+14,mc.font.width(name)+mc.font.width(time)+28));
-            String depth=(pressure.over()?"ASCEND ":pressure.near()?"LIMIT ":"Depth ")+pressure.meters()+"  "+pressure.atmosphere();
-            w=Math.max(w,mc.font.width(depth)+14);
-            g.fill(6,6,w+6,54,0xcf071b23);
-            g.fill(6,6,8,54,gold);
-            g.drawString(mc.font,name,13,10,gold);
-            g.drawString(mc.font,time,w-mc.font.width(time),10,shade);
-            g.fill(13,22,w,25,0xff42575d);
-            g.fill(13,22,13+(creative?w-13:(int)((w-13)*(double)air/Math.max(1,cap))),25,shade);
-            g.drawString(mc.font,state,13,29,0xffefebd5);
-            g.drawString(mc.font,depth,13,42,design.statusColor(pressure));
+            if(first && !(mc.screen instanceof RadarScreen))
+                RadarDisplay.draw(g.pose(),surface,p,height,delta.getGameTimeDeltaPartialTick(false));
+            sonar(surface,p,Helmet.SONAR_Y+(leaking?26:0));
+        }finally{
+            g.pose().popPose();
+            RenderSystem.disableBlend();
         }
+    }
+
+    private static void sonar(Surface surface,LocalPlayer p,int y){
         var scan=Signals.READINGS.get(p);
         if(scan==null || scan.until()<p.level().getGameTime())return;
         var marks=scan.echo().marks();
-        if(marks.isEmpty())g.drawString(mc.font,"No echoes within 48 m",left+4,y,aqua);
-        for(var hit:marks) {
+        if(marks.isEmpty())echo(surface,y,false,"No echoes within 48 m");
+        for(var hit:marks){
             var delta=hit.position().getCenter().subtract(p.getEyePosition());
             int bearing=(int)Math.round(Mth.wrapDegrees(Math.toDegrees(Math.atan2(-delta.x,delta.z))-p.getYRot()));
             String dir=Math.abs(bearing)<7?"AHEAD":(bearing<0?"L":"R")+Math.abs(bearing)+"°";
-            String label=String.format(Locale.ROOT,"%s %dm  %s  Y%+d",hit.wreck()?"Wreck":"Cache",Math.round(delta.length()),dir,Math.round(delta.y));
-            g.fill(left,y,left+10+mc.font.width(label),y+12,0xc4071b23);
-            g.drawString(mc.font,label,left+5,y+2,hit.wreck()?gold:aqua);
-            y+=13;
+            String label=(hit.wreck()?"Wreck ":"Cache ")+RadarDisplay.distance(delta)+"  "+dir;
+            echo(surface,y,hit.wreck(),label);
+            y+=17;
         }
+    }
+
+    private static void echo(Surface surface,int y,boolean wreck,String label){
+        surface.sprite(Helmet.CONSOLE,Helmet.X,y,146,17,170,wreck?210:228,146,17,320,320);
+        surface.text(label,Helmet.X+18,y+4,124,9,wreck?RadarDisplay.GOLD:RadarDisplay.MINT);
     }
 }

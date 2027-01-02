@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "SMS",
+    " B "
+  ],
+  "key": {
+    "T": {
+      "item": "create:electron_tube"
+    },
+    "S": {
+      "item": "minecraft:redstone_torch"
+    },
+    "M": {
+      "item": "bellwake:helmet_lamp"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    }
+  },
+  "result": {
+    "id": "bellwake:bell_blackout",
+    "count": 1
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "facing=north,lit=false,powered=false": {
+      "model": "bellwake:block/trench_sonar",
+      "y": 0
+    },
+    "facing=east,lit=false,powered=false": {
+      "model": "bellwake:block/trench_sonar",
+      "y": 90
+    },
+    "facing=south,lit=false,powered=false": {
+      "model": "bellwake:block/trench_sonar",
+      "y": 180
+    },
+    "facing=west,lit=false,powered=false": {
+      "model": "bellwake:block/trench_sonar",
+      "y": 270
+    },
+    "facing=north,lit=false,powered=true": {
+      "model": "bellwake:block/trench_sonar",
+      "y": 0
+    },
+    "facing=east,lit=false,powered=true": {
+      "model": "bellwake:block/trench_sonar",
+      "y": 90
+    },
+    "facing=south,lit=false,powered=true": {
+      "model": "bellwake:block/trench_sonar",
+      "y": 180
+    },
+    "facing=west,lit=false,powered=true": {
+      "model": "bellwake:block/trench_sonar",
+      "y": 270
+    },
+    "facing=north,lit=true,powered=false": {
+      "model": "bellwake:block/trench_sonar_on",
+      "y": 0
+    },
+    "facing=east,lit=true,powered=false": {
+      "model": "bellwake:block/trench_sonar_on",
+      "y": 90
+    },
+    "facing=south,lit=true,powered=false": {
+      "model": "bellwake:block/trench_sonar_on",
+      "y": 180
+    },
+    "facing=west,lit=true,powered=false": {
+      "model": "bellwake:block/trench_sonar_on",
+      "y": 270
+    },
+    "facing=north,lit=true,powered=true": {
+      "model": "bellwake:block/trench_sonar_lock",
+      "y": 0
+    },
+    "facing=east,lit=true,powered=true": {
+      "model": "bellwake:block/trench_sonar_lock",
+      "y": 90
+    },
+    "facing=south,lit=true,powered=true": {
+      "model": "bellwake:block/trench_sonar_lock",
+      "y": 180
+    },
+    "facing=west,lit=true,powered=true": {
+      "model": "bellwake:block/trench_sonar_lock",
+      "y": 270
+    }
+  }
+}

@@ -6,6 +6,7 @@ import com.mojang.math.Axis;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -74,7 +75,11 @@ final class RadarDisplay {
 
     static void mark(Helmet.Canvas g,int cx,int cy,double sin,double cos,Vec3 d,int shape){
         int x=cx+right(d.x,d.z,sin,cos),y=cy+down(d.x,d.z,sin,cos);
-        g.sprite(ART,x-4,y-4,9,9,112+shape*10,112,9,9,224,144);
+        symbol(g,x-4,y-4,shape);
+    }
+
+    static void symbol(Helmet.Canvas g,int x,int y,int shape){
+        g.sprite(ART,x,y,9,9,112+shape*10,112,9,9,224,144);
     }
 
     static void highlight(Helmet.Canvas g,int cx,int cy,double sin,double cos,Vec3 d){
@@ -85,7 +90,7 @@ final class RadarDisplay {
 
     static void row(Helmet.Canvas g,int x,int y,int shape,String label,String info,int color){
         g.sprite(ART,x,y,136,15,0,128,136,15,224,144);
-        g.sprite(ART,x+3,y+3,9,9,112+shape*10,112,9,9,224,144);
+        symbol(g,x+3,y+3,shape);
         g.text(label,x+15,y+3,info.isEmpty()?113:67,9,color);
         if(!info.isEmpty())g.text(info,x+85,y+3,47,9,0xffe7ede1);
     }
@@ -102,6 +107,20 @@ final class RadarDisplay {
     static void draw(PoseStack pose,Helmet.Canvas g,Player p,int height,float partial){
         if(mode==0)return;
         int cx=77,cy=height-139;
+        // Tuck the key into the empty corner outside the circular scope.
+        String hint=Visor.radarHint().getString();
+        int width=Mth.clamp(hint.length()*5+6,44,74);
+        g.sprite(ART,cx+36,cy-56,width,12,0,128,136,15,224,144);
+        g.text(hint,cx+40,cy-54,width-8,8,0xffffda93);
+        scope(pose,g,p,cx,cy,partial,true);
+    }
+
+    // The channel selector reuses the visor's contacts and never initiates another scan.
+    static void scope(PoseStack pose,Helmet.Canvas g,Player p,int cx,int cy,float partial,boolean rows){
+        if(mode==0 || p==null){
+            g.sprite(ART,cx-56,cy-56,112,112,0,0,112,112,224,144);
+            return;
+        }
         dial(pose,g,cx,cy,p.tickCount%60+partial);
         double yaw=Math.toRadians(p.getViewYRot(partial)),sin=Math.sin(yaw),cos=Math.cos(yaw);
         Vec3 origin=p.getPosition(partial);
@@ -122,7 +141,7 @@ final class RadarDisplay {
                 }
             }
             highlight(g,cx,cy,sin,cos,nearest);
-            row(g,cx-68,y,0,label,info,GOLD);
+            if(rows)row(g,cx-68,y,0,label,info,GOLD);
             y+=15;
         }
         if((mode&MOB)!=0){
@@ -136,7 +155,7 @@ final class RadarDisplay {
             boolean alert=first!=null && danger(first);
             Vec3 target=first==null?null:first.getPosition(partial).subtract(origin);
             highlight(g,cx,cy,sin,cos,target);
-            row(g,cx-68,y,alert?2:1,first==null?Component.translatable("bellwake.radar.no_mobs").getString():
+            if(rows)row(g,cx-68,y,alert?2:1,first==null?Component.translatable("bellwake.radar.no_mobs").getString():
                 first.getType().getDescription().getString(),target==null?"":distance(target),
                 alert?RED:MINT);
         }

@@ -4,7 +4,6 @@ import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.trains.track.TrackBlock;
 import net.minecraft.world.level.chunk.ProtoChunk;
-import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -52,7 +51,7 @@ final class SunkenCity extends Structure {
         // Sample the outlying districts as well as the station. The surface biome
         // remains authoritative even when the actual site is a kilometre deeper.
         try {
-            Method sampler = Seabed.sampler(ctx);
+            Seabed.Sampler sampler = Seabed.sampler(ctx);
             int[] beds = new int[25];
             int n = 0;
             for (int dx : new int[]{0,-64,64,-92,92}) for (int dz : new int[]{0,-60,52,-80,76}) {

@@ -1,0 +1,24 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    "BAC"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:copper_bulb"
+    },
+    "B": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "create:electron_tube"
+    }
+  },
+  "result": {
+    "id": "bellwake:pressure_relay",
+    "count": 1
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

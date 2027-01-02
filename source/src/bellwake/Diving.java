@@ -74,7 +74,18 @@ public final class Diving {
     }
     public static void breathe(LivingBreatheEvent event) {
         if (event.canBreathe() || !(event.getEntity() instanceof Player p) || p.isSpectator()
-                || p.getEyeInFluidType()!=NeoForgeMod.WATER_TYPE.value() || suit(p)==null) return;
+                || p.getEyeInFluidType()!=NeoForgeMod.WATER_TYPE.value()) return;
+        if(p.getVehicle() instanceof DivingBell bell && bell.isAlive() && bell.air()>0){
+            event.setCanBreathe(true);
+            event.setRefillAirAmount(p.getMaxAirSupply());
+            return;
+        }
+        if(suit(p)==null)return;
+        if(BellRig.breathing(p)){
+            event.setCanBreathe(true);
+            event.setRefillAirAmount(p.getMaxAirSupply());
+            return;
+        }
         if (!p.isCreative() && !Ascent.rising(p)) {
             if (air(suppliedTanks(p))<1) return;
             if (!p.level().isClientSide) {

@@ -14,7 +14,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A hull plate or a set of convex fitting parts. Targeting and highlighting use the unsplit model facets.
  * Entity motion retains Minecraft's discrete collision and step-up handling. */
-final class HullShape extends ArrayVoxelShape {
+class HullShape extends ArrayVoxelShape {
     private static final double EPS = 1e-8;
     private static final int STEPS = 32;
     private record Plane(Vec3 inward, double offset) {}
@@ -25,8 +25,8 @@ final class HullShape extends ArrayVoxelShape {
         return fittings(new double[][][]{bounds},lines,null);
     }
 
-    static VoxelShape[] fittings(double[][][] pieces, double[][] lines, double[][] boxes) {
-        var result = new VoxelShape[4];
+    static HullShape[] fittings(double[][][] pieces, double[][] lines, double[][] boxes) {
+        var result = new HullShape[4];
         Direction side = Direction.NORTH;
         for (int turn=0; turn<4; turn++,side=side.getClockWise()) {
             var solids=new ArrayList<List<Plane>>();
@@ -69,6 +69,14 @@ final class HullShape extends ArrayVoxelShape {
         super(grid.cells,grid.x,grid.y,grid.z);
         this.solids=solids;
         this.edges=edges;
+    }
+
+    // A sloping walk surface may refine movement while retaining the same targeting mesh.
+    HullShape(HullShape source) {
+        super(source.shape,source.getCoords(Direction.Axis.X).toDoubleArray(),
+            source.getCoords(Direction.Axis.Y).toDoubleArray(),source.getCoords(Direction.Axis.Z).toDoubleArray());
+        solids=source.solids;
+        edges=source.edges;
     }
 
     private static Grid uniform(BitSetDiscreteVoxelShape cells) {

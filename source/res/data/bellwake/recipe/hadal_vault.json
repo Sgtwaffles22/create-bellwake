@@ -1,0 +1,31 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "BCD",
+    " E "
+  ],
+  "key": {
+    "A": {
+      "item": "bellwake:abyssal_plate"
+    },
+    "B": {
+      "item": "bellwake:pressure_gate"
+    },
+    "C": {
+      "item": "create:precision_mechanism"
+    },
+    "D": {
+      "item": "bellwake:abyssal_plate"
+    },
+    "E": {
+      "item": "bellwake:reinforced_seal"
+    }
+  },
+  "result": {
+    "id": "bellwake:hadal_vault",
+    "count": 1
+  },
+  "accept_mirrored": false
+}

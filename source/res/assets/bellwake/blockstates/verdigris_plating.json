@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "braced=false": {
       "model": "bellwake:block/verdigris_plating"
+    },
+    "braced=true": {
+      "model": "bellwake:block/verdigris_plating_braced"
     }
   }
 }

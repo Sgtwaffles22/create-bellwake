@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:written_book_content": {
+                  "title": "A Blue Thread",
+                  "author": "E. Venn",
+                  "generation": 0,
+                  "resolved": true,
+                  "pages": [
+                    "{\"text\":\"\",\"extra\":[{\"text\":\"BREAKWATER\\n\",\"color\":\"dark_red\",\"bold\":true},{\"text\":\"A Blue Thread\\n\\n\",\"color\":\"dark_gray\",\"italic\":true},{\"text\":\"Tess came up with a blue thread caught in her glove. Said she'd brushed a sleeve on the way into Sounding.\\n\\nI asked who was in it. She said nobody.\",\"color\":\"black\"}]}",
+                    "{\"text\":\"\",\"extra\":[{\"text\":\"BREAKWATER\\n\",\"color\":\"dark_red\",\"bold\":true},{\"text\":\"A Blue Thread\\n\\n\",\"color\":\"dark_gray\",\"italic\":true},{\"text\":\"Word is there's a blue Lineman suit by the moon pool at Sounding. Good for 1,200 m in deep seas.\\n\\nLook for lights on the cliff about 500 m down.\",\"color\":\"black\"}]}",
+                    "{\"text\":\"\",\"extra\":[{\"text\":\"BREAKWATER\\n\",\"color\":\"dark_red\",\"bold\":true},{\"text\":\"A Blue Thread\\n\\n\",\"color\":\"dark_gray\",\"italic\":true},{\"text\":\"Take the Sounder off the stand here. Six hundred metres in deep water, if all four seals hold.\\n\\nBring a full backtank. I spent the last of mine finding Tess.\",\"color\":\"black\"}]}"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

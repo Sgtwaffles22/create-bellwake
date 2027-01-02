@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "BGB",
+    " P "
+  ],
+  "key": {
+    "S": {
+      "item": "create:mechanical_drill"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "G": {
+      "item": "bellwake:pressure_glass"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "id": "bellwake:ore_radar",
+    "count": 1
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

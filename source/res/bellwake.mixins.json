@@ -2,6 +2,7 @@
   "required": false,
   "minVersion": "0.8",
   "package": "bellwake.mixin",
+  "plugin": "bellwake.mixin.LegacyDivePlugin",
   "compatibilityLevel": "JAVA_21",
   "client": ["InspectionFadeMixin"],
   "mixins": ["DiveColumnMixin"]

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "bellwake:block/emergency_shutter",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "bellwake:block/emergency_shutter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "bellwake:block/emergency_shutter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "bellwake:block/emergency_shutter",
+      "y": 270
+    }
+  }
+}

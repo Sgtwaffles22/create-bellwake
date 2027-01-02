@@ -1,4 +1,14 @@
 {
+  "dredgeback.call": {
+    "subtitle": "subtitles.bellwake.dredgeback.call",
+    "sounds": [
+      {
+        "name": "create:whistle_low",
+        "attenuation_distance": 24,
+        "pitch": 0.72
+      }
+    ]
+  },
   "sounder.breath": {
     "subtitle": "subtitles.bellwake.sounder.breath",
     "sounds": [
@@ -339,6 +349,219 @@
     "subtitle": "subtitles.bellwake.auger.stall",
     "sounds": [
       "bellwake:auger/stall"
+    ]
+  },
+  "bell.switch": {
+    "subtitle": "subtitles.bellwake.bell.switch",
+    "sounds": [
+      "bellwake:bell/switch"
+    ]
+  },
+  "bell.board": {
+    "subtitle": "subtitles.bellwake.bell.board",
+    "sounds": [
+      "bellwake:bell/board"
+    ]
+  },
+  "bell.engage": {
+    "subtitle": "subtitles.bellwake.bell.engage",
+    "sounds": [
+      "bellwake:bell/engage"
+    ]
+  },
+  "bell.drive": {
+    "subtitle": "subtitles.bellwake.bell.drive",
+    "sounds": [
+      "bellwake:bell/drive"
+    ]
+  },
+  "bell.brake": {
+    "subtitle": "subtitles.bellwake.bell.brake",
+    "sounds": [
+      "bellwake:bell/brake"
+    ]
+  },
+  "bell.impact": {
+    "subtitle": "subtitles.bellwake.bell.impact",
+    "sounds": [
+      "bellwake:bell/impact"
+    ]
+  },
+  "bell.dock": {
+    "subtitle": "subtitles.bellwake.bell.dock",
+    "sounds": [
+      "bellwake:bell/dock"
+    ]
+  },
+  "bell.vent": {
+    "subtitle": "subtitles.bellwake.bell.vent",
+    "sounds": [
+      "bellwake:bell/vent"
+    ]
+  },
+  "bell.bubbles": {
+    "subtitle": "subtitles.bellwake.bell.bubbles",
+    "sounds": [
+      "bellwake:bell/bubbles"
+    ]
+  },
+  "station.pressure": {
+    "subtitle": "subtitles.bellwake.station.pressure",
+    "sounds": [
+      "bellwake:station/pressure"
+    ]
+  },
+  "station.breach": {
+    "subtitle": "subtitles.bellwake.station.breach",
+    "sounds": [
+      "bellwake:station/breach"
+    ]
+  },
+  "bell.warning": {
+    "subtitle": "subtitles.bellwake.bell.warning",
+    "sounds": [
+      "bellwake:bell/warning"
+    ]
+  },
+  "bell.knock": {
+    "subtitle": "subtitles.bellwake.bell.knock",
+    "sounds": [
+      "bellwake:bell/knock"
+    ]
+  },
+  "deep.water": {
+    "subtitle": "subtitles.bellwake.deep.water",
+    "sounds": [
+      "bellwake:deep/water"
+    ]
+  },
+  "deep.call": {
+    "subtitle": "subtitles.bellwake.deep.call",
+    "sounds": [
+      "bellwake:deep/call"
+    ]
+  },
+  "deep.clicks": {
+    "subtitle": "subtitles.bellwake.deep.clicks",
+    "sounds": [
+      "bellwake:deep/clicks"
+    ]
+  },
+  "deep.plume": {
+    "subtitle": "subtitles.bellwake.deep.plume",
+    "sounds": [
+      "bellwake:deep/plume"
+    ]
+  },
+  "deep.rumble": {
+    "subtitle": "subtitles.bellwake.deep.rumble",
+    "sounds": [
+      "bellwake:deep/rumble"
+    ]
+  },
+  "station.hull": {
+    "subtitle": "subtitles.bellwake.station.hull",
+    "sounds": [
+      "bellwake:station/hull"
+    ]
+  },
+  "station.glass": {
+    "subtitle": "subtitles.bellwake.station.glass",
+    "sounds": [
+      "bellwake:station/glass"
+    ]
+  },
+  "station.pipes": {
+    "subtitle": "subtitles.bellwake.station.pipes",
+    "sounds": [
+      "bellwake:station/pipes"
+    ]
+  },
+  "station.pop": {
+    "subtitle": "subtitles.bellwake.station.pop",
+    "sounds": [
+      "bellwake:station/pop"
+    ]
+  },
+  "deep.knock": {
+    "subtitle": "subtitles.bellwake.deep.knock",
+    "sounds": [
+      {
+        "name": "bellwake:abyss/knock",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "deep.hollowray": {
+    "subtitle": "subtitles.bellwake.deep.hollowray",
+    "sounds": [
+      {
+        "name": "bellwake:abyss/ray",
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "bell.haul": {
+    "subtitle": "subtitles.bellwake.bell.haul",
+    "sounds": [
+      {
+        "name": "bellwake:abyss/drag",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "radar.return": {
+    "subtitle": "subtitles.bellwake.radar.return",
+    "sounds": [
+      {
+        "name": "bellwake:abyss/echo",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "black_box.tug": {
+    "subtitle": "subtitles.bellwake.black_box.tug",
+    "sounds": [
+      {
+        "name": "bellwake:black_box/tug",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "black_box.liner": {
+    "subtitle": "subtitles.bellwake.black_box.liner",
+    "sounds": [
+      {
+        "name": "bellwake:black_box/liner",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "black_box.survey": {
+    "subtitle": "subtitles.bellwake.black_box.survey",
+    "sounds": [
+      {
+        "name": "bellwake:black_box/survey",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "black_box.cable": {
+    "subtitle": "subtitles.bellwake.black_box.cable",
+    "sounds": [
+      {
+        "name": "bellwake:black_box/cable",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "black_box.paddle": {
+    "subtitle": "subtitles.bellwake.black_box.paddle",
+    "sounds": [
+      {
+        "name": "bellwake:black_box/paddle",
+        "attenuation_distance": 16
+      }
     ]
   }
 }

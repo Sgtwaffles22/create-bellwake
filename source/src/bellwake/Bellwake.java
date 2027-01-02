@@ -39,6 +39,7 @@ public final class Bellwake {
     private static final DeferredRegister<CreativeModeTab> TABS =
         DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "bellwake");
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("bellwake");
+    static final DeferredItem<DredgebackCall> CALL=ITEMS.register("dredgeback_call",DredgebackCall::new);
     static final DeferredItem<PneumaticDrill> DRILL=ITEMS.register("pneumatic_drill",PneumaticDrill::new);
     static final DeferredItem<SpawnEggItem> EGG=ITEMS.register("dredgeback_spawn_egg",()->
         new net.neoforged.neoforge.common.DeferredSpawnEggItem(Dredgeback.TYPE,0x145055,0xf1a23c,new Item.Properties()));
@@ -76,21 +77,86 @@ public final class Bellwake {
     static final DeferredBlock<FreightDesk> CUSTOMS = BLOCKS.register("freight_desk", FreightDesk::new);
     static final DeferredBlock<MailPunch> MAIL = BLOCKS.register("mail_punch", MailPunch::new);
     static final DeferredBlock<ClaimDesk> CLAIM = BLOCKS.register("claim_desk", ClaimDesk::new);
+    static final DeferredBlock<BellWinch> WINCH=BLOCKS.register("bell_winch",()->new BellWinch());
+    static final DeferredBlock<BellWinch> CRANE=BLOCKS.register("swing_crane",()->new BellWinch(true));
+    static final DeferredItem<BlockItem> CRANE_ITEM=ITEMS.registerSimpleBlockItem(CRANE);
+    static final DeferredBlock<LockShutter> SHUTTER=BLOCKS.register("lock_shutter",LockShutter::new);
+    static final DeferredBlock<DockingCollar> COLLAR=BLOCKS.register("docking_collar",DockingCollar::new);
+    static final DeferredItem<BlockItem> COLLAR_ITEM=ITEMS.registerSimpleBlockItem(COLLAR);
+    static final DeferredBlock<BilgePump> PUMP=BLOCKS.register("bilge_pump",BilgePump::new);
+    static final DeferredBlock<Instrument> GAUGE=BLOCKS.register("pressure_gauge",()->new Instrument(true));
+    static final DeferredBlock<Instrument> BEACON=BLOCKS.register("emergency_beacon",()->new Instrument(false));
+    static final DeferredItem<BlockItem> PUMP_ITEM=ITEMS.registerSimpleBlockItem(PUMP);
+    static final DeferredItem<BlockItem> GAUGE_ITEM=ITEMS.registerSimpleBlockItem(GAUGE);
+    static final DeferredItem<BlockItem> BEACON_ITEM=ITEMS.registerSimpleBlockItem(BEACON);
+    static final DeferredBlock<EmergencyLight> SAFELIGHT=BLOCKS.register("emergency_light",EmergencyLight::new);
+    static final DeferredBlock<EmergencyShutter> CURTAIN=BLOCKS.register("emergency_shutter",EmergencyShutter::new);
+    static final DeferredBlock<PressureConsole> CONSOLE=BLOCKS.register("pressure_console",PressureConsole::new);
+    static final DeferredBlock<HullPatch> PATCH=BLOCKS.register("hull_patch",HullPatch::new);
+    static final DeferredItem<HullPatch.Kit> KIT=ITEMS.register("emergency_repair_kit",()->new HullPatch.Kit(PATCH.get()));
+    static final DeferredItem<HullBand> BAND=ITEMS.register("hull_band",HullBand::new);
+    static final DeferredItem<StationRegister.Charter> CHARTER=ITEMS.register("station_charter",StationRegister.Charter::new);
+    static final DeferredItem<BellRescue.Coupling> COUPLING=ITEMS.register("breakaway_coupling",BellRescue.Coupling::new);
+    static final DeferredBlock<ReserveFlywheel> FLYWHEEL=BLOCKS.register("reserve_flywheel",ReserveFlywheel::new);
+    static final DeferredItem<BlockItem> FLYWHEEL_ITEM=ITEMS.registerSimpleBlockItem(FLYWHEEL);
+    static final DeferredBlock<BlackBoxReader> READER=BLOCKS.register("black_box_reader",BlackBoxReader::new);
+    static final DeferredItem<BlockItem> READER_ITEM=ITEMS.registerSimpleBlockItem(READER);
+    static final List<DeferredItem<BlackBoxReader.Record>> RECORDS=BlackBoxReader.TRACKS.stream()
+        .map(k->ITEMS.register("black_box_"+k,()->new BlackBoxReader.Record(BlackBoxReader.TRACKS.indexOf(k)))).toList();
+    static final List<DeferredItem<? extends BlockItem>> EMERGENCY=List.of(
+        ITEMS.registerSimpleBlockItem(SAFELIGHT),ITEMS.registerSimpleBlockItem(CURTAIN),ITEMS.registerSimpleBlockItem(CONSOLE),KIT);
+    static final DeferredBlock<TrenchSonar> SONAR=BLOCKS.register("trench_sonar",TrenchSonar::new);
+    static final DeferredItem<BlockItem> SONAR_ITEM=ITEMS.registerSimpleBlockItem(SONAR);
+    static final DeferredBlock<Hydrophone> HYDROPHONE=BLOCKS.register("hydrophone",Hydrophone::new);
+    static final DeferredBlock<RecoveryWinch> RECOVERY=BLOCKS.register("recovery_winch",RecoveryWinch::new);
+    static final DeferredBlock<Salvage.Case> FREIGHT=BLOCKS.register("sunken_freight",Salvage.Case::new);
+    static final DeferredBlock<Salvage.Archive> ARCHIVE=BLOCKS.register("research_archive",Salvage.Archive::new);
+    static final DeferredItem<BlockItem> LISTENER=ITEMS.registerSimpleBlockItem(HYDROPHONE);
+    static final DeferredItem<BlockItem> HAULER=ITEMS.registerSimpleBlockItem(RECOVERY);
+    static final DeferredItem<BlockItem> CASE=ITEMS.registerSimpleBlockItem(FREIGHT,new Item.Properties().stacksTo(1));
+    static final DeferredItem<Item> ALLOY=ITEMS.registerSimpleItem("hadal_alloy",new Item.Properties());
+    static final DeferredItem<Salvage.Baffle> BAFFLE=ITEMS.register("hush_coil",Salvage.Baffle::new);
+    static final DeferredItem<Salvage.Lens> LENS=ITEMS.register("echo_lens",Salvage.Lens::new);
+    static final DeferredItem<SpawnEggItem> RAY_EGG=ITEMS.register("hollowray_spawn_egg",()->
+        new net.neoforged.neoforge.common.DeferredSpawnEggItem(Hollowray.TYPE,0x16273a,0x85eee0,new Item.Properties()));
+    static final DeferredItem<TrenchChart> CHART=ITEMS.register("trench_chart",TrenchChart::new);
+    static final DeferredBlock<DockingPanel> PANEL=BLOCKS.register("docking_control_panel",DockingPanel::new);
+    static final DeferredBlock<IndustrialFloodlight> FLOOD=BLOCKS.register("industrial_floodlight",IndustrialFloodlight::new);
+    static final DeferredBlock<ObservationWindow> WINDOW=BLOCKS.register("observation_window",ObservationWindow::new);
+    static final DeferredItem<BlockItem> PANEL_ITEM=ITEMS.registerSimpleBlockItem(PANEL);
+    static final DeferredItem<BlockItem> FLOOD_ITEM=ITEMS.registerSimpleBlockItem(FLOOD);
+    static final DeferredItem<BlockItem> WINDOW_ITEM=ITEMS.registerSimpleBlockItem(WINDOW);
+    static final DeferredBlock<CraneGirder> GIRDER=BLOCKS.register("crane_girder",CraneGirder::new);
+    static final DeferredItem<BlockItem> GIRDER_ITEM=ITEMS.register("crane_girder",()->new CraneGirder.Segment(GIRDER.get()));
+    static final List<DeferredItem<Item>> BELL_MODULES=List.of("bell_floodlights","bell_sonar","bell_locker","bell_ballast",
+        "bell_umbilical","bell_claw","bell_legs","bell_blackout","bell_instruments")
+        .stream().map(name->ITEMS.registerSimpleItem(name,new Item.Properties().stacksTo(1))).toList();
+    static final DeferredItem<BlockItem> WINCH_ITEM=ITEMS.registerSimpleBlockItem(WINCH);
+    static final DeferredBlock<Catwalk> WALK=BLOCKS.register("industrial_catwalk",Catwalk::new);
+    static final DeferredBlock<Catwalk.Rail> RAIL=BLOCKS.register("catwalk_railing",Catwalk.Rail::new);
+    static final DeferredBlock<Catwalk.Stairs> STEPS=BLOCKS.register("catwalk_stairs",Catwalk.Stairs::new);
+    static final DeferredBlock<Catwalk.Ladder> LADDER=BLOCKS.register("catwalk_ladder",Catwalk.Ladder::new);
+    static final DeferredBlock<GirderCorner> CORNER=BLOCKS.register("girder_corner",GirderCorner::new);
+    static final DeferredBlock<BellWinch> BOOM=BLOCKS.register("telescopic_crane_boom",()->new BellWinch(true));
+    static final List<DeferredItem<BlockItem>> YARD_ITEMS=List.of(ITEMS.registerSimpleBlockItem(WALK),
+        ITEMS.registerSimpleBlockItem(RAIL),ITEMS.registerSimpleBlockItem(STEPS),ITEMS.registerSimpleBlockItem(LADDER),
+        ITEMS.register("girder_corner",()->new CraneGirder.Segment(CORNER.get())),ITEMS.registerSimpleBlockItem(BOOM));
     static final DeferredBlock<Relay> RELAY = BLOCKS.register("pressure_relay", Relay::new);
     static final DeferredItem<BlockItem> RELAY_ITEM = ITEMS.registerSimpleBlockItem(RELAY);
     private static final java.util.Map<String, Supplier<? extends Block>> METALS = new java.util.LinkedHashMap<>();
-    private static final List<DeferredItem<BlockItem>> PLATING = List.of(
+    static final List<DeferredItem<BlockItem>> PLATING = List.of(
         "iron", "rusted", "ivory", "ochre", "verdigris"
     ).stream().map(name -> {
-        var block = BLOCKS.register(name + "_plating", () ->
-            new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3.5f, 6f)));
+        var block = BLOCKS.register(name + "_plating", HullBand.Plating::new);
         METALS.put(name, block);
         return ITEMS.registerSimpleBlockItem(block);
     }).toList();
 
     static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath("bellwake",path); }
 
-    public Bellwake(IEventBus bus) {
+    public Bellwake(IEventBus bus, net.neoforged.fml.ModContainer container) {
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT,SoundMix.SPEC);
+        bus.addListener(SoundMix::reloaded);
         for (String suit : List.of("sounder", "breaker", "lineman")) {
             for (var type : List.of(ArmorItem.Type.HELMET, ArmorItem.Type.CHESTPLATE,
                      ArmorItem.Type.LEGGINGS, ArmorItem.Type.BOOTS)) {
@@ -113,19 +179,51 @@ public final class Bellwake {
                 output.accept(EGG.get());
                 output.accept(INSPECTION.get());
 
-                // The ascent pack is also a placeable tank. It ends the gear rows.
+                // Finish row three with the call, then group the placeable tank with blocks.
+                output.accept(CALL.get());
                 var reserve = ASCENT.toStack();
                 reserve.set(AllDataComponents.BACKTANK_AIR, BacktankUtil.maxAir(reserve));
                 output.accept(reserve);
 
                 output.accept(RELAY_ITEM.get());
+                output.accept(WINCH_ITEM.get());
+                output.accept(GIRDER_ITEM.get());
+                output.accept(CRANE_ITEM.get());
+                output.accept(COLLAR_ITEM.get());
+                output.accept(PANEL_ITEM.get());
+                output.accept(PUMP_ITEM.get());
+                output.accept(GAUGE_ITEM.get());
+                output.accept(BEACON_ITEM.get());
+                for(var item:EMERGENCY)output.accept(item.get());
+                output.accept(FLYWHEEL_ITEM.get());
+                output.accept(READER_ITEM.get());
+                output.accept(SONAR_ITEM.get());
+                output.accept(FLOOD_ITEM.get());
+                output.accept(WINDOW_ITEM.get());
+                for(var item:YARD_ITEMS)output.accept(item.get());
+                for(var kit:BELL_MODULES)output.accept(kit.get());
+                output.accept(BAND.get());
+                output.accept(CHARTER.get());
+                output.accept(COUPLING.get());
+                for(var record:RECORDS)output.accept(record.get());
+                output.accept(CHART.get());
+                for(var item:List.of(LISTENER,HAULER,CASE,ALLOY,BAFFLE,LENS,RAY_EGG))output.accept(item.get());
                 for (var plating : PLATING) output.accept(plating.get());
                 for (var angle : WreckSection.ANGLES) output.accept(angle.get());
+                for(var item:Bulkhead.ITEMS)output.accept(item.get());
             })
             .build());
         bus.addListener((net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent e)->
             e.modify(com.simibubi.create.AllBlockEntityTypes.BACKTANK.get(),RESERVE.get()));
         Dredgeback.register(bus);
+        Hollowray.register(bus);
+        NeoForge.EVENT_BUS.addListener(AcousticSurvey::tick);
+        NeoForge.EVENT_BUS.addListener(DeepSounds::tick);
+        BellWinch.register(bus);
+        TrenchChart.FUNCTIONS.register(bus);
+        NeoForge.EVENT_BUS.addListener(TrenchChart::load);
+        NeoForge.EVENT_BUS.addListener(TrenchChart::tick);
+        Bulkhead.register(bus);
         NeoForge.EVENT_BUS.addListener(PneumaticDrill::speed);
         MetalWreck.register(bus);
         WreckSection.register(METALS);
@@ -141,14 +239,29 @@ public final class Bellwake {
         bus.addListener(Signals::register);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOW, Diving::breathe);
         NeoForge.EVENT_BUS.addListener(Diving::tick);
+        NeoForge.EVENT_BUS.addListener(DockingCollar::interlock);
         NeoForge.EVENT_BUS.addListener(OreRadar::tick);
         bus.addListener(Bellwake::addToCreative);
     }
     private static void setup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             HelmetWorkshop.register();
+            Bulkhead.stress();
             BacktankUtil.addBacktankSupplier(Diving::suppliedTanks);
             // Read the pack's live Create setting, including any server overrides.
+            BlockStressValues.IMPACTS.register(WINCH.get(),()->BlockStressValues.getImpact(AllBlocks.ROPE_PULLEY.get()));
+            BlockStressValues.IMPACTS.register(CRANE.get(),()->BlockStressValues.getImpact(AllBlocks.ROPE_PULLEY.get()));
+            BlockStressValues.IMPACTS.register(BOOM.get(),()->BlockStressValues.getImpact(AllBlocks.ROPE_PULLEY.get())*2);
+            BlockStressValues.IMPACTS.register(PUMP.get(),()->4d);
+            BlockStressValues.IMPACTS.register(FLYWHEEL.get(),()->4d);
+            BlockStressValues.IMPACTS.register(READER.get(),()->2d);
+            BlockStressValues.CAPACITIES.register(FLYWHEEL.get(),()->12d);
+            BlockStressValues.RPM.register(FLYWHEEL.get(),new BlockStressValues.GeneratedRpm(ReserveFlywheel.RPM,true));
+            BlockStressValues.IMPACTS.register(CURTAIN.get(),()->2d);
+            BlockStressValues.IMPACTS.register(SONAR.get(),()->2d);
+            BlockStressValues.IMPACTS.register(HYDROPHONE.get(),()->2d);
+            BlockStressValues.IMPACTS.register(RECOVERY.get(),()->4d);
+            BlockStressValues.IMPACTS.register(COLLAR.get(),()->4d);
             BlockStressValues.IMPACTS.register(RESERVE.get(),
                 () -> BlockStressValues.getImpact(AllBlocks.COPPER_BACKTANK.get()));
         });
@@ -157,8 +270,10 @@ public final class Bellwake {
         if (event.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("redstone_blocks")))
             event.accept(RELAY_ITEM.get());
         if (event.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("tools_and_utilities")))
-            {for (var tool:TOOLS) event.accept(tool.get()); event.accept(DRILL.get());}
-        if(event.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("spawn_eggs")))event.accept(EGG.get());
+            {for (var tool:TOOLS) event.accept(tool.get()); event.accept(DRILL.get()); event.accept(CALL.get());}
+        if(event.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("spawn_eggs"))){
+            event.accept(EGG.get());event.accept(RAY_EGG.get());
+        }
         if (event.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("combat")))
             for (var item : PIECES) event.accept(item.get());
     }
