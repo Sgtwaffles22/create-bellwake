@@ -90,7 +90,6 @@ def build():
     put(6,2,-3,'lantern')
     # Listen for the next station without blocking the stand or aisle.
     put(7,2,-3,'bellwake:hydrophone',facing='west',lit='false')
-    put(8,2,-3,'create:hand_crank',facing='east')
     put(9,2,-3,'create:depot')
     locker(10,1,-3,'engine_room')
     locker(3,1,3,'provisions')

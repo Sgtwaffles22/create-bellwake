@@ -20,7 +20,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
 
-/** Copies signals, never ItemStacks. A complete winding drives one pass even after releasing the crank. */
+/** Copies signals, never ItemStacks. The local spring winds once per queued recording. */
 public final class BlackBoxReader extends HorizontalKineticBlock implements IBE<BlackBoxReader.Deck> {
     static final List<String> TRACKS=List.of("tug","liner","survey","cable","paddle");
     static final int DURATION=288, WIND=256, STOP=-1;
@@ -122,6 +122,7 @@ public final class BlackBoxReader extends HorizontalKineticBlock implements IBE<
             wound=Float.isFinite(work)?Math.clamp(work,0,WIND):0;
             playing=packet?Math.clamp(tag.getInt("Remaining"),0,DURATION):0;
         }
+        float windRate(){return Math.max(16f,Math.abs(getSpeed()));}
         @Override public void tick(){
             super.tick();
             if(level.isClientSide){if(playing>0)playing--;return;}
@@ -130,9 +131,9 @@ public final class BlackBoxReader extends HorizontalKineticBlock implements IBE<
                 return;
             }
             if(getBlockState().getValue(LIT))indicator(false);
-            if(!armed || getSpeed()==0)return;
+            if(!armed)return;
             int before=(int)wound/32;
-            wound+=Math.abs(getSpeed());
+            wound+=windRate();
             setChanged();
             if(wound<WIND){if((int)wound/32!=before)sendData();return;}
             copies|=1<<slot;

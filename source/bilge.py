@@ -8,14 +8,12 @@ def stack(x,z,sign):
     view='north' if z>0 else 'south'
     tag=dict(id='bellwake:bilge_pump')
     put(x,1,z,'bellwake:bilge_pump',tag,facing=face)
-    put(x+sign,1,z,'create:hand_crank',facing=face)
     put(x,2,z,'bellwake:pressure_gauge',facing=view)
     put(x,3,z,'bellwake:emergency_beacon',facing=view)
     return tag
 
 def safety(wall):
-    # The shutter shaft faces the aisle. Only the large, uninterrupted bays
-    # have rolls. Corner lights, crane drive and glass remain in their own cells.
+    # Keep the aisle clear in front of each spring-loaded shutter.
     bays={10:[(7,5),(11,5),(15,5),(18,0)],
           5:[(-9,5),(9,5),(-1,7),(1,7),(-12,0),(12,0)],
          -4:[(-2,9),(1,9),(-9,0)]}[wall]
@@ -26,7 +24,6 @@ def safety(wall):
                         'east':(-1,0,'west'),'west':(1,0,'east')}[facing]
             assert b[x,4,z][0].endswith('_plating') and b[x+dx,4,z+dz][0]=='minecraft:air',(x,4,z)
             put(x,4,z,'bellwake:emergency_shutter',dict(id='bellwake:emergency_shutter'),facing=view)
-            put(x+dx,4,z+dz,'create:hand_crank',facing=view)
     for (x,y,z),(name,_,_) in list(b.items()):
         if y==5 and name=='minecraft:sea_lantern':
             assert (x,6,z) in b and b[x,6,z][0]!='minecraft:air',(x,6,z)
@@ -44,22 +41,19 @@ def safety(wall):
     put(x,2,z,'bellwake:pressure_console',facing='north')
 
 def instruments(wall,z):
-    # Leave the boarding side crank at the original service position. On
-    # the far side the wheel sits inline, with the crank on its exposed axle.
+    # Only the optional reserve on the far side has a charging crank.
     sign=-1 if wall==-4 else 1
     face='east' if sign==1 else 'west'
     x=wall+2*sign
-    assert b[x,1,z][0]=='create:hand_crank' and b[x+sign,1,z][0]=='minecraft:air'
+    assert b[x,1,z][0]==b[x+sign,1,z][0]=='minecraft:air'
     put(x,1,z,'bellwake:reserve_flywheel',dict(id='bellwake:reserve_flywheel'),facing=face,lit='false')
     put(x+sign,1,z,'create:hand_crank',facing=face)
-    # Return the survey desk one block into the aisle. Nothing sits in
-    # front of the reels and the rear crank can be reached from the well.
+    # Leave both sides of the self-winding reader accessible.
     x,d={10:(14,3),5:(10,2),-4:(-7,-3)}[wall]
     assert b[x,2,d][0]==b[x+1,2,d][0]=='minecraft:air'
     assert b[x,1,d][0]=='minecraft:air'
     put(x,1,d,wood if wall==5 else 'create:brass_casing')
     put(x,2,d,'bellwake:black_box_reader',dict(id='bellwake:black_box_reader'),facing='west',lit='false')
-    put(x+1,2,d,'create:hand_crank',facing='east')
 
 def partition(wall,interior):
     # Leave the chart table, pressure tap, swim well, suit stand and vault drive intact.

@@ -332,7 +332,7 @@ final class WorkshopScenes {
         depot(right,stack(result));
         scene.idle(17);
         finish(right,helmet?"The helmet is ready. Wear it with the other three Breaker pieces for a pressure seal."
-            :"The reusable module starts empty. Drive its top shaft on dry land until full.");
+            :"Place the empty module on dry ground. Pick it up when its gauge is full.");
     }
 
     static void helmet(SceneBuilder b, SceneBuildingUtil u) {

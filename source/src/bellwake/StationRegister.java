@@ -93,7 +93,6 @@ final class StationRegister extends SavedData {
             if(!s.getValue(OPEN)){tell(user,"locked");return;}
             var pump=inspect(l,pos,true);
             if(pump==null){tell(user,"seal");return;}
-            if(pump.getSpeed()==0){tell(user,"power");return;}
             if(!l.setBlockAndUpdate(pos,s.setValue(RESTORED,true)))return;
             e=new Entry(user.getUUID(),user.getGameProfile().getName());
             book.sites.put(site,e);
@@ -132,7 +131,7 @@ final class StationRegister extends SavedData {
         var e=book.sites.get(deck(pos));
         if(e==null || e.work>=AIR*PER_SECOND || inspect(l,pos,false)!=pump)return;
         int last=e.signal();
-        e.work=Math.min(AIR*PER_SECOND,e.work+Math.abs(pump.getSpeed()));
+        e.work=Math.min(AIR*PER_SECOND,e.work+pump.rate());
         book.setDirty();
         if(e.signal()!=last)l.updateNeighbourForOutputSignal(pos,state.getBlock());
     }

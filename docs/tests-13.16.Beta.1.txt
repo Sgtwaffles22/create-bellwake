@@ -1,0 +1,139 @@
+Create: Bellwake 13.16.Beta.1
+Local test results, 2 January 2027
+
+Tested file
+create-bellwake-1.21.1-13.16.Beta.1.jar
+SHA-256 674507564815418076a22e6e1a821b2f987795b9c2a5e1ce96023cc61dfd5158
+
+Minecraft Java 1.21.1, Java 21, NeoForge 21.1.269, Create 6.0.10.
+These checks used isolated servers and clients with disposable worlds. The
+test helpers are separate from the mod. No live world was opened.
+
+Bell and salvage
+
+PASS  Fitted a Salvage Claw and a Salvage Locker, boarded and operated the
+      fixed winch and Swing Crane on real Create networks. Verified pilot
+      control and rejected a remote claw request from shore. A passenger
+      cannot drive the bell or launch the claw.
+PASS  Located a submerged case from above using sonar. A solid deck blocked
+      its echo. A case removed during a grab left the deck and locker intact.
+      A successful grab replaced the case with water, kept it sealed and
+      prevented a second pickup. The grab key braked a descending bell.
+PASS  No unloading underwater or at the raised outer stop. On return to
+      the boarding position, the powered home winch started unloading
+      automatically. The crane did the same after parking. Each delivered
+      one reward. No auxiliary drum, second shaft or extra click was needed.
+PASS  At 16 RPM the drive counted once per tick. Unloading needs 2,048
+      units of shaft speed summed over ticks. That gives 128 ticks at 16 RPM
+      or 64 at 32 RPM. Loss of power paused work. A filled 27-slot locker
+      and then one with only two spaces both preserved the unrolled case.
+      Three empty slots allowed delivery. Repeated ticks gave no duplicates.
+
+Save compatibility
+
+PASS  Four launches of one disposable seed-zero world, following the steps
+      in source/BUILD.md. Started an old station under Beta 13.14, then
+      commissioned it with 13.16.Beta and placed a retired drum and item.
+      Saved a fitted locker containing a Hush Coil and a case with 1,472 of
+      2,048 work completed. Under 13.16.Beta.1 the old block and item became
+      Iron Hull Plating. At 16 RPM the case took exactly 36 additional ticks.
+      After saving and starting again, one reward and the Hush Coil remained.
+PASS  Repeated all four launches with 13.15.Beta, the previous GitHub release,
+      as the commissioning version. Checked the published JAR digest first.
+      The retired block and item converted, the case finished in 36 ticks,
+      and the second restart preserved the cargo and exactly one payout.
+NOTE  On first loading the old drum, Minecraft logged "Skipping BlockEntity
+      with id bellwake:recovery_winch". The drum carried no inventory. Its
+      old block entity was discarded. The warning did not recur after saving.
+      Back up a world before upgrading. Station layout changes apply to fresh
+      generation. Existing stations are not automatically rebuilt.
+
+World generation, pressure and Create
+
+PASS  Ran the ordinary ocean suite with no Terra Profunda and Ascension
+      suites with Terra Profunda 7.1.1, 7.3.1 and 7.4.2. Checked generated
+      structures, bell alignment, docking, depressurization, bilge recovery,
+      the shutter response, local controls, loot and station progression.
+PASS  At Trench in 7.4.2, the generated hand drive supplied -32 RPM to a
+      5 by 5 sliding Cargo Gate. Checked all 25 positions open and all 25
+      closed. Kept the heavy gate drive and the pressure interlocks.
+PASS  Compared 149 compressed NBT templates by decoded block state and
+      position against 13.16.Beta. Six station templates and eight lessons
+      changed. Removed 42 shutter, 6 bilge, 5 reader and 3 hydrophone cranks.
+      Preserved 5 reserve cranks, 3 press cranks and the gate gearbox crank.
+      No retired winch in recipes, loot, models, item names or scenes.
+PASS  Full server suit, abyss and restoration probes including compartment
+      leaks, shutters, seal repairs, stand-alone bilge operation, reserve
+      drives, tools, emergency returns, mounted players and crane collisions.
+      Loaded 292 Bellwake recipes. Checked 174 Create outputs, including
+      62 three-wide wall variants, 100 cutting and 5 press recipes.
+PASS  232 client Ponder runs including replays for 188 items with lessons.
+      Sound check covered 82 events, 12 groups, master gain, mute, live
+      adjustments, recordings, state persistence and other mods' audio.
+
+Client checks
+
+PASS  Played through the pilot controls with a test harness in fresh flat
+      worlds on an isolated display, using the local NeoForge launch profile
+      libraries. Fired the bound controls, checked the winch equipment menu,
+      pilot dashboard, safety page, instruments, sonar, lamps, moving grab,
+      return progress and the locker. Each run found 3 Hadal Alloy in the
+      delivered loot. Rebound to a mouse button, removed a key binding and
+      tested dockside braking, raising and locker access. Recorded 17 game
+      frames in each of these configurations.
+      - Create and Bellwake, no shaders or Terra, 960 x 720, GUI scale 3
+      - Pack copy with Terra 7.4.2, Iris, Sodium and LabPBR, no Distant
+        Horizons, 1280 x 720, GUI scale 2
+      - Same shader setup with Distant Horizons 3.5.0 and its Iris events
+        active, 1280 x 720, GUI scale 2
+      Also ran the opt-in client probe at 1280 x 720 without shaders. All
+      test drivers and visual helpers stay out of the JAR.
+PASS  In a separate disposable pack with LabPBR and Distant Horizons, copied
+      190 key settings and sent press and release events through Minecraft's
+      keyboard handler using tests/pilot. The profile shared V with the
+      entity launcher.
+      V operated the winch while seated and empty-handed on shore. Comma,
+      Semicolon, Period, I and N all reached their intended Bellwake actions.
+      This test did not use the launcher item at the same time.
+PASS  Bell-Guide.html embeds seven unedited screenshots from the small GUI
+      run. Verified all seven frames against their original PNG bytes,
+      desktop and phone layouts in Firefox and navigation by key or button.
+
+Optional shaders and reported startup crash
+
+PASS  Used Iris 1.8.14-beta.1, Sodium 0.8.15 and Complementary Reimagined
+      r5.10.1 with RP_MODE=3 on an AMD Radeon RX 9070 XT, Mesa 26.3.3.
+      In a separate test with Distant Horizons loaded, started with shaders
+      on, switched them off and back on, reloaded resources and moved the
+      camera. Checked 49 item frames and a moving Create assembly. All four
+      active samples showed 106 mapped atlas sprites with aligned normal
+      and specular pairs. The Breaker suit and Dredgeback had separate
+      material texture IDs. No missing Bellwake texture was reported.
+      Average absolute RGB difference from the initial view was 9.798 with
+      shaders off, 0.262 after re-enabling and 0.271 after resource reload.
+      The five samples ran at roughly 45 to 50 FPS with a 55 FPS cap on
+      this setup. These short runs are not a performance benchmark.
+PASS  128 original surfaces have 256 matching LabPBR maps. Validated
+      3 armor, 57 block, 19 entity and 49 item textures, atlas exclusion,
+      normal direction, transparency, emissive masks and suit repacking.
+      Ran bell UV, drive, door, cargo gate, floodlight and restoration
+      geometry checks. Shaders and Distant Horizons remain optional.
+OPEN  The supplied installation's earlier startup crash involved duplicate
+      Create client extension registration for create:belt. The preceding
+      shader session saved and exited, and that failure occurred during
+      mod startup before the shader pack loaded. This failure did not recur
+      during the isolated tests. Its cause and a permanent fix remain
+      unverified. The cloned pack also logged unrelated offline checks,
+      other shader resources and third-party data warnings. The tests did
+      not cover every mod combination, real multiplayer latency, distant
+      generation or extended play in a player save.
+
+Source package check
+
+PASS  Built from a clean extraction and compared all 5,173 JAR entries by
+      name and uncompressed bytes. All matched the tested build. Regenerated
+      the material maps and compared all 4,772 packaged source assets. The
+      separately built pilot test helper compiled to the same class file.
+
+For reproduction see source/BUILD.md, including the old-save test. Keep test
+mods separate from regular game profiles. Verify downloads using SHA256SUMS.txt.

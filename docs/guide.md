@@ -1,27 +1,63 @@
-# Create: Bellwake 13.15.Beta
+# Create: Bellwake 13.16.Beta.1
 
 **Minecraft Java 1.21.1** · **NeoForge 21.1.269** · **Create 6.0.10** · **Java 21**
 
-[First dive](#first-dive) · [Suit recipes](#building-a-suit) · [Diving bell](#diving-bell) · [Stations](#breakwater-station) · [Breach response](#stopping-a-breach) · [Salvage](#exploring-the-wrecks) · [Sound levels](#bell-and-ocean-sounds)
+[First dive](#first-dive) · [Bell hotkeys](#bell-hotkeys) · [Recover a case](#lift-a-sealed-load) · [Shaders](#optional-shaders) · [Suit recipes](#building-a-suit) · [Stations](#breakwater-station) · [Breach response](#stopping-a-breach) · [Wrecks](#exploring-the-wrecks) · [Sound levels](#bell-and-ocean-sounds)
 
 Start at Breakwater on the coast. Bring a charged Create backtank, put on a complete suit and board the crane’s bell. Read the [station logs](#the-station-logs) for leads on better gear.
 
-Create is required. Terra Profunda 7.x is optional and adds the deep basins and trenches used by Bathyal and Trench. Bellwake uses the Terra terrain API when present. Terra Core is included in Bellwake.
+Create is required. Terra Profunda 7.x adds the deep basins and trenches used by Bathyal and Trench. Bellwake includes Terra Core and works without Terra Profunda.
+
+## Bell hotkeys
+
+Right-click the winch with an empty hand to fit equipment. Board the bell and follow the center prompt above the crosshair. The first rider pilots. Remap the keys under **Options → Controls → Key Binds → Create: Bellwake**. Prompts follow your bindings.
+
+| Default | Aboard | On the dock |
+| --- | --- | --- |
+| **V** | Pilot the winch. Start, brake, then reverse. | Aim at the winch empty-handed to operate an empty bell. |
+| **Comma** | Grab a case straight below you. The claw brakes for an aligned case within 6 m. | |
+| **Semicolon** | Open the shared locker from either seat. | Aim at the home winch to collect cargo. |
+| **Period** | Open Bell Controls. Choose Emergency Ballast for assisted ascent or release. | Aim at the winch to fit parts or change finishes. |
+| **N** | Switch the twin floodlights as pilot. | Switch the helmet lamp. |
+| **I** | Ping with External Sonar from either seat. | Open the suit radar selector. |
+
+[See the controls](../previews/Pilot-Controls.png) · [Grab a case](../previews/Pilot-Grab.png) · [Watch the unload progress](../previews/Pilot-Unload.png)
+
+On the **Docking Control Panel**, use **1** to call, **2** to stop and **3** to return an empty bell. Disabled actions stay locked. Use **←** and **→** on the pressure console to change rooms and **1–5** on the Black Box Reader to select a recording.
+
+## Optional shaders
+
+**No setup is needed for regular Minecraft lighting.** Bellwake includes its original pixel art and the optional LabPBR material maps in one JAR. Create is the only required gameplay mod. Players on the same server can each choose their own graphics settings.
+
+To try the material effects used in the [in-game comparison](../previews/LabPBR.png), use a Minecraft 1.21.1 NeoForge profile.
+
+1. Keep a single copy of `create-bellwake-1.21.1-13.16.Beta.1.jar` with Create in the mods folder. Disable the older Bellwake LabPBR preview ZIPs in **Resource Packs** so they cannot override the new maps.
+2. On the client, use compatible builds of Iris and Sodium. Put Complementary Reimagined in **Shader Packs**. The shader pack is a separate download.
+3. Select Complementary Reimagined, open **Shader Pack Settings**, change **RP Support** to **labPBR (RP Required)** and apply. Even though the option mentions a resource pack, Bellwake supplies its own maps. This setting applies to the whole shader, so other blocks can look different too.
+4. Try the Sounder, Lineman and Breaker suits together, or walk past a lit emergency lamp and the brass trim on a vault. Turn shaders off to restore regular lighting. No world restart or server setting is needed.
+
+### Where the detail shows
+
+The maps cover **57 block textures, 49 item textures, 19 entity textures and 3 worn suit textures**. They follow the original pixels on the nine diving bell finishes, winches, moving doors, shutter slats, station machinery, wrecks, equipment, Dredgeback and Hollowray. Leather, paint, corrosion and exposed metal respond differently to light. The clear windows keep their transparency. The helmet switch, floodlights and blackout controls still determine which lamps are on.
+
+The HUD, screens, bubbles and drifting silt retain their original artwork. Parts that use Minecraft or Create textures use those mods’ materials. The shader pack determines how it lights moving parts, translucent surfaces and held items. The inventory may look unchanged. The light reaching other blocks, station power and dive mechanics stay the same.
+
+The [test report](tests-13.16.Beta.1.txt) covers the exact client configurations used. If you see unexpected reflections, first check the active shader mode and disable any other packs that replace Bellwake textures.
 
 ## Underwater station upgrades
 
-Look on the far side of the pressure gate at **Sounding**, **Bathyal**, **Trench** or an **abandoned laboratory**. In newly generated stations, one crank feeds a caged Reserve Flywheel at the bilge. A second crank sits behind a Black Box Reader on a desk. Check the emergency stores or the lab spares for a pair of Hull Bands. A pump on the opposite side of the partition still has its own drive.
+In a newly generated **Sounding**, **Bathyal**, **Trench** or abandoned station, look for the caged Reserve Flywheel and the twin-reel Black Box Reader. The pumps, shutters, reader, Hydrophone, Trench Sonar and Emergency Ascent Module work without a motor. They add no stress to an attached shaft. The flywheel can be wound by hand. Keep Create power available for the crane, bell, docking cycle and large standalone doors.
 
-Explored stations keep their existing blocks. You can move a pump's hand crank out one block and put a flywheel in the gap. Keep the original pump in place to preserve its room survey. Set a reader on a clear desk, leaving space to reach the rear shaft. A repaired laboratory from Beta 13.14 can accept a Station Charter. Work in a backup of your world if you intend to switch back to an older version.
+Explored stations keep their layouts and old handles. You can remove the cranks on shutters and other self-powered fittings. Keep the separate drives for the press, large gate and hoist. Leave surveyed pumps in place. A repaired laboratory from Beta 13.14 can accept a Station Charter.
 
 ### Run a bilge on stored rotation
 
 [Flywheel](../previews/Reserve-Flywheel.png) · [Pressure console](../previews/Pressure-Reserve.png) · [Reinforced window](../previews/Hull-Bands.png)
 
-1. Place a **Reserve Flywheel** with its axle aligned directly with the pump socket. Fit a Hand Crank to the exposed end or connect a powered Create shaft. Allow 4 SU per RPM for the wheel in addition to the pump and other loads.
-2. Turn either way. A continuous 32 RPM fills the wheel in 30 seconds. Right-click for the charge and remaining run time. You can also use Engineer’s Goggles, a comparator or the room’s Pressure Control Console.
-3. Stop the drive. A wheel directly against a bilge waits until the room has water to drain **and** the breach is sealed. Replace the missing hull or patch the opening. The wheel starts the pump automatically, giving the paired gate time to start opening once both sides are safe. An open hole keeps the reserve in standby.
-4. The output runs at **16 RPM** in the last driven direction. A full wheel supplies up to **128 SU** of additional load for **30 seconds**. A redstone signal holds the brake. Apply it before reversing the drive. A long flood may still need more rotation.
+1. Place a **Reserve Flywheel** with its axle aligned directly with the pump socket. With the input disconnected, sneak and right-click empty-handed to wind it. Each stroke stores a second of running time. Alternatively, fit a Hand Crank or a Create shaft and allow 4 SU per RPM for the wheel.
+2. Wind once per second or turn the shaft in either direction. A continuous 32 RPM fills the wheel in 30 seconds. Right-click for the charge and remaining run time. Engineer’s Goggles, a comparator or the Pressure Control Console can also show the reserve.
+3. Stop the drive. The wheel waits for trapped water and a sealed room. It speeds up the bilge when drainage starts. A breach keeps the wheel in standby.
+4. The wheel delivers **16 RPM** in the last driven direction. A full charge supplies up to **128 SU** of additional load for **30 seconds**. Redstone holds the brake. When the wheel runs down, the bilge keeps draining at its local rate.
 
 On a general shaft without an adjacent bilge the wheel takes over on loss of rotation, even if the downstream machines are idle. A second wheel can transmit this rotation. It cannot store a new charge from another reserve. A comparator rises from 0 to 15 with the charge. Use a Create Redstone Link to put a readiness lamp at the boarding pad.
 
@@ -36,8 +72,8 @@ After a hit, fit a fresh band. Repair a cracked pane with Pressure-Resistant Gla
 [Restored archive](../previews/Restored-Archive.png)
 
 1. Tune the Hydrophone to **Distress** and [recover the archive](#recover-the-archive). Both rooms must be dry, equalized and permanently repaired. Check the gate, both pumps, damaged glass and temporary patches.
-2. Keep the bilge beside the archive turning. Use a **Station Charter** on the opened archive. The archive glows and records the first keeper’s name. The next Hydrophone sweep finds this lab on **Stations** at its docking collar. The original Echo Lens reward is available once.
-3. Continue running the archive-side pump to compress up to **600 seconds of air**. At 32 RPM the bank fills in 30 seconds. Right-click the archive empty-handed for the keeper and reserve. A comparator reads 1 when commissioned and empty, up to 15 when full.
+2. Use a **Station Charter** on the opened archive. The archive glows and records the first keeper’s name. The next Hydrophone sweep finds the lab on **Stations** at its docking collar. The original Echo Lens reward is available once.
+3. The archive bank automatically stores up to **600 seconds of air**. It fills in two minutes on its own or 30 seconds with the adjacent bilge at 32 RPM. Right-click the archive empty-handed to check the keeper and reserve. A comparator reads 1 when commissioned and empty, up to 15 when full.
 4. Right-click with a single Create Copper or Netherite Backtank in hand. The tank draws only the air it can hold. Stored air is available without shaft power. A new breach suspends service until repairs and drainage are complete.
 
 The keeper and air supply persist in that dimension. The station remains shared. Other divers can refill and repair it. A charter does not grant land protection, restore mined blocks or prevent damage. Keep the original archive and its surveyed pumps in place.
@@ -46,9 +82,9 @@ The keeper and air supply persist in that dimension. The station remains shared.
 
 [Black Box Reader](../previews/Black-Box-Reader.png) · [Playback and transcript](../previews/Playback.png) · [Complete collection](../previews/Library.png)
 
-Use a recovered black box on a **Black Box Reader**, then turn its rear Hand Crank or shaft. The spring needs 256 RPM-ticks, or eight ticks at 32 RPM. The deck keeps a copy once wound and plays for 14.4 seconds even if you let go. You keep the original, so you can take a set of recordings home. Pick a reader you intend to keep in place. Breaking the deck removes its local copies.
+Use a recovered black box on a **Black Box Reader**. The deck winds in 0.8 seconds by itself or 0.4 seconds with a 32 RPM shaft. It saves a local copy and plays for 14.4 seconds. You keep the original. Breaking the deck removes its copies.
 
-Right-click empty-handed for a transcript, a moving waveform and five reel slots. An empty slot gives a search clue. Select a stored copy and **Wind & play** for another pass. **Stop** cancels winding or playback. A comparator outputs 15 during playback and the number of stored recordings at rest. Nearby players can hear the deck. For volume use **Esc → Bellwake Sounds → Black boxes** and Minecraft's **Jukebox/Note Blocks** setting.
+Right-click empty-handed to see the transcript and waveform. Choose a reel with **1–5** or click its slot, then select **Play**. Empty slots give search clues. **Stop** cancels winding or playback. A comparator reads 15 during playback and counts the stored recordings at rest. Nearby players hear the deck. Adjust **Esc → Bellwake Sounds → Black boxes** and Minecraft’s **Jukebox/Note Blocks** level.
 
 | Reel | Recording | Search here |
 | --- | --- | --- |
@@ -74,20 +110,20 @@ Use five Mechanical Crafters in a plus sign. Aim the top, left and right into th
 
 ## Automatic window shutters
 
-Install an **Emergency Shutter** directly above a connected bay of Observation Windows. Leave the front socket facing the aisle. It runs automatically, including on an existing installation. A spring moves one row in 32 ticks (1.6 seconds). A Create crank or shaft in either direction helps it move faster. A two-row bay takes 3.2 seconds on springs or about 1.1 seconds at 32 RPM, plus a short sensing delay.
+Install an **Emergency Shutter** above a connected bay of Observation Windows. Its spring moves one row in 1.6 seconds. An optional rotating shaft speeds this up. A two-row bay takes 3.2 seconds on springs or about 1.1 seconds at 32 RPM, plus a short sensing delay.
 
 - A crack or a temporary patch brings down the blind over that bay. A surveyed Bilge Pump also closes the other blinds in that compartment during a flood or hull fault.
-- Use Pressure-Resistant Glass on cracked glass. Replace missing panes or plates, then power the Bilge Pump to drain any water. Shutters protect glass that is still in place. A missing pane needs a replacement or patch.
+- Use Pressure-Resistant Glass on cracked glass. Replace missing panes or plates. Shutters protect the glass that remains. The pump starts once the leak is sealed.
 - After a permanent repair the blinds lift on their own once the room is dry. If they stay down, check the console’s **Resume automatic** option, local manual holds, redstone and any remaining patches.
-- Once both sides are safe, start the paired Pressure Gate with either bilge or the lower shaft. You can release the crank after the opening stroke starts. A new breach reverses the gate.
+- The paired Pressure Gate opens once both rooms are dry and safe and permanent repairs are complete. A new breach reverses the gate.
 
 The diving bell’s **roof hatch** still follows its powered pressure cycle.
 
 ## Listening for a station
 
-Find a [Hydrophone](../previews/Hydrophone.png) in a new Breakwater station or build one. Fit a Create Hand Crank on the **rear** socket and give it one turn. Right-click the receiver with an empty hand to read the bearing, range and depth. A hand-powered sweep finishes even after the handle stops. Read it within eight seconds of the return.
+Find a [Hydrophone](../previews/Hydrophone.png) at Breakwater or build one. Right-click empty-handed to sweep, then right-click again to read the bearing, range and depth. A local reading lasts eight seconds.
 
-To change bands, sneak and right-click with an empty hand, use a held Hand Crank on the front face, or stop and restart the rear crank before the previous reading expires. When using a held crank, sneak to tune backwards. A continuous rear shaft keeps the dish tracking. A comparator gives 1–15 while there is a powered contact, with a stronger signal at shorter range. It drops to zero when power stops. Feed this to a Create Redstone Link to run a remote lamp or bell.
+Sneak and right-click empty-handed to change bands. A Hand Crank held against the front can also tune, including backwards while sneaking. Connect a turning rear shaft for continuous tracking. A comparator gives 1–15 while a contact is active, with a stronger signal at shorter range. A Create Redstone Link can operate a remote lamp or bell.
 
 | Band | Maximum range | What to look for |
 | --- | ---: | --- |
@@ -105,22 +141,24 @@ Look in newly generated ocean chunks for a rusted station with two floor wells. 
 
 1. Swim underneath and enter the west well. There is a second barrel of spares on this side.
 2. Find the two missing panes in the north or south wall. Right-click the Bilge Pump to get a leak position. Replace **both** panes. A temporary patch can buy time, but the archive checks the permanent seal.
-3. Turn the crank on the flooded side or connect a shaft. Watch the gauge drop. [The flooded room](../previews/Flooded.png) becomes [a dry passage](../previews/Restored.png) once the pump finishes.
-4. Keep the pump turning. Right-click the [brass archive](../previews/Archive.png) just above the journal barrel next to the pump. It opens once and gives an Echo Lens and supplies. Read the second journal before you leave.
+3. Watch the gauge as the room drains automatically. A shaft can speed this up. [The flooded room](../previews/Flooded.png) becomes [a dry passage](../previews/Restored.png) once both sides are safe.
+4. Right-click the [brass archive](../previews/Archive.png) just above the journal barrel next to the pump. It opens once and gives an Echo Lens and supplies. Read the second journal before you leave.
 
 ### Lift a sealed load
 
 Follow the Freight band to a [cargo sled](../previews/Cargo.png), or use `/locate structure bellwake:sunken_cargo` with commands enabled. The horizontal coordinates point to the central case. Mining the case destroys it without releasing its contents.
 
-1. Fit the **Salvage Locker** and **Salvage Claw** at the home winch. Keep three empty locker slots for the recovered stacks.
-2. Line up the center of the bell directly above the lifting eye. Brake within six blocks and leave Create rotation running. As pilot, select **Lower claw**. The bell carries one sealed case at a time.
-3. Raise the bell to the upper stop and park a crane back at its home position. Fit a [Recovery Winch](../previews/Recovery.png) directly against a horizontal side of the winch base. Drive the recovery unit’s rear shaft. At 32 RPM it takes 3.2 seconds to release the cargo.
-4. Right-click the Recovery Winch for status. Its comparator reads 1 for a waiting load, 2–14 during recovery and 15 for three seconds on delivery. If it waits at 14, check the locker space. The load stays sealed until there is room.
-5. Collect 2–4 **Hadal Alloy** along with machinery supplies and a valuable material. Craft a **Hush Coil** and use it on the parked bell’s winch to damp the cabin drive. Sneak and right-click the winch with an empty hand to remove it.
+1. Right-click the home winch. Fit the **Salvage Locker** and **Salvage Claw**. Leave three empty slots in the locker. Keep the main shaft turning.
+2. Center the bell above the case and lower it with **V**. An optional **I** sonar pulse reports the gap. When **Grab case** appears, tap **Comma** once. The bell brakes, takes one sealed case and retracts the claw.
+3. Press **V** when prompted to raise the bell. On a crane, press **V** again at the top to swing home. The bell unloads automatically at the home stop. Watch the progress bar. At 16 RPM this takes 6.4 seconds, or 3.2 seconds at 32 RPM.
+4. Press **Semicolon** aboard or aim at the parked winch and press it on foot. If the locker is full, clear three slots. If rotation stops, restore it. The case stays sealed and resumes automatically.
+5. Take 2–4 **Hadal Alloy**, machinery supplies and a valuable material from the locker. Use a crafted **Hush Coil** on the parked bell’s winch to damp the cabin drive. Sneak and right-click the winch empty-handed to remove the coil.
+
+**Upgrading a world** — the former Recovery Winch and its inventory item convert to Iron Hull Plating. Your main winch keeps the fitted locker, cargo and any sealed case in progress. The extra machine and its comparator output are retired.
 
 ### Two knocks
 
-The outer panes sometimes sound twice. A deep sonar pulse can draw a delayed reply, and the Trench gauge can rise briefly while the room stays dry. Check the alarm and water readings before starting the pump.
+The outer panes sometimes sound twice. A deep sonar pulse can draw a delayed reply, and the Trench gauge can rise briefly while the room stays dry. Check both alarm and water readings for a breach.
 
 Below 1,000 m the **Hollowray** follows underwater lights, machinery and sonar. Watch for a bubble trail or a shadow crossing a beam. When its feelers flare amber, move sideways or stay inside the bell. Its charge follows the direction it chose at the warning. A Hush Coil quiets the bell motor. Lamps and sonar can still give you away.
 
@@ -131,7 +169,6 @@ Arrange five powered Create Mechanical Crafters in a cross. Turn the outside arr
 | Result | Top | Left | Center | Right | Bottom |
 | --- | --- | --- | --- | --- | --- |
 | Hydrophone | Compass | Brass Sheet | Electron Tube | Brass Sheet | Andesite Casing |
-| Recovery Winch | Chain | Sturdy Sheet | Rope Pulley | Sturdy Sheet | Reinforced Plate |
 | Hush Coil | Echo Shard | Hadal Alloy | Precision Mechanism | Hadal Alloy | Reinforced Seal |
 
 
@@ -145,10 +182,10 @@ New Sounding, Bathyal and Trench stations have a spring-loaded Pressure Gate bet
 
 [See the console](../previews/Console.png) · [See a warning in the survey hall](../previews/Alarm.png)
 
-Right-click the three-button console. The arrows select one of up to eight loaded pumps within 24 blocks. Each screen shows one compartment’s pressure, flooding, weakest seal, pump RPM and shutter count. The first reading favors the most urgent alarm. While the panel is open it stays on your chosen room. Watch the alarm count in the top left.
+Right-click the three-button console. Use the arrows or **←** and **→** to select one of up to eight loaded pumps within 24 blocks. Each screen shows pressure, flooding, the weakest seal, **AUTO** or assisted RPM, and the shutter count. The first reading favors the most urgent alarm. While the panel is open it stays on your chosen room.
 
 - **Test alarm** flashes the lights and sounds the warning twice in six seconds. The room stays dry and the gate stays open. A real alarm takes priority.
-- **Close shutters** requests protection for the whole room. The blinds move on spring power. Front cranks and shafts speed them up. **Resume automatic** releases that request. A local crack, patch, redstone signal or manual hold can still keep a blind down.
+- **Close shutters** protects the room. A shaft can accelerate the spring. **Resume automatic** releases the console hold. Local damage, a patch, redstone or a manual hold can still keep an individual blind down.
 - **Damage** gives the coordinates of the most urgent repair. The hull dial reads 100% for sound seals, 70% for cracked glass, 50% for a temporary patch, 30% for a leaking pane and 0% for an open breach. When faults overlap the dial shows the weakest seal. Covering the glass stops the leak but leaves the damage in place.
 
 ### Stopping a breach
@@ -156,14 +193,14 @@ Right-click the three-button console. The arrows select one of up to eight loade
 1. **Follow the red lights.** A pressure klaxon warns of exposed damage or trapped water. A rising siren means the hull is open. The beacon repeats every three seconds. The gate closes on spring power as soon as the doorway is clear. Keep clear of its path.
 2. **Protect intact glass.** A submerged Observation Window can crack under a fast arrow, a trident strike or a destructive blast. An undisturbed window stays intact at any depth. Exposed cracks start to leak and then rupture. Each stage takes about 12–30 seconds depending on depth. The shutter drops as soon as it detects damage. A crank speeds it up. A fully covered row stops leaking and deteriorating. Use **Pressure-Resistant Glass** directly on a damaged pane to restore it, even behind a shutter.
 3. **Seal missing glass or plating.** A shutter cannot fill a hole. From inside or outside, aim an Emergency Repair Kit at the edge of the hole on a surveyed wall. The kit can also replace a damaged pane. The seal lasts two minutes of active play. Right-click it empty-handed to check the time. It turns red in its final 20 seconds. Place an Observation Window or a full hull plate directly over it for a permanent seal. Leave the moon pool open.
-4. **Drain the room.** Turn the affected room’s floor-level Bilge Pump crank or drive its shaft in either direction. The pump cannot outpace an open breach. Once sealed, each layer takes 512 RPM-ticks of work, about a second at 32 RPM. Water drains from the top. Loss of power pauses the pump. Trapped water still carries pressure, and the bell transfer stays locked while the landing room is pressurized.
-5. **Reopen the gate.** Power either bilge or the lower shaft until the dry gate starts opening. The spring completes the stroke. Window cranks only assist the blinds. A comparator at the pressure gauge reads 0 when safe and 1–15 under alarm. A full compartment reads 15. Use a Create Redstone Link to report trouble remotely.
+4. **Watch the room drain.** Once sealed, the Bilge Pump drains from the top. Each layer takes 3.2 seconds on local power or 0.8 seconds at 32 RPM. Trapped water still carries pressure. Transfer stays locked while the landing room is pressurized.
+5. **Check the paired gate.** It opens automatically after both sides are dry and permanently repaired. A pressure gauge comparator reads 0 when safe and 1–15 under alarm. A full compartment reads 15. A Create Redstone Link can report trouble remotely.
 
 ### Fitting the emergency equipment
 
 - Place an **Emergency Light** against the ceiling inside a surveyed room. Its standby light is level 15. During an alarm its red lenses rotate while the light pulses between levels 6 and 11. Minecraft’s ordinary block lighting is monochrome. Redstone can trigger a single lamp independently.
-- Center an **Emergency Shutter** immediately above a continuous bay of Observation Windows, with the shaft facing the aisle. It protects up to five panes across and three down. Solid dividers and gaps interrupt coverage. A front crank or shaft works in either direction and costs 2 SU per RPM. At 32 RPM a row takes about 11 ticks. Without rotation the spring still moves it in 32 ticks. Right-click the drive to toggle a manual hold, or use redstone. Its comparator reads 15 at full travel.
-- Put the **Pressure Control Console** within range of the commissioned pumps. It needs no shaft of its own. A bilge needs rotation to remove water. The shutter spring works independently.
+- Center an **Emergency Shutter** immediately above a continuous bay of Observation Windows. It protects up to five panes across and three down. Solid dividers and gaps interrupt coverage. Right-click the drive to toggle a manual hold or use redstone. Its comparator reads 15 at full travel.
+- Put the **Pressure Control Console** within range of the commissioned pumps. A shaft is optional for bilges and shutters.
 - Hold **W** over the equipment in your inventory for Ponder. All four recipes use five Create Mechanical Crafters in a cross.
 
 | Result | Top | Left | Center | Right | Bottom |
@@ -177,11 +214,11 @@ Right-click the three-button console. The arrows select one of up to eight loade
 
 Place one **Bilge Pump** on the floor inside each sealed room with its socket facing into the room. Stack a **Brass Pressure Gauge** and **Emergency Beacon** above it, facing the aisle. With the room dry, right-click the pump to record the room. Keep open air beside the pump. The survey allows a source-water moon pool below floor level. It accepts up to 1,600 cells within 20 blocks. The whole room must be loaded. The bilge recognizes a small, sealed recess behind an original wall block. It also recognizes a solid replacement wall inside the surveyed room. Right-click for the coordinates of a suspected breach. The search is limited to 64 extra spaces within four blocks of the opening and stops at unloaded terrain or an uncertain boundary. For larger extensions, seal the original room, drain it, then rebuild and survey the pump after changing the room footprint.
 
-For an automatic **Pressure Gate**, build a full wall around the 3×3 doorway. Count two blocks sideways from the bottom center to the jamb. Put one pump against each face of that same jamb, with both shaft sockets pointing away from the wall. The gate can use either pump drive or its normal shaft below. On a new, closed gate, apply rotation and right-click to open it.
+For an automatic **Pressure Gate**, build a wall around the 3×3 doorway. Count two blocks sideways from bottom center to find the jamb. Put a surveyed pump against each face of that same jamb. Point the sockets away from the wall. A safe, repaired pair can reopen after a flood without a motor. To start a standalone gate, apply rotation to the shaft below it and right-click.
 
 ## Reading Create power
 
-[Watch the drive line](../previews/Power.webp) or [inspect the rotating drum](../previews/Drum.webp). The girder bearings, corner caps, collar and drum on all three hoists follow local shaft speed. The Trench Sonar sweep runs while powered. The moving line shows rotation, while the contact and green lock light indicate alignment. A surface winch can supply a docked collar even if the collar’s own shaft is stationary.
+[Watch the drive line](../previews/Power.webp) or [inspect the rotating drum](../previews/Drum.webp). The girder bearings, corner caps, collar and drum on all three hoists follow local shaft speed. The Trench Sonar sweep runs with a stored course, during a local scan or with a turning shaft. Its green lock light indicates alignment. A surface winch can supply a docked collar even if the collar’s own shaft is stationary.
 
 The powered doors have rotating input hubs. Watch the two upper pinion centers on the Pressure Gate and Cargo Gate, or the right jamb on the Hadal Vault. These hubs show available power even when a door is shut. The actual locks and gears move with the door. Use the door lights to judge when it is safe to pass.
 
@@ -276,9 +313,9 @@ Explore newly generated Terra Profunda Hadal oceans with structures enabled. The
 | Destination | Deck in the default Hadal profile | What to look for |
 | --- | --- | --- |
 | Bathyal Station | Around Y −1000, usually −1020 | Two copper survey pods. Check the west fabrication bay for 1–2 Precision Mechanisms and the east dive locker for 1–2 Abyssal Plates. The chart room holds a Trench Station Chart, a Trench Sonar and a bell upgrade. |
-| Trench Station | Near the trench bottom, typically Y −1720 | Rusted armor and a 5 × 5 Hadal Vault. Two outer lockers contain manufacturing and diving supplies. The inner locker guarantees 2–3 Netherite Scrap, 3–6 diamonds and a Salvage Claw, Ballast, Sonar or Diver Umbilical upgrade. |
+| Trench Station | Near the trench bottom, typically Y −1720 | Rusted armor and a 5 × 5 sliding Cargo Gate. Two outer lockers hold manufacturing and diving supplies. The inner locker guarantees 2–3 Netherite Scrap, 3–6 diamonds and a Salvage Claw, Ballast, Sonar or Diver Umbilical upgrade. |
 
-For a swim approach, use the moon pool on the east side of Bathyal or the west side of Trench Station. Check your suit rating. At sea level Y 63 the two decks are about 1,083 and 1,783 metres down. Take a Breaker suit for the trench. In the vault room, turn the crank on the south side of the door, click the frame while the drive is turning and keep cranking until the opening clears. Loss of rotation pauses the door.
+Use the east moon pool at Bathyal or the west pool at Trench. At sea level Y 63 the two decks are about 1,083 and 1,783 metres down. Wear a Breaker suit for the trench. To reach the inner locker, turn the crank south of the gate, use the frame while the drive is turning and keep cranking until both leaves clear. Rotation loss pauses the gate. Previously generated Trench rooms keep their original Hadal Vault.
 
 #### From the Bathyal platform to the trench
 
@@ -290,13 +327,13 @@ The surface deck is fixed. It stays above the station when you move the crane. T
 
 **Collect your course.** Open the barrel beside the cartography table. Hover over the Trench Station Chart to read the roof collar’s X, Y and Z in your world. Plotting starts when the Bathyal center chunk loads. If you arrive early, carry the chart in your inventory in the same dimension until it finishes. A survey covers up to 192 placement cells in each direction, about 34,000 blocks at default spacing. If no valid site turns up, try a different Bathyal Station. The chart identifies one suitable site and may skip closer sites.
 
-**Take the Trench Sonar with you.** Sail to the chart’s X and Z. The trench needs a surface rig of your own. Place the sonar within 12 blocks of your winch or crane pivot and run a Create shaft into its back. It costs 2 SU per RPM. Right-click with the chart to copy its course. Sneak and right-click with an empty hand to clear the course and listen for a loaded trench station within 64 horizontal blocks.
+**Take the Trench Sonar with you.** Sail to the chart’s X and Z. Place the sonar within 12 blocks of the surface winch or crane pivot. Right-click it with the chart to save the course. Tracking continues on its own. Sneak and right-click empty-handed to clear the course. Right-click again to start a 30-second search for a loaded trench station within 64 horizontal blocks. A shaft can run that local search continuously.
 
 **Align the drop.** Right-click with an empty hand for the correction from the nearest rig’s drop point. Positive X means east, negative X west, positive Z south and negative Z north. With a telescopic crane, adjust the reach while the cabin is parked. The reading uses the extended tip even when the bell is at the boarding pad.
 
 | Comparator | Reading |
 | --- | --- |
-| 0 | No rotation or no course or echo |
+| 0 | No stored course or active local contact |
 | 1–13 | Approach the target or add a nearby rig |
 | 14 | Aligned but missing a live collar, cable reach, drive power or clear air intake |
 | 15 and green | Powered rig aligned with the collar and in cable range |
@@ -340,7 +377,7 @@ Newly generated Sounding Stations include a control panel at the workshop arch, 
 
 **Docking Control Panel**
 
-Right-click the console to see the bell's depth below sea level, deployed cable, total distance to the collar, air reserve and Create shaft speed. The horizontal gauge fills on descent. At the docking house the three gauges switch to pressure in the bell, airlock and station. The panel selects the nearest collar within eight blocks and the lowest aligned drive above it. The equipment must be in loaded chunks.
+Right-click to see depth, cable, distance to the collar, air and shaft speed. During docking, read the pressure gauges. The **1**, **2** and **3** keys follow the enabled buttons.
 
 - **Call bell** swings a parked crane out over the drop and lowers the empty cabin. A fixed winch lowers immediately.
 - **Stop** applies the brake. A stalled drive normally resumes when power returns. Stop during the outage to keep it parked.
@@ -466,15 +503,15 @@ Build the **Diving Bell Winch** with five Create Mechanical Crafters in a cross.
 
 1. Leave a clear 3 × 3 × 3 space directly below the winch. Air or water works. The cabin appears automatically. Keep the whole descent clear.
 2. Connect a rotating horizontal shaft to either bearing. Leave the block above the winch open to air. Power fills the shared reserve even with the brake set.
-3. Right-click the winch with an empty hand to see all nine finishes. The green check marks the installed finish. Select a thumbnail to preview both parts, then choose **Apply finish**. **Close** or **Esc** discards the preview. Each winch keeps its own finish, including when mined and replaced. Repainting costs nothing.
+3. Right-click the winch with an empty hand and choose **Finishes**. The green check marks the installed finish. Click one of the nine thumbnails to preview the bell and winch, then choose **Apply finish**. **Close** or **Esc** discards the preview. The finish stays with the winch, even when mined.
 4. Right-click the cabin to board. The first rider drives. Press **V** to lower, press again to stop and again to raise. Reverse a running shaft with a Create Gearshift to reverse travel. Losing power suspends travel until the shaft turns again. The bell brakes at either end or when an obstacle blocks it.
-5. Sneak to leave. Use **Operate winch** in the gallery to move an empty cabin. Breaking the winch removes the cabin and releases both riders.
+5. Sneak to leave. Aim at the base with an empty hand and press **V** to operate an empty cabin, or right-click and choose **Winch**. Breaking a deployed winch can trigger an equipped bell’s [emergency release](#release-the-diving-bell).
 
 The line pays out at 1.25 blocks per second at 32 RPM. Maximum travel is 125 blocks in normal worlds and 1,800 in extended-depth worlds. Watch the depth gauge too, since the pressure limit applies from the surface. A full reserve lasts one submerged rider 120 seconds or two riders 60 seconds if power or the air intake is lost. Bring your own suit and tank for excursions and as a backup.
 
 ### Refill the bell from a backtank
 
-While seated, hold a charged Create **Copper Backtank** or **Netherite Backtank** in either hand. Press **period (.)** and choose **Refill bell** on any cabin tab. The button previews the transfer in seconds. Hover over it to see which hand supplies the air and how much will remain. If both hands hold charged tanks, the main hand supplies the air.
+Hold a charged Create **Copper Backtank** or **Netherite Backtank** while seated. Press **Period** and choose **Refill bell**. The button shows how many seconds will transfer. The main hand takes priority when both hands hold charged tanks.
 
 Either rider can refill the shared reserve at depth, even if the shaft has stopped or the intake is blocked. No suit or upgrades are required. One unit of air adds one second for one diver. The bell accepts only whole seconds that fit within its 120-second capacity. For example, if the bell reads 80 s and the held tank contains 90 s, one click adds 40 s and leaves 50 s in the tank.
 
@@ -482,7 +519,7 @@ Keep enough air for the swim back. The transfer leaves the tank in your hand and
 
 ## Diving bell upgrades
 
-Dock the bell and step out. Carry the modules you want, right-click the winch with an empty hand and choose **Upgrades**. Select **Install** on each row. All nine modules fit together and work with any finish. Use **Remove** at the dock to recover a module.
+Dock the bell and step out. Carry the modules you want and right-click the winch with an empty hand, or aim at the base and press **Period**. Select **Install** on each item. All nine modules fit together with any finish. Use **Remove** at the dock to recover a module.
 
 Make each module with five Create Mechanical Crafters in a cross. Put one copy of the side ingredient in each arm.
 
@@ -498,42 +535,42 @@ Make each module with five Create Mechanical Crafters in a cross. Put one copy o
 | Blackout Lamps | Electron Tube | Redstone Torch | Helmet Lamp Assembly | Brass Sheet |
 | Cabin Instruments | Speedometer | Electron Tube | Precision Mechanism | Brass Casing |
 
-Press **period (.)** aboard to open the cabin controls. The HUD shows your current key. If an older profile still uses **B**, change **Open diving bell upgrades** under **Controls → Key Binds**. The first rider is the pilot. The top strip identifies your seat and shows the winch speed. The air meter stays visible across all three tabs. Red means fewer than 20 seconds of shared air remain for a single rider.
+Press **Period** aboard to open Bell Controls. The header identifies your seat, the current shaft speed and the next useful action. The pilot controls the drive. The air meter turns red below 20 seconds for one rider. If an older profile still uses **B**, change **Bell controls / winch equipment** under **Controls → Key Binds**.
 
 ### Systems
 
-Select **Systems** for lights, sonar, cargo and emergency ascent. Hover over a control for its requirements.
+Use the [shortcuts](#bell-hotkeys) from your seat or click on the main dashboard. Hover over a control to check its requirements. Emergency release and assisted ascent both require confirmation.
 
-- **Twin Floodlights** shine forward and down. As pilot, click **Turn on** next to **Twin Floodlights**. If the switch says **Turn off**, the lights are already on. If the panel shows **No rotation**, keep the Create shaft turning and use the bell brake to hold position.
-- **External Sonar** lets either rider send a pulse while the shaft turns. Both riders see up to four contacts within 48 blocks, prioritizing a nearby wreck and then the closest containers. The crew shares a six-second cooldown.
-- **Salvage Locker** gives both riders 27 shared slots, even without power. At the dock, use **Open locker** on the upgrades screen. Empty the locker before removing it. Breaking the winch drops the installed modules and cargo at the winch.
+- **Twin Floodlights** shine forward and down. As pilot, press **N** to switch them. Keep the shaft turning and use the brake to hold position.
+- **External Sonar** lets either rider press **I** while the shaft turns. A submerged case directly below gets first priority, followed by a nearby wreck and containers. Both riders see up to four contacts within 48 blocks and share a six-second cooldown.
+- **Salvage Locker** gives both riders 27 shared slots, even without power. Press **Semicolon** aboard or while looking at the parked winch. Empty it before removing it. Breaking the winch drops the modules and cargo at the base.
 - **Emergency Ballast** charges while docked with a turning shaft and air immediately above the winch. Allow ten seconds at 32 RPM. At depth the pilot can select **Blow tanks** and then **Confirm rise** within three seconds. This spends the full charge and raises the cabin even if the shaft stops. The bell slows over the final 16 blocks and brakes at the dock or below an obstruction. Keep the ascent path clear and check your air before setting out.
 
 ### Dive Gear
 
-Select **Dive Gear** in the upgrades screen at the winch or aboard the bell.
+These fittings share the main panel with the other systems. Look for the active key beside each shortcut.
 
 - **Diver Umbilical** supplies two suited divers. Choose **Connect** before leaving the bell or sneak and right-click the cabin from outside. Repeat to disconnect. Keep the winch turning and its intake clear. The visor shows hose distance and warns when flow stops. Beyond 32 blocks the hose disconnects. Carry a charged tank for backup.
-- **Salvage Claw** requires a Salvage Locker with a free slot. Stop the bell over the target and keep the shaft turning. The pilot can select **Lower claw** to reach up to six blocks straight down. The jaws collect loose items at the tip. Hold a suitable tool to break one eligible hull piece and collect its drops. The claw leaves ordinary containers intact. Use it on [Sunken Freight](#lift-a-sealed-load) to lift a sealed load. Travel resumes only after retraction and another winch command.
+- **Salvage Claw** needs a Salvage Locker with free space and a turning shaft. Press **Comma** for a [sealed case](#lift-a-sealed-load). For loose items or plating, stop above the target and press the same key. The jaws reach six blocks straight down. Hold a suitable tool to break one eligible hull piece. Ordinary containers stay intact. Wait for retraction before moving.
 - **Hydraulic Landing Legs** start enabled. During powered descent the bell brakes when all four feet have support within 1.5 blocks. Each foot extends to the surface below it. Run the winch to retract the legs and rise. Select **Disable** to approach the bottom manually.
 - **Blackout Lamps** turn red automatically when the shaft stops. The pilot can choose **Test lamps** for a three-second check while powered.
 
 ### Instruments
 
-Fit **Cabin Instruments**, board the bell and select **Instruments**. The three needles show depth, shared air reserve and shaft speed. The panel also shows pressure and cable length. The pilot can start or stop the winch here. Shortcuts operate the installed floodlights, sonar and locker with the same crew permissions as the Systems tab.
+Fit **Cabin Instruments** and choose **Instruments** aboard. The needles show depth, shared air and shaft speed. Below them are pressure and cable readings. The winch, floodlight, sonar and locker shortcuts stay active according to your seat.
 
 
 ### Release the diving bell
 
 [Coupling](../previews/Coupling.png) · [Release controls](../previews/Cut-Cable.png) · [Reattach](../previews/Reattach.png)
 
-At the home position, step out, open the winch's **Upgrades** screen and install **Emergency Ballast** under **Systems**. Use **Rescue** to fit a **Breakaway Coupling**. Both are needed. Turn the shaft with the intake exposed to air until the ballast reads 100%. Allow ten seconds at 32 RPM. Bring a charged backtank for a long ascent.
+At home, step out and install **Emergency Ballast** and a **Breakaway Coupling** on the last row of the winch panel. Turn the shaft with the intake open to air until the ballast reads 100%. Allow ten seconds at 32 RPM. Bring a charged backtank for a long ascent.
 
-- **Stay attached** with **Systems → Blow tanks → Confirm rise**. This spends the ballast to return along the line even if rotation stops.
-- **Disconnect** below the waterline with **period (.) → Rescue → Release → Cut cable**. Confirm within three seconds. Only the pilot can release the line. An occupied bell with a fitted coupling and full ballast also releases if its winch breaks while lowered.
+- **Stay attached** with **Emergency Ballast → Blow tanks → Confirm rise**. This spends the ballast to return along the line even if rotation stops.
+- **Disconnect** below the waterline with **Period → Emergency Ballast → Release → Cut cable**. Confirm within three seconds. Only the pilot can release the line. A lowered, occupied bell with the coupling and full ballast also releases if its winch breaks.
 - **Leave a station** through the docking house. A secure airlock vents and opens the roof before the bell rises. A broken hatch, unsafe airlock or someone in the way can prevent release. Keep the path clear. If a solid block catches the bell, it waits and resumes once the obstruction is gone.
 - **Watch the air gauge.** The riders share cabin air. You can still use **Refill bell** with a charged Create backtank. The hoses disconnect. Equipment and cargo stay at the winch and drop there if it breaks.
-- **Reconnect** while floating or blocked directly below the original hoist. As pilot, choose **Rescue → Reattach** or press **V**. The cable catches at the current height. Restore Create rotation and use the winch to return home and recharge. If the winch is gone, disembark somewhere safe. The detached cabin disappears ten seconds after the last rider leaves.
+- **Reconnect** when floating or blocked directly under the original hoist. As pilot, choose **Reattach** or press **V**. Restore Create rotation and use the winch to return home and recharge. If the winch is gone, disembark somewhere safe. The detached cabin disappears ten seconds after the last rider leaves.
 
 ## Bell and ocean sounds
 
@@ -646,16 +683,16 @@ The Dredgeback drops the Mechanical Drill and Reinforced Plate. Both parts can a
 
 ## Ponder tutorials
 
-In your inventory, hover over an item and hold the Ponder key, **W** by default. Use the scene arrows when an item has multiple lessons. The timeline lets you revisit individual steps. Browse **Create: Bellwake** for diving equipment or **Bellwake Shipyard** for hull construction in the Ponder Index. The 233 lessons cover all 189 items, including both unfinished assemblies.
+In your inventory, hover over an item and hold the Ponder key, **W** by default. Use the scene arrows when an item has multiple lessons. The timeline lets you revisit individual steps. Browse **Create: Bellwake** for diving equipment or **Bellwake Shipyard** for hull construction in the Ponder Index. The 232 lessons cover all 188 items, including both unfinished assemblies.
 
-175 items have Create recipes. Find the five crew recordings on wrecks. The Trench Station Chart comes from a Bathyal survey locker. The Research Archive holds the Echo Lens. Use a bell to lift Sunken Freight for Hadal Alloy. The Inspection Module and the Dredgeback and Hollowray Spawn Eggs are Creative-only. The two unfinished items belong to Sequenced Assembly.
+174 items have Create recipes. Find the five crew recordings on wrecks. The Trench Station Chart comes from a Bathyal survey locker. The Research Archive holds the Echo Lens. Use a bell to lift Sunken Freight for Hadal Alloy. The Inspection Module and the Dredgeback and Hollowray Spawn Eggs are Creative-only. The two unfinished items belong to Sequenced Assembly.
 
 | Start with | Lesson |
 |---|---|
 | Pressure Control Console or Emergency Light | Survey a room, read the instruments and run a drill |
 | Emergency Shutter | Protect the windows automatically and speed up the spring with Create |
 | Hydrophone or Echo Lens | Tune a receiver and read a bearing |
-| Recovery Winch or Hadal Alloy | Lift a sealed case and unload it at the home winch |
+| Diving Bell Winch, Salvage Claw, Salvage Locker, Sunken Freight or Hadal Alloy | Grab a sealed case and unload it automatically at home |
 | Hollowray Spawn Egg | Read the warning before a charge |
 | Emergency Repair Kit | Seal an opening, pump the room and replace the patch |
 | Catwalk, railing, ladder or stairs | Build a boarding platform and keep the swing path clear |
@@ -723,7 +760,7 @@ The installation is permanent. A second pair cannot be installed. The Deployer b
 
 ## First dive
 
-1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-13.15.Beta.jar**. Keep just one Bellwake JAR. Install 13.15.Beta and Create on both client and server. Existing Bellwake armor retains its item IDs.
+1. With the game closed, replace any previous Bellwake JAR with **create-bellwake-1.21.1-13.16.Beta.1.jar**. Keep just one Bellwake JAR. Install 13.16.Beta.1 and Create on both client and server. Existing Bellwake armor retains its item IDs.
 2. Equip the helmet, chestplate, leggings and boots from one suit. Mixing pieces breaks the seal. In Creative, open the **Create: Bellwake** tab with the Sounder helmet icon. The suits are also under Combat, and the Pressure Relay is under Redstone Blocks.
 3. In Creative, search for **Backtank** to find Create’s copper and netherite backtanks. In Survival, place a Create copper or netherite backtank on dry ground, drive its top shaft with rotational power and pick it up after it fills. Keep the backtank in your regular inventory, hotbar or offhand. Keep the Bellwake chestplate equipped. Tanks inside bags and shulker boxes are disconnected.
 4. Check the visor at top left. The round gauge shows tank fill. Read the air timer beside it and check depth, pressure and the lamp switch on the panel below. The display shows the suit, combined remaining air in minutes and seconds, the tool key and the air cost or cooldown. The gauge warns in red at 10% remaining or less. Creative players have unlimited air. Test oxygen consumption in Survival.
@@ -799,7 +836,7 @@ The previous table recipes for the Breaker helmet and Emergency Ascent Module ha
 
 Charge a Create Copper or Netherite Backtank by placing it on dry ground and powering its top shaft. Carry charged tanks in your main inventory, hotbar or offhand and wear your suit chestplate. Bags and shulker boxes disconnect the tanks. The **Emergency Ascent Module** holds a separate reserve.
 
-1. Place the empty module on dry ground. Drive the top shaft until full. Right-click with an empty hand to pick it up. The **Create: Bellwake** Creative tab supplies a charged one.
+1. Place the empty module on dry ground. It takes in five seconds of air per second on its own. A Create shaft on top can also fill it. Right-click with an empty hand to pick it up. The **Create: Bellwake** Creative tab supplies a charged one.
 2. Carry it loose like a backtank. With a sealed suit underwater, press **K** to launch. Rebind the key in Controls under **Create: Bellwake**. In Survival it also launches when the last connected breathing tank runs dry. Removing a tank does not trigger it.
 3. Keep an open water column above you. A ceiling blocks launch and preserves the charge. Move clear and press K again for a manual attempt. An automatic attempt retries while the empty tank stays connected. At the first open air, the pack gives you a final upward kick. You burst out of open water and fall back under normal gravity. If an air pocket has less than four blocks of clearance above your standing body, the pack stops at the waterline. Pressure damage still applies beyond the suit rating.
 4. Other players can see the orange cylinders and bubble trail during ascent. The pack follows the diver’s local lighting. Its thrust overrides Breaker’s ballast. The module stays in your inventory after launch. Refill it to full before the next dive.
@@ -810,7 +847,7 @@ A latch snaps and compressed air fills the pack on both manual and automatic lau
 
 ## Connecting Create equipment
 
-The module uses the same stress setting as a Copper Backtank. At the default 4 SU per RPM, a 64 RPM shaft adds 256 SU of load. Connect a comparator to the module. It reads 0 when empty and 15 when full. A Create wrench used while sneaking in Survival picks up the module with its air intact.
+The ascent module adds no shaft stress. Its comparator reads 0 when empty and 15 when full. Sneak and use a Create wrench in Survival to pick it up with its air intact.
 
 Standard Create backtanks work from the inventory and offhand, including Capacity enchantments. To connect other compatible equipment, hold it in the offhand. It must carry Create’s air component and belong to its pressurized air sources tag. Spare add-on armor in the main inventory stays disconnected.
 
@@ -899,7 +936,7 @@ New wrecks are built from individual blocks. The ships have no decorative coral.
 
 Targeting and outlines follow the individual parts of each interior fitting, paddle hub, reel and crane in all four directions. The gaps between chair legs and beneath tables stay open. Movement uses exact boxes for rectangular parts and 1/64-block slices for rounded parts. Existing fittings get the new hitboxes when you reload the world.
 
-Use newly generated ocean chunks to see the revised ships. Existing wrecks stay as built. Use the same 13.15.Beta JAR on both client and server for the updated cabin controls.
+Use newly generated ocean chunks to see the revised ships. Existing wrecks stay as built. Use the same 13.16.Beta.1 JAR on both client and server for the updated cabin controls.
 
 | Wreck | Details to look for |
 | --- | --- |
@@ -1008,7 +1045,7 @@ Press **E** in Creative mode and look for the Sounder helmet tab labeled **Creat
 
 The first three rows hold diving gear, tools, modules, components and the Dredgeback Spawn Egg. The Dredgeback Call occupies the last slot in row three.
 
-Row four starts with the charged Emergency Ascent Module, the Pressure Relay and the Diving Bell Winch. The nine bell upgrades and five full plates come next, followed by the angled blocks grouped by finish in the same order. Each finish has 20 shapes, with the two halves of each slope or taper side by side in the list. All 144 entries belong to Bellwake. Unfinished assemblies appear only during production.
+Scroll down to find the charged Emergency Ascent Module, the Pressure Relay, hoists and bell upgrades. Hull shapes are grouped by finish. Each finish has 20 shapes, with the two halves of each slope or taper together. Unfinished assemblies appear only during production.
 
 Creative mode supplies unlimited air. To test the oxygen gauge and alarm, search for **Backtank** in the Creative inventory. Carry a charged Create backtank in your inventory, keep the Bellwake chestplate equipped and switch to Survival before diving.
 
@@ -1184,4 +1221,4 @@ Equip the following set, charge a Create backtank and enter Survival. Swap sound
 
 ## Verification
 
-The [release checks](tests-13.15.Beta.txt) cover generated stations, simulated divers, Create machines, Ponder lessons and in-game sound levels. The audio checks used isolated Minecraft clients. A full expedition with two players on a remote server and performance with different shaders remain unverified.
+The [release checks](tests-13.16.Beta.1.txt) cover the material maps, shader-free and shader-enabled clients, generated stations, simulated divers, Create machines and Ponder lessons. A full expedition with two players on a remote server and other shader packs remain unverified.

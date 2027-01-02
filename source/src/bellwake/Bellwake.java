@@ -108,11 +108,9 @@ public final class Bellwake {
     static final DeferredBlock<TrenchSonar> SONAR=BLOCKS.register("trench_sonar",TrenchSonar::new);
     static final DeferredItem<BlockItem> SONAR_ITEM=ITEMS.registerSimpleBlockItem(SONAR);
     static final DeferredBlock<Hydrophone> HYDROPHONE=BLOCKS.register("hydrophone",Hydrophone::new);
-    static final DeferredBlock<RecoveryWinch> RECOVERY=BLOCKS.register("recovery_winch",RecoveryWinch::new);
     static final DeferredBlock<Salvage.Case> FREIGHT=BLOCKS.register("sunken_freight",Salvage.Case::new);
     static final DeferredBlock<Salvage.Archive> ARCHIVE=BLOCKS.register("research_archive",Salvage.Archive::new);
     static final DeferredItem<BlockItem> LISTENER=ITEMS.registerSimpleBlockItem(HYDROPHONE);
-    static final DeferredItem<BlockItem> HAULER=ITEMS.registerSimpleBlockItem(RECOVERY);
     static final DeferredItem<BlockItem> CASE=ITEMS.registerSimpleBlockItem(FREIGHT,new Item.Properties().stacksTo(1));
     static final DeferredItem<Item> ALLOY=ITEMS.registerSimpleItem("hadal_alloy",new Item.Properties());
     static final DeferredItem<Salvage.Baffle> BAFFLE=ITEMS.register("hush_coil",Salvage.Baffle::new);
@@ -207,7 +205,7 @@ public final class Bellwake {
                 output.accept(COUPLING.get());
                 for(var record:RECORDS)output.accept(record.get());
                 output.accept(CHART.get());
-                for(var item:List.of(LISTENER,HAULER,CASE,ALLOY,BAFFLE,LENS,RAY_EGG))output.accept(item.get());
+                for(var item:List.of(LISTENER,CASE,ALLOY,BAFFLE,LENS,RAY_EGG))output.accept(item.get());
                 for (var plating : PLATING) output.accept(plating.get());
                 for (var angle : WreckSection.ANGLES) output.accept(angle.get());
                 for(var item:Bulkhead.ITEMS)output.accept(item.get());
@@ -228,6 +226,10 @@ public final class Bellwake {
         MetalWreck.register(bus);
         WreckSection.register(METALS);
         FleetHull.register(METALS);
+        // Retired external drum. A solid, inert plate keeps old hulls sealed.
+        // All saved cargo and unfinished work live on the main drive.
+        BLOCKS.addAlias(id("recovery_winch"),id("iron_plating"));
+        ITEMS.addAlias(id("recovery_winch"),id("iron_plating"));
         BLOCKS.register(bus);
         PARTICLES.register(bus);
         ITEMS.register(bus);
@@ -252,18 +254,14 @@ public final class Bellwake {
             BlockStressValues.IMPACTS.register(WINCH.get(),()->BlockStressValues.getImpact(AllBlocks.ROPE_PULLEY.get()));
             BlockStressValues.IMPACTS.register(CRANE.get(),()->BlockStressValues.getImpact(AllBlocks.ROPE_PULLEY.get()));
             BlockStressValues.IMPACTS.register(BOOM.get(),()->BlockStressValues.getImpact(AllBlocks.ROPE_PULLEY.get())*2);
-            BlockStressValues.IMPACTS.register(PUMP.get(),()->4d);
+            // Existing shaft connections can assist local mechanisms. They neither
+            // require a motor nor add load to an attached Create network.
+            for(var device:List.of(PUMP.get(),READER.get(),CURTAIN.get(),SONAR.get(),HYDROPHONE.get(),RESERVE.get()))
+                BlockStressValues.IMPACTS.register(device,()->0d);
             BlockStressValues.IMPACTS.register(FLYWHEEL.get(),()->4d);
-            BlockStressValues.IMPACTS.register(READER.get(),()->2d);
             BlockStressValues.CAPACITIES.register(FLYWHEEL.get(),()->12d);
             BlockStressValues.RPM.register(FLYWHEEL.get(),new BlockStressValues.GeneratedRpm(ReserveFlywheel.RPM,true));
-            BlockStressValues.IMPACTS.register(CURTAIN.get(),()->2d);
-            BlockStressValues.IMPACTS.register(SONAR.get(),()->2d);
-            BlockStressValues.IMPACTS.register(HYDROPHONE.get(),()->2d);
-            BlockStressValues.IMPACTS.register(RECOVERY.get(),()->4d);
             BlockStressValues.IMPACTS.register(COLLAR.get(),()->4d);
-            BlockStressValues.IMPACTS.register(RESERVE.get(),
-                () -> BlockStressValues.getImpact(AllBlocks.COPPER_BACKTANK.get()));
         });
     }
     private static void addToCreative(BuildCreativeModeTabContentsEvent event) {

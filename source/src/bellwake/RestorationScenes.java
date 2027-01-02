@@ -18,13 +18,13 @@ final class RestorationScenes {
         var pump=wheel.west();
         w.reveal(1,3);
         w.highlight(wheel,65);
-        w.note(wheel,"Put the wheel between the drive and the pump socket. Its shaft runs straight through. Allow 4 SU per RPM for charging.",120);
+        w.note(wheel,"Place the wheel against a bilge socket to speed up drainage. Sneak and right-click empty-handed to wind it by hand.",120);
         s.idle(125);
         s.world().setKineticSpeed(u.select().fromTo(pump,crank),32);
         s.idle(18);
         s.world().modifyBlock(wheel,state->state.setValue(LIT,true),false);
         w.icon(crank,stack("create:hand_crank"),55);
-        w.note(crank,"Wind for 30 seconds at 32 RPM to fill the reserve. Right-click the wheel to check it, or read its comparator.",116);
+        w.note(crank,"A shaft or crank can wind it too. Allow 4 SU per RPM. At 32 RPM a full charge takes 30 seconds.",116);
         s.idle(123);
         s.world().setKineticSpeed(u.select().fromTo(pump,crank),0);
         w.note(pump,"The wheel waits while a directly connected bilge is dry or breached. Seal the leak to let it start.",110);
@@ -83,12 +83,13 @@ final class RestorationScenes {
         s.idle(25);
         s.world().setBlock(glass.above(),pane.setValue(ObservationWindow.BOTTOM,true),false);
         s.idle(69);
-        s.world().setKineticSpeed(u.select().fromTo(pump.west(),pump),32);
-        w.note(pump,"Drain the lab and keep the crank beside the archive turning. Open the archive once to collect the Echo Lens.",116);
+        StationScenes.drain(w,pump,2);
+        w.note(pump,"Wait for the lab to drain, then open the archive beside the pump to recover the Echo Lens.",116);
         for(int y=2;y>0;y--){
             s.idle(23);
             s.world().setBlocks(u.select().fromTo(2,y,5,6,y,5),Blocks.AIR.defaultBlockState(),false);
         }
+        StationScenes.drain(w,pump,0);
         s.idle(26);
         s.world().modifyBlock(archive,state->state.setValue(OPEN,true),false);
         s.idle(50);
@@ -98,41 +99,38 @@ final class RestorationScenes {
         s.world().modifyBlock(archive,state->state.setValue(StationRegister.RESTORED,true),false);
         s.idle(84);
         w.icon(archive,stack("create:copper_backtank"),84);
-        w.note(archive,"The pump can store 600 seconds of air. Use a held copper or netherite backtank on the archive to refill it.",117);
+        w.note(archive,"The restored lab stores up to 600 seconds of air automatically. Use a copper or netherite backtank here to refill it.",117);
         s.idle(122);
-        s.world().setKineticSpeed(u.select().fromTo(pump.west(),pump),0);
         w.finish(archive,"Right-click empty-handed to check the keeper and remaining air. A fresh breach cuts off the supply until repairs are complete.");
     }
     static void decks(SceneBuilder b,SceneBuildingUtil u){
         var w=new WorkshopScenes(b,u,7,"black_box_reader","Playing a crew recording");
         var s=w.scene;
         var deck=new BlockPos(3,2,3);
-        var crank=deck.south();
         w.reveal(1,2);
         w.icon(deck.east(2),stack("black_box_survey"),69);
         w.note(deck.east(2),"Search wrecks for five crew recordings. An empty slot on the Black Box Reader gives a clue to the missing ship's log.",116);
         s.idle(122);
-        w.note(deck,"Use a black box on the deck. You keep the original. Turn the rear crank or connect a shaft to wind the transport.",114);
+        w.note(deck,"Use a black box on the reader. It winds the recording automatically and leaves the original in your hand.",114);
         w.icon(deck,stack("black_box_survey"),56);
         s.idle(56);
-        s.world().setKineticSpeed(u.select().fromTo(deck,crank),32);
-        s.idle(9);
+        s.world().modifyBlockEntity(deck,BlackBoxReader.Deck.class,d->{d.slot=2;d.armed=true;});
+        s.idle(16);
         s.world().modifyBlock(deck,state->state.setValue(LIT,true),false);
         s.world().modifyBlockEntity(deck,BlackBoxReader.Deck.class,d->{
-            d.slot=2;d.copies=4;d.playing=BlackBoxReader.DURATION;
+            d.armed=false;d.slot=2;d.copies=4;d.playing=BlackBoxReader.DURATION;
         });
         s.world().modifyBlock(deck.north(),state->state.setValue(POWERED,true),false);
         s.world().modifyBlock(deck.north(2),state->state.setValue(LIT,true),false);
         s.idle(20);
-        s.world().setKineticSpeed(u.select().fromTo(deck,crank),0);
         s.idle(36);
-        w.note(deck,"The spring plays one full recording, even with the crank released. Open the deck empty-handed to read the transcript or stop the reel.",125);
+        w.note(deck,"Open the reader with an empty hand to follow the transcript or stop playback.",125);
         s.idle(130);
         w.note(deck.north(),"A comparator reads 15 while playing. At rest the signal counts stored recordings. Each deck keeps its own copies.",118);
         s.idle(90);
         s.world().modifyBlockEntity(deck,BlackBoxReader.Deck.class,d->d.playing=0);
         s.world().modifyBlock(deck,state->state.setValue(LIT,false),false);
         s.idle(35);
-        w.finish(deck,"Choose any stored reel and wind it again to replay. Listeners nearby hear the same recording.");
+        w.finish(deck,"Select a stored recording and press Play to hear it again. Nearby divers hear the same recording.");
     }
 }

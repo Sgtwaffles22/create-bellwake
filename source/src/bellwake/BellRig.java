@@ -20,6 +20,8 @@ final class BellRig {
     private final DivingBell bell;
     private final SynchedEntityData data;
     private UUID operator;
+    private BlockPos intendedCase,guideCase;
+    private int guideTick=-1;
     private int lastStroke,lastFeet,currentStroke,currentFeet;
     private final UUID[] divers=new UUID[2];
     BellRig(DivingBell bell){this.bell=bell;data=bell.getEntityData();}
@@ -97,26 +99,53 @@ final class BellRig {
     void stow(){
         data.set(DivingBell.STROKE,0);
         data.set(DivingBell.FEET,0);
-        operator=null;
+        operator=null;intendedCase=null;
+    }
+    private BlockHitResult trace(double length){
+        var start=bell.position();
+        return bell.level().clip(new ClipContext(start,start.add(0,-length,0),
+            ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,bell));
+    }
+    // Used by the guide and rechecked by the server. A wall or a deck hides the case.
+    BlockPos caseBelow(){
+        if(bell.cable()<1)return null;
+        if(!bell.level().isClientSide)return findCase(REACH);
+        if(guideTick!=bell.tickCount){
+            guideCase=findCase(REACH);
+            guideTick=bell.tickCount;
+        }
+        return guideCase;
+    }
+    BlockPos findCase(int range){
+        var hit=trace(range+.0001);
+        if(hit.getType()!=HitResult.Type.BLOCK)return null;
+        var pos=hit.getBlockPos();
+        return bell.level().getBlockState(pos).is(Bellwake.FREIGHT.get())
+            && bell.level().getFluidState(pos.above()).is(net.minecraft.tags.FluidTags.WATER)?pos:null;
     }
     void launch(Player p,BellEquipment gear){
         if(gear.freight){Salvage.tell(p,"occupied");return;}
         if(!gear.has(LOCKER)){tell(p,"need_locker");return;}
-        if(!gear.powered() || stroke()!=0 || !bell.stationary()){tell(p,"brake");return;}
-        if(!space(gear)){tell(p,"packed");return;}
+        if(!gear.powered() || stroke()!=0){tell(p,"brake");return;}
+        if(!gear.room(1)){tell(p,"packed");return;}
+        var target=caseBelow();
+        if(target!=null && (!p.mayBuild() || !bell.level().mayInteract(p,target))){Salvage.tell(p,"refused");return;}
+        if(!bell.stationary() && (target==null || !bell.holdForCase())){tell(p,"brake");return;}
+        intendedCase=target;
         operator=p.getUUID();
         data.set(DivingBell.STROKE,1);
         bell.playSound(DiveAudio.ENGAGE.get(),.8f,.7f);
     }
-    private static boolean space(BellEquipment gear){
-        for(int i=0;i<gear.cargo.getContainerSize();i++)if(gear.cargo.getItem(i).isEmpty())return true;
-        return false;
-    }
     private void grab(Player p,BellEquipment gear,Vec3 tip,BlockHitResult hit){
         var level=bell.level();
         boolean removed=false;
+        // If someone took the case or blocked the jaws, never mine the block behind it.
+        if(intendedCase!=null && (hit.getType()!=HitResult.Type.BLOCK || !intendedCase.equals(hit.getBlockPos())
+            || !level.getBlockState(intendedCase).is(Bellwake.FREIGHT.get()))){
+            Salvage.tell(p,"align");return;
+        }
         // Use the player's normal break path for protection events, tool requirements and drops.
-        if(hit.getType()==HitResult.Type.BLOCK && p instanceof ServerPlayer sp && p.mayBuild() && space(gear)){
+        if(hit.getType()==HitResult.Type.BLOCK && p instanceof ServerPlayer sp && p.mayBuild() && gear.room(1)){
             var pos=hit.getBlockPos();
             var state=level.getBlockState(pos);
             if(state.is(Bellwake.FREIGHT.get())){
@@ -155,13 +184,12 @@ final class BellRig {
             || pilot.isSpectator() || !pilot.isAlive()){
             int next=Math.min(0,-Math.abs(old)+speed);
             data.set(DivingBell.STROKE,next);
-            if(next==0){operator=null;bell.playSound(DiveAudio.BRAKE.get(),.5f,1.3f);}
+            if(next==0){operator=null;intendedCase=null;bell.playSound(DiveAudio.BRAKE.get(),.5f,1.3f);}
             return;
         }
         Vec3 start=bell.position();
         int next=Math.min(REACH*32,old+speed);
-        var end=start.add(0,-next/32.,0);
-        var hit=bell.level().clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,bell));
+        var hit=trace(next/32.+(next==REACH*32?.0001:0));
         if(next==REACH*32 || hit.getType()==HitResult.Type.BLOCK){
             var tip=hit.getLocation();
             data.set(DivingBell.STROKE,-Math.max(1,(int)Math.round(tip.distanceTo(start)*32)));

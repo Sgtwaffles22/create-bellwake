@@ -46,7 +46,7 @@ public final class BellwakePonder implements PonderPlugin {
             .add(Bellwake.COUPLING.getId()).add(Bellwake.READER_ITEM.getId());
         for(var item:Bellwake.RECORDS)index.add(item.getId());
         index.add(Bellwake.SONAR_ITEM.getId()).add(Bellwake.CHART.getId());
-        index.add(Bellwake.LISTENER.getId()).add(Bellwake.HAULER.getId()).add(Bellwake.CASE.getId())
+        index.add(Bellwake.LISTENER.getId()).add(Bellwake.CASE.getId())
             .add(Bellwake.ALLOY.getId()).add(Bellwake.BAFFLE.getId()).add(Bellwake.LENS.getId()).add(Bellwake.RAY_EGG.getId());
         index.add(Bellwake.PANEL_ITEM.getId()).add(Bellwake.FLOOD_ITEM.getId()).add(Bellwake.WINDOW_ITEM.getId());
         index.add(Bellwake.WINCH_ITEM.getId()).add(Bellwake.CALL.getId()).add(Bellwake.EGG.getId())
@@ -137,9 +137,9 @@ public final class BellwakePonder implements PonderPlugin {
         lesson(helper,"crew_reels",RestorationScenes::decks,"black_box_reader");
         for(var reel:Bellwake.RECORDS)lesson(helper,"crew_reels",RestorationScenes::decks,reel.getId().getPath());
         for(String id:List.of("reserve_flywheel","hull_band","station_charter","breakaway_coupling","black_box_reader"))wall(helper,id);
-        lesson(helper,"heavy_salvage",BellScenes::freight,"recovery_winch","sunken_freight","hadal_alloy","bell_claw","bell_locker");
+        lesson(helper,"heavy_salvage",BellScenes::freight,"bell_winch","sunken_freight","hadal_alloy","bell_claw","bell_locker");
         lesson(helper,"hollowray",AbyssScenes::silence,"hush_coil","hollowray_spawn_egg","trench_sonar","bell_sonar");
-        for(String id:List.of("hydrophone","recovery_winch","hush_coil"))wall(helper,id);
+        for(String id:List.of("hydrophone","hush_coil"))wall(helper,id);
         lesson(helper,"bilge",StationScenes::bilge,"bilge_pump","pressure_gauge","emergency_beacon");
         for(var id:List.of("bilge_pump","pressure_gauge","emergency_beacon"))wall(helper,id);
         lesson(helper,"station",StationScenes::panel,"docking_control_panel");

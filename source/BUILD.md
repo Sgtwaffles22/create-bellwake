@@ -9,9 +9,49 @@ From the `source` directory, set `L` to the absolute client libraries directory,
     source ./setup-env.sh
     bash build.sh
 
-The build writes `build/create-bellwake-1.21.1-13.15.Beta.jar`. It compiles the Java sources and packages the resources. The optional artwork and model generators below are only needed when changing assets.
+The build writes `build/create-bellwake-1.21.1-13.16.Beta.1.jar`. It compiles the Java sources and packages the resources. The optional artwork and model generators below are only needed when changing assets.
 
 To use your own NeoForge project, copy src/bellwake under src/main/java and res under src/main/resources, and include Create on both classpaths. Add Terra Profunda 7.1.1 to the compile classpath.
+
+## 13.16.Beta.1 checks
+
+Use the build above for client and server. BellGuide reads the effective bindings, while BellEquipment validates the seat, drive, inventory and operator. Use the existing equipment packet for both the buttons and keys. BellRig traces the same vertical column for the claw and sonar. Only the server moves items.
+
+Run the Check server probe with AbyssCheck. Exercise a stopped and moving pickup, a case removed after launch, the upper stop with the crane swung out, the park stroke, a full locker, a restart and lost rotation. A station collar, a suspended claw and a raised bell over water must never unload freight. Keep the two legacy registry aliases for old saves. The block and item use the existing iron plating entry.
+
+On a disposable client, right-click the winch, fit the modules, board and check the 320 × 240 scaled layout. Try the keyboard and an extra mouse button. Confirm a disabled binding disappears and the matching control stays clickable. Ping the case, press Comma while descending, raise with V and use Semicolon after delivery. Repeat with Iris and a LabPBR pack.
+
+Compare the two packaged versions by block position. This reads the gzip NBT templates and their palettes, checks the station changes, and rejects retired IDs in models, recipes and lessons. The [previous public JAR](https://github.com/Sgtwaffles22/create-bellwake/releases/download/13.15.Beta/create-bellwake-1.21.1-13.15.Beta.jar) and the intermediate 13.16.Beta build have the same station templates.
+
+    python3 -B tests/station_patch.py /path/to/create-bellwake-1.21.1-13.15.Beta.jar build/create-bellwake-1.21.1-13.16.Beta.1.jar
+
+### Optional pilot test
+
+Use a separate, empty client profile with default English controls. The test creates a flat world called Bench, pilots the bell, changes key bindings, captures 17 screenshots in the working directory and exits. It requires an explicit JVM switch and refuses to start with existing saves. Keep this test helper out of the release and away from normal profiles.
+
+    mkdir -p build/pilot-check
+    javac -proc:none --release 21 -cp "build/create-bellwake-1.21.1-13.16.Beta.1.jar:$CP" -d build/pilot-check tests/pilot/Preview.java
+    jar --create --file build/bellwake-pilot-test.jar -C build/pilot-check . -C tests/pilot META-INF
+
+For this check only, add the test helper alongside the release JAR and Create in the disposable client. Disable onboarding and use a 1280 × 720 window at GUI scale 2 or a 960 × 720 window at scale 3. Set the JVM argument `-Dbelltest.pilot=true`. Look for `VISUAL PASS`, the locker count and the dockside checks in the console. Launch each run with a fresh game directory and a separate working directory. The full [test report](../docs/tests-13.16.Beta.1.txt) describes the shader setup and limitations.
+
+## 13.16.Beta material maps
+
+All ready-to-use PNGs are under `res/assets/bellwake/textures`. Java builds package them without running Python or requiring Iris, Sodium or a shader pack. Python 3.11 or later, NumPy and Pillow are for authors and tests only. Run these commands in `source`, beside the supplied `../models` directory.
+
+    python3 -B labpbr.py --check
+    python3 -B labpbr.py --jar build/create-bellwake-1.21.1-13.16.Beta.1.jar
+    python3 -B tests/labpbr_check.py build/create-bellwake-1.21.1-13.16.Beta.1.jar
+
+The first two commands are read-only. The last command also repacks suits into a temporary copy and checks the results. An optional second JAR argument compares the 13.16 build with the original 13.15.Beta release, checking every old entry and the exact set of additions.
+
+After changing the base artwork, regenerate geometry and color textures first. Run `python3 -B labpbr.py` last to write only the paired `_n.png` and `_s.png` maps, then rebuild and verify. Keep new materials in the corresponding module under `materials/`. The generator rejects missing recipes, orphan names and unexpected UV layouts. Keep all three PNGs in a set at the original resolution. GUI and particle sheets are separate render passes. Textures from Minecraft and Create stay with their respective owners.
+
+- `core.py` encodes [LabPBR 1.3](https://shaderlabs.org/wiki/LabPBR_Material_Standard). Normal RG uses DirectX Y−, blue stores ambient occlusion and alpha stays 255 to avoid parallax across atlas edges. Specular RGBA stores smoothness, linear F0 or a conductor code, porosity or subsurface scattering, and emission. Unlit pixels have zero emission. A data map's alpha is independent of the color sprite’s transparency.
+- `bell.py` reconstructs the cabin UVs and checks all nine finishes. `doors.py` reads the moving part tables and their padded face rectangles. `entities.py` binds both suit meshes to the shared atlas and checks creature face flags. A shared lamp UV stays non-emissive whenever a switch can darken it.
+- `station.py` reuses hull data at the original ship atlas offsets and handles station equipment. `items.py` assigns materials by sprite family. A bright highlight on an unpowered item stays unlit.
+- `res/assets/minecraft/atlases/blocks.json` filters only Bellwake block and item IDs ending in `_n` or `_s` from the regular color atlas. Retain both regex anchors. Minecraft also searches for matches within a resource name. The shader loader can still resolve these PNGs by full path.
+- Test rendering in an isolated 1.21.1 profile with Create first, then in another profile with Iris, Sodium and a LabPBR shader. Check the log for missing Bellwake sprites, compare the same camera at the same time of day and test powered as well as idle parts. See [13.16.Beta checks](../docs/tests-13.16.Beta.txt) for the tested setup.
 
 ### Dredgeback artwork
 
@@ -21,9 +61,9 @@ Run `python3 dredgeback.py` from the source directory with NumPy and Pillow to r
 
 To repackage edited suit geometry, keep the original top-level limb names, pivots, 512 × 512 atlases and unrotated UVs. Save standalone textures alongside the six .bbmodel files. From the project root, use Python 3 and a new destination name for the edited JAR.
 
-    python3 source/repack.py models source/build/create-bellwake-1.21.1-13.15.Beta.jar my-bellwake.jar
+    python3 source/repack.py models source/build/create-bellwake-1.21.1-13.16.Beta.1.jar my-bellwake.jar
 
-The script updates the first-person meshes, wearable meshes and shared textures. Rebuild preview renders and icons separately if you change their appearance.
+The script updates the first-person meshes, wearable meshes and shared textures. It regenerates matching armor maps when the input JAR includes them. This uses NumPy and Pillow. Legacy JARs without maps keep the older repack path. Rebuild preview renders and icons separately if you change their appearance.
 
 ## Rig notes
 
@@ -41,7 +81,7 @@ The frame, air, lamp and depth PNGs under res/assets/bellwake/textures/gui/helme
 
 After building, run this offline layout check from the source folder.
 
-    JAR=build/create-bellwake-1.21.1-13.15.Beta.jar
+    JAR=build/create-bellwake-1.21.1-13.16.Beta.1.jar
     javac -proc:none --release 21 -cp "$JAR:$CP" -d build/check tests/VisorCheck.java
     java -Djava.awt.headless=true -cp "build/check:$JAR:$CP" bellwake.VisorCheck
 
@@ -49,7 +89,7 @@ After building, run this offline layout check from the source folder.
 
 Compile `tests/SoundCheck.java` into an isolated client test mod with the Bellwake JAR on the classpath. Use a disposable English singleplayer profile with default sound levels and an OpenAL null or wave output device. The test plays concurrent looping probes and changes the profile's sliders. After the player has spawned and the loading screen closes, call `new suitcheckmod.SoundCheck()` once and run its `tick(Minecraft.getInstance())` on each `ClientTickEvent.Post` until it returns true. The check reads OpenAL gain and playback state on the audio thread for every registered Bellwake event through pause, group changes, master mute, unmute and reset. It tries fresh one-shots at zero and changes Weather during a Bellwake mute. A vanilla underwater stream and a Create whistle sharing the Dredgeback Call’s sound file serve as controls. The test helper stays outside the release JAR.
 
-For a live test, mute Black boxes before winding a reader with a Create hand crank. Turn the slider up after the reel starts. The voice should pick up at the current point in the recording. Repeat with Emergency lift, Pneumatic Drill, Diving bell and Ocean ambience during ascent, drilling, winch travel and deep-water ambience. Change Minecraft’s Weather slider while each group is muted. Each source should resume at the chosen level and stop normally when its activity ends. ContinuousSound lets these five sources tick silently when muted in Bellwake. Minecraft’s own master and category mutes retain their normal behavior.
+For a live test, mute Black boxes before using a recording on the reader. Turn the slider up after the reel starts. The voice should pick up at the current point in the recording. Repeat with Emergency lift, Pneumatic Drill, Diving bell and Ocean ambience during ascent, drilling, winch travel and deep-water ambience. Change Minecraft’s Weather slider while each group is muted. Each source should resume at the chosen level and stop normally when its activity ends. ContinuousSound lets these five sources tick silently when muted in Bellwake. Minecraft’s own master and category mutes retain their normal behavior.
 
 The craftable Dredgeback Call references Create’s existing low steam whistle at 0.72 pitch over 24 blocks. Its item texture is included. To redraw it, run `java -Djava.awt.headless=true CallArt.java` from this directory.
 
@@ -164,7 +204,7 @@ The Emergency Beacon plays station.pressure (Dive Alarm) for exposed cracks, tra
 
 The client registers BellwakePonder through FMLClientSetupEvent. Create 6.0.10 bundles Ponder 1.0.82 and the existing setup script extracts the embedded libraries. Keep them on the compile classpath. WorkshopScenes, DiveScenes, SuitScenes, ToolScenes, SurveyScenes and RelayScene use the Create scene builder to animate the equipment. The original Bellwake resource namespace remains in use throughout.
 
-The 50 schematic files for 233 lessons are packaged under res/assets/bellwake/ponder. Use ponder.py for the original layouts. Feature generators such as crane.py, swing.py, station.py and yard.py supply their own layouts. The English lesson text lives in res/assets/bellwake/lang/en_us.json. When captions or their order change, regenerate the bellwake.ponder entries with Ponder’s language provider and check the matching item links in the index.
+The 50 schematic files for 232 lessons are packaged under res/assets/bellwake/ponder. Use ponder.py for the original layouts. Feature generators such as crane.py, swing.py, station.py and yard.py supply their own layouts. The English lesson text lives in res/assets/bellwake/lang/en_us.json. When captions or their order change, regenerate the bellwake.ponder entries with Ponder’s language provider and check the matching item links in the index.
 
 ## Suit radar
 
@@ -294,13 +334,13 @@ The Java 21 build uses the existing Create and optional Terra classpaths. Use th
     python3 hollowray.py
     python3 lost_sites.py
 
-The Emergency Shutter now moves on a spring at 1/32 row per tick. Add the absolute Create RPM divided by 512 and limit total travel to 0.2 rows per tick. A fully covered row protects remaining glass. An active bilge fault keeps every shutter down in that room even after the glass stops leaking. On a paired Pressure Gate a safe start now completes the opening stroke even when the crank stops early. The gate still checks both bilges and reverses on a renewed breach. BilgePump checks water in the old shell for short sealed recesses. It checks up to 64 cells within four steps of the opening and never loads a neighboring chunk to do so. Keep a solid backing when testing sealed pockets.
+The Emergency Shutter now moves on a spring at 1/32 row per tick. Add the absolute Create RPM divided by 512 and limit total travel to 0.2 rows per tick. A fully covered row protects remaining glass. An active bilge fault keeps every shutter down in that room even after the glass stops leaking. A paired Pressure Gate recovers automatically once both surveyed rooms are permanently sealed and dry. The gate still checks both bilges and reverses on a renewed breach. BilgePump checks water in the old shell for short sealed recesses. It checks up to 64 cells within four steps of the opening and never loads a neighboring chunk to do so. Keep a solid backing when testing sealed pockets.
 
 AcousticSurvey schedules terrain probes and saved structure checks outside the main tick. The server owns contact selection, loaded entities and recovery state. Test with a previously generated chunk as well as an unvisited site. Use a new disposable world to test natural placement of the two damaged labs and the cargo sled. The new structures do not retrofit existing chunks. The original station IDs and pressure surveys are unchanged.
 
 The archive sits one block above the second journal barrel so an approaching swimmer can target the lock. Retain a clear path on its west side. The laboratory uses room ID 6. Both book stacks have three pages. The new sound events are deep.knock, radar.return, deep.hollowray and bell.haul. Their mono 48 kHz Vorbis assets under res/assets/bellwake/sounds/abyss were edited from original Sound recordings.
 
-Include tests/AbyssCheck.java with the Check.java server probe and tests/AbyssWorldCheck.java and tests/DeepCheck.java with the OceanCheck.java probe. The probes run inside NeoForge, with Create loaded. Test an ordinary ocean first, then use the terra:ascension preset for the deep encounters. The abyss checks cover powered contacts, save and reload, cargo pickup, competing recovery drives, locker capacity, real book and archive placement, sonar replies and ray behavior. The Ponder probe plays every scene twice. Repeat the resource generation check on a clean extraction of the source archive to catch omissions.
+Include tests/AbyssCheck.java with the Check.java server probe and tests/AbyssWorldCheck.java and tests/DeepCheck.java with the OceanCheck.java probe. The probes run inside NeoForge, with Create loaded. Test an ordinary ocean first, then use the terra:ascension preset for the deep encounters. The abyss checks cover powered contacts, save and reload, cargo pickup, interrupted claw strokes, crane parking, single delivery across a power cut, locker capacity, real book and archive placement, sonar replies and ray behavior. The Ponder probe plays every scene twice. Repeat the resource generation check on a clean extraction of the source archive to catch omissions.
 
 
 ## 13.15.Beta
@@ -317,7 +357,7 @@ The checked-in resources include five finished mono Vorbis recordings. To regene
     python3 lost_sites.py
     python3 restoration.py
 
-Keep `restoration.py` last if rebuilding just a subset of the assets. It also adds the braced variants, new recipes, translations, sounds, drive meshes and Ponder layouts. Running `bash build.sh` alone packages the supplied resources.
+Run `restoration.py` after any other base asset generators and before `labpbr.py`. It also adds the braced variants, new recipes, translations, sounds, drive meshes and Ponder layouts. Running `bash build.sh` alone packages the supplied resources.
 
 Compile `tests/RestorationCheck.java` with both the server and ocean probes. The server tests include a loaded Create network, backdriving two reserves, hull impacts, recorder controls and a cut cable with passengers. The ocean tests use the generated stations, their hand cranks, and the actual chest loot. Run the full tests in a fresh instance on seed 0 with `minecraft:normal`, then `terra:ascension` with Terra installed. The dock checks select the surface rig by station type. The Annex can lie in the same depth range as Bathyal.
 
@@ -325,10 +365,11 @@ Run `python3 tests/restoration_assets.py` after regeneration to check drive clea
 
 ### Upgrade and reload test
 
-In an empty, disposable server directory, use the current ocean probe for three launches with `-Dbelltest.ocean=true -Dbelltest.seed=0 -Dbelltest.preset=minecraft:normal`. Retain the same test folder between launches.
+Use an empty, disposable server directory with `-Dbelltest.ocean=true -Dbelltest.seed=0 -Dbelltest.preset=minecraft:normal`. Retain the same folder between launches. Build a test mod separately for the preceding and current releases.
 
-1. Use the Beta 13.14 mod with `-Dbelltest.restart=baseline` to generate the old laboratory and save it.
-2. Replace only the test instance's Bellwake JAR with 13.15.Beta and run with `-Dbelltest.restart=commission` to check defaults, repair, retrofit and register the same lab.
-3. Use 13.15.Beta again with `-Dbelltest.restart=read` to verify the keeper, reserve, air, recording, reinforced glass and station contact after a full process restart.
+1. In the [13.15.Beta ocean harness](https://github.com/Sgtwaffles22/create-bellwake/tree/13.15.Beta/source/tests), compile the 13.16.Beta.1 `tests/BellUpgradeCheck.java` alongside the ocean probe. Insert `BellUpgradeCheck.run(level,RESTART);` immediately after `AbyssWorldCheck.restart(level,RESTART);` in the previous OceanCheck. Start with the Beta 13.14 mod and `-Dbelltest.restart=baseline` to generate the old lab.
+2. Load 13.15.Beta with `-Dbelltest.restart=commission` to commission the lab and save the old machine, item, locker and unfinished case.
+3. Use this release and the 13.16.Beta.1 ocean harness, including BellUpgradeCheck. Launch with `-Dbelltest.restart=read` to verify the lab and saved freight. The retired machine must be solid plating with no block entity. This phase re-powers the main winch, finishes delivery and saves the test world.
+4. Relaunch the same build with `-Dbelltest.restart=delivered` to verify exactly one reward after the second restart.
 
 Baseline creates a fresh `bellwake-station-upgrade-test` directory. Later phases require its marker file. Keep all test probes out of the distributed mod and away from player worlds.

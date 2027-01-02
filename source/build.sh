@@ -13,4 +13,4 @@ if [[ -n "${DH_API:-}" ]]; then
     extra+=(optional/horizons/OceanHorizons.java)
 fi
 javac -proc:none --release 21 -cp "$CP:${TERRA_API:?Set TERRA_API to the compile-only Terra Profunda 7.1.1 jar}" -d "$classes" src/bellwake/*.java src/bellwake/mixin/*.java src/bellwake/internal/terracore/*.java "${extra[@]}"
-jar --create --file build/create-bellwake-1.21.1-13.15.Beta.jar -C "$classes" . -C res .
+jar --create --file build/create-bellwake-1.21.1-13.16.Beta.1.jar -C "$classes" . -C res .

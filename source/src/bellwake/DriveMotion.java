@@ -12,6 +12,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
+import static net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
 
 /** Client-only mechanical details. No simulation, save data or packets. */
 final class DriveMotion {
@@ -26,10 +27,11 @@ final class DriveMotion {
         }
     }
     private static final Map<KineticBlockEntity,Phase> phases=new WeakHashMap<>();
-    private static float angle(KineticBlockEntity drive){
+    private static float angle(KineticBlockEntity drive){return angle(drive,drive.getSpeed());}
+    private static float angle(KineticBlockEntity drive,float speed){
         var level=drive.getLevel();
         double now=(double)AnimationTickHolder.getTicks(level)+AnimationTickHolder.getPartialTicks(level);
-        return phases.computeIfAbsent(drive,k->new Phase()).sample(now,drive.getSpeed());
+        return phases.computeIfAbsent(drive,k->new Phase()).sample(now,speed);
     }
 
     private static final Map<BellFinish,ResourceLocation[]> textures=new EnumMap<>(BellFinish.class);
@@ -142,7 +144,7 @@ final class DriveMotion {
     }
     static void bilge(BilgePump.Drive drive,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
         var face=drive.getBlockState().getValue(HORIZONTAL_FACING);
-        float spin=angle(drive);
+        float spin=angle(drive,drive.rotorSpeed());
         pose.pushPose();
         pose.translate(.5,.5,.5);
         for(var d:List.of(face.getClockWise(),face.getCounterClockWise())){
@@ -152,9 +154,9 @@ final class DriveMotion {
         pose.popPose();
     }
     static void sonar(TrenchSonar.Receiver scope,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
-        float spin=angle(scope);
-        if(scope.getSpeed()==0)return;
         var state=scope.getBlockState();
+        if(!state.getValue(TrenchSonar.RUNNING))return;
+        float spin=angle(scope,scope.getSpeed()==0?16f:scope.getSpeed());
         int tint=state.getValue(TrenchSonar.LOCK)?0xff80ffd5:0xffffc966;
         pose.pushPose();
         pose.translate(.5,.5,.5);
@@ -171,7 +173,7 @@ final class DriveMotion {
         pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
         pose.translate((2*r.band.ordinal()-4)/16d,-2.38/16,0);
         draw.turn(Part.INDICATOR,Direction.SOUTH,7.96f,0,BellFinish.BLACK,
-            r.getSpeed()==0?0xff776454:r.strength>0?0xff74ffe4:0xffffae44);
+            !r.getBlockState().getValue(LIT)?0xff776454:r.strength>0?0xff74ffe4:0xffffae44);
         pose.popPose();
         pose.translate(0,5.45/16,0);
         // Bearing is measured clockwise from world north, independent of the base orientation.
@@ -190,7 +192,7 @@ final class DriveMotion {
         draw.turn(Part.DOG,face.getOpposite(),7.91f,spin);
         pose.popPose();
     }
-    // The drive shaft winds the spring. Both reels keep moving at the transport
+    // The deck winds its own spring. Both reels keep moving at the transport
     // speed for the duration of playback, even with the drive disconnected.
     private static final Map<BlackBoxReader.Deck,Phase> reels=new WeakHashMap<>();
     static void recorder(BlackBoxReader.Deck d,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
@@ -201,30 +203,13 @@ final class DriveMotion {
         draw.turn(Part.DOG,face.getOpposite(),7.91f,angle(d));
         pose.mulPose(Axis.YP.rotationDegrees(-face.toYRot()));
         double time=(double)AnimationTickHolder.getTicks(d.getLevel())+AnimationTickHolder.getPartialTicks(d.getLevel());
-        float turn=reels.computeIfAbsent(d,k->new Phase()).sample(time,d.playing>0?-34:d.armed?Math.abs(d.getSpeed()):0);
+        float turn=reels.computeIfAbsent(d,k->new Phase()).sample(time,d.playing>0?-34:d.armed?d.windRate():0);
         for(int side=-1;side<=1;side+=2){
             pose.pushPose();
             pose.translate(side*3.24/16,2.69/16,0);
             draw.turn(Part.REEL,Direction.SOUTH,7.15f,turn+side*.44f);
             pose.popPose();
         }
-        pose.popPose();
-    }
-    static void recovery(RecoveryWinch.Drum d,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
-        var facing=d.getBlockState().getValue(HORIZONTAL_FACING);
-        var draw=new Draw(pose,buffers,light,overlay);
-        pose.pushPose();
-        pose.translate(.5,.5,.5);
-        float spin=angle(d);
-        draw.turn(Part.DRUM,facing.getClockWise(),0,spin);
-        draw.turn(Part.DOG,facing.getOpposite(),8.01f,spin);
-        draw.turn(Part.DOG,facing.getClockWise(),8.01f,spin);
-        draw.turn(Part.DOG,facing.getCounterClockWise(),8.01f,spin);
-        pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
-        pose.translate((Mth.clamp((d.signal-2)/12f,0,1)-.5)*.51,.443,0);
-        pose.scale(.72f,.62f,1);
-        draw.turn(Part.INDICATOR,Direction.SOUTH,8.03f,0,BellFinish.BLACK,
-            d.signal==15?0xff7ffff1:d.signal>0?0xffffc770:0xff71563c);
         pose.popPose();
     }
     // Driven inserts are independent of the clutch. The surrounding pinions

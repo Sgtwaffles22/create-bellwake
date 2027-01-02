@@ -174,8 +174,27 @@ public class PressureRigCheck {
   check(port.fill(new FluidStack(Fluids.LAVA,1000),EXECUTE)==0,"water only");
   var water=new FluidStack(Fluids.WATER,32000);
   check(port.fill(water,SIMULATE)==27000&&port.getFluidInTank(0).isEmpty(),"27 buckets with no simulation mutation");
+  var tender=net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(l);
+  var hand=InteractionHand.MAIN_HAND;
+  var sump=p.below();
+  var touch=new BlockHitResult(sump.getCenter(),Direction.UP,sump,false);
+  Runnable bucket=()->l.getBlockState(sump).useItemOn(tender.getMainHandItem(),l,tender,hand,touch);
+  for(int i=0;i<9;i++){
+   tender.setItemInHand(hand,new ItemStack(Items.WATER_BUCKET));bucket.run();
+   check(tender.getMainHandItem().is(Items.BUCKET),"filled chamber from bucket "+i);
+  }
+  check(port.getFluidInTank(0).getAmount()==9000 && l.getBlockState(p).is(Blocks.WATER),"bucket layer matches pipe volume");
+  for(int i=0;i<9;i++){
+   tender.setItemInHand(hand,new ItemStack(Items.BUCKET));bucket.run();
+   check(tender.getMainHandItem().is(Items.WATER_BUCKET),"drain to bucket "+i);
+  }
+  check(port.getFluidInTank(0).isEmpty() && l.isEmptyBlock(p),"bucket drain preserves all water");
+  l.getServer().getWorldData().overworldData().setGameTime(l.getGameTime()+42);
   click(l,a);click(l,b);turn(l,a,240);turn(l,b,240);
   check(open(l,a)&&!open(l,b)&&port.fill(water,EXECUTE)==0,"interlock prevents two simultaneous gates and pumping");
+  bucket.run();
+  check(tender.getMainHandItem().is(Items.WATER_BUCKET) && l.isEmptyBlock(p),"open gate refuses bucket without loss");
+  tender.setItemInHand(hand,ItemStack.EMPTY);
   click(l,a);turn(l,a,220);
   check(port.fill(new FluidStack(Fluids.WATER,9107),EXECUTE)==9107&&l.getBlockState(p).is(Blocks.WATER)&&l.isEmptyBlock(p.above()),"one layer and partial buffer");
   check(port.fill(water,EXECUTE)==17893&&l.getBlockState(p.above(2)).is(Blocks.WATER),"full wet lock");

@@ -741,7 +741,7 @@ public class Check {
   expected.addAll(List.of("bellwake:bell_floodlights","bellwake:bell_sonar","bellwake:bell_locker","bellwake:bell_ballast","bellwake:bell_umbilical","bellwake:bell_claw","bellwake:bell_legs","bellwake:bell_blackout","bellwake:bell_instruments"));
   expected.addAll(List.of("bellwake:hull_band","bellwake:station_charter","bellwake:breakaway_coupling","bellwake:black_box_tug","bellwake:black_box_liner","bellwake:black_box_survey","bellwake:black_box_cable","bellwake:black_box_paddle"));
   expected.add("bellwake:trench_chart");
-  expected.addAll(List.of("bellwake:hydrophone","bellwake:recovery_winch","bellwake:sunken_freight","bellwake:hadal_alloy",
+  expected.addAll(List.of("bellwake:hydrophone","bellwake:sunken_freight","bellwake:hadal_alloy",
    "bellwake:hush_coil","bellwake:echo_lens","bellwake:hollowray_spawn_egg"));
   var metals=List.of("iron","rusted","ivory","ochre","verdigris");
   for(String finish:metals) expected.add("bellwake:"+finish+"_plating");
@@ -750,12 +750,12 @@ public class Check {
     expected.add("bellwake:wreck_angle_"+finish+"_"+profile);
   expected.addAll(List.of("bellwake:deck_hatch","bellwake:pressure_gate","bellwake:hadal_vault","bellwake:cargo_gate","bellwake:airlock_drain"));
   ok(gear.stream().map(s->BuiltInRegistries.ITEM.getKey(s.getItem()).toString()).toList().equals(expected)
-   && gear.stream().allMatch(s->s.getCount()==1),"Creative tab has 187 entries in the expected order and grouped finishes");
+   && gear.stream().allMatch(s->s.getCount()==1),"Creative tab has 186 entries in the expected order and grouped finishes");
   ok(gear.subList(0,27).stream().noneMatch(s->s.getItem() instanceof BlockItem)
-    && gear.subList(27,52).stream().allMatch(s->s.getItem() instanceof BlockItem) && gear.subList(77,182).stream().allMatch(s->s.getItem() instanceof BlockItem)
+    && gear.subList(27,52).stream().allMatch(s->s.getItem() instanceof BlockItem) && gear.subList(76,181).stream().allMatch(s->s.getItem() instanceof BlockItem)
     && gear.get(28).is(item("bellwake:pressure_relay").getItem()),"Block items contiguous with ascent first in row four");
   ok(tabs.keySet().stream().filter(k->k.getNamespace().equals("bellwake")).count()==1,"Exactly one Bellwake Creative tab");
-  for(var stack:gear.subList(77,82)){
+  for(var stack:gear.subList(76,81)){
    var state=((BlockItem)stack.getItem()).getBlock().defaultBlockState();
    var pick=new ItemStack(Items.IRON_PICKAXE);
    var drops=Block.getDrops(state,l,BlockPos.ZERO.above(70),null,null,pick);
@@ -817,8 +817,18 @@ public class Check {
   var tile=(com.simibubi.create.content.equipment.armor.BacktankBlockEntity)l.getBlockEntity(pos);
   ok(tile!=null && tile.getAirLevel()==0 && tile.getType().isValid(state),"Placed module uses Create tank entity");
   var impact=com.simibubi.create.api.stress.BlockStressValues.getImpact(com.simibubi.create.AllBlocks.COPPER_BACKTANK.get());
-  ok(impact>0 && tile.calculateStressApplied()==impact,"Emergency stress matches Create copper tank "+impact+" SU per RPM");
+  ok(impact>0 && tile.calculateStressApplied()==0,"Emergency module is passive, ordinary copper tank still uses "+impact+" SU per RPM");
   ok(state.getAnalogOutputSignal(l,pos)==0,"Empty comparator output");
+  var ticker=state.getTicker(l,com.simibubi.create.AllBlockEntityTypes.BACKTANK.get());
+  var clock=l.getServer().getWorldData().overworldData();
+  long now=l.getGameTime();
+  for(int i=0;i<40;i++){clock.setGameTime(now+i);ticker.tick(l,pos,state,tile);}
+  ok(tile.getSpeed()==0 && tile.getAirLevel()==10,"Dry unpowered emergency module fills and has no rotation");
+  var wet=state.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED,true);
+  l.setBlockAndUpdate(pos,wet);
+  for(int i=40;i<80;i++){clock.setGameTime(now+i);ticker.tick(l,pos,wet,tile);}
+  ok(tile.getAirLevel()==10,"No passive underwater refill");
+  clock.setGameTime(now);l.setBlockAndUpdate(pos,state);tile.setAirLevel(0);
   tile.tick(); for(int i=0;i<80;i++){tile.setSpeed(128);tile.tick();} System.out.println("speed "+tile.getSpeed()+" "+tile.getAirLevel());
   ok(tile.getAirLevel()>0,"Real Create shaft charging "+tile.getAirLevel());
   var partial=Block.getDrops(state,l,pos,tile,who,new ItemStack(Items.IRON_PICKAXE));
@@ -1027,7 +1037,7 @@ public class Check {
    for(var id:BuiltInRegistries.ITEM.keySet())if(id.getNamespace().equals("bellwake")&&!id.getPath().startsWith("incomplete_")&&!Set.of("inspection_module","dredgeback_spawn_egg","trench_chart","sunken_freight","hadal_alloy","echo_lens","hollowray_spawn_egg","black_box_tug","black_box_liner","black_box_survey","black_box_cable","black_box_paddle").contains(id.getPath()))required.add(id.getPath());
    ok(!made.contains("trench_chart") && made.contains("trench_sonar"),"survey chart reserved for Bathyal loot and sonar craftable");
    if(!required.equals(made)){required.removeAll(made);throw new AssertionError("missing "+required);}
-   ok(made.size()==175&&routed==63&&cut==100&&pressed==5,"workshop 175 Create outputs including 63 three-wide walls, 100 cuts and 5 press recipes");
+   ok(made.size()==174&&routed==62&&cut==100&&pressed==5,"workshop 174 Create outputs including 62 three-wide walls, 100 cuts and 5 press recipes");
   }finally{config.set(saved);}
  }
  static void crafterTools(ServerLevel level)throws Exception{
@@ -1962,7 +1972,7 @@ public class Check {
   bellTest(l);AbyssCheck.run(l);PressureRigCheck.run(l);EmergencyCheck.run(l);RestorationCheck.run(l);
   city(l);
   radar(l);
-  ok(net.neoforged.fml.ModList.get().getModContainerById("bellwake").orElseThrow().getModInfo().getVersion().toString().equals("13.15.Beta"),"Bellwake version 13.15.Beta");
+  ok(net.neoforged.fml.ModList.get().getModContainerById("bellwake").orElseThrow().getModInfo().getVersion().toString().equals("13.16.Beta.1"),"Bellwake version 13.16.Beta.1");
   CraneCheck.run(l);
   hybridTests(l);
   shipColumns(l);
@@ -1985,7 +1995,7 @@ public class Check {
   var pos=new BlockPos(32,91,35);
   l.getChunkAt(pos);
   var count=l.getRecipeManager().getRecipes().stream().filter(r->r.id().getNamespace().equals("bellwake")).count();
-  ok(count==293,"293 Bellwake recipes loaded ("+count+")");
+  ok(count==292,"292 Bellwake recipes loaded ("+count+")");
   var manager=l.getRecipeManager();
   var tiers=List.of("create:copper_sheet","bellwake:reinforced_plate","bellwake:abyssal_plate");
   for(int i=0;i<3;i++){

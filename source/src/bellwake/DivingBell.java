@@ -354,6 +354,16 @@ public final class DivingBell extends Entity {
             if(pad!=null && calling && next==1)dispatch(drive,pad,DockingPanel.Action.CALL);
         }
     }
+    boolean holdForCase(){
+        if(released() || emergency || swing!=0 || clutch==0 || (state()!=DESCENDING && state()!=ASCENDING))return false;
+        brake(false);
+        return true;
+    }
+    void caseSecured(){
+        // Make the next clutch press a return even if we grabbed on the way up.
+        down=false;
+        entityData.set(STATE,RAISE);
+    }
     private void brake(boolean blocked){
         remotePad=null;
         clutch=0;

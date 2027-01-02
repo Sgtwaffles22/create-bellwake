@@ -85,6 +85,7 @@ for name, rows in [('lamp',(' D ','RDL',' D ')), ('frame',('RD','RD','RD'))]:
 s=Set()
 for x,block in [(3,'copper_backtank'),(1,'bellwake:emergency_ascent')]:
     s.put(x,1,2,block,facing='north')
+    if x==1:continue  # The emergency reserve fills on its own.
     s.put(x,2,2,'shaft',axis='y')
     s.put(x,3,2,'cogwheel',axis='y')
 s.put(2,3,2,'cogwheel',axis='y')

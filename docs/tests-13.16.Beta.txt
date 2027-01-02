@@ -1,0 +1,129 @@
+Create: Bellwake 13.16.Beta
+Minecraft Java 1.21.1 | NeoForge 21.1.269 | Create 6.0.10 | Java 21
+File    create-bellwake-1.21.1-13.16.Beta.jar
+SHA-256 713540caa8c16c9129fc6c652da27baf7a192fec632f225c22fb9064f18dd4ce
+
+What changed
+
+Bellwake ships LabPBR 1.3 normal and specular maps inside the mod. The same
+JAR runs without a shader loader or shader pack. Create remains required.
+No shader pack, Iris, Sodium or third-party texture is included.
+
+The comparison with the 13.15.Beta release found 256 new PNGs, a filter
+for the regular block atlas and the version update in neoforge.mods.toml.
+All prior files except the version metadata are byte-for-byte identical.
+That includes the color textures, model geometry, sounds, Java classes,
+recipes, structure data and saved-world logic.
+
+Coverage and checks
+
+  Bellwake originals       Color textures      Normal maps    Specular maps
+  Block                                57               57               57
+  Item                                 49               49               49
+  Entity                               19               19               19
+  Armor                                 3                3                3
+  Total                               128              128              128
+
+The 32 GUI sheets and five particle sprites use their original artwork.
+Minecraft and Create textures used by Bellwake retain their own materials.
+
+The generator checked the resolution, DirectX Y direction, normal lengths,
+cutout edges, clear glass, illumination masks, UVs and hull atlas repeats.
+The tests compared the generated data with the PNGs on disk and inside the
+JAR. The suit repacker round-tripped the 13.15 and 13.16 JARs. Model tests
+also covered all nine bell finishes, the winch, drives, doors, floodlight
+and station restoration assets.
+
+A clean extraction of the source ZIP rebuilt all 5,179 JAR entries with
+identical contents. Regenerating the material maps and comparing the full
+resource tree matched all 4,779 packaged assets. JAR timestamps can vary.
+
+In an early build, filtering by substring hid five ordinary sprites.
+The final filter matches the complete Bellwake namespace and only block
+and item IDs ending in _n or _s. All 106 original sprites loaded into the
+regular atlas, with zero material maps occupying regular color slots. The
+atlas remained 2048 x 2048 with four mip levels in these configurations.
+
+In-game rendering
+
+Disposable desktop clients used local CurseForge Minecraft libraries and
+copies of the relevant mods from the local pack. Each run used a separate
+game directory and fresh flat world. No original saves or profiles were used.
+An external test fixture placed models, moved the camera, sampled Iris and
+captured screenshots. It is absent from the distributed mod.
+
+The six configurations below passed 25 scenes each. All 150 images were
+checked for dimensions, content and missing-texture colors. The same camera
+positions and time of day were used for each run. The plain hatch scene
+matched 13.15 pixel for pixel. Moving parts, clouds, particles, water and
+shadows can differ between captures.
+
+  Pack and loader             Bellwake        Min     Median      Max FPS
+  Create only                  13.15          98.7     116.8      119.1
+  Create only                  13.16          89.4     113.3      119.1
+  Iris, shaders disabled       13.16         105.8     118.3      118.7
+  Complementary                13.15          45.3     115.6      118.4
+  Complementary                13.16          50.1     116.3      118.5
+  Complementary and DH         13.16          35.2     114.4      118.2
+
+These are short samples of scene rates, capped at 120 FPS, recorded during
+other QA activity. The display was virtual on Linux, 1152 x 720, five chunks,
+AMD Radeon RX 9070 XT. The cabin bank was particularly demanding. These are
+observations on one machine and cannot predict uncapped performance.
+
+Shader runs used Iris 1.8.14-beta.1, Sodium 0.8.15 and Complementary
+Reimagined r5.10.1, High profile with RP Support set to labPBR (RP_MODE=3).
+Distant Horizons 3.5.0 was checked separately for nearby rendering with
+distant generation disabled. The DH update check could not reach the
+network in this offline profile. Both Bellwake versions showed existing
+shader warnings and Flywheel's fallback to flywheel:off when using Iris.
+The powered Create bearing kept turning with its Bellwake hull plate.
+
+With 13.16 and the shader active, Iris reported 106 aligned normal and
+specular pairs on the block atlas. All 22 separate armor and entity sheets
+had their own normal and specular textures at render time. The 13.15
+comparison used shared fallbacks. The shader can apply the maps differently
+on terrain, translucent parts, moving meshes and inventory icons.
+
+Scenes covered the suits and their visors, Dredgeback, all nine bell
+finishes, powered winches, the four doors, observation shutters, controls,
+emergency lamps, a shallow tank and a client-side Hollowray specimen.
+The comparison viewer contains 12 selected scenes and 36 game captures.
+Its controls, offline images and desktop and narrow layouts were checked.
+
+Two additional runs with Terra Profunda 7.4.1 compared 49 framed items,
+turned shaders off and on, reloaded resources and showed the Breaker suit
+and drill in first person. The 13.16 atlas retained all 106 aligned pairs
+at each shader-enabled checkpoint, including after the reload.
+
+The 13.16 toggle and reload test also passed with Terra Profunda 7.4.1
+and Distant Horizons 3.5.0 loaded together. The first-person suit and drill
+received separate map pairs after reload. In all three toggle runs the
+gallery returned to within 0.3 levels of its original image on average per
+RGB channel out of 255. With shaders off the difference exceeded nine.
+
+Server and upgrade checks
+
+  1,564 dedicated server checks passed.
+    345 world generation checks passed without Terra Profunda.
+    644 passed with Terra Profunda 7.1.1.
+    644 passed with Terra Profunda 7.3.1.
+    644 passed with Terra Profunda 7.4.1.
+
+The generation runs used seed 0 and structures enabled. They covered
+stations, pressure recovery, Create equipment and crew logs in five wrecks.
+A separate disposable world progressed from a 13.14 laboratory through
+repair and commissioning on 13.15 to a 13.16 restart. Keeper, air, reserve
+charge, hull band, recording and Hydrophone contact survived.
+
+All 233 Ponder scenes played and replayed. The camera-less test used the
+headless Create setting with machine ambience off. Bellwake mixer checks
+passed for 82 sound events and 12 groups. This pass did not measure
+speaker output.
+
+Limits
+
+These results cover the listed profiles. Other shader packs, distant LOD
+generation, the entire live modpack, remote multiplayer and a complete
+survival expedition have not been tested. A map loading does not guarantee
+a visible change from every angle or in every shader pass.

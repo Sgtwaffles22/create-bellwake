@@ -74,10 +74,10 @@ final class DiveScenes {
         w.note(reserve,"The orange module stores a separate charge for one emergency ascent.",88);
         s.idle(92);
         w.reveal(2,4);
-        w.drive();
+        s.world().setKineticSpeed(u.select().column(3,2),64);
         s.world().setKineticSpeed(u.select().column(2,2),-64);
         s.effects().rotationSpeedIndicator(tank.above());
-        w.note(tank.above(),"On dry land, connect rotational power to each top shaft. Wait until both are full.",104);
+        w.note(tank.above(),"Drive the Copper Backtank from above. The ascent module fills on its own. Keep both dry.",104);
         // Ponder also compiles scenes when generating language data without a loaded world.
         for (int step=1;step<=20;step++){
             int fill=step;

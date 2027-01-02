@@ -22,7 +22,7 @@ final class PressureScenes {
             w.drive();
             w.note(base.above().north(2),"Face two Pressure Gates across a 3×3×3 room. Seal the other walls and roof. Drive both gates from below.",115);
             s.idle(120);
-            w.note(base.below(),"Close both gates. Point the powered Mechanical Pump toward the Drain to flood the lock, or away to empty it.",110);
+            w.note(base.below(),"Close both gates. Use water buckets on the Drain, or automate the transfer with a reversible Mechanical Pump.",110);
             s.world().setBlock(base.below(),com.simibubi.create.AllBlocks.MECHANICAL_PUMP.getDefaultState()
                 .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING,net.minecraft.core.Direction.UP),false);
             w.drive();

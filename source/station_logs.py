@@ -16,11 +16,11 @@ LOGS={
     'bathyal': ('The Last Hundred','BATHYAL',[
         "I owe Tess a week's pay. The Breaker is real. We got it out of the crate with two bars and a very patient man on the crank.",
         "Its plate says 1,800 m. That leaves precious little room at the bottom.\n\nA rumour came up the cable about a spare set in the trench. Nobody wants to go and count.",
-        "Take the chart and sonar from the locker. Run a shaft into the sonar and tap it with the chart.\n\nTwo knocks means haul me up. I made Tess promise."
+        "Take the chart and sonar from the locker. Tap the sonar with the chart. The winch needs a drive.\n\nTwo knocks means haul me up. I made Tess promise."
     ]),
     'trench': ('The Answer','TRENCH',[
         "The spare was here. Same cast boots, same 1,800 m plate. Somebody had polished the glass with a scrap of blue cloth.",
-        "I was winding the vault drive when I heard Tess on the line. Two knocks.\n\nI knocked twice to answer. The bell went up empty.",
+        "The vault gates slid apart. I heard Tess on the line. Two knocks.\n\nI knocked twice to answer. The bell went up empty.",
         "I can see the cable end swinging in the light outside.\n\nIt stopped knocking as soon as it left the bottom.\n\nSomething in the vault kept answering."
     ])
 }

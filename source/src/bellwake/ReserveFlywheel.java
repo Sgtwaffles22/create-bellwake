@@ -45,7 +45,11 @@ public final class ReserveFlywheel extends HorizontalKineticBlock implements IBE
         return l.getBlockEntity(p) instanceof Rotor r?r.marker():0;
     }
     @Override protected InteractionResult useWithoutItem(BlockState s,Level l,BlockPos p,Player a,BlockHitResult hit){
-        if(!l.isClientSide && l.getBlockEntity(p) instanceof Rotor r)a.displayClientMessage(r.status(),true);
+        if(l instanceof ServerLevel server && l.getBlockEntity(p) instanceof Rotor r){
+            if(a.isShiftKeyDown() && a.getMainHandItem().isEmpty() && !a.isSpectator() && a.mayBuild()
+                    && l.mayInteract(a,p))r.wind(server,a);
+            a.displayClientMessage(r.status(),true);
+        }
         return InteractionResult.sidedSuccess(l.isClientSide);
     }
     @Override public void appendHoverText(ItemStack stack,Item.TooltipContext ctx,List<Component> lines,TooltipFlag flag){
@@ -56,6 +60,18 @@ public final class ReserveFlywheel extends HorizontalKineticBlock implements IBE
         private float charge;
         private int sign=1,settle,tail;
         private boolean active;
+        private long nextStroke;
+        // One deliberate hand stroke stores one second of output. The wheel
+        // still needs real work and can never recharge from its own rotation.
+        private void wind(ServerLevel server,Player user){
+            if(active || hasSource() || charge>=CAPACITY || server.getGameTime()<nextStroke)return;
+            nextStroke=server.getGameTime()+20;
+            charge=Math.min(CAPACITY,charge+40*RPM);
+            user.causeFoodExhaustion(.1f);
+            notifyUpdate();
+            server.updateNeighbourForOutputSignal(worldPosition,getBlockState().getBlock());
+            server.playSound(null,worldPosition,DiveAudio.SWITCH.get(),SoundSource.BLOCKS,.42f,.85f+percent()*.003f);
+        }
         Rotor(BlockPos pos,BlockState state){super(BellWinch.INERTIA.get(),pos,state);}
         @Override public float getGeneratedSpeed(){return active?sign*RPM:0;}
         int marker(){return charge<2*RPM?0:(int)Math.ceil(15d*charge/CAPACITY);}

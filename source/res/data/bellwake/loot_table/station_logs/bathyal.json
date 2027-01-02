@@ -19,7 +19,7 @@
                   "pages": [
                     "{\"text\":\"\",\"extra\":[{\"text\":\"BATHYAL\\n\",\"color\":\"dark_red\",\"bold\":true},{\"text\":\"The Last Hundred\\n\\n\",\"color\":\"dark_gray\",\"italic\":true},{\"text\":\"I owe Tess a week's pay. The Breaker is real. We got it out of the crate with two bars and a very patient man on the crank.\",\"color\":\"black\"}]}",
                     "{\"text\":\"\",\"extra\":[{\"text\":\"BATHYAL\\n\",\"color\":\"dark_red\",\"bold\":true},{\"text\":\"The Last Hundred\\n\\n\",\"color\":\"dark_gray\",\"italic\":true},{\"text\":\"Its plate says 1,800 m. That leaves precious little room at the bottom.\\n\\nA rumour came up the cable about a spare set in the trench. Nobody wants to go and count.\",\"color\":\"black\"}]}",
-                    "{\"text\":\"\",\"extra\":[{\"text\":\"BATHYAL\\n\",\"color\":\"dark_red\",\"bold\":true},{\"text\":\"The Last Hundred\\n\\n\",\"color\":\"dark_gray\",\"italic\":true},{\"text\":\"Take the chart and sonar from the locker. Run a shaft into the sonar and tap it with the chart.\\n\\nTwo knocks means haul me up. I made Tess promise.\",\"color\":\"black\"}]}"
+                    "{\"text\":\"\",\"extra\":[{\"text\":\"BATHYAL\\n\",\"color\":\"dark_red\",\"bold\":true},{\"text\":\"The Last Hundred\\n\\n\",\"color\":\"dark_gray\",\"italic\":true},{\"text\":\"Take the chart and sonar from the locker. Tap the sonar with the chart. The winch needs a drive.\\n\\nTwo knocks means haul me up. I made Tess promise.\",\"color\":\"black\"}]}"
                   ]
                 }
               }

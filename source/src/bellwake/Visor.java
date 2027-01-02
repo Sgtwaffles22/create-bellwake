@@ -27,7 +27,7 @@ public final class Visor {
             && hit.getEntity() instanceof net.minecraft.world.entity.decoration.ArmorStand stand
             && stand.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof Bellwake.Piece;
     }
-    private static KeyMapping KEY,LAMP,RESCUE,RADAR,EQUIPMENT;
+    static KeyMapping KEY,LAMP,RESCUE,RADAR,EQUIPMENT,SALVAGE,LOCKER;
     private static final ResourceLocation ON=ResourceLocation.fromNamespaceAndPath("bellwake","textures/gui/helmet/lamp_on.png");
     private static final ResourceLocation OFF=ResourceLocation.fromNamespaceAndPath("bellwake","textures/gui/helmet/lamp_off.png");
     // The vanilla selection cube cuts across a joined bay, including its depth edges.
@@ -54,33 +54,52 @@ public final class Visor {
         e.register(EQUIPMENT);
         RADAR=new KeyMapping("key.bellwake.radar",GLFW.GLFW_KEY_I,"key.categories.bellwake");
         e.register(RADAR);
+        SALVAGE=new KeyMapping("key.bellwake.salvage",GLFW.GLFW_KEY_COMMA,"key.categories.bellwake");
+        LOCKER=new KeyMapping("key.bellwake.locker",GLFW.GLFW_KEY_SEMICOLON,"key.categories.bellwake");
+        e.register(SALVAGE);
+        e.register(LOCKER);
     }
     static Component radarHint(){
         if(RADAR==null || RADAR.isUnbound())return Component.translatable("bellwake.radar.right_click");
         return Component.translatable("bellwake.radar.select",RADAR.getTranslatedKeyMessage());
     }
 
+    // Drain held-key repeats every tick, including while typing or changing seats.
+    private static boolean pressed(KeyMapping key){
+        boolean click=false;
+        while(key.consumeClick())click=true;
+        return click && !key.isUnbound();
+    }
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
         Minecraft mc=Minecraft.getInstance();
         LocalPlayer p=mc.player;
-        if(KEY==null || LAMP==null || RESCUE==null)return;
-        while(EQUIPMENT.consumeClick()){
-            if(mc.screen==null && p!=null && p.getVehicle() instanceof DivingBell bell)
-                mc.setScreen(new EquipmentScreen(bell.anchor(),null));
-        }
+        if(KEY==null || LOCKER==null)return;
         RadarDisplay.tick(p);
-        while(RADAR.consumeClick())RadarScreen.open();
-        boolean press=false,light=false,rescue=false;
-        while(RESCUE.consumeClick())rescue=true;
-        while(LAMP.consumeClick())light=true;
-        while(KEY.consumeClick())press=true;
+        boolean panel=pressed(EQUIPMENT),grab=pressed(SALVAGE),locker=pressed(LOCKER);
+        boolean radar=pressed(RADAR),light=pressed(LAMP),press=pressed(KEY),rescue=pressed(RESCUE);
         if(p==null || p.isSpectator() || mc.isPaused() || !p.isAlive())return;
-        if(rescue && mc.screen==null && p.isUnderWater() && Diving.suit(p)!=null)
-            PacketDistributor.sendToServer(Signals.Rescue.PRESS);
-        if(light && mc.screen==null && Headlamps.helmet(p)!=null)
-            PacketDistributor.sendToServer(Signals.SwitchLamp.PRESS);
-        if(press && mc.screen==null && (p.getVehicle() instanceof DivingBell || p.getItemInHand(Tools.hand(p)).getItem() instanceof DiveTool))
-            PacketDistributor.sendToServer(Signals.Activate.PRESS);
+        if(mc.screen==null){
+            if(p.getVehicle() instanceof DivingBell bell){
+                if(panel)mc.setScreen(new EquipmentScreen(bell.anchor(),null));
+                else if(grab)BellGuide.use(p,bell,BellEquipment.CLAW);
+                else if(locker)BellGuide.use(p,bell,BellEquipment.LOCKER);
+                else if(press)BellGuide.use(p,bell,BellEquipment.DIALS);
+                else if(light)BellGuide.use(p,bell,BellEquipment.LIGHT);
+                else if(radar)BellGuide.use(p,bell,BellEquipment.SONAR);
+            }else{
+                if((panel || locker) && !p.isPassenger())BellGuide.atWinch(mc,p,panel?EQUIPMENT:LOCKER);
+                if(radar && mc.screen==null)RadarScreen.open();
+                if(rescue && mc.screen==null && p.isUnderWater() && Diving.suit(p)!=null)
+                    PacketDistributor.sendToServer(Signals.Rescue.PRESS);
+                if(light && mc.screen==null && Headlamps.helmet(p)!=null)
+                    PacketDistributor.sendToServer(Signals.SwitchLamp.PRESS);
+                if(press && mc.screen==null && !locker && !panel){
+                    if(p.getItemInHand(Tools.hand(p)).getItem() instanceof DiveTool)
+                        PacketDistributor.sendToServer(Signals.Activate.PRESS);
+                    else if(!p.isPassenger() && p.getMainHandItem().isEmpty())BellGuide.atWinch(mc,p,KEY);
+                }
+            }
+        }
         if(Signals.lifting(p) || !p.isInWater() || p.getAbilities().flying || p.isPassenger() || p.isFallFlying())return;
         Suit suit=Diving.suit(p);
         if(suit==null)return;
@@ -127,35 +146,16 @@ public final class Visor {
         if(KEY==null || LAMP==null || p==null || mc.getCameraEntity()!=p || p.isSpectator() || !p.isAlive()
             || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen() || p.isScoping())return;
         if(p.getVehicle() instanceof DivingBell bell){
-            var pressure=Pressure.read(p,null);
-            int x=(g.guiWidth()-146)/2;
-            RenderSystem.enableBlend();
-            var surface=new Surface(g,mc.font);
-            int state=bell.state();
-            boolean pilot=bell.getFirstPassenger()==p;
-            String control=pilot && state!=DivingBell.EMERGENCY?"["+KEY.getTranslatedKeyMessage().getString()+"] ":"";
-            String text=Component.translatable(bell.rescue.statusKey()).getString();
-            if(state>=DockingCollar.CYCLING)control=state==DockingCollar.OPEN?"["+mc.options.keyShift.getTranslatedKeyMessage().getString()+"] ":"";
-            String air=bell.air()==0?"CHECK TANK":"AIR "+bell.air()+"s";
-            surface.sprite(Helmet.CONSOLE,x,7,146,17,170,228,146,17,320,320);
-            String line=bell.cabinAtm()>BellAirlock.DRY?"Cabin "+Pressure.atm(bell.cabinAtm())+" atm":
-                bell.released()?Component.translatable("bellwake.gear.free").getString():(int)bell.cable()+" m line";
-            surface.text(pressure.depth()+" m  /  "+line,x+17,11,124,9,
-                    pressure.over() || bell.cabinAtm()>BellAirlock.DRY?0xffff745c:0xfffbd09b);
-            surface.sprite(Helmet.CONSOLE,x,24,146,17,170,pressure.over() || bell.air()<20?210:228,146,17,320,320);
-            surface.text((pressure.over()?"ASCEND":air)+"   "+control+text,x+17,28,124,9,
-                    pressure.over() || bell.air()<20?0xffff8166:0xff8fe6da);
-            surface.sprite(Helmet.CONSOLE,x,41,146,17,170,228,146,17,320,320);
-            if(bell.rescue.canCatch() && pilot && !KEY.isUnbound())
-                surface.text("["+KEY.getTranslatedKeyMessage().getString()+"] "+Component.translatable("bellwake.gear.rehook").getString(),x+17,45,124,9,0xffffce76);
-            else if(!bell.released() && state>=DockingCollar.CYCLING && pilot)
-                surface.text("["+KEY.getTranslatedKeyMessage().getString()+"] "+Component.translatable("bellwake.bell.state.1").getString(),x+17,45,124,9,0xffffce76);
-            else surface.text("["+EQUIPMENT.getTranslatedKeyMessage().getString()+"] "+Component.translatable("bellwake.bell.upgrades").getString(),
-                x+17,45,124,9,0xffffce76);
-            sonar(surface,p,63);
-            RenderSystem.disableBlend();
+            if(mc.screen==null){
+                RenderSystem.enableBlend();
+                var surface=new Surface(g,mc.font);
+                int below=BellGuide.draw(mc,g,surface,p,bell);
+                sonar(surface,p,below);
+                RenderSystem.disableBlend();
+            }
             return;
         }
+        if(mc.screen==null && !p.isPassenger())BellGuide.aim(mc,g,p);
         // Unsealed divers have no reliable helmet display. Show a compact warning
         // without requiring a tank, a specific armor item or a visible breath bar.
         if(!p.isCreative() && Diving.suit(p)==null){
@@ -231,8 +231,18 @@ public final class Visor {
         var scan=Signals.READINGS.get(p);
         if(scan==null || scan.until()<p.level().getGameTime())return;
         var marks=scan.echo().marks();
-        if(marks.isEmpty())echo(surface,y,false,"No echoes within 48 m");
+        if(marks.isEmpty())echo(surface,y,false,BellGuide.text("no_echo",Tools.RANGE).getString());
         for(var hit:marks){
+            if(hit.position().equals(scan.freight())){
+                var at=hit.position();
+                if(!p.level().hasChunkAt(at) || !p.level().getBlockState(at).is(Bellwake.FREIGHT.get()))continue;
+                if(p.getVehicle() instanceof DivingBell bell && bell.getBlockX()==at.getX() && bell.getBlockZ()==at.getZ()){
+                    int gap=(int)Math.max(0,Math.ceil(bell.getY()-at.getY()-1));
+                    echo(surface,y,false,BellGuide.text("echo_case",gap).getString());
+                    y+=17;
+                }
+                continue;
+            }
             var delta=hit.position().getCenter().subtract(p.getEyePosition());
             int bearing=(int)Math.round(Mth.wrapDegrees(Math.toDegrees(Math.atan2(-delta.x,delta.z))-p.getYRot()));
             String dir=Math.abs(bearing)<7?"AHEAD":(bearing<0?"L":"R")+Math.abs(bearing)+"°";

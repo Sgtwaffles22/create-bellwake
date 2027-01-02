@@ -71,7 +71,8 @@ final class Salvage {
         if(!p.gameMode.destroyBlock(target) || l.getBlockState(target).is(Bellwake.FREIGHT.get())){
             tell(p,"refused");return;
         }
-        gear.freight=true;gear.separation=0;gear.update();
+        bell.caseSecured();
+        gear.freight=true;gear.separation=gear.recovery=0;gear.retryAfter=gear.deliveredUntil=0;gear.update();
         l.playSound(null,target,DiveAudio.HAUL.get(),SoundSource.BLOCKS,.8f,.93f);
         tell(p,"hooked");
     }
@@ -175,7 +176,6 @@ final class Salvage {
                 var q=pos.north().below();
                 if(!l.hasChunkAt(q) || !(l.getBlockEntity(q) instanceof BilgePump.Drive pump) || !pump.laboratory()
                      || !pump.confirmDry(server))tell(p,"reseal");
-                else if(pump.getSpeed()==0)tell(p,"spin");
                 else{
                     var items=contents(server,pos,"research_archive");
                     if(!items.isEmpty() && l.setBlockAndUpdate(pos,state.setValue(OPEN,true))){

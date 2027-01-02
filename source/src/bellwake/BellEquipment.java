@@ -32,7 +32,9 @@ final class BellEquipment {
         @Override public void setChanged(){
             super.setChanged();
             drive.setChanged();
-            if(loaded==isEmpty()){
+            int space=spareSlots();
+            if(loaded==isEmpty() || space!=freeSlots){
+                freeSlots=space;
                 loaded=!isEmpty();
                 if(!drive.isRemoved() && drive.getLevel() instanceof ServerLevel)drive.sendData();
             }
@@ -46,8 +48,21 @@ final class BellEquipment {
     boolean red(){return has(BLACKOUT) && (!powered() || drive.getLevel().getGameTime()<testUntil);}
     boolean freight,quiet,coupling;
     boolean charged(){return coupling && has(BALLAST) && charge==FULL;}
+    static final int UNLOAD_WORK=2048;
+    static final int IDLE=0,UNLOADING=1,WAITING=2,NO_LOOT=3;
     int separation;
-    long pullTick=Long.MIN_VALUE;
+    long pullTick=Long.MIN_VALUE,retryAfter,deliveredUntil;
+    // Only the space needed for the three case rolls goes over the wire, never locker contents.
+    private int freeSlots=3;
+    private int spareSlots(){
+        int free=0;
+        for(var stack:cargo.getItems())if(stack.isEmpty() && ++free==3)break;
+        return free;
+    }
+    boolean room(int slots){return freeSlots>=slots;}
+    int recovery;
+    int unloaded(){return separation*100/UNLOAD_WORK;}
+    boolean delivered(){return loaded && !freight && drive.getLevel().getGameTime()<deliveredUntil;}
     boolean hasCargo(){return loaded||freight;}
     private long nextPing;
 
@@ -63,8 +78,9 @@ final class BellEquipment {
         drive.sendData();
     }
     void tick(DivingBell bell){
-        if(bell.level() instanceof ServerLevel world && bell.tickCount%20==0)
-            DeepSounds.cabin(world,bell,this);
+        if(!(bell.level() instanceof ServerLevel world))return;
+        if(bell.tickCount%20==0)DeepSounds.cabin(world,bell,this);
+        if(freight)unload(world,bell);
         if(!has(BALLAST) || charge>=FULL || !powered() || !bell.docked()
             || !drive.getLevel().getBlockState(drive.getBlockPos().above()).isAir())return;
         int before=percent();
@@ -72,11 +88,53 @@ final class BellEquipment {
         if(charge==FULL || before/5!=percent()/5)update();
         else drive.setChanged();
     }
+    // The home drive already owns the sealed case and locker. Never advance at the
+    // lower collar, while a crane is swung out, or with the shaft stopped.
+    private void unload(ServerLevel world,DivingBell bell){
+        long now=world.getGameTime();
+        if(pullTick==now)return;
+        pullTick=now;
+        int previous=recovery,progress=unloaded()/5;
+        recovery=IDLE;
+        if(bell.docked() && has(LOCKER) && powered()){
+            var home=drive.getBlockPos();
+            recovery=UNLOADING;
+            if(separation==0)world.playSound(null,home,DiveAudio.HAUL.get(),net.minecraft.sounds.SoundSource.BLOCKS,.68f,.84f);
+            if(separation<UNLOAD_WORK){
+                separation=Math.min(UNLOAD_WORK,separation+Math.max(1,Math.round(Math.abs(speed()))));
+                drive.setChanged();
+            }
+            if(separation>=UNLOAD_WORK){
+                // Keep the case intact until the three guaranteed stacks have room.
+                if(!room(3))recovery=WAITING;
+                else if(now<retryAfter)recovery=NO_LOOT;
+                else{
+                    var loot=Salvage.contents(world,home,"sunken_freight");
+                    if(loot.isEmpty()){
+                        retryAfter=now+40;
+                        recovery=NO_LOOT;
+                    }else{
+                        freight=false;separation=0;recovery=IDLE;
+                        deliveredUntil=now+120;
+                        for(var reward:loot){
+                            var spare=cargo.addItem(reward);
+                            if(!spare.isEmpty())net.minecraft.world.level.block.Block.popResource(world,home,spare);
+                        }
+                        update();
+                        world.playSound(null,home,DiveAudio.BRAKE.get(),net.minecraft.sounds.SoundSource.BLOCKS,.7f,1.24f);
+                        for(var rider:bell.getPassengers())if(rider instanceof Player p)Salvage.tell(p,"done");
+                        return;
+                    }
+                }
+            }
+        }
+        if(recovery!=previous || unloaded()/5!=progress)update();
+    }
     void save(CompoundTag tag,HolderLookup.Provider provider,boolean packet){
         tag.putBoolean("HeavyCase",freight);
         tag.putBoolean("Breakaway",coupling);
         tag.putBoolean("HushCoil",quiet);
-        if(!packet && freight)tag.putInt("Unlashing",separation);
+        if(freight)tag.putInt("Unlashing",separation);
         tag.putInt("Charge",charge);
         tag.putBoolean("Lamps",lamps);
         tag.putBoolean("Landing",landing);
@@ -84,6 +142,9 @@ final class BellEquipment {
             tag.putInt("Gear",mask);
             tag.putLong("Test",testUntil);
             tag.putBoolean("Loaded",loaded);
+            tag.putByte("Space",(byte)freeSlots);
+            tag.putByte("Recovery",(byte)recovery);
+            tag.putLong("Delivered",deliveredUntil);
             tag.putLong("Ping",nextPing);
         }else{
             tag.put("Modules",ContainerHelper.saveAllItems(new CompoundTag(),modules.getItems(),provider));
@@ -94,7 +155,7 @@ final class BellEquipment {
         freight=tag.getBoolean("HeavyCase");
         coupling=tag.getBoolean("Breakaway");
         quiet=tag.getBoolean("HushCoil");
-        separation=freight?Math.clamp(tag.getInt("Unlashing"),0,RecoveryWinch.COST):0;
+        separation=freight?Math.clamp(tag.getInt("Unlashing"),0,UNLOAD_WORK):0;
         lamps=tag.getBoolean("Lamps");
         landing=tag.getBoolean("Landing");
         charge=Math.clamp(tag.getInt("Charge"),0,FULL);
@@ -102,11 +163,16 @@ final class BellEquipment {
             mask=tag.getInt("Gear") & ((1<<COUNT)-1);
             testUntil=tag.getLong("Test");
             loaded=tag.getBoolean("Loaded");
+            freeSlots=tag.contains("Space")?Math.clamp(tag.getByte("Space"),0,3):3;
+            recovery=tag.getByte("Recovery");
+            deliveredUntil=tag.getLong("Delivered");
             nextPing=tag.getLong("Ping");
         }else{
             ContainerHelper.loadAllItems(tag.getCompound("Modules"),modules.getItems(),provider);
             ContainerHelper.loadAllItems(tag.getCompound("Locker"),cargo.getItems(),provider);
             loaded=!cargo.isEmpty();
+            freeSlots=spareSlots();
+            recovery=0;retryAfter=deliveredUntil=0;
             mask=0;
             for(int i=0;i<COUNT;i++)if(!modules.getItem(i).isEmpty())mask|=1<<i;
         }
@@ -141,7 +207,11 @@ final class BellEquipment {
         if(!aboard && !p.canInteractWithBlock(pos,0))return;
         if(!level.hasChunkAt(pos) || !(level.getBlockEntity(pos) instanceof BellWinch.Drive drive))return;
         var gear=drive.gear;
-        if(!gear.access(p))return;
+        if(!gear.access(p)){
+            if(!aboard && action==Action.OPEN && slot==LOCKER && p.isAlive() && !p.isSpectator())
+                p.displayClientMessage(Component.translatable("bellwake.gear.dock_first"),true);
+            return;
+        }
         var bell=drive.cabin(level);
         // For REFILL the byte selects a hand. Never accept an air amount from the client.
         if(action==Action.REFILL){
@@ -189,7 +259,7 @@ final class BellEquipment {
         }
         if(action==Action.PING && slot==SONAR && gear.powered() && gear.cooldown()==0){
             gear.nextPing=level.getGameTime()+120;
-            var echo=new Signals.Echo(Tools.scan(level,bell.blockPosition()));
+            var echo=new Signals.Echo(Tools.scan(level,bell.blockPosition(),bell.rig.findCase(Tools.RANGE)));
             for(var rider:bell.getPassengers())if(rider instanceof ServerPlayer listener)
                 PacketDistributor.sendToPlayer(listener,echo);
             bell.playSound(DiveAudio.SWEEP.get(),.65f,.72f);

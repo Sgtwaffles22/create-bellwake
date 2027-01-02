@@ -240,10 +240,10 @@ public final class Bulkhead extends HorizontalKineticBlock implements IBE<Bulkhe
             return !level.getEntitiesOfClass(LivingEntity.class,box,e->e.isAlive()&&!e.isSpectator()).isEmpty();
         }
         // A matched pair of outward-facing bilges flanks the gate, one on each side of the jamb.
-        // The spring closes without power. Rewinding it requires either live pump or the bottom shaft.
-        private boolean emergency,assist,rewinding;
+        // Paired, equalized bilges release the spring. Standalone gates still need the bottom drive.
+        private boolean emergency,assist;
         private void monitor(ServerLevel server){
-            assist=rewinding=false;
+            assist=false;
             if(kind()!=Kind.GATE)return;
             var normal=getBlockState().getValue(HORIZONTAL_FACING);
             for(var side:List.of(normal.getClockWise(),normal.getCounterClockWise())){
@@ -254,22 +254,19 @@ public final class Bulkhead extends HorizontalKineticBlock implements IBE<Bulkhe
                     || !(level.getBlockEntity(b) instanceof BilgePump.Drive two)
                     || one.getBlockState().getValue(HORIZONTAL_FACING)!=normal
                     || two.getBlockState().getValue(HORIZONTAL_FACING)!=normal.getOpposite())continue;
-                assist=one.getSpeed()!=0||two.getSpeed()!=0;
+                assist=one.safe() && two.safe() && one.pressure()==two.pressure();
                 if(one.alarm()||two.alarm()){
                     if(!emergency||target){
                         emergency=true;target=false;notifyUpdate();
                         server.playSound(null,worldPosition,SoundEvents.IRON_TRAPDOOR_CLOSE,SoundSource.BLOCKS,.9f,.65f);
                     }
-                }else if(emergency && one.safe() && two.safe() && (assist||getSpeed()!=0)){
+                // A shutter holding damaged glass buys time for repair. Do not
+                // automatically reopen the passage on that temporary seal.
+                }else if(emergency && assist && one.serviceable() && two.serviceable()){
                     emergency=false;
                     if(allowed()){target=true;notifyUpdate();}
                     else emergency=true;
                 }
-                // Once a powered stroke has started, the two safe bilges release
-                // the spring through the end stop. The leaves disappear into the
-                // jambs before OPEN clears all nine hitboxes. Derive this from
-                // travel so saves stalled partway through a stroke recover too.
-                rewinding=target && position>0 && position<1 && one.safe() && two.safe();
                 return;
             }
         }
@@ -323,11 +320,10 @@ public final class Bulkhead extends HorizontalKineticBlock implements IBE<Bulkhe
             monitor(server);
             boolean signal=level.hasNeighborSignal(worldPosition);
             if(signal!=pulse){pulse=signal;setChanged();if(signal)request(server,null);}
-            boolean spring=target && rewinding && getSpeed()==0;
-            if(position==(target?1f:0f)||(!powered()&&!spring)||!intact())return;
+            if(position==(target?1f:0f)||!powered()||!intact())return;
             if(target&&!allowed()){target=false;notifyUpdate();return;}
             if(!target && position==1f && occupied())return;
-            float step=(emergency?2f:kind()==Kind.HATCH||assist||spring?1f:Math.clamp(Math.abs(getSpeed())/32f,.125f,3f))/kind().ticks;
+            float step=(emergency?2f:kind()==Kind.HATCH||assist?1f:Math.clamp(Math.abs(getSpeed())/32f,.125f,3f))/kind().ticks;
             if(!target)passage(false);
             position=Math.clamp(position+(target?step:-step),0f,1f);
             if(kind()==Kind.CARGO&&(previous<UNLATCH)!=(position<UNLATCH))

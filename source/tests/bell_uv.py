@@ -26,7 +26,7 @@ for cube in winch['elements']:
   w,h=(x,z) if k in ('up','down') else (z if k in ('east','west') else x,y)
   assert np.allclose([w,h],f['uv'][2:])
 print('UV PASS',len(winch['elements'])*6,'winch faces at 32 px/block')
-textures=list((assets/'textures/entity').glob('diving_bell*.png'))
+textures=[p for p in (assets/'textures/entity').glob('diving_bell*.png') if not p.stem.endswith(('_n','_s'))]
 assert len(textures)==9
 for p in textures:
  im=Image.open(p);assert im.size==(512,512);im.verify()

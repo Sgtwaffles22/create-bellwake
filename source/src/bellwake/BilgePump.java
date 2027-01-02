@@ -110,6 +110,10 @@ public final class BilgePump extends HorizontalKineticBlock implements IBE<Bilge
         public int pressure(){return pressure;}
         public boolean breached(){return breached;}
         boolean safe(){return ready && !alarm();}
+        // Work per tick for the internal pump. Never inject rotation into Create.
+        // A single sealed layer takes 64 ticks, or 16 ticks at 32 RPM.
+        float rate(){return Math.max(8f,Math.abs(getSpeed()));}
+        float rotorSpeed(){return getSpeed()!=0?getSpeed():wet>0 && !breached && !unstable?rate():0;}
         boolean reserveDemand(){return ready && wet>0 && !breached && !unstable;}
         boolean serviceable(){return safe() && pressure==BellAirlock.DRY && damage.fault==PressureConsole.Fault.SOUND;}
         // A charter or tank exchange may arrive between the five-tick pump
@@ -157,7 +161,7 @@ public final class BilgePump extends HorizontalKineticBlock implements IBE<Bilge
                 damage.shutters.size(),damage.shut,damage.moving,reserve);
         }
         private Direction facing(){return getBlockState().getValue(HORIZONTAL_FACING);}
-        // Local coordinates along the crank, clockwise and up. Rotation survives template placement.
+        // Local coordinates along the drive axis, clockwise and up. Rotation survives template placement.
         private BlockPos decode(int n){
             return worldPosition.relative(facing(),(n&63)-32).relative(facing().getClockWise(),((n>>6)&63)-32).above((n>>12)-32);
         }
@@ -193,7 +197,7 @@ public final class BilgePump extends HorizontalKineticBlock implements IBE<Bilge
             setChanged();
         }
         void report(Player p){
-            String status=!configured()?"survey":!ready?"waiting":breached?"breach":unstable?"crack":wet==0?"dry":getSpeed()==0?"stalled":"draining";
+            String status=!configured()?"survey":!ready?"waiting":breached?"breach":unstable?"crack":wet==0?"dry":"draining";
             var message=Component.translatable("bellwake.bilge."+status,Pressure.atm(pressure),wet);
             if(ready && breached && damage.at!=null)
                 message.append("  •  ").append(Component.translatable("bellwake.control.fault_at",damage.at.toShortString()));
@@ -356,8 +360,8 @@ public final class BilgePump extends HorizontalKineticBlock implements IBE<Bilge
             super.tick();
             if(!(level instanceof ServerLevel l)){index();return;}
             if(!configured())return;
-            if(laboratory() && getSpeed()!=0 && serviceable())StationRegister.compress(l,this);
-            if(ready && !breached && wet>0)work=Math.min(1024,work+Math.abs(getSpeed()));
+            if(laboratory() && serviceable())StationRegister.compress(l,this);
+            if(reserveDemand())work=Math.min(1024,work+rate());
             if(--delay>0)return;
             delay=5;
             if(volume==null){
@@ -386,7 +390,7 @@ public final class BilgePump extends HorizontalKineticBlock implements IBE<Bilge
                 else if(s.isAir()){empty++;low=Math.min(low,p.getY());}
             }
             // Whole layers avoid two neighboring sources refilling a drained pocket.
-            boolean drain=!leak && count>0 && work>=512 && getSpeed()!=0;
+            boolean drain=!leak && !danger && count>0 && work>=512;
             boolean seep=trickle>=40 && !drain;
             boolean flood=leak || seep;
             if(drain && !damage.trapped.isEmpty()){
@@ -419,7 +423,7 @@ public final class BilgePump extends HorizontalKineticBlock implements IBE<Bilge
                 if(drain)work-=512;
                 if(leak)work=0;
             }
-            if(count==0)work=0;
+            if(count==0 || danger)work=0;
             capacity=count+empty;
             metalCooldown=Math.max(0,metalCooldown-5);
             pipeCooldown=Math.max(0,pipeCooldown-5);
@@ -427,7 +431,7 @@ public final class BilgePump extends HorizontalKineticBlock implements IBE<Bilge
                 l.playSound(null,damage.at,DiveAudio.STEEL_STRAIN.get(),SoundSource.BLOCKS,.87f,.94f);
                 metalCooldown=120;
             }
-            boolean running=!leak && (count>0 || drain) && getSpeed()!=0;
+            boolean running=!leak && !danger && (count>0 || drain);
             if(!pumping && running && pipeCooldown==0){
                 l.playSound(null,worldPosition,DiveAudio.PIPE_SHAKE.get(),SoundSource.BLOCKS,.66f,1f);
                 pipeCooldown=100;

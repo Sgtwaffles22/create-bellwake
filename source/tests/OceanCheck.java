@@ -51,7 +51,7 @@ public class OceanCheck {
         Path world;
         if(RESTART.isEmpty())world=java.nio.file.Files.createTempDirectory(Path.of("."),"outpost");
         else {
-            if(!Set.of("baseline","commission","read").contains(RESTART) || !PRESET.equals("minecraft:normal")
+            if(!Set.of("baseline","commission","read","delivered").contains(RESTART) || !PRESET.equals("minecraft:normal")
                 || Long.getLong("belltest.seed",0L)!=0L)throw new IllegalArgumentException("Use the seed 0 restart fixture");
             world=Path.of("bellwake-station-upgrade-test");
             if(RESTART.equals("baseline")){
@@ -120,7 +120,8 @@ public class OceanCheck {
                   PRESET + " natural overworld, structures enabled, seed " + level.getSeed());
             if(!RESTART.isEmpty()){
                 AbyssWorldCheck.restart(level,RESTART);
-                if(!RESTART.equals("read"))event.getServer().saveEverything(false,true,true);
+                BellUpgradeCheck.run(level,RESTART);
+                if(!RESTART.equals("delivered"))event.getServer().saveEverything(false,true,true);
                 System.out.println("RESTART PASSED "+RESTART);
                 System.exit(0);
             }
@@ -228,11 +229,17 @@ public class OceanCheck {
         player.moveTo(p.west().getCenter());
         var hit=new net.minecraft.world.phys.BlockHitResult(p.getCenter(),Direction.WEST,p,false);
         java.util.function.IntSupplier signal=()->l.getBlockState(p).getAnalogOutputSignal(l,p);
-        check(signal.getAsInt()==0,"unpowered sonar silent");
+        check(signal.getAsInt()==0,"idle sonar silent");
+        player.setShiftKeyDown(false);
+        l.getBlockState(p).useWithoutItem(l,player,hit);
+        r.tick();r.tick();
+        check(r.getSpeed()==0 && signal.getAsInt()==(platform?0:15),"local sweep without shaft");
+        player.setShiftKeyDown(true);l.getBlockState(p).useWithoutItem(l,player,hit);player.setShiftKeyDown(false);
+        check(signal.getAsInt()==0,"sneak clears local sweep");
         l.setBlockAndUpdate(p.east(),motor);
         var power=(com.simibubi.create.content.kinetics.base.KineticBlockEntity)l.getBlockEntity(p.east());
         for(int i=0;i<40;i++){power.tick();r.tick();}
-        check(r.getSpeed()!=0 && r.calculateStressApplied()>0,"rear shaft powers sonar");
+        check(r.getSpeed()!=0 && r.calculateStressApplied()==0,"rear shaft maintains local search");
         check(signal.getAsInt()==(platform?0:15),"local trench echo only at trench "+signal.getAsInt());
         l.getBlockState(p).useItemOn(chart,l,player,net.minecraft.world.InteractionHand.MAIN_HAND,hit);
         var tag=r.saveWithoutMetadata(l.registryAccess());
@@ -257,7 +264,9 @@ public class OceanCheck {
         }
         l.removeBlock(p.east(),false);
         for(int i=0;i<22;i++)r.tick();
-        check(signal.getAsInt()==0 && !l.getBlockState(p).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT),"sonar loses lock without rotation");
+        check(signal.getAsInt()==(platform?1:15) && r.getSpeed()==0,"saved chart tracks without a shaft");
+        player.setShiftKeyDown(true);l.getBlockState(p).useWithoutItem(l,player,hit);player.setShiftKeyDown(false);
+        check(signal.getAsInt()==0 && !l.getBlockState(p).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT),"course clears and turns off");
         l.setBlockAndUpdate(p,saved);
         l.setBlockAndUpdate(p.east(),rear);
     }
@@ -650,7 +659,8 @@ public class OceanCheck {
         var crank=(com.simibubi.create.content.kinetics.crank.HandCrankBlockEntity)l.getBlockEntity(pump.relative(inward));
         var open=net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN;
         var lit=net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
-        Runnable step=()->{crank.tick();motor.tick();spare.tick();hatch.tick();};
+        check(crank==null && motor.calculateStressApplied()==0,"station bilge has no crank or stress");
+        Runnable step=()->{motor.tick();spare.tick();hatch.tick();};
         for(int i=0;i<10;i++)step.run();
         check(hatch!=null && l.getBlockState(gate).getValue(open) && !motor.alarm() && !spare.alarm()
             && motor.saveWithoutMetadata(l.registryAccess()).getIntArray("Cells").length>150,"bilge commissioned "+wall+" "+turn);
@@ -668,12 +678,12 @@ public class OceanCheck {
             l.getBlockEntity(roll.relative(turn.rotate(Direction.SOUTH)));
         var light=deck.offset(new BlockPos(wall==10?9:2,4,-2).rotate(turn));
         var console=deck.offset(new BlockPos(wall==10?9:1,2,wall==10?4:3).rotate(turn));
-        check(handle!=null && drive!=null && drive.calculateStressApplied()==2
+        check(handle==null && drive!=null && drive.calculateStressApplied()==0
             && l.getBlockState(console).getBlock() instanceof bellwake.PressureConsole
             && l.getBlockState(console.below()).is(Blocks.BARREL)
             && !l.getBlockState(light).getValue(bellwake.EmergencyLight.ALARM),"safety gear in dry room "+wall);
         l.setBlockAndUpdate(window,glass.setValue(bellwake.ObservationWindow.DAMAGE,1));
-        Runnable safety=()->{step.run();handle.tick();drive.tick();far.tick();};
+        Runnable safety=()->{step.run();drive.tick();far.tick();};
         for(int i=0;i<20;i++)safety.run();
         check(motor.alarm() && !motor.breached() && motor.pressure()==10 && drive.travel()>0 && drive.getSpeed()==0 &&
             l.getBlockState(light).getValue(bellwake.EmergencyLight.ALARM) && !l.getBlockState(gate).getValue(open),
@@ -687,11 +697,8 @@ public class OceanCheck {
         check(far.shut() && far.getSpeed()==0,"other windows in room stay armoured until permanent repair "+wall);
         l.setBlockAndUpdate(window,glass);
         for(int i=0;i<110;i++)safety.run();
-        check(drive.travel()==0 && far.travel()==0 && !motor.alarm() && !l.getBlockState(gate).getValue(open),
-            "repaired shutter retracts without powering the pressure gate "+wall);
-        for(int i=0;i<50;i++){crank.turn(false);safety.run();}
-        for(int i=0;i<40;i++)safety.run();
-        check(l.getBlockState(gate).getValue(open),"bilge power rewinds the pressure gate after glass repair "+wall);
+        check(drive.travel()==0 && far.travel()==0 && !motor.alarm() && l.getBlockState(gate).getValue(open)
+            && motor.getSpeed()==0,"shutter and pressure gate reopen after glass repair "+wall);
         l.removeBlock(window,false);
         l.getFluidState(sea).tick(l,sea);
         Runnable flow=()->{
@@ -715,12 +722,12 @@ public class OceanCheck {
             "bilge pressure trip and comparator "+signal);
         var record=motor.saveWithoutMetadata(l.registryAccess());
         motor.loadWithComponents(record,l.registryAccess());
-        for(int i=0;i<90;i++){crank.turn(false);step.run();}
-        check(motor.getSpeed()!=0 && motor.breached() && motor.pressure()==record.getInt("Atm"),"bilge live breach resists crank after reload");
+        for(int i=0;i<90;i++)step.run();
+        check(motor.getSpeed()==0 && motor.breached() && motor.pressure()==record.getInt("Atm"),"bilge refuses live breach after reload");
         for(int i=0;i<60;i++)step.run();
         l.setBlockAndUpdate(window,glass);
         for(int i=0;i<60;i++)step.run();
-        check(!motor.breached() && motor.alarm() && motor.getSpeed()==0 && !l.getBlockState(gate).getValue(open),"bilge sealed but unpowered");
+        check(!motor.breached() && motor.alarm() && motor.getSpeed()==0 && !l.getBlockState(gate).getValue(open),"automatic recovery in progress");
         var dock=(bellwake.DockingCollar.Port)l.getBlockEntity(port);
         for(int i=0;i<8;i++)dock.tick();
         var swimmer=new net.minecraft.world.entity.player.Player(l,port,0,new GameProfile(UUID.randomUUID(),"Diver")){
@@ -735,12 +742,10 @@ public class OceanCheck {
         check(depth+10==motor.pressure() && dock.saveWithoutMetadata(l.registryAccess()).getInt("RoomAtm")==motor.pressure(),
             "bilge trapped pressure at suit and docking lock "+depth);
         boolean partial=false,released=false,reloaded=false;
-        for(int i=0;i<260;i++){
-            // Stop cranking just as the gate rolls into its jambs. The handle
-            // coasts for a few ticks. The last fraction of travel used to stall.
-            if(!released)crank.turn(false);
+        for(int i=0;i<460;i++){
+            // Reload mid-stroke while the gate is still moving under its spring.
             step.run();
-            if(!released && !motor.alarm() && hatch.saveWithoutMetadata(l.registryAccess()).getFloat("Travel")>=.625f)
+            if(!released && !motor.alarm() && hatch.saveWithoutMetadata(l.registryAccess()).getFloat("Travel")>=.82f)
                 released=true;
             if(released && !reloaded && motor.getSpeed()==0){
                 var saved=hatch.saveWithoutMetadata(l.registryAccess());
@@ -768,8 +773,8 @@ public class OceanCheck {
         }
         check(partial && !motor.alarm() && motor.pressure()==10 && l.isEmptyBlock(port.below(5))
             && !l.getBlockState(beacon).getValue(lit) && l.getBlockState(dial).getAnalogOutputSignal(l,dial)==0
-            && l.getBlockState(gate).getValue(open),"bilge crank recovery and automatic reopening "+wall);
-        check(released && reloaded && motor.getSpeed()==0,"bilge crank released before the end stop "+wall);
+            && l.getBlockState(gate).getValue(open),"shaftless bilge recovery and automatic reopening "+wall);
+        check(released && reloaded && motor.getSpeed()==0,"gate finishes after a mid-stroke reload "+wall);
         for(var q:BlockPos.betweenClosed(gate.relative(side,-1),gate.relative(side,1).above(2)))
             check(l.getBlockState(q).getValue(open),"bilge gate section reopens "+q);
         for(var q:List.of(gate,gate.above()))
@@ -778,26 +783,26 @@ public class OceanCheck {
         swimmer.moveTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(gate.relative(inward)));
         var end=net.minecraft.world.phys.Vec3.atBottomCenterOf(gate.relative(inward.getOpposite()));
         swimmer.move(net.minecraft.world.entity.MoverType.SELF,end.subtract(swimmer.position()));
-        check(swimmer.position().distanceTo(end)<.001,"player walks through repaired gate after crank release "+wall);
+        check(swimmer.position().distanceTo(end)<.001,"player walks through repaired gate at zero RPM "+wall);
         // Trip the gate again as the shutters retract. Rotation must never
         // override a second breach during the recovery stroke.
         l.setBlockAndUpdate(window,glass.setValue(bellwake.ObservationWindow.DAMAGE,1));
         for(int i=0;i<90;i++)safety.run();
         check(drive.shut() && !l.getBlockState(gate).getValue(open),"emergency latched "+wall);
         l.setBlockAndUpdate(window,glass);
-        for(int i=0;i<22;i++){crank.turn(false);safety.run();}
+        for(int i=0;i<22;i++){safety.run();}
         var start=hatch.saveWithoutMetadata(l.registryAccess()).getFloat("Travel");
         float drop=drive.travel();
         check(start>0 && start<1 && drop>0 && !drive.shut(),"opening both systems "+wall);
         l.setBlockAndUpdate(window,Blocks.WATER.defaultBlockState());
         for(int i=0;i<80;i++){
-            crank.turn(false);safety.run();
+            safety.run();
             if(l.getBlockState(gate).getValue(open))throw new AssertionError("no passage during new leak "+wall);
         }
         check(motor.breached() && drive.shut() && hatch.saveWithoutMetadata(l.registryAccess()).getFloat("Travel")==0,
             "second breach overrides rotation, reverses blind and gate "+wall);
         l.setBlockAndUpdate(window,glass);
-        for(int i=0;i<320;i++){crank.turn(false);safety.run();}
+        for(int i=0;i<460;i++)safety.run();
         check(!motor.alarm() && drive.travel()==0 && l.getBlockState(gate).getValue(open) &&
             l.getBlockState(gate).getCollisionShape(l,gate).isEmpty(),"gate and automatic shutters recover twice "+wall);
     }
@@ -813,7 +818,9 @@ public class OceanCheck {
             drive.tick();
         };
         for(int i=0;i<20;i++)turn.run();
-        check(drive.getSpeed()!=0,"trench crank powers vault "+drive.getSpeed());
+        check(l.getBlockState(p).is(BuiltInRegistries.BLOCK.get(ResourceLocation.parse("bellwake:cargo_gate")))
+            && l.getBlockState(p).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)==Direction.WEST
+            && drive.calculateStressApplied()==8 && drive.getSpeed()!=0,"trench hand drive powers 5x5 cargo gate "+drive.getSpeed());
         var player=net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(l);
         player.moveTo(net.minecraft.world.phys.Vec3.atCenterOf(p.west(2)));
         var hit=new net.minecraft.world.phys.BlockHitResult(p.getCenter(),Direction.WEST,p,false);
@@ -821,8 +828,12 @@ public class OceanCheck {
         for(boolean state:new boolean[]{true,false}){
             l.getBlockState(p).useWithoutItem(l,player,hit);
             for(int i=0;i<115;i++)turn.run();
-            check(l.getBlockState(p).getValue(open)==state && l.getBlockState(p.above(2)).getValue(open)==state,
-                "trench vault opens and shuts with hand drive, open="+state);
+            for(int z=-2;z<=2;z++)for(int y=0;y<5;y++){
+                var q=p.offset(0,y,z);
+                var panel=l.getBlockState(q);
+                check(panel.getValue(open)==state && panel.getCollisionShape(l,q).isEmpty()==(state && y<4 && Math.abs(z)<2),
+                    "sliding gate 5x5 collision "+q+" open="+state);
+            }
         }
     }
 

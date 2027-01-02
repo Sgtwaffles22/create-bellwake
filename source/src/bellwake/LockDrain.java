@@ -5,7 +5,9 @@ import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.*;
+import net.minecraft.world.item.*;
+import net.minecraft.sounds.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
@@ -31,11 +33,30 @@ public final class LockDrain extends Block implements IBE<LockDrain.Pit> {
     @Override protected int getAnalogOutputSignal(BlockState state,Level level,BlockPos pos){
         return level.getBlockEntity(pos) instanceof Pit p?Math.max(0,p.volume()*15/p.capacity()):0;
     }
+    // Vanilla buckets use the same sealed chamber, volume and equalization
+    // checks as the pipe port. Never spend a bucket on a partial transfer.
+    @Override protected ItemInteractionResult useItemOn(ItemStack held,BlockState state,Level level,BlockPos pos,
+            Player player,InteractionHand hand,BlockHitResult hit){
+        boolean fill=held.is(Items.WATER_BUCKET);
+        if(!fill && !held.is(Items.BUCKET))return super.useItemOn(held,state,level,pos,player,hand,hit);
+        if(player.isSpectator() || !player.mayBuild() || !level.mayInteract(player,pos))return ItemInteractionResult.FAIL;
+        if(level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof Pit pit){
+            int n=pit.volume();
+            if(n<0 || (fill?n+1000>pit.capacity():n<1000)){
+                pit.report(player,n);
+                return ItemInteractionResult.FAIL;
+            }
+            pit.move(n,n+(fill?1000:-1000));
+            var result=new ItemStack(fill?Items.BUCKET:Items.WATER_BUCKET);
+            player.setItemInHand(hand,ItemUtils.createFilledResult(held,player,result));
+            server.playSound(null,pos,fill?SoundEvents.BUCKET_EMPTY:SoundEvents.BUCKET_FILL,SoundSource.BLOCKS,1f,1f);
+            pit.report(player,n+(fill?1000:-1000));
+        }
+        return ItemInteractionResult.SUCCESS;
+    }
     @Override protected InteractionResult useWithoutItem(BlockState s,Level level,BlockPos p,Player player,BlockHitResult h){
         if(!level.isClientSide&&level.getBlockEntity(p) instanceof Pit pit){
-            int n=pit.volume();
-            player.displayClientMessage(n<0?Component.translatable("bellwake.lock.invalid"):
-                Component.translatable("bellwake.lock.status",n,pit.capacity(),Math.max(0,pit.ready-level.getGameTime())),true);
+            pit.report(player,pit.volume());
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -104,6 +125,10 @@ public final class LockDrain extends Block implements IBE<LockDrain.Pit> {
             return (n==0||n==capacity())&&level.getGameTime()>=ready;
         }
         int volume(){return inspect(null);}
+        private void report(Player player,int n){
+            player.displayClientMessage(n<0?Component.translatable("bellwake.lock.invalid"):
+                Component.translatable("bellwake.lock.status",n,capacity(),Math.max(0,ready-level.getGameTime())),true);
+        }
         private void move(int was,int now){
             writing=true;
             try{

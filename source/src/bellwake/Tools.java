@@ -144,6 +144,9 @@ public final class Tools {
     }
 
     public static List<Contact> scan(ServerLevel level,BlockPos center) {
+        return scan(level,center,null);
+    }
+    static List<Contact> scan(ServerLevel level,BlockPos center,BlockPos caseUnderBell) {
         DeepSounds.ping(level,center);
         var nearest=new TreeSet<Contact>(Comparator.comparingDouble((Contact c)->center.distSqr(c.position()))
             .thenComparing(Contact::position));
@@ -176,6 +179,7 @@ public final class Tools {
             }
         }
         var hits=new ArrayList<Contact>();
+        if(caseUnderBell!=null)hits.add(new Contact(caseUnderBell,false));
         if(wreck!=null)hits.add(wreck);
         for(var c:nearest) if(hits.size()<4)hits.add(c);
         return List.copyOf(hits);

@@ -31,6 +31,12 @@ final class DockingScreen extends Screen {
         if(action!=Action.READ)reading=null;
         PacketDistributor.sendToServer(new Signals.Panel(pos,action));
     }
+    @Override public boolean keyPressed(int key,int scan,int mods){
+        int index=key-org.lwjgl.glfw.GLFW.GLFW_KEY_1;
+        if(index<0 || index>2)return super.keyPressed(key,scan,mods);
+        if(reading!=null && (reading.flags() & (1<<index))!=0)send(Action.values()[index+1]);
+        return true;
+    }
     @Override protected void init(){
         x=(width-W)/2;y=(height-H)/2;
         for(var action:Action.values())if(action!=Action.READ)addRenderableWidget(new Key(action));
@@ -47,7 +53,7 @@ final class DockingScreen extends Screen {
     private final class Key extends Button {
         final int bit;
         Key(Action a){
-            super(x+14+(a.ordinal()-1)*93,y+176,90,20,text(a.name().toLowerCase(java.util.Locale.ROOT)),
+            super(x+14+(a.ordinal()-1)*93,y+176,90,20,Component.literal("["+a.ordinal()+"] ").append(text(a.name().toLowerCase(java.util.Locale.ROOT))),
                 b->send(a),DEFAULT_NARRATION);
             bit=1<<(a.ordinal()-1);
             active=false;

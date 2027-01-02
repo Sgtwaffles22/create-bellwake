@@ -16,15 +16,34 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.*;
+import static net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** Create's backtank fills the reserve on a dry, powered shaft. This BlockItem
- * is deliberately separate from breathing tanks and cannot be worn as armor. */
+/** The placed rescue module fills in dry air. It shares Create's tank data,
+ * but has its own ticker so normal breathing tanks keep their original rules. */
 final class RescueTank extends BacktankBlock {
     RescueTank(Properties props){super(props);}
+
+    @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){
+        var original=super.getTicker(level,state,type);
+        if(original==null || level.isClientSide)return original;
+        return (world,pos,s,entity)->{
+            original.tick(world,pos,s,entity);
+            if(!(entity instanceof BacktankBlockEntity tank) || tank.isRemoved() || tank.getSpeed()!=0
+                || s.getValue(WATERLOGGED) || (world.getGameTime()+pos.asLong())%20!=0)return;
+            int old=tank.getAirLevel();
+            int capacity=BacktankUtil.maxAir(getCloneItemStack(world,pos,s));
+            if(old>=capacity)return;
+            int before=tank.getComparatorOutput();
+            tank.setAirLevel(Math.min(capacity,old+5));
+            tank.setChanged();
+            if(tank.getComparatorOutput()!=before)world.updateNeighbourForOutputSignal(pos,this);
+        };
+    }
 
     @Override public List<ItemStack> getDrops(BlockState state,LootParams.Builder context){
         var drops=super.getDrops(state,context);

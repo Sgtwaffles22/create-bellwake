@@ -1,4 +1,4 @@
-"""13.15.Beta. Run last, after station, emergency, ships, abyssal and lost_sites.
+"""Station restoration assets. Run after station, emergency, ships, abyssal and lost_sites, before labpbr.
 Creates original sprites and moving meshes. Waveforms are sampled from the final Vorbis assets."""
 import json,math,ctypes as ct,ctypes.util
 from PIL import Image,ImageDraw
@@ -423,24 +423,24 @@ def text():
     (assets/'models/recordings.bin').write_bytes(waves)
     write('sounds.json',sounds)
     group('log',dict(title='Black Box',time='Playing  %s / 14 s',wind='Winding  %s%%',locked='No copy',ready='Copy ready',
-        count='%s / 5',play='Wind & play',stop='Stop',slot='Reel %s',missing='Signal missing',
-        loaded='Black box loaded',idle='Waiting for rotation',
-        turn='Turn the rear crank or connect a powered shaft.',automatic='Playback starts when the spring is wound.',
-        media='Load a black box and turn the rear shaft.',keep='The deck keeps a copy. You keep the original.',
-        tip='Wind a crew recording with a Create shaft or crank.',busy='Stop the current reel before loading another.',
-        queued='%s • Turn the rear shaft to play.'))
+        count='%s / 5',play='Play',stop='Stop',slot='Reel %s',missing='Signal missing',
+        loaded='Black box loaded',local='AUTO',
+        turn='The reader is copying this recording.',automatic='Playback starts automatically.',
+        media='Use a black box on the reader to play it.',keep='The deck keeps a copy. You keep the original.',
+        tip='Loads, copies and plays crew recordings automatically.',busy='Stop the current reel before loading another.',
+        queued='%s • Winding automatically'))
     group('band',dict(tip='Fit to intact hull plating or an observation window to absorb one impact.',
         repair='Repair the glass before fitting a band.',already='This section is already reinforced.',fitted='Hull band secured'))
-    group('inertia',dict(tip='Store spare rotation for up to 30 s at 16 RPM. Redstone holds the brake.',
-        bilge='Directly beside a bilge shaft it waits for a sealed, flooded room.',
+    group('inertia',dict(tip='Sneak and right-click empty-handed to wind. Redstone holds the brake.',
+        bilge='Speeds up a sealed bilge or drives a shaft for up to 30 s at 16 RPM.',
         **{k:t+' • %1$s%% • %2$s s' for k,t in [('braked','Brake set'),('overload','Overstressed'),
         ('running','Running on reserve'),('full','Fully wound'),('charging','Charging'),('ready','Standing by'),('empty','Empty')]}))
-    group('charter',dict(tip='Restore a drained laboratory. Run the archive-side pump and use this on the open archive.',
+    group('charter',dict(tip='Repair and drain both rooms, then use this on the open archive.',
         needed='Use a Station Charter to restore this laboratory.',locked='Recover the research archive first.',
         seal='Repair the hull and gate, replace temporary patches, then drain and equalize both rooms.',
-        power='Turn the bilge crank beside the archive.',done='Station restored • Keeper %s',
+        done='Station restored • Keeper %s',
         keeper='%1$s • Air reserve %2$s / %3$s s',full='Backtank already full',
-        pump='Turn the crank beside the archive to store air.',transfer='Added %1$s s • Reserve %2$s s'))
+        pump='The reserve is empty. The sealed lab refills it automatically.',transfer='Added %1$s s • Reserve %2$s s'))
     group('echo',dict(restored_station='Restored laboratory'))
     group('control',dict(reserve='Reserve   %s%%',brake='Brake set   %s%%',backup='On reserve   %s%%'))
     group('mix',dict(recordings='Black boxes',recordings_tip='Crew recordings also use the Jukebox and Note Blocks slider.'))
@@ -499,7 +499,6 @@ def lessons():
     put(1,2,3,'lantern')
     put(5,2,3,'barrel',facing='north')
     put(3,2,3,'bellwake:black_box_reader',facing='north')
-    put(3,2,4,'create:hand_crank',facing='south')
     put(3,1,2,iron)
     put(3,2,2,'comparator',facing='south')
     put(3,2,1,'redstone_lamp')

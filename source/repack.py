@@ -64,6 +64,22 @@ def mesh(f,fp=False):
  for root in return_data:visit(root)
  if not 0<len(faces)<=20000:raise ValueError('Unexpected face count')
  return struct.pack('>i',len(faces))+b''.join(faces)
+def suit_materials(folder,replacements):
+ # Imported only for JARs that ship paired material maps.
+ from io import BytesIO
+ import numpy as np
+ from PIL import Image
+ from materials.entities import SUITS,suit_maps
+ for suit in SUITS:
+  base='assets/bellwake/textures/armor/'+suit
+  with Image.open(BytesIO(replacements[base+'.png'])) as image:
+   pixels=np.asarray(image.convert('RGBA'))
+  meshes={n:replacements['assets/bellwake/models/'+n+'.bin'] for n in (suit,suit+'_fp')}
+  for suffix,data in zip(('_n','_s'),suit_maps(folder,suit,pixels,meshes),strict=True):
+   buf=BytesIO()
+   Image.fromarray(data).save(buf,format='PNG',compress_level=9)
+   replacements[base+suffix+'.png']=buf.getvalue()
+
 def repack(folder,jar,new):
  replacements={}
  for suit in ['sounder','breaker','lineman']:
@@ -72,9 +88,13 @@ def repack(folder,jar,new):
   replacements['assets/bellwake/models/'+suit+'_fp.bin']=mesh(folder/(suit+'_fp.bbmodel'),True)
   replacements['assets/bellwake/textures/armor/'+suit+'.png']=png
   replacements['assets/bellwake/models/'+suit+'.bin']=mesh(folder/(suit+'.bbmodel'))
- with zipfile.ZipFile(jar) as z,zipfile.ZipFile(new,'x',zipfile.ZIP_DEFLATED) as dst:
-  assert replacements.keys()<=set(z.namelist())
-  for n in z.namelist():dst.writestr(n,replacements.get(n,z.read(n)))
+ with zipfile.ZipFile(jar) as z:
+  names=set(z.namelist())
+  if any(n.startswith('assets/bellwake/textures/armor/') and n.endswith(('_n.png','_s.png')) for n in names):
+   suit_materials(folder,replacements)
+  if not replacements.keys()<=names:raise ValueError('Missing suit resources in the original JAR')
+  with zipfile.ZipFile(new,'x',zipfile.ZIP_DEFLATED) as dst:
+   for n in z.namelist():dst.writestr(n,replacements[n] if n in replacements else z.read(n))
 if __name__=='__main__':
  folder,jar,new=map(Path,sys.argv[1:])
  repack(folder,jar,new)

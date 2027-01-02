@@ -34,7 +34,6 @@ public final class BellRenderer extends EntityRenderer<DivingBell> {
         event.registerBlockEntityRenderer(BellWinch.ROTOR.get(),ctx->EmergencyRenderer::lamp);
         event.registerBlockEntityRenderer(BellWinch.SONAR.get(),ctx->DriveMotion::sonar);
         event.registerBlockEntityRenderer(BellWinch.LISTENER.get(),ctx->DriveMotion::listen);
-        event.registerBlockEntityRenderer(BellWinch.HAULER.get(),ctx->DriveMotion::recovery);
         event.registerBlockEntityRenderer(BellWinch.INERTIA.get(),ctx->DriveMotion::inertia);
         event.registerBlockEntityRenderer(BellWinch.READER.get(),ctx->DriveMotion::recorder);
     }

@@ -123,8 +123,9 @@ final class RestorationCheck {
             l.getBlockState(at).useItemOn(reel,l,diver,MAIN,hit(at));
             for(int i=0;i<15;i++)step(back,at);
             ok(output(l,at)==n && (boolean)field(reader,"armed") && (int)field(reader,"playing")==0,
-                "reel "+n+" waits for a real shaft");
-            for(int i=0;i<12;i++){crank.turn(n%2!=0);step(back,at);}
+                "reel "+n+" winding");
+            ok(reader.calculateStressApplied()==0 && (float)field(reader,"wound")==240,"passive deck at tick 15");
+            for(int i=0;i<12;i++){if(n%2!=0)crank.turn(true);step(back,at);}
             ok((int)field(reader,"playing")>0 && output(l,at)==15 && l.getBlockState(at).getValue(LIT) &&
                 diver.getMainHandItem()==reel && reel.getCount()==1,"reel "+n+" copies without consuming");
             var tag=reader.saveWithoutMetadata(l.registryAccess());
@@ -178,19 +179,19 @@ final class RestorationCheck {
         var door=(Bulkhead.Drive)l.getBlockEntity(gate);
         var at=deck.offset(new BlockPos(wall==10?14:wall==5?10:-7,2,wall==-4?-3:wall==5?2:3).rotate(turn));
         var reader=(BlackBoxReader.Deck)l.getBlockEntity(at);
-        var wind=(HandCrankBlockEntity)l.getBlockEntity(at.relative(east));
-        ok(reader!=null && wind!=null && wheel!=null && crank!=null && spare!=null && inner!=null && door!=null,
-            "generated reserve, reader and two aligned cranks "+deck+" "+turn);
+        var wind=l.getBlockEntity(at.relative(east));
+        ok(reader!=null && wind==null && wheel!=null && crank!=null && spare!=null && inner!=null && door!=null,
+            "generated reserve, shaftless reader and reserve crank "+deck+" "+turn);
         var witness=aboard(l,at,"Archivist");
         var reel=item("bellwake:black_box_survey");
-        for(var q:List.of(wheel.getBlockPos(),crank.getBlockPos(),wind.getBlockPos()))aim(l,deck,witness,q);
+        for(var q:List.of(wheel.getBlockPos(),crank.getBlockPos()))aim(l,deck,witness,q);
         var sight=aim(l,deck,witness,at);
-        ok(witness.canInteractWithBlock(at,0),"standing reach to reader, flywheel and both hand cranks "+deck);
+        ok(witness.canInteractWithBlock(at,0),"standing reach to reader, flywheel and reserve crank "+deck);
         witness.setItemInHand(MAIN,reel);
         l.getBlockState(at).useItemOn(reel,l,witness,MAIN,sight);
-        for(int i=0;i<25;i++){wind.turn(false);wind.tick();reader.tick();}
-        ok(reader.getSpeed()!=0 && output(l,at)==15 && reel.getCount()==1,"station hand drive plays the survey log");
-        for(int i=0;i<300;i++){wind.tick();reader.tick();}
+        for(int i=0;i<25;i++)reader.tick();
+        ok(reader.getSpeed()==0 && output(l,at)==15 && reel.getCount()==1,"station deck automatically plays the survey log");
+        for(int i=0;i<300;i++)reader.tick();
         ok(output(l,at)==1,"station keeps a local copy");
         Runnable tick=()->{crank.tick();wheel.tick();spare.tick();inner.tick();door.tick();};
         for(int i=0;i<300;i++){crank.turn(false);tick.run();}
@@ -229,6 +230,12 @@ final class RestorationCheck {
         var crank=crank(source,Direction.WEST);
         for(int i=0;i<12;i++)step(source,at,out);
         ok(output(l,at)==0 && wheel.getSpeed()==0 && load.getSpeed()==0,"empty flywheel cannot start a network");
+        diver.moveTo(at.south().getBottomCenter());diver.setShiftKeyDown(true);diver.setItemInHand(MAIN,ItemStack.EMPTY);
+        for(int i=0;i<2;i++)body.useWithoutItem(l,diver,hit(at));
+        diver.setShiftKeyDown(false);
+        ok((float)field(wheel,"charge")==640,"hand winding, repeated click limited to one stroke");
+        for(int i=0;i<28;i++)step(source,at,out);
+        ok((float)field(wheel,"charge")==0,"manual reserve runs down");
         for(int i=0;i<120;i++){crank.turn(true);step(source,at,out);}
         var saved=wheel.saveWithoutMetadata(l.registryAccess());
         float speed=wheel.getSpeed(),charge=saved.getFloat("Inertia");

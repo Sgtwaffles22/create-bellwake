@@ -18,23 +18,23 @@ final class BellScenes {
     private static final BlockPos WINCH=new BlockPos(4,8,4);
     private static final BlockPos SEAT=new BlockPos(4,6,4);
     private static final String[] TASKS={
-        "The pilot opens Systems and selects Turn on beside Twin Floodlights. Keep the shaft turning.",
-        "Either rider can use Systems and Send pulse. Both see nearby wrecks and containers.",
-        "Choose Open locker in Systems. Either rider can use its 27 slots, even without shaft power.",
-        "Charge at the dock with shaft power and air above the winch. Watch the percentage in Systems.",
-        "Wear a complete suit. Open Dive Gear and connect your hose before leaving the cabin.",
+        "Use the lamp key shown in the pilot seat. Keep the shaft turning to light both beams.",
+        "Either rider can press the sonar key shown in the bell. Both see nearby wrecks and containers.",
+        "Press the locker key aboard or while facing the home winch. Both riders share 27 slots.",
+        "Charge at the dock with shaft power and air above the winch. Check the charge under Emergency ballast.",
+        "Wear a complete suit. Open Bell Controls and connect your air hose before leaving.",
         "Fit a Salvage Locker with free space. Stop over loose cargo and keep the shaft turning.",
-        "Enable landing legs in Dive Gear. Descend above a level surface that supports all four feet.",
-        "Choose Test lamps in Dive Gear for a three-second check while the shaft is turning.",
+        "Enable landing legs in Bell Controls. Descend above a level surface that supports all four feet.",
+        "Choose Test lamps in Bell Controls for a three-second check while the shaft is turning.",
         "Open Instruments to check depth, shared air and shaft speed. Only the pilot operates the winch."
     };
     private static final String[] TIPS={
         "Both beams shine forward and down. Brake with the bell controls so you can work with the lights on.",
         "Look for up to four contacts within 48 blocks. Both riders share the six-second cooldown.",
-        "At the dock, open the locker from Upgrades. Empty it before removing the module.",
+        "The winch unloads a sealed case at home. Leave three slots empty. Empty the locker before removing it.",
         "At full charge, select Blow tanks and confirm within three seconds. The cable stays attached.",
         "Two divers can work within 32 blocks. Both need a turning shaft and clear intake. Carry backup air.",
-        "Select Lower claw in Dive Gear. It reaches six blocks. Hold the right tool to recover a wreck block.",
+        "Tap the salvage key. The claw reaches six blocks. Hold the right tool to recover a wreck block.",
         "The bell brakes within 1.5 blocks of the floor. Start the winch to retract the feet and rise.",
         "Red lamps switch on automatically when rotation stops. They provide light, but the pump needs power.",
         "Read pressure and line length below the dials. Use the shortcuts for lights, sonar and shared cargo."
@@ -238,11 +238,11 @@ final class BellScenes {
         var s=w.scene;
         demo.fit(BALLAST,false);
         w.icon(WINCH,stack("breakaway_coupling"),74);
-        demo.note(WINCH,"At home, install Emergency Ballast in Systems and a Breakaway Coupling in Rescue. Power the winch with air above it.");
+        demo.note(WINCH,"Fit Emergency Ballast and a Breakaway Coupling at the home winch. Keep the intake clear and power the shaft.");
         demo.move(5,2,56);
         s.world().setKineticSpeed(u.select().layersFrom(1),0);
         w.highlight(WINCH,81);
-        demo.note(WINCH,"If rotation stops, Blow tanks raises a tethered bell. For an independent ascent, open Rescue below the surface.");
+        demo.note(WINCH,"Open Emergency ballast. Blow tanks raises a tethered bell. To rise independently, choose Release below the surface.");
         demo.note(SEAT.below(3),"With a full charge the pilot can select Release, then Cut cable. An occupied bell also releases if its winch breaks.");
         s.world().modifyEntity(demo.cabin,e->((DivingBell)e).getEntityData().set(DivingBell.ESCAPE,
             BellRescue.detached(1<<BALLAST,BellFinish.BLACK,false)));
@@ -261,9 +261,9 @@ final class BellScenes {
         var s=w.scene;
         w.icon(WINCH,stack(id),40);
         s.idle(44);
-        demo.note(WINCH,"Carry the module. Dock, step out and right-click the winch empty-handed. Choose Upgrades and Install.");
+        demo.note(WINCH,"Bring the module to the docked winch. Look at the winch and use the equipment key to install it.");
         demo.fit(slot,false);
-        demo.note(SEAT,"Board the bell and press period by default to open the controls.");
+        demo.note(SEAT,"Board the bell. The prompts show your current keys. Use the controls key for the full panel.");
         demo.note(SEAT,TASKS[slot]);
         if(slot==LIGHT)demo.fit(slot,true);
         demo.move(5,slot==CLAW?4:2,48);
@@ -291,19 +291,16 @@ final class BellScenes {
     }
 
     static void freight(SceneBuilder b,SceneBuildingUtil u){
-        var demo=new BellScenes(b,u,"recovery_winch","Recovering sealed freight");
+        var demo=new BellScenes(b,u,"heavy_salvage","Recovering sealed freight");
         var w=demo.w;var s=w.scene;
         var load=new BlockPos(4,1,4);
-        var drum=WINCH.west();
-        var input=u.select().fromTo(drum,drum.south(2));
-        s.world().setKineticSpeed(input,0);
         w.highlight(load,90);
         demo.note(load,"Tune a Hydrophone to Freight. Centre the bell over the case. Breaking the case by hand destroys its contents.");
         demo.fit(CLAW,false);
         w.icon(WINCH,stack("bell_claw"),65);
         demo.note(WINCH,"Fit a Salvage Claw and a Salvage Locker at the home winch. Leave three locker slots empty.");
         demo.move(5,4,32);
-        demo.note(SEAT.below(1),"Brake within six blocks above the case. Keep rotation on and use Grab from the pilot seat.");
+        demo.note(SEAT.below(1),"As you lower the bell, watch for Grab case. Press the salvage key once to brake and grab within six blocks.");
         for(int i=0;i<=64;i++){
             int length=(int)Math.round(64*WorkshopScenes.ease(Math.min(i,64-i),32));
             if(i==32){
@@ -319,21 +316,13 @@ final class BellScenes {
         }
         s.idle(12);
         demo.move(4,5,32);
-        w.highlight(drum,90);
-        demo.note(drum,"Hoist the bell all the way home and park any swing crane. Place a Recovery Winch beside the bell drive.");
-        w.note(drum.south(),"Drive the rear shaft. The marker shows progress. A full locker pauses delivery without losing the case.",110);
-        s.world().setKineticSpeed(input,32);
-        s.world().modifyBlock(drum,v->v.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT,true),false);
-        for(int step=2;step<=14;step++){
-            int signal=step;
-            s.world().modifyBlockEntity(drum,RecoveryWinch.Drum.class,d->d.signal=signal);
-            s.idle(5);
-        }
+        w.highlight(WINCH,90);
+        demo.note(WINCH,"Raise the bell to the top. If you use a crane, swing it back to its home stop.");
+        demo.note(WINCH,"The turning main winch unloads the case automatically. If the locker fills up, clear three slots.");
         s.world().modifyBlockEntity(WINCH,BellWinch.Drive.class,d->d.gear.freight=false);
-        s.world().modifyBlockEntity(drum,RecoveryWinch.Drum.class,d->d.signal=15);
-        s.idle(52);
+        s.idle(12);
         w.icon(WINCH,stack("hadal_alloy"),80);
-        demo.note(WINCH,"A comparator pulse of 15 confirms delivery. Collect Hadal Alloy from the locker to craft a Hush Coil.");
+        demo.note(WINCH,"Use the locker key to collect Hadal Alloy. Use it to craft a Hush Coil.");
         s.markAsFinished();
     }
     static void call(SceneBuilder b,SceneBuildingUtil u,boolean egg){

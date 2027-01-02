@@ -38,6 +38,14 @@ final class RecorderScreen extends Screen {
         play.active=busy() || deck.has(track);
         play.setMessage(text(busy()?"stop":"play"));
     }
+    @Override public boolean keyPressed(int key,int scan,int mods){
+        int index=key-org.lwjgl.glfw.GLFW.GLFW_KEY_1;
+        if(index>=0 && index<TRACKS.size()){
+            if(!busy()){track=index;refresh();}
+            return true;
+        }
+        return super.keyPressed(key,scan,mods);
+    }
     @Override protected void init(){
         x=(width-W)/2;y=(height-H)/2;
         for(int i=0;i<TRACKS.size();i++){
@@ -78,7 +86,7 @@ final class RecorderScreen extends Screen {
         boolean has=deck.has(track);
         int elapsed=DURATION-deck.playing;
         b.console(x,y,title.getString(),text("count",Integer.bitCount(deck.copies)).getString(),
-            Math.round(Math.abs(deck.getSpeed()))+" RPM",deck.getSpeed()!=0);
+            deck.getSpeed()==0?text("local").getString():Math.round(Math.abs(deck.getSpeed()))+" RPM",true);
         b.rim(x+14,y+59,276,114,0x10141a,0x92714b,0x06191f);
         b.label(caption(track,"ship").getString(),x+152,y+65,258,GOLD);
         boolean loaded=deck.armed && !has;
@@ -106,7 +114,6 @@ final class RecorderScreen extends Screen {
         Component note;
         if(deck.playing>0)note=text("time",elapsed/20);
         else if(!deck.armed)note=text(has?"ready":"locked");
-        else if(deck.getSpeed()==0 && deck.wound==0)note=text("idle");
         else note=text("wind",Math.round(deck.wound*100/WIND));
         b.label(note.getString(),x+102,y+185,167,deck.armed?GOLD:MINT);
     }

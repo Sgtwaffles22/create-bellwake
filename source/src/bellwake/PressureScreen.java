@@ -61,10 +61,17 @@ final class PressureScreen extends Screen {
         PacketDistributor.sendToServer(new Request(pos,room==null?pos:room.pump(),a));
     }
     @Override public boolean isPauseScreen(){return false;}
+    @Override public boolean keyPressed(int key,int scan,int mods){
+        if(key==org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT || key==org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT){
+            step(key==org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT?-1:1);
+            return true;
+        }
+        return super.keyPressed(key,scan,mods);
+    }
     @Override protected void init(){
         x=(width-W)/2;y=(height-H)/2;
-        left=addRenderableWidget(new Key(15,34,24,Component.literal("<"),"prev",b->step(-1)));
-        right=addRenderableWidget(new Key(265,34,24,Component.literal(">"),"next",b->step(1)));
+        left=addRenderableWidget(new Key(15,34,24,Component.literal("←"),"prev",b->step(-1)));
+        right=addRenderableWidget(new Key(265,34,24,Component.literal("→"),"next",b->step(1)));
         shutter=addRenderableWidget(new Key(14,178,135,t("hold"),"shutter_tip",b->send(room.has(HOLD)?Action.AUTO:Action.HOLD)));
         test=addRenderableWidget(new Key(155,178,135,t("test"),"test_tip",b->send(Action.DRILL)));
         buttons();
@@ -100,7 +107,7 @@ final class PressureScreen extends Screen {
             case CRACK->s("crack");
             case PATCH->s("patch",room.seconds());
             case HELD,HELD_LEAK->s("held");
-            case SOUND->s(room.wet()==0?"sound":room.rpm()==0?"stalled":"draining");
+            case SOUND->s(room.wet()==0?"sound":"draining");
         };
     }
     @Override public void renderBackground(GuiGraphics g,int mx,int my,float partial){
@@ -110,7 +117,7 @@ final class PressureScreen extends Screen {
         int danger=0;
         for(var r:rooms)if(r.alarm())danger++;
         b.console(x,y,title.getString(),danger==0?s("pump"):s("alerts",danger),
-            room==null?"—":room.rpm()+" RPM",room!=null && room.rpm()>0);
+            !live?"—":room.rpm()>0?room.rpm()+" RPM":s("local"),live);
         b.rim(x+42,y+34,220,20,0x10141a,0x86683f,0x071a20);
         String where=room==null?s("offline"):s("room."+room.name())+"   "+(rooms.indexOf(room)+1)+" / "+rooms.size();
         b.label(where,x+152,y+40,208,room!=null && room.alarm()?ALERT:LIGHT);

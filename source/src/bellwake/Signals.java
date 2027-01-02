@@ -123,7 +123,7 @@ final class Signals {
     }
     // Client-only state on the local player. No renderer class is loaded by dedicated servers.
     static final Map<Player,Reading> READINGS=new WeakHashMap<>();
-    record Reading(long until,Echo echo){}
+    record Reading(long until,Echo echo,BlockPos freight){}
     static void register(RegisterPayloadHandlersEvent event) {
         var channel=event.registrar("13").executesOn(HandlerThread.MAIN);
         channel.playToServer(Replay.ID,Replay.CODEC,(v,ctx)->{
@@ -185,7 +185,15 @@ final class Signals {
         });
         channel.playToClient(Echo.ID,Echo.CODEC,(echo,ctx)->{
             var p=ctx.player();
-            READINGS.put(p,new Reading(p.level().getGameTime()+180,echo));
+            // A bell ping puts a visible case first. Remember what it was so its echo
+            // disappears on pickup instead of turning into a phantom cache.
+            BlockPos freight=null;
+            if(!echo.marks().isEmpty()){
+                var first=echo.marks().getFirst();
+                var pos=first.position();
+                if(!first.wreck() && p.level().hasChunkAt(pos) && p.level().getBlockState(pos).is(Bellwake.FREIGHT.get()))freight=pos;
+            }
+            READINGS.put(p,new Reading(p.level().getGameTime()+180,echo,freight));
         });
     }
 }

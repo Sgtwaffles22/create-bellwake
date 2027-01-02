@@ -62,8 +62,6 @@ public final class BellWinch extends HorizontalKineticBlock implements IBE<BellW
         BlockEntityType.Builder.of(TrenchSonar.Receiver::new,Bellwake.SONAR.get()).build(null));
     static final Supplier<BlockEntityType<Hydrophone.Listener>> LISTENER=TILES.register("hydrophone",()->
         BlockEntityType.Builder.of(Hydrophone.Listener::new,Bellwake.HYDROPHONE.get()).build(null));
-    static final Supplier<BlockEntityType<RecoveryWinch.Drum>> HAULER=TILES.register("recovery_winch",()->
-        BlockEntityType.Builder.of(RecoveryWinch.Drum::new,Bellwake.RECOVERY.get()).build(null));
     static final Supplier<BlockEntityType<DockingCollar.Port>> PORT=TILES.register("docking_collar",()->
         BlockEntityType.Builder.of(DockingCollar.Port::new,Bellwake.COLLAR.get()).build(null));
     static final Supplier<BlockEntityType<Drive>> DRIVE=TILES.register("bell_winch",()->

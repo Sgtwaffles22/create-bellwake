@@ -18,7 +18,7 @@
                   "resolved": true,
                   "pages": [
                     "{\"text\":\"\",\"extra\":[{\"text\":\"TRENCH\\n\",\"color\":\"dark_red\",\"bold\":true},{\"text\":\"The Answer\\n\\n\",\"color\":\"dark_gray\",\"italic\":true},{\"text\":\"The spare was here. Same cast boots, same 1,800 m plate. Somebody had polished the glass with a scrap of blue cloth.\",\"color\":\"black\"}]}",
-                    "{\"text\":\"\",\"extra\":[{\"text\":\"TRENCH\\n\",\"color\":\"dark_red\",\"bold\":true},{\"text\":\"The Answer\\n\\n\",\"color\":\"dark_gray\",\"italic\":true},{\"text\":\"I was winding the vault drive when I heard Tess on the line. Two knocks.\\n\\nI knocked twice to answer. The bell went up empty.\",\"color\":\"black\"}]}",
+                    "{\"text\":\"\",\"extra\":[{\"text\":\"TRENCH\\n\",\"color\":\"dark_red\",\"bold\":true},{\"text\":\"The Answer\\n\\n\",\"color\":\"dark_gray\",\"italic\":true},{\"text\":\"The vault gates slid apart. I heard Tess on the line. Two knocks.\\n\\nI knocked twice to answer. The bell went up empty.\",\"color\":\"black\"}]}",
                     "{\"text\":\"\",\"extra\":[{\"text\":\"TRENCH\\n\",\"color\":\"dark_red\",\"bold\":true},{\"text\":\"The Answer\\n\\n\",\"color\":\"dark_gray\",\"italic\":true},{\"text\":\"I can see the cable end swinging in the light outside.\\n\\nIt stopped knocking as soon as it left the bottom.\\n\\nSomething in the vault kept answering.\",\"color\":\"black\"}]}"
                   ]
                 }

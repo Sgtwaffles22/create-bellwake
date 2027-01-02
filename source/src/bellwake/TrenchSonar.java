@@ -42,7 +42,7 @@ public final class TrenchSonar extends HorizontalKineticBlock implements IBE<Tre
     @Override public BlockEntityType<Receiver> getBlockEntityType(){return BellWinch.SONAR.get();}
     @Override protected boolean hasAnalogOutputSignal(BlockState s){return true;}
     @Override protected int getAnalogOutputSignal(BlockState s,Level l,BlockPos p){
-        return l.getBlockEntity(p) instanceof Receiver r && r.getSpeed()!=0?r.signal:0;
+        return l.getBlockEntity(p) instanceof Receiver r && r.active()?r.signal:0;
     }
     @Override public void appendHoverText(ItemStack stack,Item.TooltipContext c,List<Component> lines,TooltipFlag f){
         super.appendHoverText(stack,c,lines,f);
@@ -57,6 +57,7 @@ public final class TrenchSonar extends HorizontalKineticBlock implements IBE<Tre
                 player.displayClientMessage(Component.translatable("bellwake.sonar.invalid"),true);
             else{
                 r.course=BlockPos.of(tag.getLong("Collar"));
+                r.sweep=0;
                 r.setChanged();
                 player.displayClientMessage(r.reading(level),false);
             }
@@ -64,10 +65,11 @@ public final class TrenchSonar extends HorizontalKineticBlock implements IBE<Tre
         return ItemInteractionResult.SUCCESS;
     }
     @Override protected InteractionResult useWithoutItem(BlockState s,Level l,BlockPos pos,Player player,BlockHitResult hit){
-        if(l instanceof ServerLevel level && level.getBlockEntity(pos) instanceof Receiver r){
-            if(player.isShiftKeyDown() && !player.isSpectator() && level.mayInteract(player,pos)){
-                r.course=null;r.setChanged();
-            }
+        if(l instanceof ServerLevel level && !player.isSpectator() && level.mayInteract(player,pos)
+            && level.getBlockEntity(pos) instanceof Receiver r){
+            if(player.isShiftKeyDown()){
+                r.course=null;r.sweep=0;r.setChanged();
+            }else if(r.course==null)r.sweep=20*30;
             player.displayClientMessage(r.reading(level),false);
         }
         return InteractionResult.sidedSuccess(l.isClientSide);
@@ -75,7 +77,10 @@ public final class TrenchSonar extends HorizontalKineticBlock implements IBE<Tre
 
     public static final class Receiver extends KineticBlockEntity {
         private BlockPos course;
-        private int signal,delay;
+        private int signal,delay,sweep;
+        // Track a saved course continuously. Uncharted pings idle after 30 s
+        // unless an external drive is asking for a continuous local search.
+        boolean active(){return course!=null || sweep>0 || getSpeed()!=0;}
         Receiver(BlockPos pos,BlockState state){super(BellWinch.SONAR.get(),pos,state);}
         @Override protected void write(CompoundTag tag,HolderLookup.Provider provider,boolean packet){
             super.write(tag,provider,packet);
@@ -117,7 +122,7 @@ public final class TrenchSonar extends HorizontalKineticBlock implements IBE<Tre
             return best;
         }
         private Component reading(ServerLevel level){
-            if(getSpeed()==0)return display(level,0,"off");
+            if(!active())return display(level,0,"off");
             var target=course==null?echo(level):course;
             if(target==null)return display(level,0,"search");
             var rig=nearest(level);
@@ -137,7 +142,7 @@ public final class TrenchSonar extends HorizontalKineticBlock implements IBE<Tre
             int previous=signal;
             signal=next;
             var state=getBlockState();
-            var now=state.setValue(RUNNING,getSpeed()!=0).setValue(LOCK,next==15);
+            var now=state.setValue(RUNNING,active()).setValue(LOCK,next==15);
             if(now.getValue(RUNNING) && !state.getValue(RUNNING))DeepSounds.ping(l,worldPosition);
             if(next==15 && previous!=15 && course!=null && l.hasChunkAt(course))DeepSounds.ping(l,course);
             if(now!=state)l.setBlockAndUpdate(worldPosition,now);
@@ -149,9 +154,11 @@ public final class TrenchSonar extends HorizontalKineticBlock implements IBE<Tre
         }
         @Override public void tick(){
             super.tick();
-            if(level instanceof ServerLevel l && (--delay<=0 || getBlockState().getValue(RUNNING)!=(getSpeed()!=0))){
+            if(!(level instanceof ServerLevel l))return;
+            if(sweep>0)sweep--;
+            if(--delay<=0 || getBlockState().getValue(RUNNING)!=active()){
                 delay=20;
-                if(getSpeed()!=0 || signal!=0 || getBlockState().getValue(RUNNING))reading(l);
+                if(active() || signal!=0 || getBlockState().getValue(RUNNING))reading(l);
             }
         }
     }

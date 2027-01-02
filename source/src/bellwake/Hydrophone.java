@@ -23,7 +23,7 @@ import net.minecraft.world.phys.shapes.*;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
 import static bellwake.AcousticSurvey.*;
 
-/** A rear shaft powers the direction finder. A hand crank can also index its mechanical tuner. */
+/** Use the dial for one bounded sweep, or an optional rear drive for continuous tracking. */
 public final class Hydrophone extends HorizontalKineticBlock implements IBE<Hydrophone.Listener> {
     private static final VoxelShape SHAPE=Shapes.or(box(0,0,0,16,10,16),
         box(5,10,5,11,12,11),box(2,12,2,14,16,14));
@@ -46,7 +46,7 @@ public final class Hydrophone extends HorizontalKineticBlock implements IBE<Hydr
     @Override public BlockEntityType<Listener> getBlockEntityType(){return BellWinch.LISTENER.get();}
     @Override protected boolean hasAnalogOutputSignal(BlockState s){return true;}
     @Override protected int getAnalogOutputSignal(BlockState s,Level l,BlockPos p){
-        return l.getBlockEntity(p) instanceof Listener r && r.getSpeed()!=0?r.strength:0;
+        return l.getBlockEntity(p) instanceof Listener r && r.active()?r.strength:0;
     }
     @Override public void appendHoverText(ItemStack stack,Item.TooltipContext c,List<Component> lines,TooltipFlag flag){
         lines.add(Component.translatable("bellwake.listen.tip"));
@@ -55,14 +55,14 @@ public final class Hydrophone extends HorizontalKineticBlock implements IBE<Hydr
         if(!stack.is(AllBlocks.HAND_CRANK.asItem()) || hit.getDirection()!=s.getValue(HORIZONTAL_FACING))
             return super.useItemOn(stack,s,l,pos,p,hand,hit);
         if(l instanceof ServerLevel sl && sl.getBlockEntity(pos) instanceof Listener r && !p.isSpectator() && p.mayBuild() && l.mayInteract(p,pos)){
-            r.tune(sl,p.isShiftKeyDown()?-1:1);r.report(p);
+            r.tune(sl,p.isShiftKeyDown()?-1:1);r.use(sl,p);
         }
         return ItemInteractionResult.SUCCESS;
     }
     @Override protected InteractionResult useWithoutItem(BlockState s,Level l,BlockPos pos,Player p,BlockHitResult hit){
         if(l instanceof ServerLevel sl && l.getBlockEntity(pos) instanceof Listener r && !p.isSpectator()){
             if(p.isShiftKeyDown() && p.mayBuild() && l.mayInteract(p,pos))r.tune(sl,1);
-            r.report(p);
+            r.use(sl,p);
         }
         return InteractionResult.sidedSuccess(l.isClientSide);
     }
@@ -74,7 +74,19 @@ public final class Hydrophone extends HorizontalKineticBlock implements IBE<Hydr
         Contact target;
         private static final int READING_TICKS=160, MAX_SWEEP_TICKS=2400;
         private boolean searching,powered,manual;
-        private int cooldown,delay,hold;
+        private int cooldown,delay,hold,local;
+        private UUID awaiting;
+        boolean active(){return getSpeed()!=0 || local>0;}
+        // A first click starts a sweep. Further clicks read it without restarting
+        // the terrain job. Only the nearby operator gets the delayed result.
+        void use(ServerLevel l,Player user){
+            if(!active() && hold==0 && l.mayInteract(user,worldPosition)){
+                local=MAX_SWEEP_TICKS;
+                delay=0;manual=false;searching=true;
+                awaiting=user.getUUID();
+            }
+            report(user);
+        }
         Listener(BlockPos p,BlockState s){super(BellWinch.LISTENER.get(),p,s);}
         @Override protected void write(CompoundTag t,HolderLookup.Provider lookup,boolean packet){
             super.write(t,lookup,packet);
@@ -85,12 +97,12 @@ public final class Hydrophone extends HorizontalKineticBlock implements IBE<Hydr
             super.read(t,lookup,packet);
             try{band=Band.valueOf(t.getString("Band"));}catch(IllegalArgumentException ex){band=Band.STATIONS;}
             if(packet){bearing=t.getFloat("Bearing");strength=t.getInt("Contact");}
-            else{strength=delay=hold=0;target=null;powered=manual=searching=false;}
+            else{strength=delay=hold=local=0;target=null;awaiting=null;powered=manual=searching=false;}
         }
         void tune(ServerLevel l,int step){
             band=Band.at(band.ordinal()+step);
             // An explicit selection replaces the crank's pending index.
-            target=null;searching=true;manual=false;hold=delay=cooldown=0;
+            target=null;awaiting=null;searching=true;manual=false;local=hold=delay=cooldown=0;
             signal(l,0,0);
             notifyUpdate();
             l.playSound(null,worldPosition,DiveAudio.SWITCH.get(),SoundSource.BLOCKS,.56f,.75f+.13f*band.ordinal());
@@ -111,8 +123,8 @@ public final class Hydrophone extends HorizontalKineticBlock implements IBE<Hydr
                 StationRegister.get(l).restored(target.pos())){
                 target=null;delay=0;searching=true;signal(l,0,0);
             }
-            if(getSpeed()==0 && hold==0 || target==null){
-                String message=getSpeed()==0 && hold==0?"off":searching?"scanning":"clear";
+            if(!active() && hold==0 || target==null){
+                String message=!active() && hold==0?"off":searching?"scanning":"clear";
                 p.displayClientMessage(Component.translatable("bellwake.listen."+message,bandName),true);
                 return;
             }
@@ -158,21 +170,25 @@ public final class Hydrophone extends HorizontalKineticBlock implements IBE<Hydr
             super.tick();
             if(!(level instanceof ServerLevel l)){
                 lastHeading=heading;
-                if(getSpeed()!=0){
-                    float rate=Math.clamp(Math.abs(getSpeed())*.22f,1.2f,15f);
-                    heading+=strength>0?Mth.clamp(Mth.wrapDegrees(bearing-heading),-rate,rate):Math.signum(getSpeed())*rate;
+                if(getBlockState().getValue(LIT)){
+                    float speed=getSpeed()!=0?getSpeed():16f;
+                    float rate=Math.clamp(Math.abs(speed)*.22f,1.2f,15f);
+                    heading+=strength>0?Mth.clamp(Mth.wrapDegrees(bearing-heading),-rate,rate):Math.signum(speed)*rate;
                     if(Math.abs(heading)>720){float trim=Math.copySign(720,heading);heading-=trim;lastHeading-=trim;}
                 }
                 return;
             }
             if(cooldown>0)cooldown--;
             if(hold>0 && --hold==0){manual=false;target=null;searching=false;}
-            boolean on=getSpeed()!=0;
+            if(local>0 && --local==0){target=null;searching=false;awaiting=null;}
+            boolean on=active();
             if(on!=powered || on!=getBlockState().getValue(LIT)){
                 powered=on;delay=0;
                 var back=worldPosition.relative(getBlockState().getValue(HORIZONTAL_FACING).getOpposite());
+                // The mounted crank is still there when its shaft reaches zero. Keep the
+                // last hand sweep readable and index it on the next powered stroke.
                 boolean hand=l.hasChunkAt(back) && AllBlocks.HAND_CRANK.has(l.getBlockState(back));
-                if(on && hand){
+                if(on && hand && getSpeed()!=0){
                     if(manual)tune(l,getSpeed()>0?1:-1);
                     manual=true;
                 }else if(!hand)manual=false;
@@ -189,8 +205,17 @@ public final class Hydrophone extends HorizontalKineticBlock implements IBE<Hydr
             }
             if((on || hold>0) && --delay<=0){
                 delay=on && band==Band.LIFE?8:16;
-                if(on)listen(l);
-                else if(band!=Band.LIFE){
+                if(on){
+                    listen(l);
+                    if(local>0 && !searching){
+                        local=Math.min(local,READING_TICKS);
+                        if(awaiting!=null){
+                            var user=l.getPlayerByUUID(awaiting);
+                            awaiting=null;
+                            if(user!=null && worldPosition.closerToCenterThan(user.position(),8))report(user);
+                        }
+                    }
+                }else if(band!=Band.LIFE){
                     var survey=AcousticSurvey.listen(l,worldPosition,band);
                     searching=!survey.done;target=searching?null:survey.match;
                     if(!searching && hold>READING_TICKS){

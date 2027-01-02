@@ -13,20 +13,23 @@ final class StationScenes {
     static void sonar(SceneBuilder b,SceneBuildingUtil u){
         var w=setup(b,u,"trench_sonar","Finding the trench drop");
         var scope=new BlockPos(3,2,3);
-        var shaft=scope.south();
         w.highlight(scope,90);
         w.note(scope,"Dive from the striped Bathyal platform. The survey locker beside the chart table holds a chart and sonar. Sail to the chart coordinates.",130);
         w.scene.idle(135);
         w.scene.world().modifyBlock(scope,s->s.setValue(TrenchSonar.RUNNING,true),false);
-        w.scene.world().setKineticSpeed(u.select().fromTo(scope,shaft),32);
-        w.note(shaft,"Drive the rear shaft with Create rotation. Use the chart on the scope, or listen for a loaded trench collar within 64 blocks.",115);
+        w.icon(scope,WorkshopScenes.stack("trench_chart"),52);
+        w.note(scope,"Use the chart on the sonar to track it. Without a chart, right-click to scan within 64 blocks for 30 seconds.",115);
         w.scene.idle(120);
+        w.scene.world().setKineticSpeed(u.select().fromTo(6,4,3,7,4,4),32);
         w.highlight(new BlockPos(6,4,3),95);
         w.note(scope,"Place a winch or boom within 12 blocks. Right-click the sonar for X and Z corrections to the fully extended drop point.",115);
         w.scene.idle(120);
         w.scene.world().modifyBlock(scope,s->s.setValue(TrenchSonar.LOCK,true),false);
-        w.note(scope,"Green and comparator 15 confirm alignment with a live collar. Keep air above the drive and clear a three-block-wide descent.",115);
+        w.note(scope,"Power the winch and leave air above it. Green and comparator 15 confirm alignment. Clear a three-block-wide descent.",115);
         w.scene.idle(120);
+    }
+    static void drain(WorkshopScenes w,BlockPos pump,int wet){
+        w.scene.world().modifyBlockEntityNBT(w.util.select().position(pump),BilgePump.Drive.class,t->t.putInt("Wet",wet));
     }
     static void bilge(SceneBuilder b,SceneBuildingUtil u){
         var w=setup(b,u,"bilge","Stopping a hull breach");
@@ -45,17 +48,18 @@ final class StationScenes {
             s.idle(4);
         }
         s.idle(60);
-        w.note(window,"Right-click the pump for breach coordinates. Seal the opening, then drive the pump with a crank or shaft.",110);
+        w.note(window,"Right-click the pump for breach coordinates. Repair the hull and the pump drains the room automatically.",110);
         s.world().setBlock(window,Bellwake.WINDOW.get().defaultBlockState(),false);
         s.idle(35);
-        s.world().setKineticSpeed(u.select().fromTo(pump,pump.east()),32);
+        drain(w,pump,1);
         for(int i=14;i>=0;i--){
             int value=i;
             s.world().modifyBlock(pump.above(),v->v.setValue(Instrument.VALUE,value),false);
             s.idle(5);
         }
         s.world().modifyBlock(pump.above(2),v->v.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT,false),false);
-        w.note(pump.above(),"A comparator reads 0 to 15. Keep turning until both sides are dry and the gate has opened.",110);
+        drain(w,pump,0);
+        w.note(pump.above(),"Read the gauge with a comparator. Once both rooms are dry and equalized, the paired gate reopens.",110);
         s.idle(115);
     }
     static void panel(SceneBuilder b,SceneBuildingUtil u){

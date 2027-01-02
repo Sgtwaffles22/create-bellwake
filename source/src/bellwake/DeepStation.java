@@ -69,7 +69,7 @@ final class DeepStation extends Structure {
             var template=ctx.structureTemplateManager().get(id);
             if(template.isEmpty() || !new Vec3i(2*rx+1,23,2*rz+1).equals(template.get().getSize()))
                 return Optional.empty();
-            // Keep the vault's multi-block door facing west. Its sections cannot rotate separately.
+            // Keep the cargo gate facing west. Its sections cannot rotate separately.
             var origin=center.atY(deck).offset(-rx,-11,-rz);
             var platform=Bellwake.id("bathyal_platform");
             if(!trench){

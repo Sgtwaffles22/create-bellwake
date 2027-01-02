@@ -255,8 +255,7 @@ def resources():
         'bellwake.mix.leaks':'Damage',
         'bellwake.mix.leaks_tip':'Visor leaks, strained glass, ruptures and rattling bilge pipes.',
         'bellwake.light.tip':'Install inside a surveyed room or power with redstone.',
-        'bellwake.shutter.tip':'Mount above a window bay. Automatic shutters move faster with Create rotation.',
-        'bellwake.shutter.shaft':'Turn the front shaft to speed up the blind',
+        'bellwake.shutter.tip':'Mount above a window bay. Springs close and reopen the shutter automatically.',
         'bellwake.shutter.missing':'Mount directly above aligned Observation Windows',
         'bellwake.shutter.hold':'Holding shutters closed',
         'bellwake.shutter.auto':'Automatic protection restored',
@@ -288,7 +287,7 @@ def resources():
         'patch':'Temporary seal   •   Up to %s s left',
         'held':'Crack isolated   •   Repair the pane',
         'sound':'Hull sealed   •   Compartment dry',
-        'stalled':'Water trapped   •   Turn the pump shaft','draining':'Pumping water overboard',
+        'local':'AUTO','draining':'Pumping water overboard',
         'link':'Place the pump on the floor beside open air',
         'pump_at':'Pump   %s','fault_at':'Damage   %s','range':'Range   %s blocks',
         'none':'No shutters installed','shutters':'Shutters closed   %s / %s',
@@ -306,7 +305,6 @@ def scene():
     for x in (3,4,5):
         for y in (2,3):put(x,y,6,'bellwake:observation_window',facing='north')
     put(4,4,6,'bellwake:emergency_shutter',dict(id='bellwake:emergency_shutter'),facing='north')
-    put(4,4,5,'create:hand_crank',facing='north')
     stack(2,4,-1)
     put(6,1,4,'barrel',facing='north')
     put(6,2,4,'bellwake:pressure_console',facing='north')

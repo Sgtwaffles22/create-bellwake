@@ -82,35 +82,6 @@ def receiver():
             brasswork('hydrophone_item',icon)
     variants('hydrophone',[({'lit':v},'hydrophone'+('_on' if v else '')) for v in (False,True)],'hydrophone_item')
 
-def hauler():
-    for on in (False,True):
-        p=[]
-        box(p,'dark',0,0,0,16,1.5,16)
-        box(p,'steel',0,14.5,.23,16,16,16)
-        box(p,'dark',2.33,1.5,14.5,13.67,14.5,16)
-        for x in (0,13.67):
-            box(p,'teal',x,1.5,.55,x+2.33,14.5,16)
-            for y in (2.04,11.75):
-                box(p,'brass',x,y,.25,x+2.33,y+2.13,.55)
-                box(p,'gold',x+.65,y+.54,.12,x+1.68,y+1.57,.25)
-        for x in (2.33,12.6):box(p,'brass',x,3,3,x+1.07,13,13)
-        for y in (1.51,13.72):
-            box(p,'iron',2.34,y,.53,13.66,y+.75,2.32)
-        box(p,'brass',2.37,14.44,.1,13.63,15.81,.23)
-        for x in (3,4.65,6.3,7.95,9.60,11.25):
-            box(p,'mint' if on else 'dark',x,14.7,.02,x+1,15.51,.10)
-        brasswork('recovery_winch'+('_on' if on else ''),p)
-        if on:
-            # The real drum rolls in the gap. Use a dedicated still for item rendering.
-            for x in [3.37,11.83]:
-                box(p,'brass',x,2.47,2.41,x+.8,13.53,13.59)
-            for i in range(6):
-                x=4.17+i*1.27
-                box(p,'iron',x,3.41,3.38,x+1.15,12.59,12.62)
-                box(p,'gold',x,7.8+i*.43,3.13,x+1.15,8.42+i*.43,3.38)
-            brasswork('recovery_winch_item',p)
-    variants('recovery_winch',[({'lit':v},'recovery_winch'+('_on' if v else '')) for v in (False,True)],'recovery_winch_item')
-
 def containers():
     p=[]
     box(p,'ochre',.3,.31,.3,15.7,14.69,15.7)
@@ -197,7 +168,7 @@ def icons():
 def resources():
     recipes={
         'hydrophone':['minecraft:compass','create:brass_sheet','create:electron_tube','create:brass_sheet','create:andesite_casing'],
-        'recovery_winch':['minecraft:chain','create:sturdy_sheet','create:rope_pulley','create:sturdy_sheet','bellwake:reinforced_plate'],
+
         'hush_coil':['minecraft:echo_shard','bellwake:hadal_alloy','create:precision_mechanism','bellwake:hadal_alloy','bellwake:reinforced_seal']}
     for key,items in recipes.items():
         obj=json.loads((data/'recipe/trench_sonar.json').read_text())
@@ -211,7 +182,7 @@ def resources():
     for path in ['minecraft/tags/block/mineable/pickaxe.json','create/tags/block/non_movable.json']:
         f=data.parent/path
         obj=json.loads(f.read_text())
-        for key in ['hydrophone','recovery_winch','sunken_freight','research_archive']:
+        for key in ['hydrophone','sunken_freight','research_archive']:
             id='bellwake:'+key
             if id not in obj['values']:obj['values'].append(id)
         store(f,obj)
@@ -228,16 +199,16 @@ def resources():
     store(assets/'sounds.json',sounds)
     def group(prefix,values):
         for k,v in values.items():loc[prefix+'.'+str(k)]=v
-    group('block.bellwake',dict(hydrophone='Hydrophone',recovery_winch='Recovery Winch',
+    group('block.bellwake',dict(hydrophone='Hydrophone',
         sunken_freight='Sunken Freight',research_archive='Research Archive'))
     group('item.bellwake',dict(hadal_alloy='Hadal Alloy',hush_coil='Hush Coil',echo_lens='Echo Lens',hollowray_spawn_egg='Hollowray Spawn Egg'))
     loc['entity.bellwake.hollowray']='Hollowray'
     loc['bellwake.control.room.6']='Research lab'
     loc['bellwake.gear.freight']='Case secured'
-    loc['bellwake.gear.release_case']='Use Recovery Winch'
-    group('bellwake.listen',dict(tip='Drive the rear shaft. Right-click to read. Sneak and use an empty hand to change bands.',
+    loc['bellwake.gear.release_case']='Unloads at home'
+    group('bellwake.listen',dict(tip='Right-click to listen. Sneak and right-click with an empty hand to tune the next band.',
         stations='Stations',wrecks='Wrecks',distress='Distress',freight='Freight',life='Life',
-        off='%s  /  Turn the rear shaft to listen',scanning='%s  /  Sweeping…',clear='%s  /  No return in range',
+        off='%s  /  Right-click to listen',scanning='%s  /  Sweeping…',clear='%s  /  No return in range',
         contact='%1$s  •  %2$s  /  %3$s %4$s°  /  %5$s m away  /  %6$s m down',coords='  /  XYZ %1$s, %2$s, %3$s'))
     group('bellwake.bearing',dict(enumerate(['N','NE','E','SE','S','SW','W','NW'])))
     group('bellwake.echo',dict(cliff_outpost='Breakwater',shelf_outpost='Sounding',bathyal_station='Bathyal',
@@ -251,14 +222,9 @@ def resources():
         removed='Hush Coil removed',coil='Use on the home winch to damp motor noise. Sneak and use an empty hand to remove.',
         lens='Hold in your off hand while reading a Hydrophone for exact coordinates.',
         case='Sealed freight. Recover underwater with a powered bell claw and cargo locker.',
-        winch='Place beside the bell winch. Drive the rear shaft with Create rotation.',
-        attach='Place alongside a bell winch',idle='No freight on the hoist',locker='Fit a cargo locker',
-        power='Supply rotation to the recovery shaft',shared='Another winch is handling this load',
-        wind='Releasing freight  /  %s%%',space='Make room for three stacks in the bell locker',
         done='Freight delivered to the bell locker',empty='The archive is empty',
-        reseal='Repair all damaged panes and drain the laboratory',spin='Turn the laboratory pump to unlock',
+        reseal='Repair all damaged panes and drain the laboratory',
         archive='Archive recovered. Hold the lens in your off hand at a Hydrophone.'))
-    loc['bellwake.haul.return']='Raise the bell and park the crane to unload'
     store(lang,loc)
 def lessons():
     from bilge import stack
@@ -273,7 +239,6 @@ def lessons():
     for x in range(1,6):put(x,1,3,green if x!=3 else brass)
     for x in (1,5):put(x,2,3,'lantern')
     put(3,2,3,'bellwake:hydrophone',facing='north')
-    put(3,2,4,'create:hand_crank',facing='south')
     put(3,1,2,iron)
     put(3,2,2,'comparator',facing='south')
     put(3,2,1,'redstone_lamp')
@@ -300,9 +265,6 @@ def lessons():
     put(4,8,4,'bellwake:bell_winch',facing='east',finish='black')
     put(5,8,4,'create:shaft',axis='x')
     put(6,8,4,'create:creative_motor',facing='west')
-    put(3,8,4,'bellwake:recovery_winch',facing='north')
-    put(3,8,5,'create:shaft',axis='z')
-    put(3,8,6,'create:creative_motor',facing='north')
     for x in (3,5):put(x,1,4,brass)
     put(4,1,4,'bellwake:sunken_freight')
     template(assets/'ponder/heavy_salvage.nbt',b,[9,10,9])
@@ -319,4 +281,4 @@ def lessons():
     template(assets/'ponder/hollowray.nbt',b,[17,9,17])
 
 if __name__=='__main__':
-    receiver();hauler();containers();icons();resources();lessons()
+    receiver();containers();icons();resources();lessons()

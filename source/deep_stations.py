@@ -151,11 +151,11 @@ def survey():
         for z in (-1,0,1):put(x,6,z,'light_blue_stained_glass')
 
 def vault():
-    # A west-facing Hadal Vault across the entire dry partition. Right is south.
+    # A west-facing double sliding gate across the dry vault partition. Right is south.
     line(4,1,-8,4,5,8,iron)
     for z in range(-2,3):
         for row in range(5):
-            if z==row==0:put(4,1,0,'bellwake:hadal_vault',facing='west',open='false')
+            if z==row==0:put(4,1,0,'bellwake:cargo_gate',facing='west',open='false')
             else:put(4,row+1,z,'bellwake:bulkhead_section',facing='west',column=str(z+2),row=str(row),open='false')
     # Solid vertical gearbox casings pass the drive under the threshold.
     for z in range(4):put(4,0,z,'create:gearbox',axis='x')
@@ -302,8 +302,6 @@ def sonar():
     line(0,0,0,8,0,8,wood)
     put(3,1,3,green)
     put(3,2,3,'bellwake:trench_sonar',facing='north',lit='false',powered='false')
-    put(3,2,4,'create:shaft',axis='z')
-    put(3,2,5,'create:hand_crank',facing='south')
     put(6,4,3,'bellwake:bell_winch',facing='east',finish='black')
     line(7,1,3,7,3,3,iron)
     put(7,4,3,'create:gearbox',axis='y')

@@ -236,7 +236,7 @@ final class AbyssWorldCheck {
         var archive=pump.south().above();
         var wet=(BilgePump.Drive)l.getBlockEntity(pump);
         var dry=(BilgePump.Drive)l.getBlockEntity(pump.east(2));
-        var drive=(HandCrankBlockEntity)l.getBlockEntity(pump.west());
+        check(l.getBlockEntity(pump.west())==null,"no laboratory bilge crank");
         var door=(Bulkhead.Drive)l.getBlockEntity(gate);
         var player=FakePlayerFactory.getMinecraft(l);
         var aisle=archive.west(2).below();
@@ -244,9 +244,9 @@ final class AbyssWorldCheck {
         var hit=l.clip(new ClipContext(player.getEyePosition(),archive.getCenter(),
             ClipContext.Block.OUTLINE,ClipContext.Fluid.NONE,player));
         check(hit.getBlockPos().equals(archive) && hit.getDirection()==Direction.WEST &&
-            l.noCollision(player,player.getBoundingBox()),"archive reachable from the open crank aisle");
+            l.noCollision(player,player.getBoundingBox()),"archive reachable from the open aisle");
         Runnable open=()->l.getBlockState(archive).useWithoutItem(l,player,hit);
-        Runnable frame=()->{drive.tick();wet.tick();dry.tick();door.tick();};
+        Runnable frame=()->{wet.tick();dry.tick();door.tick();};
         for(int i=0;i<25;i++)frame.run();
         check(wet.breached() && wet.alarm() && !dry.alarm() && !l.getBlockState(gate).getValue(OPEN),"flood contained by interlock");
         check(l.getFluidState(deck.west(9)).is(FluidTags.WATER) && l.getFluidState(deck.east(9)).is(FluidTags.WATER),"both swim wells open");
@@ -256,21 +256,20 @@ final class AbyssWorldCheck {
         for(var pos:List.of(crack,crack.above())){
             check(l.getBlockState(pos).is(Blocks.WATER),"real window breach "+pos);
             l.setBlockAndUpdate(pos,block("observation_window").defaultBlockState().setValue(HORIZONTAL_FACING,crack==north?Direction.NORTH:Direction.SOUTH));
-            for(int i=0;i<24;i++){drive.turn(false);frame.run();}
+            for(int i=0;i<24;i++){frame.run();}
             if(pos==crack)check(wet.breached(),"one pane cannot seal two holes");
         }
-        for(int i=0;i<360;i++){
-            drive.turn(false);frame.run();
+        for(int i=0;i<460;i++){
+            frame.run();
             if(i%30==0)for(var q:BlockPos.betweenClosed(deck.offset(-12,0,-7),deck.offset(5,5,7))){
                 var fluid=l.getFluidState(q);
                 if(!fluid.isEmpty())fluid.tick(l,q);
             }
         }
-        check(wet.getSpeed()!=0 && !wet.alarm() && wet.pressure()==10 && !dry.alarm()
-            && l.isEmptyBlock(deck.west(9).above()) && l.getBlockState(gate).getValue(OPEN),"both windows replaced, powered drainage and gate release");
+        check(wet.getSpeed()==0 && !wet.alarm() && wet.pressure()==10 && !dry.alarm()
+            && l.isEmptyBlock(deck.west(9).above()) && l.getBlockState(gate).getValue(OPEN),"both windows replaced, automatic drainage and gate release");
         for(int i=0;i<50;i++)frame.run();
-        open.run();check(!l.getBlockState(archive).getValue(OPEN),"no archive access without power");
-        for(int i=0;i<20;i++){drive.turn(false);frame.run();}
+        for(int i=0;i<20;i++){frame.run();}
         var lens=BuiltInRegistries.ITEM.get(ResourceLocation.parse("bellwake:echo_lens"));
         int before=player.getInventory().countItem(lens);
         open.run();open.run();
@@ -283,9 +282,7 @@ final class AbyssWorldCheck {
         player.setItemInHand(main,charter);
         Runnable use=()->l.getBlockState(archive).useItemOn(player.getMainHandItem(),l,player,main,hit);
         for(int i=0;i<25;i++)frame.run();
-        use.run();
-        check(charter.getCount()==2,"archive cannot commission without shaft power");
-        for(int i=0;i<20;i++){drive.turn(false);frame.run();}
+        for(int i=0;i<20;i++){frame.run();}
         var pane=l.getBlockState(crack);
         l.setBlockAndUpdate(crack,Blocks.WATER.defaultBlockState());
         use.run();
@@ -294,13 +291,13 @@ final class AbyssWorldCheck {
         use.run();
         check(charter.getCount()==2,"cracked pane cannot serve as a permanent seal");
         l.setBlockAndUpdate(crack,pane);
-        for(int i=0;i<20;i++){drive.turn(false);frame.run();}
+        for(int i=0;i<20;i++){frame.run();}
         use.run();use.run();
         var machine=l.getBlockState(archive);
         check(charter.getCount()==1 && machine.getLightEmission(l,archive)==11 &&
             machine.getAnalogOutputSignal(l,archive)==1,"archive charter consumed once and turned into an air station");
-        for(int i=0;i<690;i++){drive.turn(false);frame.run();}
-        check(l.getBlockState(archive).getAnalogOutputSignal(l,archive)==15,"air reserve filled by real Create rotation");
+        for(int i=0;i<2410;i++){frame.run();}
+        check(l.getBlockState(archive).getAnalogOutputSignal(l,archive)==15,"dry archive refills reserve without a shaft");
         var logType=Class.forName("bellwake.StationRegister");
         var get=logType.getDeclaredMethod("get",ServerLevel.class);get.setAccessible(true);
         var saved=(net.minecraft.world.level.saveddata.SavedData)get.invoke(null,l);

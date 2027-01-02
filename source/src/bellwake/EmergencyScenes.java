@@ -57,12 +57,10 @@ final class EmergencyScenes {
     }
     private static void roll(WorkshopScenes w,boolean lower){
         var s=w.scene;
-        // Demonstrate an unpowered spring drop, then a Create-assisted return.
-        int ticks=lower?64:32;
-        s.world().setKineticSpeed(w.util.select().fromTo(ROLL,ROLL.north()),lower?0:16);
-        for(int frame=1;frame<=ticks;frame++){
+        // The same internal spring runs both directions, 32 ticks per row.
+        for(int frame=1;frame<=64;frame++){
             if(lower && frame%10==1)alarm(w,true,frame%20==1);
-            float at=lower?frame/32f:2-frame/16f;
+            float at=lower?frame/32f:2-frame/32f;
             s.world().modifyBlockEntity(ROLL,EmergencyShutter.Drive.class,d->{
                 d.mask=0b01110_01110;
                 d.previous=d.travel;
@@ -70,7 +68,7 @@ final class EmergencyScenes {
             });
             s.idle(1);
         }
-        s.world().setKineticSpeed(w.util.select().fromTo(ROLL,ROLL.north()),0);
+        s.world().modifyBlockEntity(ROLL,EmergencyShutter.Drive.class,d->d.previous=d.travel);
         alarm(w,false,false);
     }
     static void shutter(SceneBuilder b,SceneBuildingUtil u){
@@ -82,15 +80,13 @@ final class EmergencyScenes {
         s.world().setBlock(GLASS,pane(1),false);
         w.note(GLASS,"A cracked pane releases the spring automatically. A bilge alarm closes every shutter in the surveyed room.",115);
         roll(w,true);s.idle(56);
-        w.note(ROLL.north(),"Once covered, glass stops leaking and cracking. Add Create rotation to the front shaft for a faster response.",105);
+        w.note(ROLL,"The spring holds the blind over damaged glass. It stops leaks while you repair the pane.",105);
         s.idle(110);
         w.icon(GLASS,WorkshopScenes.stack("pressure_glass"),65);
         w.note(GLASS,"Use Pressure-Resistant Glass on the cracked pane. After repairs, the blind lifts automatically when the room is dry.",105);
         s.idle(64);s.world().setBlock(GLASS,pane(0),false);roll(w,false);s.idle(18);
-        w.note(PUMP,"After a flood, drive the Bilge Pump to drain the room. Once both sides are safe, a powered stroke releases the gate.",115);
-        s.world().setKineticSpeed(u.select().fromTo(PUMP,PUMP.west()),32);
+        w.note(PUMP,"The bilge drains the sealed room automatically. The paired gate reopens when both sides are safe.",115);
         s.idle(118);
-        s.world().setKineticSpeed(u.select().fromTo(PUMP,PUMP.west()),0);
         w.note(CONSOLE,"Hold the room closed at the console. A redstone signal or a manual hold on the shutter also keeps it down.",105);
         s.idle(110);
         s.markAsFinished();
@@ -111,15 +107,15 @@ final class EmergencyScenes {
         pulses(w,3);
         s.world().setBlock(GLASS,Bellwake.PATCH.get().defaultBlockState(),false);
         pulses(w,1);
-        w.note(PUMP,"With the hole sealed, turn the pump to remove trapped water. Leave the gate shut until pressure falls.",110);
-        s.world().setKineticSpeed(u.select().fromTo(PUMP,PUMP.west()),32);
+        w.note(PUMP,"The pump starts as soon as the breach is sealed. Wait for the gauge to fall before going through.",110);
+        StationScenes.drain(w,PUMP,1);
         for(int i=8;i>=0;i--){
             int signal=i;
             s.world().modifyBlock(PUMP.above(),v->v.setValue(Instrument.VALUE,signal),false);
             alarm(w,i>0,i>0 && i%2==0);
             s.idle(10);
         }
-        s.world().setKineticSpeed(u.select().fromTo(PUMP,PUMP.west()),0);
+        StationScenes.drain(w,PUMP,0);
         s.idle(26);
         s.world().modifyBlock(GLASS,v->v.setValue(HullPatch.AGE,5),false);
         w.note(GLASS,"The patch lasts two minutes. Red means twenty seconds left. Place plating or an Observation Window straight over the patch.",120);
